@@ -108,6 +108,8 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
                 parentPage={parentPage}
                 compact={Boolean(compact)}
                 journalTags={state?.shownTags}
+                // The view's own attachments: on a share link's page their links carry the share token.
+                attachments={memo.attachments}
                 onClick={handleMemoContentClick}
                 onDoubleClick={handleMemoContentDoubleClick}
               />
