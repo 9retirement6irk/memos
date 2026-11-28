@@ -13,12 +13,15 @@ import {
   FileTextIcon,
   LinkIcon,
   ListRestartIcon,
+  Share2Icon,
   TrashIcon,
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import MemoSharePanel from "@/components/MemoDetailSidebar/MemoSharePanel";
 import { State } from "@/types/proto/api/common_pb";
+import { Visibility } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
 import { createMemoNavigationState } from "../MemoView/navigation";
 import { useMemoActionHandlers } from "./hooks";
@@ -28,7 +31,8 @@ import { useMemoContextMenu } from "./useMemoContextMenu";
 /**
  * The memo's action menu, grouped by what each action does to the card:
  * write on it (Edit, the task action), place it (Pin, Archive), reach it beyond
- * the feed (Open its page, Copy its link or content), then Delete last.
+ * the feed (Open its page, Copy its link or content, Share it by a link that
+ * needs no sign-in), then Delete last.
  * A memo's Space is changed in the editor, not here. An archived memo offers
  * only Restore and Delete, and a viewer only Open and Copy.
  */
@@ -42,6 +46,7 @@ const MemoActionMenu = (props: MemoActionMenuProps) => {
 
   // Dialog state
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [sharePanelOpen, setSharePanelOpen] = useState(false);
 
   // Derived state
   const isComment = Boolean(memo.parent);
@@ -94,6 +99,14 @@ const MemoActionMenu = (props: MemoActionMenuProps) => {
         </Menu.Item>
       </Menu.Popup>
     </Menu.SubmenuRoot>
+  );
+
+  // Share links are the way to show one memo to someone who isn't signed in, whatever the
+  // instance lets visitors browse. A comment or a memo for a space's members only has none.
+  const shareItem = !isComment && memo.visibility !== Visibility.SPACE && (
+    <Menu.Item onClick={() => setSharePanelOpen(true)} icon={<Share2Icon />}>
+      {t("common.share")}
+    </Menu.Item>
   );
 
   const deleteItem = (
@@ -157,6 +170,7 @@ const MemoActionMenu = (props: MemoActionMenuProps) => {
         <Menu.Separator />
         {openItem}
         {copySubmenu}
+        {shareItem}
 
         <Menu.Separator />
         {deleteItem}
@@ -187,6 +201,7 @@ const MemoActionMenu = (props: MemoActionMenuProps) => {
         onConfirm={confirmDeleteMemo}
         confirmVariant="danger"
       />
+      {sharePanelOpen && <MemoSharePanel memoName={memo.name} open={sharePanelOpen} onClose={() => setSharePanelOpen(false)} />}
     </Menu.Root>
   );
 };
