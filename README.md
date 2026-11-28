@@ -163,6 +163,16 @@ collapsed "Text from …" section that stock Memos shows too.
 - **Limits:** 20 scanned pages at a time, and 30 reads an hour for each user, since each one is
   paid for with the instance's key.
 
+### Share links
+
+Stock Memos' share links show one memo to someone who isn't signed in, even with public browsing
+off. The fork makes them easier to reach and more complete:
+
+- **Share** is in each memo's ⋯ menu, not only in the memo page's sidebar.
+- Pictures written into the memo's text load on the share page, not only the attachment gallery.
+- Link previews show on the share page. The server only fetches a preview for a link that is
+  written in the shared memo, so a visitor can't make it fetch any other address.
+
 ## Your data stays stock Memos
 
 The fork never changes the database schema. Its extras are kept where stock Memos ignores them:

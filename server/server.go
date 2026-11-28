@@ -118,6 +118,8 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	fileServerService.MemoExporter = apiService
 	fileServerService.RateLimiter = apiService.RateLimiter
 	fileServerService.RegisterRoutes(mux, apiHandler)
+	// Link previews for a share link's page: only the links written in the shared memo.
+	apiService.RegisterShareLinkMetadataRoute(mux)
 	// Each user's Immich photo picker: their saved connection and a read-only photo proxy.
 	immich.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Each user's Dawarich location history: their saved connection and a read-only proxy.
