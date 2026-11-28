@@ -20,6 +20,7 @@ import { userKeys } from "@/hooks/useUserQueries";
 import { buildMemoCommentsFilter, buildMemoNamesFilter } from "@/lib/cel-filter";
 import { DEFAULT_LIST_MEMOS_PAGE_SIZE } from "@/lib/constants";
 import { shouldRetry } from "@/lib/query-client";
+import { fetchShareLinkMetadata, shareTokenFromPath } from "@/lib/shareLinkMetadata";
 import type { ListMemosRequest, ListMemosResponse, Memo, Reaction } from "@/types/proto/api/memo_service_pb";
 import { ListMemosRequestSchema, MemoSchema } from "@/types/proto/api/memo_service_pb";
 
@@ -379,13 +380,19 @@ function isHTTPURL(url: string): boolean {
 
 export function useLinkMetadata(url: string, options?: { enabled?: boolean }) {
   const trimmedUrl = url.trim();
+  // A share link's page asks with its share token: its visitor may not be signed in, and the
+  // server then gives previews only of the links in the shared memo (lib/shareLinkMetadata).
+  const shareToken = shareTokenFromPath(window.location.pathname);
 
   return useQuery({
-    queryKey: memoKeys.linkMetadata(trimmedUrl),
-    queryFn: async () => {
+    queryKey: shareToken ? [...memoKeys.linkMetadata(trimmedUrl), "share", shareToken] : memoKeys.linkMetadata(trimmedUrl),
+    queryFn: async ({ signal }) => {
+      if (shareToken) return fetchShareLinkMetadata(shareToken, trimmedUrl, signal);
       const metadata = await memoServiceClient.getLinkMetadata({ url: trimmedUrl });
       return metadata;
     },
+    // A link the shared memo doesn't have, or a site that can't be read, stays a plain link.
+    ...(shareToken ? { retry: false } : {}),
     enabled: (options?.enabled ?? true) && isHTTPURL(trimmedUrl),
     staleTime: 1000 * 60 * 60 * 24,
     gcTime: 1000 * 60 * 60 * 24,
