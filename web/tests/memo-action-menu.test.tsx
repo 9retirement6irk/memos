@@ -5,7 +5,7 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import MemoActionMenu from "@/components/MemoActionMenu";
 import { State } from "@/types/proto/api/common_pb";
-import { type Memo, MemoSchema } from "@/types/proto/api/memo_service_pb";
+import { type Memo, MemoSchema, Visibility } from "@/types/proto/api/memo_service_pb";
 
 const handlers = vi.hoisted(() => ({
   isInMemoDetailPage: false,
@@ -22,6 +22,11 @@ const handlers = vi.hoisted(() => ({
 
 vi.mock("@/components/ConfirmDialog", () => ({
   default: () => null,
+}));
+
+// The share panel lists and makes a memo's share links through the server; here it only says which memo it is for.
+vi.mock("@/components/MemoDetailSidebar/MemoSharePanel", () => ({
+  default: ({ memoName }: { memoName: string }) => <div role="dialog">share {memoName}</div>,
 }));
 
 vi.mock("@/components/MemoActionMenu/hooks", () => ({
@@ -65,7 +70,7 @@ describe("MemoActionMenu", () => {
 
   it("groups an owner's memo actions by what they do to the card and puts Delete last, with no Move entry", async () => {
     await openMenu(memoOf({ space: "spaces/work" }));
-    expect(menuItemLabels()).toEqual(["common.edit", "common.pin", "common.archive", "common.open", "common.copy", "common.delete"]);
+    expect(menuItemLabels()).toEqual(["common.edit", "common.pin", "common.archive", "common.open", "common.copy", "common.share", "common.delete"]);
     const separators = screen.getAllByRole("separator");
     expect(separators[separators.length - 1].nextElementSibling).toBe(screen.getByRole("menuitem", { name: "common.delete" }));
   });
@@ -89,7 +94,7 @@ describe("MemoActionMenu", () => {
   it("hides Open on the memo's own page", async () => {
     handlers.isInMemoDetailPage = true;
     await openMenu(memoOf());
-    expect(menuItemLabels()).toEqual(["common.edit", "common.pin", "common.archive", "common.copy", "common.delete"]);
+    expect(menuItemLabels()).toEqual(["common.edit", "common.pin", "common.archive", "common.copy", "common.share", "common.delete"]);
   });
 
   it.each([
@@ -221,5 +226,27 @@ describe("MemoActionMenu", () => {
     await waitFor(() => expect(trigger).toHaveAttribute("aria-expanded", "true"));
     expect(trigger).toHaveAttribute("data-popup-open");
     expect(await screen.findByRole("menuitem", { name: "common.pin" })).toBeInTheDocument();
+  });
+
+  it("opens the memo's share links from the menu", async () => {
+    await openMenu(memoOf({ visibility: Visibility.PRIVATE }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("menuitem", { name: "common.share" }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent("share memos/1");
+  });
+
+  it("offers no share link for a memo only a space's members can read", async () => {
+    await openMenu(memoOf({ visibility: Visibility.SPACE }));
+    expect(menuItemLabels()).not.toContain("common.share");
+  });
+
+  it("offers no share link on a comment", async () => {
+    await openMenu(memoOf({ parent: "memos/9" }));
+    expect(menuItemLabels()).not.toContain("common.share");
+  });
+
+  it("offers no share link to a viewer", async () => {
+    await openMenu(memoOf(), { readonly: true });
+    expect(menuItemLabels()).not.toContain("common.share");
   });
 });
