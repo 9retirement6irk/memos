@@ -5,6 +5,7 @@ import { useJournalSettings } from "@/hooks/useJournalQueries";
 import { useMemoByName, useMemoRecord, useUpdateMemo } from "@/hooks/useMemoQueries";
 import type { MemoSuggestion } from "@/lib/memo-suggestions";
 import { cn } from "@/lib/utils";
+import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Location, Memo } from "@/types/proto/api/memo_service_pb";
 import { lazyWithReload } from "@/utils/lazy";
 import { convertVisibilityFromString } from "@/utils/memo";
@@ -44,6 +45,12 @@ export interface MemoEditorViewProps {
   parentPage?: string;
   /** Journal tags the memo's state of mind panel draws; their line is hidden. See MemoContentView. */
   journalTags?: readonly string[];
+  /**
+   * The memo's attachments as its view serves them, in place of the stored memo's. A share link's
+   * page gives each attachment a link that carries the share token, and a picture in the text
+   * needs it as much as one in the gallery: a visitor who isn't signed in can't load it otherwise.
+   */
+  attachments?: readonly Attachment[];
   className?: string;
   contentClassName?: string;
   onClick?: (event: React.MouseEvent) => void;
@@ -134,6 +141,7 @@ const MemoEditorView = ({
   compact,
   parentPage,
   journalTags,
+  attachments,
   className,
   contentClassName,
   onClick,
@@ -150,7 +158,7 @@ const MemoEditorView = ({
     <MemoContentView
       memoName={name}
       content={memo.content}
-      attachments={memo.attachments}
+      attachments={attachments ?? memo.attachments}
       parentPage={parentPage}
       compact={compact}
       journalTags={journalTags}
