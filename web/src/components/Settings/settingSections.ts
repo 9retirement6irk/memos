@@ -14,6 +14,7 @@ import {
   NotebookPenIcon,
   RouteIcon,
   Settings2Icon,
+  Share2Icon,
   SparklesIcon,
   SquarePenIcon,
   TagsIcon,
@@ -36,6 +37,7 @@ import MyAccountSection from "@/components/Settings/MyAccountSection";
 import NotificationSection from "@/components/Settings/NotificationSection";
 import PreferencesSection from "@/components/Settings/PreferencesSection";
 import ResourceStatsSection from "@/components/Settings/ResourceStatsSection";
+import ShareLinksSection from "@/components/Settings/ShareLinksSection";
 import SpacesSection from "@/components/Settings/SpacesSection";
 import SSOSection from "@/components/Settings/SSOSection";
 import StorageSection from "@/components/Settings/StorageSection";
@@ -49,6 +51,7 @@ export type SettingSectionKey =
   | "memo-export"
   | "spaces"
   | "access-token"
+  | "share-links"
   | "preference"
   | "editor"
   | "webhook"
@@ -98,6 +101,13 @@ export const SETTINGS_SECTIONS: SettingSectionDefinition[] = [
     labelKey: "setting.access-token.label",
     icon: KeyRoundIcon,
     component: AccessTokenSection,
+  },
+  {
+    key: "share-links",
+    scope: "basic",
+    labelKey: "setting.share-links.label",
+    icon: Share2Icon,
+    component: ShareLinksSection,
   },
   {
     key: "preference",

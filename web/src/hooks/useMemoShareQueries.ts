@@ -2,6 +2,7 @@ import { create } from "@bufbuild/protobuf";
 import { timestampFromDate } from "@bufbuild/protobuf/wkt";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { memoServiceClient } from "@/connect";
+import { listOwnMemoShares } from "@/lib/memoShares";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { MemoShare } from "@/types/proto/api/memo_service_pb";
 import {
@@ -18,7 +19,14 @@ export const memoShareKeys = {
   all: ["memo-shares"] as const,
   list: (memoName: string) => [...memoShareKeys.all, "list", memoName] as const,
   byShare: (shareToken: string) => [...memoShareKeys.all, "by-share", shareToken] as const,
+  /** Every share link the signed-in user has made (the fork's list in Settings). */
+  own: () => [...memoShareKeys.all, "own"] as const,
 };
+
+/** Every share link the signed-in user has made, across memos, newest first. */
+export function useOwnMemoShares() {
+  return useQuery({ queryKey: memoShareKeys.own(), queryFn: listOwnMemoShares });
+}
 
 /** Lists all active share links for a memo (creator-only). */
 export function useMemoShares(memoName: string, options?: { enabled?: boolean }) {
@@ -45,6 +53,7 @@ export function useCreateMemoShare() {
     },
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: memoShareKeys.list(variables.memoName) });
+      queryClient.invalidateQueries({ queryKey: memoShareKeys.own() });
     },
   });
 }
@@ -59,6 +68,7 @@ export function useDeleteMemoShare() {
     },
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: memoShareKeys.list(variables.memoName) });
+      queryClient.invalidateQueries({ queryKey: memoShareKeys.own() });
     },
   });
 }

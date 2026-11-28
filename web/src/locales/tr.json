@@ -1346,6 +1346,14 @@
       "off": "Kapalı",
       "provider-help": "Yukarıdaki listeden bir Anthropic (Claude) veya Gemini sağlayıcısı.",
       "title": "Metin çıkarma"
+    },
+    "share-links": {
+      "label": "Paylaşım bağlantıları",
+      "description": "Oturum açmamış kişilere bir notu göstermek için oluşturduğunuz tüm bağlantılar. Yenisini oluşturmak için notun menüsündeki Paylaş'ı kullanın.",
+      "empty": "Paylaşım bağlantınız yok.",
+      "expired": "Süresi doldu",
+      "memo-archived": "Not arşivlendi",
+      "load-failed": "Paylaşım bağlantılarınız yüklenemedi."
     }
   },
   "space": {

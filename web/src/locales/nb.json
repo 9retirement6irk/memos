@@ -1300,6 +1300,14 @@
       "off": "Av",
       "provider-help": "En Anthropic- (Claude) eller Gemini-leverandør fra listen ovenfor.",
       "title": "Tekstuttrekk"
+    },
+    "share-links": {
+      "label": "Delingslenker",
+      "description": "Alle lenker du har laget for å vise et notat til folk som ikke er logget inn. Lag en ny med Del i notatets meny.",
+      "empty": "Du har ingen delingslenker.",
+      "expired": "Utløpt",
+      "memo-archived": "Notatet er arkivert",
+      "load-failed": "Kunne ikke laste inn delingslenkene dine."
     }
   },
   "tooltip": {

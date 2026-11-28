@@ -1417,6 +1417,14 @@
       "off": "Söndürülüb",
       "provider-help": "Yuxarıdakı siyahıdan Anthropic (Claude) və ya Gemini provayderi.",
       "title": "Mətnin çıxarılması"
+    },
+    "share-links": {
+      "label": "Paylaşım keçidləri",
+      "description": "Daxil olmamış şəxslərə qeydi göstərmək üçün yaratdığınız bütün keçidlər. Yenisini yaratmaq üçün qeydin menyusunda «Paylaş» seçin.",
+      "empty": "Paylaşım keçidiniz yoxdur.",
+      "expired": "Müddəti bitib",
+      "memo-archived": "Qeyd arxivləşdirilib",
+      "load-failed": "Paylaşım keçidlərinizi yükləmək mümkün olmadı."
     }
   },
   "space": {

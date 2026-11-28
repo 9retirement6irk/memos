@@ -1295,6 +1295,14 @@
       "off": "Mati",
       "provider-help": "Penyedia Anthropic (Claude) atau Gemini dari daftar di atas.",
       "title": "Ekstraksi teks"
+    },
+    "share-links": {
+      "label": "Tautan berbagi",
+      "description": "Semua tautan yang Anda buat untuk menampilkan memo kepada orang yang belum masuk. Untuk membuat yang baru, gunakan Bagikan di menu memo.",
+      "empty": "Anda belum memiliki tautan berbagi.",
+      "expired": "Kedaluwarsa",
+      "memo-archived": "Memo diarsipkan",
+      "load-failed": "Tautan berbagi Anda tidak dapat dimuat."
     }
   },
   "tooltip": {

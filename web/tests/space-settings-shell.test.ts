@@ -13,6 +13,14 @@ describe("Spaces settings shell", () => {
     });
   });
 
+  it("registers the fork's Share links as a basic settings section", () => {
+    expect(isSettingSectionKey("share-links")).toBe(true);
+    expect(SETTINGS_SECTIONS.find((section) => section.key === "share-links")).toMatchObject({
+      scope: "basic",
+      labelKey: "setting.share-links.label",
+    });
+  });
+
   it("defines the English settings copy used as the locale fallback", () => {
     expect(enTranslation.setting.spaces).toMatchObject({
       description: "View spaces you belong to and manage members and invitations.",

@@ -1302,6 +1302,14 @@
       "off": "Isključeno",
       "provider-help": "Pružatelj Anthropic (Claude) ili Gemini s popisa iznad.",
       "title": "Izdvajanje teksta"
+    },
+    "share-links": {
+      "label": "Poveznice za dijeljenje",
+      "description": "Sve poveznice koje ste izradili kako biste bilješku pokazali osobama koje nisu prijavljene. Novu izradite pomoću opcije Dijeli u izborniku bilješke.",
+      "empty": "Nemate poveznica za dijeljenje.",
+      "expired": "Isteklo",
+      "memo-archived": "Bilješka je arhivirana",
+      "load-failed": "Poveznice za dijeljenje nije moguće učitati."
     }
   },
   "tooltip": {

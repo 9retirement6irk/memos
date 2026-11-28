@@ -1340,6 +1340,14 @@
       "off": "Dezactivat",
       "provider-help": "Un furnizor Anthropic (Claude) sau Gemini din lista de mai sus.",
       "title": "Extragerea textului"
+    },
+    "share-links": {
+      "label": "Linkuri de partajare",
+      "description": "Toate linkurile pe care le-ați creat pentru a arăta o notiță persoanelor care nu sunt autentificate. Pentru unul nou, folosiți Partajează din meniul notiței.",
+      "empty": "Nu aveți linkuri de partajare.",
+      "expired": "Expirat",
+      "memo-archived": "Notiță arhivată",
+      "load-failed": "Linkurile de partajare nu au putut fi încărcate."
     }
   },
   "tooltip": {

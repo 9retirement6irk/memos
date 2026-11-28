@@ -148,6 +148,12 @@ location and camera details removed like any other photo. The original HEIC isn'
 Safari converts them itself; other browsers load a HEIC decoder (about 800 KB) the first time
 you add one. HEIC photos uploaded before this aren't changed, but **Read text** can read them.
 
+### All your share links
+
+Stock Memos lists share links one memo at a time. **Settings → Share links** lists every link
+you've made, newest first: the memo each one shows, when it stops working, and buttons to copy or
+revoke it. New links are still made on a memo, from **Share**.
+
 ### Reading text from files
 
 **Read text** pulls the text out of an image, a drawing or a PDF, handwriting included, using

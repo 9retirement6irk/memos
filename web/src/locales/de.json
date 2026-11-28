@@ -1300,6 +1300,14 @@
       "off": "Aus",
       "provider-help": "Ein Anthropic- (Claude) oder Gemini-Anbieter aus der Liste oben.",
       "title": "Texterkennung"
+    },
+    "share-links": {
+      "label": "Freigabelinks",
+      "description": "Alle Links, die du erstellt hast, um ein Memo Personen zu zeigen, die nicht angemeldet sind. Einen neuen erstellst du über „Teilen“ im Menü eines Memos.",
+      "empty": "Du hast keine Freigabelinks.",
+      "expired": "Abgelaufen",
+      "memo-archived": "Memo archiviert",
+      "load-failed": "Deine Freigabelinks konnten nicht geladen werden."
     }
   },
   "tooltip": {

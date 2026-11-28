@@ -1300,6 +1300,14 @@
       "off": "オフ",
       "provider-help": "上の一覧にある Anthropic（Claude）または Gemini のプロバイダー。",
       "title": "テキスト抽出"
+    },
+    "share-links": {
+      "label": "共有リンク",
+      "description": "サインインしていない人にメモを見せるために作成した、すべてのリンクです。新しく作るには、メモのメニューの「共有」を使います。",
+      "empty": "共有リンクはありません。",
+      "expired": "期限切れ",
+      "memo-archived": "メモはアーカイブ済み",
+      "load-failed": "共有リンクを読み込めませんでした。"
     }
   },
   "tooltip": {

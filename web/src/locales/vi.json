@@ -1295,6 +1295,14 @@
       "off": "Tắt",
       "provider-help": "Một nhà cung cấp Anthropic (Claude) hoặc Gemini trong danh sách ở trên.",
       "title": "Trích xuất văn bản"
+    },
+    "share-links": {
+      "label": "Liên kết chia sẻ",
+      "description": "Mọi liên kết bạn đã tạo để cho người chưa đăng nhập xem một ghi chú. Để tạo liên kết mới, hãy dùng Chia sẻ trong menu của ghi chú.",
+      "empty": "Bạn chưa có liên kết chia sẻ nào.",
+      "expired": "Đã hết hạn",
+      "memo-archived": "Ghi chú đã được lưu trữ",
+      "load-failed": "Không thể tải các liên kết chia sẻ của bạn."
     }
   },
   "tooltip": {

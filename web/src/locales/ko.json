@@ -1295,6 +1295,14 @@
       "off": "끔",
       "provider-help": "위 목록의 Anthropic(Claude) 또는 Gemini 제공자.",
       "title": "텍스트 추출"
+    },
+    "share-links": {
+      "label": "공유 링크",
+      "description": "로그인하지 않은 사람에게 메모를 보여 주려고 만든 모든 링크입니다. 새 링크는 메모 메뉴의 '공유'에서 만드세요.",
+      "empty": "공유 링크가 없습니다.",
+      "expired": "만료됨",
+      "memo-archived": "메모가 보관됨",
+      "load-failed": "공유 링크를 불러오지 못했습니다."
     }
   },
   "tooltip": {

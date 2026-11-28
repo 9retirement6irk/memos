@@ -1296,6 +1296,14 @@
       "off": "Desativado",
       "provider-help": "Um provedor Anthropic (Claude) ou Gemini da lista acima.",
       "title": "Extração de texto"
+    },
+    "share-links": {
+      "label": "Links de compartilhamento",
+      "description": "Todos os links que você criou para mostrar um memo a pessoas que não fizeram login. Para criar um novo, use Compartilhar no menu do memo.",
+      "empty": "Você não tem links de compartilhamento.",
+      "expired": "Expirado",
+      "memo-archived": "Memo arquivado",
+      "load-failed": "Não foi possível carregar seus links de compartilhamento."
     }
   },
   "tooltip": {

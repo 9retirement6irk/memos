@@ -1342,6 +1342,14 @@
       "off": "Vypnuté",
       "provider-help": "Poskytovateľ Anthropic (Claude) alebo Gemini zo zoznamu vyššie.",
       "title": "Extrakcia textu"
+    },
+    "share-links": {
+      "label": "Odkazy na zdieľanie",
+      "description": "Všetky odkazy, ktoré ste vytvorili, aby ste poznámku ukázali neprihláseným ľuďom. Nový vytvoríte cez Zdieľať v ponuke poznámky.",
+      "empty": "Nemáte žiadne odkazy na zdieľanie.",
+      "expired": "Platnosť vypršala",
+      "memo-archived": "Poznámka je archivovaná",
+      "load-failed": "Odkazy na zdieľanie sa nepodarilo načítať."
     }
   },
   "tooltip": {

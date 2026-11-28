@@ -1300,6 +1300,14 @@
       "off": "Av",
       "provider-help": "En Anthropic- (Claude) eller Gemini-leverantör från listan ovan.",
       "title": "Textextrahering"
+    },
+    "share-links": {
+      "label": "Delningslänkar",
+      "description": "Alla länkar du har skapat för att visa en anteckning för personer som inte är inloggade. Skapa en ny med Dela i anteckningens meny.",
+      "empty": "Du har inga delningslänkar.",
+      "expired": "Utgången",
+      "memo-archived": "Anteckningen är arkiverad",
+      "load-failed": "Det gick inte att läsa in dina delningslänkar."
     }
   },
   "tooltip": {

@@ -1338,6 +1338,14 @@
       "off": "Väljas",
       "provider-help": "Anthropicu (Claude) või Gemini teenusepakkuja ülaltoodud loendist.",
       "title": "Teksti eraldamine"
+    },
+    "share-links": {
+      "label": "Jagamislingid",
+      "description": "Kõik lingid, mille oled loonud, et näidata märget inimestele, kes pole sisse logitud. Uue loomiseks kasuta märkme menüüs valikut „Jaga“.",
+      "empty": "Sul pole jagamislinke.",
+      "expired": "Aegunud",
+      "memo-archived": "Märge on arhiveeritud",
+      "load-failed": "Jagamislinke ei õnnestunud laadida."
     }
   },
   "tooltip": {
