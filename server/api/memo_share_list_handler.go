@@ -1,9 +1,10 @@
 package api
 
 import (
+	"cmp"
 	"fmt"
 	"net/http"
-	"sort"
+	"slices"
 	"strings"
 	"time"
 
@@ -57,11 +58,11 @@ func (s *APIService) handleListOwnMemoShares(w http.ResponseWriter, r *http.Requ
 		return &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to list memo shares", Cause: err}
 	}
 	// Newest first; links made in the same second fall back to the order they were made in.
-	sort.SliceStable(shares, func(i, j int) bool {
-		if shares[i].CreatedTs != shares[j].CreatedTs {
-			return shares[i].CreatedTs > shares[j].CreatedTs
+	slices.SortStableFunc(shares, func(a, b *store.MemoShare) int {
+		if a.CreatedTs != b.CreatedTs {
+			return cmp.Compare(b.CreatedTs, a.CreatedTs)
 		}
-		return shares[i].ID > shares[j].ID
+		return cmp.Compare(b.ID, a.ID)
 	})
 
 	memos := map[int32]*store.Memo{}
