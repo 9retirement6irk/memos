@@ -97,7 +97,7 @@ func (s *APIService) handleListOwnMemoShares(w http.ResponseWriter, r *http.Requ
 // memoShareSnippet is the first line of a memo that has any text, cut to a
 // row's length.
 func memoShareSnippet(content string) string {
-	for _, line := range strings.Split(content, "\n") {
+	for line := range strings.SplitSeq(content, "\n") {
 		line = strings.TrimSpace(line)
 		if line == "" {
 			continue
