@@ -1338,6 +1338,14 @@
       "off": "Fra",
       "provider-help": "En Anthropic- (Claude) eller Gemini-udbyder fra listen ovenfor.",
       "title": "Tekstudtræk"
+    },
+    "share-links": {
+      "label": "Delingslinks",
+      "description": "Alle links, du har oprettet for at vise et notat til personer, der ikke er logget ind. Opret et nyt med Del i notatets menu.",
+      "empty": "Du har ingen delingslinks.",
+      "expired": "Udløbet",
+      "memo-archived": "Notatet er arkiveret",
+      "load-failed": "Dine delingslinks kunne ikke indlæses."
     }
   },
   "tooltip": {

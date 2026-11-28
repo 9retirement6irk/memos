@@ -1300,6 +1300,14 @@
       "off": "Ki",
       "provider-help": "Egy Anthropic (Claude) vagy Gemini szolgáltató a fenti listáról.",
       "title": "Szövegkinyerés"
+    },
+    "share-links": {
+      "label": "Megosztási linkek",
+      "description": "Minden link, amelyet azért hoztál létre, hogy egy jegyzetet be nem jelentkezett embereknek mutass meg. Újat a jegyzet menüjének Megosztás pontjával készíthetsz.",
+      "empty": "Nincsenek megosztási linkjeid.",
+      "expired": "Lejárt",
+      "memo-archived": "A jegyzet archiválva van",
+      "load-failed": "A megosztási linkeket nem sikerült betölteni."
     }
   },
   "tooltip": {

@@ -1301,6 +1301,14 @@
       "off": "Désactivé",
       "provider-help": "Un fournisseur Anthropic (Claude) ou Gemini de la liste ci-dessus.",
       "title": "Extraction de texte"
+    },
+    "share-links": {
+      "label": "Liens de partage",
+      "description": "Tous les liens que vous avez créés pour montrer un mémo à des personnes non connectées. Pour en créer un, utilisez Partager dans le menu d'un mémo.",
+      "empty": "Vous n'avez aucun lien de partage.",
+      "expired": "Expiré",
+      "memo-archived": "Mémo archivé",
+      "load-failed": "Impossible de charger vos liens de partage."
     }
   },
   "tooltip": {

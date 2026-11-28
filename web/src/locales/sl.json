@@ -1304,6 +1304,14 @@
       "off": "Izklopljeno",
       "provider-help": "Ponudnik Anthropic (Claude) ali Gemini s seznama zgoraj.",
       "title": "Izločanje besedila"
+    },
+    "share-links": {
+      "label": "Povezave za deljenje",
+      "description": "Vse povezave, ki ste jih ustvarili, da zapisek pokažete ljudem, ki niso prijavljeni. Novo ustvarite z možnostjo Deli v meniju zapiska.",
+      "empty": "Nimate povezav za deljenje.",
+      "expired": "Poteklo",
+      "memo-archived": "Zapisek je arhiviran",
+      "load-failed": "Povezav za deljenje ni bilo mogoče naložiti."
     }
   },
   "tooltip": {

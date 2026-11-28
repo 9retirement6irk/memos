@@ -1301,6 +1301,14 @@
       "off": "Desativado",
       "provider-help": "Um fornecedor Anthropic (Claude) ou Gemini da lista acima.",
       "title": "Extração de texto"
+    },
+    "share-links": {
+      "label": "Ligações de partilha",
+      "description": "Todas as ligações que criou para mostrar uma nota a pessoas que não iniciaram sessão. Para criar uma nova, utilize Partilhar no menu da nota.",
+      "empty": "Não tem ligações de partilha.",
+      "expired": "Expirada",
+      "memo-archived": "Nota arquivada",
+      "load-failed": "Não foi possível carregar as suas ligações de partilha."
     }
   },
   "tooltip": {

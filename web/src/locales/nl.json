@@ -1300,6 +1300,14 @@
       "off": "Uit",
       "provider-help": "Een Anthropic- (Claude) of Gemini-aanbieder uit de lijst hierboven.",
       "title": "Tekstherkenning"
+    },
+    "share-links": {
+      "label": "Deellinks",
+      "description": "Alle links die je hebt gemaakt om een memo te tonen aan mensen die niet zijn ingelogd. Maak een nieuwe met Delen in het menu van een memo.",
+      "empty": "Je hebt geen deellinks.",
+      "expired": "Verlopen",
+      "memo-archived": "Memo gearchiveerd",
+      "load-failed": "Je deellinks konden niet worden geladen."
     }
   },
   "tooltip": {

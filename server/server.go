@@ -126,6 +126,8 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	dawarich.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Which AI provider reads text out of images, drawings and PDFs.
 	textextraction.NewService(s.Store, s.Secret).RegisterRoutes(mux)
+	// Every share link a user has made, in one list.
+	apiService.RegisterMemoShareListRoute(mux)
 	// Each user's journal settings and Home Assistant streak reminder.
 	journal.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Preserve unclean-path routing without ServeMux's automatic redirects.

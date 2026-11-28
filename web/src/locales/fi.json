@@ -1338,6 +1338,14 @@
       "off": "Pois",
       "provider-help": "Anthropic- (Claude) tai Gemini-palveluntarjoaja yllä olevasta luettelosta.",
       "title": "Tekstin poiminta"
+    },
+    "share-links": {
+      "label": "Jakolinkit",
+      "description": "Kaikki linkit, jotka olet luonut näyttääksesi muistiinpanon ihmisille, jotka eivät ole kirjautuneet sisään. Luo uusi muistiinpanon valikon Jaa-toiminnolla.",
+      "empty": "Sinulla ei ole jakolinkkejä.",
+      "expired": "Vanhentunut",
+      "memo-archived": "Muistiinpano on arkistoitu",
+      "load-failed": "Jakolinkkien lataaminen epäonnistui."
     }
   },
   "tooltip": {

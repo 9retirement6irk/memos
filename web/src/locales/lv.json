@@ -1340,6 +1340,14 @@
       "off": "Izslēgts",
       "provider-help": "Anthropic (Claude) vai Gemini pakalpojumu sniedzējs no augstāk esošā saraksta.",
       "title": "Teksta izvilkšana"
+    },
+    "share-links": {
+      "label": "Kopīgošanas saites",
+      "description": "Visas saites, ko esat izveidojis, lai parādītu piezīmi cilvēkiem, kuri nav pierakstījušies. Jaunu izveidojiet ar “Kopīgot” piezīmes izvēlnē.",
+      "empty": "Jums nav kopīgošanas saišu.",
+      "expired": "Beigusies",
+      "memo-archived": "Piezīme ir arhivēta",
+      "load-failed": "Neizdevās ielādēt kopīgošanas saites."
     }
   },
   "tooltip": {

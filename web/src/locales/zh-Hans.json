@@ -1332,6 +1332,14 @@
       "off": "关闭",
       "provider-help": "上方列表中的 Anthropic（Claude）或 Gemini 提供商。",
       "title": "文本提取"
+    },
+    "share-links": {
+      "label": "分享链接",
+      "description": "你为了让未登录的人查看备忘录而创建的所有链接。要创建新链接，请使用备忘录菜单中的“分享”。",
+      "empty": "你还没有分享链接。",
+      "expired": "已过期",
+      "memo-archived": "备忘录已归档",
+      "load-failed": "无法加载你的分享链接。"
     }
   },
   "tooltip": {

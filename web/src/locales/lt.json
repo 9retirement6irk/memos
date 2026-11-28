@@ -1342,6 +1342,14 @@
       "off": "Išjungta",
       "provider-help": "„Anthropic“ („Claude“) arba „Gemini“ teikėjas iš aukščiau esančio sąrašo.",
       "title": "Teksto išgavimas"
+    },
+    "share-links": {
+      "label": "Bendrinimo nuorodos",
+      "description": "Visos nuorodos, kurias sukūrėte, kad parodytumėte įrašą neprisijungusiems žmonėms. Naują sukursite pasirinkę „Bendrinti“ įrašo meniu.",
+      "empty": "Neturite bendrinimo nuorodų.",
+      "expired": "Nebegalioja",
+      "memo-archived": "Įrašas suarchyvuotas",
+      "load-failed": "Nepavyko įkelti bendrinimo nuorodų."
     }
   },
   "tooltip": {

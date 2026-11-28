@@ -1300,6 +1300,14 @@
       "off": "Off",
       "provider-help": "An Anthropic (Claude) or Gemini provider from the list above.",
       "title": "Text extraction"
+    },
+    "share-links": {
+      "label": "Share links",
+      "description": "Every link you've made to show a memo to people who aren't signed in. To make a new one, use Share in a memo's menu.",
+      "empty": "You have no share links.",
+      "expired": "Expired",
+      "memo-archived": "Memo archived",
+      "load-failed": "Couldn't load your share links."
     }
   },
   "tooltip": {

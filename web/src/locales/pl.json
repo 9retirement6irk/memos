@@ -1304,6 +1304,14 @@
       "off": "Wyłączone",
       "provider-help": "Dostawca Anthropic (Claude) lub Gemini z listy powyżej.",
       "title": "Wyodrębnianie tekstu"
+    },
+    "share-links": {
+      "label": "Linki udostępniania",
+      "description": "Wszystkie linki utworzone po to, by pokazać notatkę osobom, które nie są zalogowane. Nowy utworzysz, wybierając Udostępnij w menu notatki.",
+      "empty": "Nie masz żadnych linków udostępniania.",
+      "expired": "Wygasł",
+      "memo-archived": "Notatka zarchiwizowana",
+      "load-failed": "Nie udało się wczytać linków udostępniania."
     }
   },
   "tooltip": {

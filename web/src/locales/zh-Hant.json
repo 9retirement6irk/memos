@@ -1380,6 +1380,14 @@
       "off": "關閉",
       "provider-help": "上方清單中的 Anthropic（Claude）或 Gemini 提供者。",
       "title": "文字擷取"
+    },
+    "share-links": {
+      "label": "分享連結",
+      "description": "你為了讓未登入的人查看備忘錄而建立的所有連結。要建立新連結，請使用備忘錄選單中的「分享」。",
+      "empty": "你還沒有分享連結。",
+      "expired": "已過期",
+      "memo-archived": "備忘錄已封存",
+      "load-failed": "無法載入你的分享連結。"
     }
   },
   "space": {
