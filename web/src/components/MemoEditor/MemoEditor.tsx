@@ -51,6 +51,11 @@ export interface MemoEditorViewProps {
    * needs it as much as one in the gallery: a visitor who isn't signed in can't load it otherwise.
    */
   attachments?: readonly Attachment[];
+  /**
+   * Text to show in place of the memo's own: a flashcard deck's heading without its cards, which
+   * the deck draws. Checking a task off writes the memo's text back, so it is off while this is set.
+   */
+  content?: string;
   className?: string;
   contentClassName?: string;
   onClick?: (event: React.MouseEvent) => void;
@@ -142,6 +147,7 @@ const MemoEditorView = ({
   parentPage,
   journalTags,
   attachments,
+  content,
   className,
   contentClassName,
   onClick,
@@ -157,12 +163,12 @@ const MemoEditorView = ({
   return (
     <MemoContentView
       memoName={name}
-      content={memo.content}
+      content={content ?? memo.content}
       attachments={attachments ?? memo.attachments}
       parentPage={parentPage}
       compact={compact}
       journalTags={journalTags}
-      onTaskToggle={canManageMemo(memo, currentUser) ? handleTaskToggle : undefined}
+      onTaskToggle={content === undefined && canManageMemo(memo, currentUser) ? handleTaskToggle : undefined}
       className={className}
       contentClassName={contentClassName}
       onClick={onClick}

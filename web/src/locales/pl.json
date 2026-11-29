@@ -1873,5 +1873,27 @@
     "add-to-memo": "Dodaj do notatki",
     "added": "Tekst został dodany do notatki.",
     "add-failed": "Nie udało się dodać tekstu do notatki."
+  },
+  "flashcards": {
+    "deck": "Fiszki",
+    "card-of": "Fiszka {{current}} z {{total}}",
+    "question": "Pytanie",
+    "answer": "Odpowiedź",
+    "turn-over": "Dotknij, aby odwrócić",
+    "previous": "Poprzednia fiszka",
+    "next": "Następna fiszka",
+    "quiz": "Quiz",
+    "show-answer": "Pokaż odpowiedź",
+    "again": "Jeszcze raz",
+    "got-it": "Wiedziałem",
+    "preparing": "Piszę warianty odpowiedzi…",
+    "choices-failed": "Nie udało się napisać wariantów odpowiedzi, więc tym razem sprawdź odpowiedzi sam.",
+    "right": "Dobrze!",
+    "wrong": "Nie do końca",
+    "continue": "Dalej",
+    "done": "Za pierwszym razem odpowiedziałeś dobrze na {{right}} z {{total}}.",
+    "restart": "Quiz jeszcze raz",
+    "ai-note": "Błędne odpowiedzi napisała AI.",
+    "choose": "Odpowiedzi"
   }
 }

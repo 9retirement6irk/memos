@@ -1869,5 +1869,27 @@
     "add-to-memo": "新增至備忘錄",
     "added": "文字已新增至備忘錄。",
     "add-failed": "無法將文字新增至備忘錄。"
+  },
+  "flashcards": {
+    "deck": "抽認卡",
+    "card-of": "第 {{current}} 張，共 {{total}} 張",
+    "question": "問題",
+    "answer": "答案",
+    "turn-over": "點按翻面",
+    "previous": "上一張",
+    "next": "下一張",
+    "quiz": "測驗",
+    "show-answer": "顯示答案",
+    "again": "再來一次",
+    "got-it": "記住了",
+    "preparing": "正在撰寫選項…",
+    "choices-failed": "無法撰寫選項，這次請自己核對答案。",
+    "right": "答對了！",
+    "wrong": "不太對",
+    "continue": "下一題",
+    "done": "你第一次就答對了 {{total}} 題中的 {{right}} 題。",
+    "restart": "再測一次",
+    "ai-note": "錯誤選項由 AI 撰寫。",
+    "choose": "選項"
   }
 }

@@ -25,6 +25,9 @@ describe("type roles", () => {
     // A new use is fine when it is one of those roles: add it here. Page titles use `mu-heading`,
     // section titles `mu-label`, body text `mu-body`.
     expect(filesUsing(/\bmu-title\b/)).toEqual([
+      // A flashcard's question, the title of its card.
+      "components/Flashcards/FlashcardDeckView.tsx",
+      "components/Flashcards/FlashcardQuiz.tsx",
       // The sidebar title: a place, Space, person or custom instance name.
       "components/IdentityLabel.tsx",
       "components/MemoActionMenu/MemoShareImagePreview.tsx",

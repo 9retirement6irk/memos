@@ -1871,5 +1871,27 @@
     "add-to-memo": "Dodaj u memo",
     "added": "Tekst je dodan u memo.",
     "add-failed": "Tekst nije bilo moguće dodati u memo."
+  },
+  "flashcards": {
+    "deck": "Kartice za učenje",
+    "card-of": "Kartica {{current}} od {{total}}",
+    "question": "Pitanje",
+    "answer": "Odgovor",
+    "turn-over": "Dodirnite za okretanje",
+    "previous": "Prethodna kartica",
+    "next": "Sljedeća kartica",
+    "quiz": "Kviz",
+    "show-answer": "Prikaži odgovor",
+    "again": "Ponovno",
+    "got-it": "Znao/la sam",
+    "preparing": "Pišu se ponuđeni odgovori…",
+    "choices-failed": "Ponuđene odgovore nije bilo moguće napisati, pa ovaj put sami provjerite svoje odgovore.",
+    "right": "Točno!",
+    "wrong": "Ne baš",
+    "continue": "Dalje",
+    "done": "Iz prvog pokušaja točno ste odgovorili na {{right}} od {{total}}.",
+    "restart": "Ponovi kviz",
+    "ai-note": "Netočne odgovore napisala je umjetna inteligencija.",
+    "choose": "Odgovori"
   }
 }

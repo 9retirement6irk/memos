@@ -1869,5 +1869,27 @@
     "add-to-memo": "Add to memo",
     "added": "The text was added to the memo.",
     "add-failed": "The text couldn't be added to the memo."
+  },
+  "flashcards": {
+    "deck": "Flashcards",
+    "card-of": "Card {{current}} of {{total}}",
+    "question": "Question",
+    "answer": "Answer",
+    "turn-over": "Tap to turn over",
+    "previous": "Previous card",
+    "next": "Next card",
+    "quiz": "Quiz",
+    "show-answer": "Show answer",
+    "again": "Again",
+    "got-it": "Got it",
+    "preparing": "Writing answer choices…",
+    "choices-failed": "Couldn't write answer choices, so check your own answers this time.",
+    "right": "Right!",
+    "wrong": "Not quite",
+    "continue": "Next",
+    "done": "You got {{right}} of {{total}} right the first time.",
+    "restart": "Quiz again",
+    "ai-note": "The wrong answers were written by AI.",
+    "choose": "Answers"
   }
 }

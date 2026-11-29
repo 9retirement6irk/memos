@@ -1871,5 +1871,27 @@
     "add-to-memo": "Adaugă la notă",
     "added": "Textul a fost adăugat la notă.",
     "add-failed": "Textul nu a putut fi adăugat la notă."
+  },
+  "flashcards": {
+    "deck": "Cartonașe",
+    "card-of": "Cartonașul {{current}} din {{total}}",
+    "question": "Întrebare",
+    "answer": "Răspuns",
+    "turn-over": "Atingeți pentru a întoarce",
+    "previous": "Cartonașul anterior",
+    "next": "Cartonașul următor",
+    "quiz": "Test",
+    "show-answer": "Arată răspunsul",
+    "again": "Din nou",
+    "got-it": "Am știut",
+    "preparing": "Se scriu variantele de răspuns…",
+    "choices-failed": "Variantele de răspuns nu au putut fi scrise, așa că de data asta verificați-vă singur răspunsurile.",
+    "right": "Corect!",
+    "wrong": "Nu chiar",
+    "continue": "Înainte",
+    "done": "Ați răspuns corect la {{right}} din {{total}} din prima.",
+    "restart": "Din nou testul",
+    "ai-note": "Răspunsurile greșite au fost scrise de IA.",
+    "choose": "Răspunsuri"
   }
 }

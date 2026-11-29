@@ -1869,5 +1869,27 @@
     "add-to-memo": "Tambahkan ke memo",
     "added": "Teks ditambahkan ke memo.",
     "add-failed": "Teks tidak dapat ditambahkan ke memo."
+  },
+  "flashcards": {
+    "deck": "Kartu belajar",
+    "card-of": "Kartu {{current}} dari {{total}}",
+    "question": "Pertanyaan",
+    "answer": "Jawaban",
+    "turn-over": "Ketuk untuk membalik",
+    "previous": "Kartu sebelumnya",
+    "next": "Kartu berikutnya",
+    "quiz": "Kuis",
+    "show-answer": "Tampilkan jawaban",
+    "again": "Lagi",
+    "got-it": "Saya tahu",
+    "preparing": "Menulis pilihan jawaban…",
+    "choices-failed": "Pilihan jawaban tidak dapat ditulis, jadi periksa sendiri jawabanmu kali ini.",
+    "right": "Benar!",
+    "wrong": "Belum tepat",
+    "continue": "Berikutnya",
+    "done": "Kamu menjawab benar {{right}} dari {{total}} pada percobaan pertama.",
+    "restart": "Kuis lagi",
+    "ai-note": "Jawaban yang salah ditulis oleh AI.",
+    "choose": "Jawaban"
   }
 }

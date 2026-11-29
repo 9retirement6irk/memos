@@ -1869,5 +1869,27 @@
     "add-to-memo": "Nota ekle",
     "added": "Metin nota eklendi.",
     "add-failed": "Metin nota eklenemedi."
+  },
+  "flashcards": {
+    "deck": "Bilgi kartları",
+    "card-of": "Kart {{current}} / {{total}}",
+    "question": "Soru",
+    "answer": "Cevap",
+    "turn-over": "Çevirmek için dokunun",
+    "previous": "Önceki kart",
+    "next": "Sonraki kart",
+    "quiz": "Test",
+    "show-answer": "Cevabı göster",
+    "again": "Tekrar",
+    "got-it": "Bildim",
+    "preparing": "Cevap seçenekleri yazılıyor…",
+    "choices-failed": "Cevap seçenekleri yazılamadı; bu sefer cevaplarınızı kendiniz kontrol edin.",
+    "right": "Doğru!",
+    "wrong": "Tam değil",
+    "continue": "Sonraki",
+    "done": "İlk denemede {{total}} karttan {{right}} tanesini doğru bildiniz.",
+    "restart": "Testi tekrarla",
+    "ai-note": "Yanlış cevapları yapay zekâ yazdı.",
+    "choose": "Cevaplar"
   }
 }

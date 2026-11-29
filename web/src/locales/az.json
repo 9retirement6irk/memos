@@ -1869,5 +1869,27 @@
     "add-to-memo": "Qeydə əlavə et",
     "added": "Mətn qeydə əlavə edildi.",
     "add-failed": "Mətni qeydə əlavə etmək mümkün olmadı."
+  },
+  "flashcards": {
+    "deck": "Fləş kartlar",
+    "card-of": "Kart {{current}} / {{total}}",
+    "question": "Sual",
+    "answer": "Cavab",
+    "turn-over": "Çevirmək üçün toxunun",
+    "previous": "Əvvəlki kart",
+    "next": "Növbəti kart",
+    "quiz": "Sınaq",
+    "show-answer": "Cavabı göstər",
+    "again": "Yenə",
+    "got-it": "Bildim",
+    "preparing": "Cavab variantları yazılır…",
+    "choices-failed": "Cavab variantlarını yazmaq mümkün olmadı, ona görə bu dəfə cavablarınızı özünüz yoxlayın.",
+    "right": "Düzdür!",
+    "wrong": "Tam deyil",
+    "continue": "Növbəti",
+    "done": "İlk cəhddə {{total}} kartdan {{right}}-ni düz cavablandırdınız.",
+    "restart": "Yenidən sına",
+    "ai-note": "Səhv cavabları süni intellekt yazıb.",
+    "choose": "Cavablar"
   }
 }

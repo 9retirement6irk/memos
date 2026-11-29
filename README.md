@@ -179,6 +179,24 @@ off. The fork makes them easier to reach and more complete:
 - Link previews show on the share page. The server only fetches a preview for a link that is
   written in the shared memo, so a visitor can't make it fetch any other address.
 
+### Flashcards
+
+A memo tagged `#flashcards` shows its cards as a deck: one card at a time, tapped to turn it
+over, with arrows to step through. Cards are written the way GZreader writes them, one collapsed
+section per card with the question as its title and the answer inside, or as `Q:` and `A:` lines.
+The rest of the memo, such as its heading, shows above the deck.
+
+- **Quiz:** asks each card in a random order. A card you miss comes round once more, and the end
+  says how many you got right the first time. Nothing is saved, so GZreader's review boxes on the
+  Kindle aren't changed.
+- **Multiple choice:** when an admin has set up **Text generation** in Settings → AI, the AI writes
+  three plausible wrong answers for each card, shown with the right one. Without it, or if that
+  fails, you turn each card over and say whether you knew it.
+- **What's sent:** only the questions and answers of the deck you're quizzing on, and only for a
+  memo you can read. Up to 50 cards a quiz, and 20 quizzes an hour for each user.
+
+The memo's Markdown isn't changed, so stock Memos shows the cards as collapsed sections.
+
 ## Your data stays stock Memos
 
 The fork never changes the database schema. Its extras are kept where stock Memos ignores them:

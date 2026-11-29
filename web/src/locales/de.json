@@ -1869,5 +1869,27 @@
     "add-to-memo": "Zur Notiz hinzufügen",
     "added": "Der Text wurde der Notiz hinzugefügt.",
     "add-failed": "Der Text konnte der Notiz nicht hinzugefügt werden."
+  },
+  "flashcards": {
+    "deck": "Lernkarten",
+    "card-of": "Karte {{current}} von {{total}}",
+    "question": "Frage",
+    "answer": "Antwort",
+    "turn-over": "Zum Umdrehen tippen",
+    "previous": "Vorherige Karte",
+    "next": "Nächste Karte",
+    "quiz": "Quiz",
+    "show-answer": "Antwort zeigen",
+    "again": "Nochmal",
+    "got-it": "Gewusst",
+    "preparing": "Antwortmöglichkeiten werden geschrieben…",
+    "choices-failed": "Die Antwortmöglichkeiten konnten nicht geschrieben werden, prüfe deine Antworten diesmal also selbst.",
+    "right": "Richtig!",
+    "wrong": "Nicht ganz",
+    "continue": "Weiter",
+    "done": "Du hattest {{right}} von {{total}} beim ersten Mal richtig.",
+    "restart": "Nochmal abfragen",
+    "ai-note": "Die falschen Antworten hat eine KI geschrieben.",
+    "choose": "Antworten"
   }
 }

@@ -1869,5 +1869,27 @@
     "add-to-memo": "Lisää muistiinpanoon",
     "added": "Teksti lisättiin muistiinpanoon.",
     "add-failed": "Tekstiä ei voitu lisätä muistiinpanoon."
+  },
+  "flashcards": {
+    "deck": "Muistikortit",
+    "card-of": "Kortti {{current}}/{{total}}",
+    "question": "Kysymys",
+    "answer": "Vastaus",
+    "turn-over": "Käännä napauttamalla",
+    "previous": "Edellinen kortti",
+    "next": "Seuraava kortti",
+    "quiz": "Visa",
+    "show-answer": "Näytä vastaus",
+    "again": "Uudelleen",
+    "got-it": "Osasin",
+    "preparing": "Kirjoitetaan vastausvaihtoehtoja…",
+    "choices-failed": "Vastausvaihtoehtoja ei saatu kirjoitettua, joten tarkista vastauksesi tällä kertaa itse.",
+    "right": "Oikein!",
+    "wrong": "Ei aivan",
+    "continue": "Seuraava",
+    "done": "Vastasit ensimmäisellä kerralla oikein {{right}}/{{total}}.",
+    "restart": "Uusi visa",
+    "ai-note": "Väärät vastaukset kirjoitti tekoäly.",
+    "choose": "Vastaukset"
   }
 }

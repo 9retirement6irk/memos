@@ -1869,5 +1869,27 @@
     "add-to-memo": "Føj til memo",
     "added": "Teksten blev føjet til memoet.",
     "add-failed": "Teksten kunne ikke føjes til memoet."
+  },
+  "flashcards": {
+    "deck": "Flashcards",
+    "card-of": "Kort {{current}} af {{total}}",
+    "question": "Spørgsmål",
+    "answer": "Svar",
+    "turn-over": "Tryk for at vende",
+    "previous": "Forrige kort",
+    "next": "Næste kort",
+    "quiz": "Quiz",
+    "show-answer": "Vis svar",
+    "again": "Igen",
+    "got-it": "Den kunne jeg",
+    "preparing": "Skriver svarmuligheder…",
+    "choices-failed": "Svarmulighederne kunne ikke skrives, så tjek selv dine svar denne gang.",
+    "right": "Rigtigt!",
+    "wrong": "Ikke helt",
+    "continue": "Næste",
+    "done": "Du havde {{right}} af {{total}} rigtige i første forsøg.",
+    "restart": "Quiz igen",
+    "ai-note": "De forkerte svar er skrevet af AI.",
+    "choose": "Svar"
   }
 }

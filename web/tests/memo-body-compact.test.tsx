@@ -39,7 +39,9 @@ vi.mock("@/contexts/MentionResolutionContext", () => ({
 }));
 
 vi.mock("@/components/MemoEditor/MemoEditor", () => ({
-  MemoEditor: ({ name }: { name: string }) => <div data-testid="memo-text">{mockState.memo.content ?? name}</div>,
+  MemoEditor: ({ name, content }: { name: string; content?: string }) => (
+    <div data-testid="memo-text">{content ?? mockState.memo.content ?? name}</div>
+  ),
 }));
 
 vi.mock("@/hooks/useMemoQueries", () => ({
@@ -195,5 +197,23 @@ describe("<MemoBody /> compact body clamp", () => {
 
     fireEvent.click(reaction);
     expect(mockState.reactionClick).toHaveBeenCalledOnce();
+  });
+
+  it("draws a #flashcards memo's cards as a deck, with the rest of its text above", () => {
+    mockState.memo = createMemo(
+      "**Flashcards: Moby-Dick**\n\n<details>\n<summary>Who tells the story?</summary>\n\nIshmael.\n\n</details>",
+      [],
+      ["flashcards"],
+    );
+    render(<MemoBody compact={false} />);
+    expect(screen.getByTestId("memo-text")).toHaveTextContent(/^\*\*Flashcards: Moby-Dick\*\*$/);
+    expect(screen.getByRole("region", { name: "flashcards.deck" })).toHaveTextContent("Who tells the story?");
+  });
+
+  it("leaves a memo without the tag as it is", () => {
+    mockState.memo = createMemo("<details>\n<summary>Q</summary>\n\nA\n\n</details>");
+    render(<MemoBody compact={false} />);
+    expect(screen.queryByRole("region", { name: "flashcards.deck" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("memo-text")).toHaveTextContent("<summary>Q</summary>");
   });
 });

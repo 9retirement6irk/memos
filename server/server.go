@@ -128,6 +128,8 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	textextraction.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Every share link a user has made, in one list.
 	apiService.RegisterMemoShareListRoute(mux)
+	// Wrong answers for a flashcard deck's multiple-choice quiz.
+	apiService.RegisterFlashcardRoutes(mux)
 	// Each user's journal settings and Home Assistant streak reminder.
 	journal.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Preserve unclean-path routing without ServeMux's automatic redirects.

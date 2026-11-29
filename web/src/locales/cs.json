@@ -1873,5 +1873,27 @@
     "add-to-memo": "Přidat do poznámky",
     "added": "Text byl přidán do poznámky.",
     "add-failed": "Text se nepodařilo přidat do poznámky."
+  },
+  "flashcards": {
+    "deck": "Kartičky",
+    "card-of": "Kartička {{current}} z {{total}}",
+    "question": "Otázka",
+    "answer": "Odpověď",
+    "turn-over": "Klepnutím otočíte",
+    "previous": "Předchozí kartička",
+    "next": "Další kartička",
+    "quiz": "Kvíz",
+    "show-answer": "Zobrazit odpověď",
+    "again": "Znovu",
+    "got-it": "Věděl(a) jsem",
+    "preparing": "Píšou se možnosti odpovědí…",
+    "choices-failed": "Možnosti odpovědí se nepodařilo napsat, takže si tentokrát odpovědi zkontrolujte sami.",
+    "right": "Správně!",
+    "wrong": "Ne tak docela",
+    "continue": "Další",
+    "done": "Napoprvé jste správně odpověděli na {{right}} z {{total}}.",
+    "restart": "Znovu kvíz",
+    "ai-note": "Špatné odpovědi napsala AI.",
+    "choose": "Odpovědi"
   }
 }

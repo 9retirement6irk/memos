@@ -1869,5 +1869,27 @@
     "add-to-memo": "Toevoegen aan memo",
     "added": "De tekst is aan de memo toegevoegd.",
     "add-failed": "De tekst kon niet aan de memo worden toegevoegd."
+  },
+  "flashcards": {
+    "deck": "Flashcards",
+    "card-of": "Kaart {{current}} van {{total}}",
+    "question": "Vraag",
+    "answer": "Antwoord",
+    "turn-over": "Tik om om te draaien",
+    "previous": "Vorige kaart",
+    "next": "Volgende kaart",
+    "quiz": "Quiz",
+    "show-answer": "Antwoord tonen",
+    "again": "Opnieuw",
+    "got-it": "Wist ik",
+    "preparing": "Antwoordopties schrijven…",
+    "choices-failed": "De antwoordopties konden niet worden geschreven, dus controleer je antwoorden deze keer zelf.",
+    "right": "Goed!",
+    "wrong": "Niet helemaal",
+    "continue": "Volgende",
+    "done": "Je had er {{right}} van de {{total}} in één keer goed.",
+    "restart": "Opnieuw overhoren",
+    "ai-note": "De foute antwoorden zijn geschreven door AI.",
+    "choose": "Antwoorden"
   }
 }

@@ -1870,5 +1870,27 @@
     "add-to-memo": "Adicionar ao memo",
     "added": "O texto foi adicionado ao memo.",
     "add-failed": "Não foi possível adicionar o texto ao memo."
+  },
+  "flashcards": {
+    "deck": "Cartões de estudo",
+    "card-of": "Cartão {{current}} de {{total}}",
+    "question": "Pergunta",
+    "answer": "Resposta",
+    "turn-over": "Toque para virar",
+    "previous": "Cartão anterior",
+    "next": "Cartão seguinte",
+    "quiz": "Questionário",
+    "show-answer": "Mostrar resposta",
+    "again": "Outra vez",
+    "got-it": "Eu sabia",
+    "preparing": "A escrever as opções de resposta…",
+    "choices-failed": "Não foi possível escrever as opções de resposta, por isso desta vez confirme as suas respostas.",
+    "right": "Certo!",
+    "wrong": "Não exatamente",
+    "continue": "Seguinte",
+    "done": "Acertou {{right}} de {{total}} à primeira.",
+    "restart": "Repetir o questionário",
+    "ai-note": "As respostas erradas foram escritas por IA.",
+    "choose": "Respostas"
   }
 }
