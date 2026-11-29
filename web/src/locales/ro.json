@@ -1617,7 +1617,19 @@
       "p5": "Ce ți-a luat cea mai multă energie?",
       "p6": "Cu cine ai petrecut timp?",
       "p7": "Ce ai face altfel?",
-      "p8": "Ce aștepți cu nerăbdare?"
+      "p8": "Ce aștepți cu nerăbdare?",
+      "p9": "Care a fost cea mai bună parte a zilei tale?",
+      "p10": "Ce a fost greu azi și cum ai făcut față?",
+      "p11": "Ce ai făcut doar pentru tine?",
+      "p12": "Ce te-a surprins azi?",
+      "p13": "Ce ar face din ziua de mâine o zi bună?",
+      "p14": "Cu ce te mândrești?",
+      "p15": "Ce ai observat azi și de obicei îți scapă?",
+      "p16": "Ce te preocupă în ultima vreme?",
+      "p17": "Cine a făcut azi o diferență pentru tine?",
+      "p18": "Ce bunătate ai oferit sau ai primit azi?",
+      "p19": "De ce vrei să te desprinzi?",
+      "p20": "Ce i-ai spune eului tău din viitor?"
     },
     "goals": "Obiective · {{done}} din {{total}}",
     "weather": {

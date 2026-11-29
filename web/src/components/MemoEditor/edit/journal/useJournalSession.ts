@@ -7,7 +7,7 @@ import type { WeatherKind } from "@/lib/journal/weather";
 import { useTranslate } from "@/utils/i18n";
 
 /** How many prompts there are; their text is `journal.prompt.p1` and on. */
-export const PROMPT_COUNT = 8;
+export const PROMPT_COUNT = 20;
 
 /** Where the entry's location came from, so the location menu can show it. */
 export type LocationSource = "dawarich" | "current" | "photos" | "search" | "none";

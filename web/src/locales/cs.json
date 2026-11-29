@@ -1619,7 +1619,19 @@
       "p5": "Co ti vzalo nejvíc energie?",
       "p6": "S kým jsi trávil čas?",
       "p7": "Co bys udělal jinak?",
-      "p8": "Na co se těšíš?"
+      "p8": "Na co se těšíš?",
+      "p9": "Co bylo na dnešním dni nejlepší?",
+      "p10": "Co bylo dnes těžké a jak jste to zvládli?",
+      "p11": "Co jste udělali jen pro sebe?",
+      "p12": "Co vás dnes překvapilo?",
+      "p13": "Co by zítra udělalo dobrým dnem?",
+      "p14": "Na co jste hrdí?",
+      "p15": "Čeho jste si dnes všimli, co vám obvykle uniká?",
+      "p16": "Co se vám v poslední době honí hlavou?",
+      "p17": "Kdo pro vás dnes něco změnil?",
+      "p18": "Jakou laskavost jste dnes dali nebo přijali?",
+      "p19": "Čeho se chcete vzdát?",
+      "p20": "Co byste řekli svému budoucímu já?"
     },
     "goals": "Cíle · {{done}} z {{total}}",
     "weather": {

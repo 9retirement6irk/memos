@@ -1615,7 +1615,19 @@
       "p5": "What took most of your energy?",
       "p6": "Who did you spend time with?",
       "p7": "What would you do differently?",
-      "p8": "What are you looking forward to?"
+      "p8": "What are you looking forward to?",
+      "p9": "What was the best part of your day?",
+      "p10": "What was hard today, and how did you handle it?",
+      "p11": "What did you do just for yourself?",
+      "p12": "What surprised you today?",
+      "p13": "What would make tomorrow a good day?",
+      "p14": "What are you proud of?",
+      "p15": "What did you notice today that you'd usually miss?",
+      "p16": "What's been on your mind lately?",
+      "p17": "Who made a difference to you today?",
+      "p18": "What kindness did you give or receive today?",
+      "p19": "What do you want to let go of?",
+      "p20": "What would you tell your future self?"
     },
     "goals": "Goals · {{done}} of {{total}}",
     "weather": {

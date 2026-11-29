@@ -1616,7 +1616,19 @@
       "p5": "O que lhe tirou mais energia?",
       "p6": "Com quem passou tempo?",
       "p7": "O que faria de forma diferente?",
-      "p8": "O que aguarda com expectativa?"
+      "p8": "O que aguarda com expectativa?",
+      "p9": "Qual foi a melhor parte do seu dia?",
+      "p10": "O que foi difícil hoje e como lidou com isso?",
+      "p11": "O que fez só para si?",
+      "p12": "O que o surpreendeu hoje?",
+      "p13": "O que faria de amanhã um bom dia?",
+      "p14": "Do que se orgulha?",
+      "p15": "O que reparou hoje que normalmente lhe escapa?",
+      "p16": "O que lhe tem andado pela cabeça ultimamente?",
+      "p17": "Quem fez a diferença para si hoje?",
+      "p18": "Que gentileza fez ou recebeu hoje?",
+      "p19": "De que se quer desprender?",
+      "p20": "O que diria ao seu eu do futuro?"
     },
     "goals": "Objetivos · {{done}} de {{total}}",
     "weather": {

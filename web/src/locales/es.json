@@ -1616,7 +1616,19 @@
       "p5": "¿Qué te quitó más energía?",
       "p6": "¿Con quién pasaste tiempo?",
       "p7": "¿Qué harías de otra manera?",
-      "p8": "¿Qué esperas con ilusión?"
+      "p8": "¿Qué esperas con ilusión?",
+      "p9": "¿Cuál fue la mejor parte de tu día?",
+      "p10": "¿Qué fue difícil hoy y cómo lo manejaste?",
+      "p11": "¿Qué hiciste solo para ti?",
+      "p12": "¿Qué te sorprendió hoy?",
+      "p13": "¿Qué haría que mañana fuera un buen día?",
+      "p14": "¿De qué estás orgulloso?",
+      "p15": "¿Qué notaste hoy que normalmente se te escapa?",
+      "p16": "¿Qué te ronda la cabeza últimamente?",
+      "p17": "¿Quién marcó la diferencia para ti hoy?",
+      "p18": "¿Qué amabilidad diste o recibiste hoy?",
+      "p19": "¿Qué quieres dejar ir?",
+      "p20": "¿Qué le dirías a tu yo del futuro?"
     },
     "goals": "Metas · {{done}} de {{total}}",
     "weather": {

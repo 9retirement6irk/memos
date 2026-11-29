@@ -1615,7 +1615,19 @@
       "p5": "Mis võttis kõige rohkem energiat?",
       "p6": "Kellega sa aega veetsid?",
       "p7": "Mida teeksid teisiti?",
-      "p8": "Mida sa ootad?"
+      "p8": "Mida sa ootad?",
+      "p9": "Mis oli su päeva parim osa?",
+      "p10": "Mis oli täna raske ja kuidas sa sellega toime tulid?",
+      "p11": "Mida sa tegid ainult enda jaoks?",
+      "p12": "Mis sind täna üllatas?",
+      "p13": "Mis teeks homsest hea päeva?",
+      "p14": "Mille üle sa uhke oled?",
+      "p15": "Mida sa täna märkasid, mis sul tavaliselt kahe silma vahele jääb?",
+      "p16": "Mis on sul viimasel ajal mõtteis olnud?",
+      "p17": "Kes muutis täna sinu jaoks midagi?",
+      "p18": "Millist headust sa täna andsid või said?",
+      "p19": "Millest sa tahad lahti lasta?",
+      "p20": "Mida sa ütleksid oma tulevasele minale?"
     },
     "goals": "Eesmärgid · {{done}}/{{total}}",
     "weather": {

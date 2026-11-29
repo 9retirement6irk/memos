@@ -106,7 +106,7 @@ const dynamicKeyParts: Record<string, readonly string[]> = {
     "very-pleasant",
     "very-unpleasant",
   ],
-  "journal.prompt.p${}": ["1", "2", "3", "4", "5", "6", "7", "8"],
+  "journal.prompt.p${}": Array.from({ length: 20 }, (_, index) => String(index + 1)),
   "journal.settings.${}": ["addLocation", "addRouteImage", "addWeather", "dateHeading", "showPrompt", "showSuggestions", "useMomentDate"],
   "journal.settings.${}-description": [
     "addLocation",

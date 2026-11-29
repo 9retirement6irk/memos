@@ -1615,7 +1615,19 @@
       "p5": "Hva tok mest av energien din?",
       "p6": "Hvem tilbrakte du tid med?",
       "p7": "Hva ville du gjort annerledes?",
-      "p8": "Hva gleder du deg til?"
+      "p8": "Hva gleder du deg til?",
+      "p9": "Hva var det beste med dagen din?",
+      "p10": "Hva var vanskelig i dag, og hvordan taklet du det?",
+      "p11": "Hva gjorde du bare for deg selv?",
+      "p12": "Hva overrasket deg i dag?",
+      "p13": "Hva ville gjort i morgen til en god dag?",
+      "p14": "Hva er du stolt av?",
+      "p15": "Hva la du merke til i dag som du vanligvis går glipp av?",
+      "p16": "Hva har du tenkt mye på i det siste?",
+      "p17": "Hvem gjorde en forskjell for deg i dag?",
+      "p18": "Hvilken vennlighet ga eller fikk du i dag?",
+      "p19": "Hva vil du gi slipp på?",
+      "p20": "Hva ville du sagt til ditt fremtidige jeg?"
     },
     "goals": "Mål · {{done}} av {{total}}",
     "weather": {

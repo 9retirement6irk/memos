@@ -1616,7 +1616,19 @@
       "p5": "Què t’ha pres més energia?",
       "p6": "Amb qui has passat temps?",
       "p7": "Què faries diferent?",
-      "p8": "Què esperes amb il·lusió?"
+      "p8": "Què esperes amb il·lusió?",
+      "p9": "Quina ha estat la millor part del dia?",
+      "p10": "Què ha estat difícil avui i com ho has gestionat?",
+      "p11": "Què has fet només per a tu?",
+      "p12": "Què t'ha sorprès avui?",
+      "p13": "Què faria que demà fos un bon dia?",
+      "p14": "De què n'estàs orgullós?",
+      "p15": "Què has notat avui que normalment se t'escapa?",
+      "p16": "Què et volta pel cap últimament?",
+      "p17": "Qui ha marcat la diferència per a tu avui?",
+      "p18": "Quina amabilitat has donat o rebut avui?",
+      "p19": "De què et vols desprendre?",
+      "p20": "Què li diries al teu jo del futur?"
     },
     "goals": "Objectius · {{done}} de {{total}}",
     "weather": {

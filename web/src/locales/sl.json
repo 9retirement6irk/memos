@@ -1619,7 +1619,19 @@
       "p5": "Kaj ti je vzelo največ energije?",
       "p6": "S kom si preživel čas?",
       "p7": "Kaj bi naredil drugače?",
-      "p8": "Česa se veseliš?"
+      "p8": "Česa se veseliš?",
+      "p9": "Kaj je bil najboljši del vašega dneva?",
+      "p10": "Kaj je bilo danes težko in kako ste se spoprijeli s tem?",
+      "p11": "Kaj ste naredili samo zase?",
+      "p12": "Kaj vas je danes presenetilo?",
+      "p13": "Kaj bi jutri naredilo za dober dan?",
+      "p14": "Na kaj ste ponosni?",
+      "p15": "Kaj ste danes opazili, kar vam običajno uide?",
+      "p16": "Kaj vam se zadnje čase plete po glavi?",
+      "p17": "Kdo je danes za vas nekaj spremenil?",
+      "p18": "Kakšno prijaznost ste danes dali ali prejeli?",
+      "p19": "Česa se želite znebiti?",
+      "p20": "Kaj bi rekli svojemu prihodnjemu jazu?"
     },
     "goals": "Cilji · {{done}} od {{total}}",
     "weather": {

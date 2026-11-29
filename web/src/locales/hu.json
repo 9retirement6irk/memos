@@ -1615,7 +1615,19 @@
       "p5": "Mi vette el a legtöbb energiádat?",
       "p6": "Kivel töltöttél időt?",
       "p7": "Mit csinálnál másképp?",
-      "p8": "Mire vársz izgatottan?"
+      "p8": "Mire vársz izgatottan?",
+      "p9": "Mi volt a napod legjobb része?",
+      "p10": "Mi volt ma nehéz, és hogyan kezelted?",
+      "p11": "Mit csináltál csak magadért?",
+      "p12": "Mi lepett meg ma?",
+      "p13": "Mitől lenne jó nap a holnap?",
+      "p14": "Mire vagy büszke?",
+      "p15": "Mit vettél ma észre, ami általában elkerüli a figyelmedet?",
+      "p16": "Mi jár mostanában a fejedben?",
+      "p17": "Ki tett ma különbséget a számodra?",
+      "p18": "Milyen kedvességet adtál vagy kaptál ma?",
+      "p19": "Mitől szeretnél megszabadulni?",
+      "p20": "Mit mondanál a jövőbeli önmagadnak?"
     },
     "goals": "Célok · {{done}}/{{total}}",
     "weather": {

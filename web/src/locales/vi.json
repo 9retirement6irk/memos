@@ -1615,7 +1615,19 @@
       "p5": "Điều gì lấy đi nhiều năng lượng nhất của bạn?",
       "p6": "Bạn đã dành thời gian với ai?",
       "p7": "Bạn sẽ làm khác đi điều gì?",
-      "p8": "Bạn đang mong chờ điều gì?"
+      "p8": "Bạn đang mong chờ điều gì?",
+      "p9": "Phần đẹp nhất trong ngày của bạn là gì?",
+      "p10": "Hôm nay điều gì khó khăn, và bạn đã vượt qua thế nào?",
+      "p11": "Bạn đã làm gì chỉ cho riêng mình?",
+      "p12": "Hôm nay điều gì làm bạn bất ngờ?",
+      "p13": "Điều gì sẽ khiến ngày mai là một ngày tốt?",
+      "p14": "Bạn tự hào về điều gì?",
+      "p15": "Hôm nay bạn nhận ra điều gì mà thường ngày bạn bỏ lỡ?",
+      "p16": "Dạo này điều gì cứ quanh quẩn trong đầu bạn?",
+      "p17": "Hôm nay ai đã tạo nên khác biệt cho bạn?",
+      "p18": "Hôm nay bạn đã trao hay nhận lòng tốt nào?",
+      "p19": "Bạn muốn buông bỏ điều gì?",
+      "p20": "Bạn sẽ nói gì với chính mình trong tương lai?"
     },
     "goals": "Mục tiêu · {{done}}/{{total}}",
     "weather": {

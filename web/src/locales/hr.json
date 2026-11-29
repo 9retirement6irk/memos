@@ -1617,7 +1617,19 @@
       "p5": "Što ti je uzelo najviše energije?",
       "p6": "S kim si provodio vrijeme?",
       "p7": "Što bi napravio drukčije?",
-      "p8": "Čemu se veseliš?"
+      "p8": "Čemu se veseliš?",
+      "p9": "Što je bio najbolji dio vašeg dana?",
+      "p10": "Što je danas bilo teško i kako ste se nosili s tim?",
+      "p11": "Što ste učinili samo za sebe?",
+      "p12": "Što vas je danas iznenadilo?",
+      "p13": "Što bi sutrašnji dan učinilo dobrim?",
+      "p14": "Na što ste ponosni?",
+      "p15": "Što ste danas primijetili, a što vam obično promakne?",
+      "p16": "Što vam se u posljednje vrijeme mota po glavi?",
+      "p17": "Tko je danas za vas napravio razliku?",
+      "p18": "Kakvu ste ljubaznost danas pružili ili primili?",
+      "p19": "Čega se želite osloboditi?",
+      "p20": "Što biste rekli svom budućem sebi?"
     },
     "goals": "Ciljevi · {{done}} od {{total}}",
     "weather": {
