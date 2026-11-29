@@ -1892,6 +1892,18 @@
     "done": "Iz prvog pokušaja točno ste odgovorili na {{right}} od {{total}}.",
     "restart": "Ponovi kviz",
     "ai-note": "Netočne odgovore napisala je umjetna inteligencija.",
-    "choose": "Odgovori"
+    "choose": "Odgovori",
+    "note": "Napomena",
+    "missed": "Netočno: {{count}}",
+    "quiz-missed": "Kviz od {{count}} koje sam promašio/la",
+    "save": "Spremi uz špil",
+    "saved": "Spremljeno uz špil",
+    "save-failed": "Rezultat nije bilo moguće spremiti.",
+    "your-answer": "Vaš odgovor",
+    "last-time": "Prošli put {{right}} od {{total}}",
+    "last-quiz": "Zadnji kviz {{right}} od {{total}} · {{date}}",
+    "history": "Kvizova: {{count}} · najbolje {{best}}",
+    "history-chart": "Vaši nedavni rezultati: {{scores}}",
+    "quiz-trouble": "Kviz od kartica koje stalno promašujem ({{count}})"
   }
 }

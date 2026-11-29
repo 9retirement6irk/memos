@@ -1890,6 +1890,18 @@
     "done": "Elsőre {{total}} kártyából {{right}} sikerült.",
     "restart": "Újra kvíz",
     "ai-note": "A hibás válaszokat MI írta.",
-    "choose": "Válaszok"
+    "choose": "Válaszok",
+    "note": "Megjegyzés",
+    "missed": "Hibás: {{count}}",
+    "quiz-missed": "Kvíz a {{count}} elrontottból",
+    "save": "Mentés a paklihoz",
+    "saved": "Mentve a paklihoz",
+    "save-failed": "Az eredményt nem sikerült menteni.",
+    "your-answer": "A válaszod",
+    "last-time": "Legutóbb {{total}}-ből {{right}}",
+    "last-quiz": "Utolsó kvíz {{total}}-ből {{right}} · {{date}}",
+    "history": "{{count}} kvíz · legjobb {{best}}",
+    "history-chart": "Legutóbbi eredményeid: {{scores}}",
+    "quiz-trouble": "Kvíz a gyakran elrontott kártyákból ({{count}})"
   }
 }

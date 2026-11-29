@@ -46,6 +46,7 @@ vi.mock("@/components/MemoEditor/MemoEditor", () => ({
 
 vi.mock("@/hooks/useMemoQueries", () => ({
   useUpdateMemo: () => ({ mutate: vi.fn() }),
+  useMemoComments: () => ({ data: undefined }),
 }));
 
 vi.mock("@/components/MemoMetadata", () => ({

@@ -1890,6 +1890,18 @@
     "done": "İlk denemede {{total}} karttan {{right}} tanesini doğru bildiniz.",
     "restart": "Testi tekrarla",
     "ai-note": "Yanlış cevapları yapay zekâ yazdı.",
-    "choose": "Cevaplar"
+    "choose": "Cevaplar",
+    "note": "Not",
+    "missed": "Yanlış: {{count}}",
+    "quiz-missed": "Yanlış yaptığım {{count}} kartla test",
+    "save": "Desteye kaydet",
+    "saved": "Desteye kaydedildi",
+    "save-failed": "Sonuç kaydedilemedi.",
+    "your-answer": "Cevabınız",
+    "last-time": "Geçen sefer {{total}} karttan {{right}}",
+    "last-quiz": "Son test {{total}} karttan {{right}} · {{date}}",
+    "history": "{{count}} test · en iyi {{best}}",
+    "history-chart": "Son puanlarınız: {{scores}}",
+    "quiz-trouble": "Sık yanlış yaptığım kartlarla test ({{count}})"
   }
 }

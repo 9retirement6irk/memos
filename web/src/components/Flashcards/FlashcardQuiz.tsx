@@ -1,17 +1,36 @@
+import { create } from "@bufbuild/protobuf";
 import { Button, Dialog } from "@usememos/ui";
 import { CheckIcon, LoaderCircleIcon, SparklesIcon, XIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useInstance } from "@/contexts/InstanceContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
-import { type Flashcard, fetchFlashcardChoices, type QuizCard, shuffled } from "@/lib/flashcards";
+import { useCreateMemo } from "@/hooks/useMemoQueries";
+import {
+  type Flashcard,
+  fetchFlashcardChoices,
+  formatQuizTime,
+  type MissedCard,
+  type QuizCard,
+  type QuizResult,
+  quizResultMarkdown,
+  shuffled,
+} from "@/lib/flashcards";
+import { showErrorToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import { MemoSchema, Visibility } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
+import FlashcardNote from "./FlashcardNote";
 
 interface Props {
   memoName: string;
+  /** The whole deck. */
   cards: Flashcard[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Quiz only the cards with these questions (the ones you keep missing); the whole deck without. */
+  only?: readonly string[];
+  /** Your last saved result on the whole deck, to compare with. */
+  previous?: QuizResult;
 }
 
 /** One turn of the quiz: a card, and its answers in the order shown (none: checked by hand). */
@@ -38,9 +57,12 @@ export const quizTurns = (cards: readonly QuizCard[], random: () => number = Mat
  * wrong answers for each card (lib/flashcards, `fetchFlashcardChoices`), shown with the right one
  * in a random order. Without it, or for a card whose answer is too long to choose from, you turn
  * the card over and say whether you knew it. A card you miss comes round once more before the end,
- * which counts how many you got right the first time. Nothing is saved.
+ * which shows how many you got right the first time, the cards you missed with their notes, and
+ * lets you quiz just those or save the result on the deck as a private comment (lib/flashcards,
+ * `quizResultMarkdown`). Only the answer is offered as a choice; the card's note shows once you
+ * have answered, so the explanation never gives the right choice away.
  */
-const FlashcardQuiz = ({ memoName, cards, open, onOpenChange }: Props) => {
+const FlashcardQuiz = ({ memoName, cards, open, onOpenChange, only, previous }: Props) => {
   const t = useTranslate();
   const { profile } = useInstance();
   const currentUser = useCurrentUser();
@@ -49,18 +71,33 @@ const FlashcardQuiz = ({ memoName, cards, open, onOpenChange }: Props) => {
   const [choices, setChoices] = useState<Choices>(() =>
     withChoices ? { status: "pending" } : { status: "ready", cards: cards.map((card) => ({ ...card, wrong: [] })), failed: false },
   );
+  // The questions this run asks, or null for the whole deck; "Quiz the cards I missed" narrows it.
+  const [subset, setSubset] = useState<ReadonlySet<string> | null>(() => (only ? new Set(only) : null));
 
   useEffect(() => {
     if (!open || !withChoices) return;
     const controller = new AbortController();
     const handBack = () => cards.map((card) => ({ ...card, wrong: [] }));
+    // The server sends each note's text; its callout kind comes from the deck as read here.
+    const kinds = new Map(cards.map((card) => [card.question, card.noteKind]));
     fetchFlashcardChoices(memoName, controller.signal)
-      .then((made) => setChoices({ status: "ready", cards: made.length > 0 ? made : handBack(), failed: made.length === 0 }))
+      .then((made) =>
+        setChoices({
+          status: "ready",
+          cards: made.length > 0 ? made.map((card) => ({ ...card, noteKind: kinds.get(card.question) })) : handBack(),
+          failed: made.length === 0,
+        }),
+      )
       .catch(() => {
         if (!controller.signal.aborted) setChoices({ status: "ready", cards: handBack(), failed: true });
       });
     return () => controller.abort();
   }, [open, withChoices, memoName, cards]);
+
+  const asked = useMemo(
+    () => (choices.status === "ready" ? (subset ? choices.cards.filter((card) => subset.has(card.question)) : choices.cards) : []),
+    [choices, subset],
+  );
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -72,14 +109,34 @@ const FlashcardQuiz = ({ memoName, cards, open, onOpenChange }: Props) => {
             {t("flashcards.preparing")}
           </div>
         ) : (
-          <QuizRun cards={choices.cards} failed={choices.failed} />
+          <QuizRun
+            key={subset ? [...subset].join("\n") : ""}
+            memoName={memoName}
+            cards={asked.length > 0 ? asked : choices.cards}
+            failed={choices.failed}
+            // Only a quiz on the whole deck is saved and compared, so scores stay comparable.
+            whole={subset === null || asked.length === 0}
+            canSave={Boolean(currentUser)}
+            previous={previous}
+            onQuizMissed={(questions) => setSubset(new Set(questions))}
+          />
         )}
       </Dialog.Popup>
     </Dialog.Root>
   );
 };
 
-const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
+interface RunProps {
+  memoName: string;
+  cards: QuizCard[];
+  failed: boolean;
+  whole: boolean;
+  canSave: boolean;
+  previous?: QuizResult;
+  onQuizMissed: (questions: string[]) => void;
+}
+
+const QuizRun = ({ memoName, cards, failed, whole, canSave, previous, onQuizMissed }: RunProps) => {
   const t = useTranslate();
   const [round, setRound] = useState(0);
   const firstTurns = useMemo(() => quizTurns(cards), [cards, round]);
@@ -89,6 +146,9 @@ const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
   const [revealed, setRevealed] = useState(false);
   const [asked, setAsked] = useState<ReadonlySet<number>>(new Set());
   const [right, setRight] = useState(0);
+  const [missed, setMissed] = useState<MissedCard[]>([]);
+  const [startedAt, setStartedAt] = useState(() => Date.now());
+  const [seconds, setSeconds] = useState<number>();
   const usesChoices = cards.some((card) => card.wrong.length > 0);
 
   useEffect(() => {
@@ -98,18 +158,29 @@ const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
     setRevealed(false);
     setAsked(new Set());
     setRight(0);
+    setMissed([]);
+    setStartedAt(Date.now());
+    setSeconds(undefined);
   }, [firstTurns]);
 
-  if (position >= queue.length) {
+  const done = position >= queue.length;
+  useEffect(() => {
+    if (done && seconds === undefined) setSeconds(Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+  }, [done, seconds, startedAt]);
+
+  if (done) {
     return (
-      <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <p className="mu-body text-mu-text" role="status">
-          {t("flashcards.done", { right: String(right), total: String(cards.length) })}
-        </p>
-        <Button variant="primary" onClick={() => setRound((value) => value + 1)}>
-          {t("flashcards.restart")}
-        </Button>
-      </div>
+      <QuizResults
+        memoName={memoName}
+        right={right}
+        total={cards.length}
+        seconds={seconds ?? 0}
+        missed={missed}
+        canSave={canSave && whole}
+        previous={whole ? previous : undefined}
+        onRestart={() => setRound((value) => value + 1)}
+        onQuizMissed={() => onQuizMissed(missed.map((card) => card.question))}
+      />
     );
   }
 
@@ -118,10 +189,16 @@ const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
   const answered = picked !== undefined || revealed;
 
   // A card answered: counted if it was its first time, and asked once more at the end if missed.
-  const finish = (knew: boolean) => {
+  const finish = (knew: boolean, choice?: string) => {
     if (firstTime && knew) setRight((value) => value + 1);
     setAsked((previous) => new Set(previous).add(turn.id));
-    if (!knew && firstTime) setQueue((previous) => [...previous, turn]);
+    if (!knew && firstTime) {
+      setQueue((previous) => [...previous, turn]);
+      setMissed((previous) => [
+        ...previous,
+        { question: turn.card.question, answer: turn.card.answer, note: turn.card.note, picked: choice },
+      ]);
+    }
   };
   const next = () => {
     setPosition((value) => value + 1);
@@ -131,8 +208,9 @@ const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
   const pick = (option: number) => {
     if (picked !== undefined) return;
     setPicked(option);
-    finish(turn.options[option] === turn.card.answer);
+    finish(turn.options[option] === turn.card.answer, turn.options[option]);
   };
+  const note = turn.card.note && answered && <FlashcardNote note={turn.card.note} kind={turn.card.noteKind} />;
 
   return (
     <div data-slot="flashcard-quiz" className="flex flex-col gap-4">
@@ -186,6 +264,7 @@ const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
               );
             })}
           </div>
+          {note}
           {picked !== undefined && (
             <div className="flex items-center justify-between gap-3">
               <span
@@ -205,26 +284,29 @@ const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
           {t("flashcards.show-answer")}
         </Button>
       ) : (
-        <div className="grid grid-cols-2 gap-2">
-          <Button
-            variant="neutral"
-            onClick={() => {
-              finish(false);
-              next();
-            }}
-          >
-            {t("flashcards.again")}
-          </Button>
-          <Button
-            variant="primary"
-            onClick={() => {
-              finish(true);
-              next();
-            }}
-          >
-            {t("flashcards.got-it")}
-          </Button>
-        </div>
+        <>
+          {note}
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              variant="neutral"
+              onClick={() => {
+                finish(false);
+                next();
+              }}
+            >
+              {t("flashcards.again")}
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                finish(true);
+                next();
+              }}
+            >
+              {t("flashcards.got-it")}
+            </Button>
+          </div>
+        </>
       )}
 
       {usesChoices && !answered && (
@@ -233,6 +315,126 @@ const QuizRun = ({ cards, failed }: { cards: QuizCard[]; failed: boolean }) => {
           {t("flashcards.ai-note")}
         </p>
       )}
+    </div>
+  );
+};
+
+interface ResultsProps {
+  memoName: string;
+  right: number;
+  total: number;
+  seconds: number;
+  missed: MissedCard[];
+  canSave: boolean;
+  previous?: QuizResult;
+  onRestart: () => void;
+  onQuizMissed: () => void;
+}
+
+/** The end of a quiz: the score on first tries, the cards missed with their notes, and what next. */
+const QuizResults = ({ memoName, right, total, seconds, missed, canSave, previous, onRestart, onQuizMissed }: ResultsProps) => {
+  const t = useTranslate();
+  const createMemo = useCreateMemo();
+  const [saved, setSaved] = useState(false);
+  const share = total > 0 ? right / total : 0;
+  const percent = new Intl.NumberFormat(undefined, { style: "percent" }).format(share);
+  const circumference = 2 * Math.PI * 40;
+
+  const save = () => {
+    const content = quizResultMarkdown(
+      { right, total, seconds, missed },
+      { quiz: t("flashcards.quiz"), missed: t("flashcards.missed", { count: String(missed.length) }) },
+    );
+    createMemo.mutate(
+      { memo: create(MemoSchema, { content, visibility: Visibility.PRIVATE }), parent: memoName },
+      {
+        onSuccess: () => setSaved(true),
+        onError: () => showErrorToast(t("flashcards.save-failed")),
+      },
+    );
+  };
+
+  return (
+    <div data-slot="flashcard-results" className="flex flex-col gap-4">
+      <div className="flex items-center gap-4">
+        <svg width="88" height="88" viewBox="0 0 96 96" className="shrink-0" role="img" aria-label={percent}>
+          <circle cx="48" cy="48" r="40" fill="none" strokeWidth="10" className="stroke-mu-well" />
+          <circle
+            cx="48"
+            cy="48"
+            r="40"
+            fill="none"
+            strokeWidth="10"
+            strokeLinecap="round"
+            strokeDasharray={`${share * circumference} ${circumference}`}
+            transform="rotate(-90 48 48)"
+            className="stroke-mu-success"
+          />
+          <text x="48" y="54" textAnchor="middle" fontSize="18" fontWeight="600" className="fill-mu-text">
+            {percent}
+          </text>
+        </svg>
+        <div className="flex min-w-0 flex-col gap-1">
+          <p className="m-0 mu-title text-mu-text" role="status">
+            {t("flashcards.done", { right: String(right), total: String(total) })}
+          </p>
+          <span className="mu-caption text-mu-text-secondary">{formatQuizTime(seconds)}</span>
+          {previous && (
+            <span className="mu-caption text-mu-text-secondary">
+              {t("flashcards.last-time", { right: String(previous.right), total: String(previous.total) })}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {missed.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <span className="mu-caption font-semibold uppercase tracking-wide text-mu-text-secondary">
+            {t("flashcards.missed", { count: String(missed.length) })}
+          </span>
+          <ul className="m-0 flex max-h-72 list-none flex-col overflow-y-auto p-0">
+            {missed.map((card) => (
+              <li key={card.question} data-flashcard-missed="" className="flex flex-col gap-1 border-t border-mu-line py-2.5">
+                <span className="mu-label text-mu-text whitespace-pre-line break-words">{card.question}</span>
+                <span className="mu-body break-words">
+                  {card.picked && (
+                    <>
+                      <s className="text-mu-danger" aria-label={`${t("flashcards.your-answer")}: ${card.picked}`}>
+                        {card.picked}
+                      </s>
+                      <span aria-hidden="true"> → </span>
+                    </>
+                  )}
+                  <span className="font-medium text-mu-success">{card.answer}</span>
+                </span>
+                {card.note && <span className="mu-caption text-mu-text-secondary whitespace-pre-line break-words">{card.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-2">
+        {missed.length > 0 && (
+          <Button variant="primary" onClick={onQuizMissed}>
+            {t("flashcards.quiz-missed", { count: String(missed.length) })}
+          </Button>
+        )}
+        <Button variant={missed.length > 0 ? "neutral" : "primary"} onClick={onRestart}>
+          {t("flashcards.restart")}
+        </Button>
+        {canSave && (
+          <Button
+            variant="neutral"
+            className="ml-auto"
+            icon={saved ? <CheckIcon /> : undefined}
+            disabled={saved || createMemo.isPending}
+            onClick={save}
+          >
+            {saved ? t("flashcards.saved") : t("flashcards.save")}
+          </Button>
+        )}
+      </div>
     </div>
   );
 };

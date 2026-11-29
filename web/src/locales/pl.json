@@ -1894,6 +1894,18 @@
     "done": "Za pierwszym razem odpowiedziałeś dobrze na {{right}} z {{total}}.",
     "restart": "Quiz jeszcze raz",
     "ai-note": "Błędne odpowiedzi napisała AI.",
-    "choose": "Odpowiedzi"
+    "choose": "Odpowiedzi",
+    "note": "Notatka",
+    "missed": "Błędne: {{count}}",
+    "quiz-missed": "Quiz z {{count}} błędnych",
+    "save": "Zapisz w talii",
+    "saved": "Zapisano w talii",
+    "save-failed": "Nie udało się zapisać wyniku.",
+    "your-answer": "Twoja odpowiedź",
+    "last-time": "Ostatnio {{right}} z {{total}}",
+    "last-quiz": "Ostatni quiz {{right}} z {{total}} · {{date}}",
+    "history": "Quizy: {{count}} · najlepszy {{best}}",
+    "history-chart": "Twoje ostatnie wyniki: {{scores}}",
+    "quiz-trouble": "Quiz z fiszek, które często mylę ({{count}})"
   }
 }

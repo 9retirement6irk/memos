@@ -1890,6 +1890,18 @@
     "done": "İlk cəhddə {{total}} kartdan {{right}}-ni düz cavablandırdınız.",
     "restart": "Yenidən sına",
     "ai-note": "Səhv cavabları süni intellekt yazıb.",
-    "choose": "Cavablar"
+    "choose": "Cavablar",
+    "note": "Qeyd",
+    "missed": "Səhv: {{count}}",
+    "quiz-missed": "Səhv etdiyim {{count}} kartı sına",
+    "save": "Dəstəyə saxla",
+    "saved": "Dəstəyə saxlanıldı",
+    "save-failed": "Nəticəni saxlamaq mümkün olmadı.",
+    "your-answer": "Sizin cavabınız",
+    "last-time": "Keçən dəfə {{total}}-dən {{right}}",
+    "last-quiz": "Son sınaq {{total}}-dən {{right}} · {{date}}",
+    "history": "{{count}} sınaq · ən yaxşı {{best}}",
+    "history-chart": "Son nəticələriniz: {{scores}}",
+    "quiz-trouble": "Tez-tez səhv etdiyim kartları sına ({{count}})"
   }
 }

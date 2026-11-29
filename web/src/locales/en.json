@@ -1890,6 +1890,18 @@
     "done": "You got {{right}} of {{total}} right the first time.",
     "restart": "Quiz again",
     "ai-note": "The wrong answers were written by AI.",
-    "choose": "Answers"
+    "choose": "Answers",
+    "note": "Note",
+    "missed": "Missed {{count}}",
+    "quiz-missed": "Quiz the {{count}} I missed",
+    "save": "Save to the deck",
+    "saved": "Saved to the deck",
+    "save-failed": "Couldn't save the result.",
+    "your-answer": "Your answer",
+    "last-time": "Last time {{right}} of {{total}}",
+    "last-quiz": "Last quiz {{right}} of {{total}} · {{date}}",
+    "history": "{{count}} quizzes · best {{best}}",
+    "history-chart": "Your recent scores: {{scores}}",
+    "quiz-trouble": "Quiz the cards I keep missing ({{count}})"
   }
 }

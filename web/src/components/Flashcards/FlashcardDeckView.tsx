@@ -1,9 +1,13 @@
+import { timestampDate } from "@bufbuild/protobuf/wkt";
 import { Button } from "@usememos/ui";
 import { ChevronLeftIcon, ChevronRightIcon, GraduationCapIcon, RefreshCwIcon } from "lucide-react";
-import { useState } from "react";
-import type { Flashcard } from "@/lib/flashcards";
+import { useMemo, useState } from "react";
+import useCurrentUser from "@/hooks/useCurrentUser";
+import { useMemoComments } from "@/hooks/useMemoQueries";
+import { type Flashcard, oftenMissed, parseQuizResult, type QuizResult } from "@/lib/flashcards";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
+import FlashcardNote from "./FlashcardNote";
 import FlashcardQuiz from "./FlashcardQuiz";
 
 interface Props {
@@ -19,12 +23,30 @@ const MAX_DOTS = 12;
  * A #flashcards memo's cards as a deck: one card at a time, tapped to turn it over, with arrows to
  * step through and a Quiz button. The memo's text keeps the cards as folded sections
  * (lib/flashcards), which the editor still shows when the memo is edited.
+ *
+ * Signed in, it also reads your quiz results saved as comments on the deck: the last score, a line
+ * of your recent scores, and a quiz on the cards you missed in two of your last five.
  */
 const FlashcardDeckView = ({ memoName, cards, className }: Props) => {
   const t = useTranslate();
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [quizOpen, setQuizOpen] = useState(false);
+  const [quiz, setQuiz] = useState<{ only?: string[] }>();
+  const currentUser = useCurrentUser();
+  const { data: comments } = useMemoComments(memoName, { enabled: Boolean(currentUser), pageSize: 100 });
+  // Your saved results on this deck, newest first.
+  const results = useMemo(
+    () =>
+      (comments?.memos ?? [])
+        .filter((comment) => comment.creator === currentUser?.name)
+        .flatMap((comment): QuizResult[] => {
+          const result = parseQuizResult(comment.content);
+          return result ? [{ ...result, date: comment.createTime ? timestampDate(comment.createTime) : undefined }] : [];
+        }),
+    [comments, currentUser?.name],
+  );
+  const questions = useMemo(() => new Set(cards.map((card) => card.question)), [cards]);
+  const trouble = useMemo(() => oftenMissed(results.slice(0, 5)).filter((question) => questions.has(question)), [results, questions]);
   // A deck edited to fewer cards keeps a card in view.
   const current = Math.min(index, cards.length - 1);
   const card = cards[current];
@@ -68,6 +90,7 @@ const FlashcardDeckView = ({ memoName, cards, className }: Props) => {
           <span className={cn("max-w-full whitespace-pre-line break-words text-mu-text", flipped ? "mu-body" : "mu-title")}>
             {flipped ? card.answer : card.question}
           </span>
+          {flipped && card.note && <FlashcardNote note={card.note} kind={card.noteKind} />}
           {!flipped && (
             <span className="inline-flex items-center gap-1.5 mu-caption text-mu-text-secondary">
               <RefreshCwIcon className="size-3.5" aria-hidden="true" />
@@ -110,14 +133,71 @@ const FlashcardDeckView = ({ memoName, cards, className }: Props) => {
         />
       </div>
 
-      <div>
-        <Button variant="primary" size="sm" icon={<GraduationCapIcon />} onClick={() => setQuizOpen(true)}>
+      {results.length > 0 && <QuizHistory results={results} />}
+
+      <div className="flex flex-wrap gap-2">
+        <Button variant="primary" size="sm" icon={<GraduationCapIcon />} onClick={() => setQuiz({})}>
           {t("flashcards.quiz")}
         </Button>
+        {trouble.length > 0 && (
+          <Button variant="neutral" size="sm" onClick={() => setQuiz({ only: trouble })}>
+            {t("flashcards.quiz-trouble", { count: String(trouble.length) })}
+          </Button>
+        )}
       </div>
 
-      {quizOpen && <FlashcardQuiz memoName={memoName} cards={cards} open={quizOpen} onOpenChange={setQuizOpen} />}
+      {quiz && (
+        <FlashcardQuiz
+          memoName={memoName}
+          cards={cards}
+          only={quiz.only}
+          previous={results[0]}
+          open
+          onOpenChange={(open) => !open && setQuiz(undefined)}
+        />
+      )}
     </section>
+  );
+};
+
+/** The last score, and a line of your recent scores (oldest at the left). */
+const QuizHistory = ({ results }: { results: QuizResult[] }) => {
+  const t = useTranslate();
+  const last = results[0];
+  const recent = results.slice(0, 8).reverse();
+  const share = (result: QuizResult) => (result.total > 0 ? result.right / result.total : 0);
+  const percent = new Intl.NumberFormat(undefined, { style: "percent" });
+  const best = Math.max(...results.map(share));
+  const date = last.date ? last.date.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
+  const step = recent.length > 1 ? 112 / (recent.length - 1) : 0;
+  const points = recent.map((result, i) => `${4 + i * step},${28 - share(result) * 24}`).join(" ");
+
+  return (
+    <div
+      data-flashcard-history=""
+      className="flex w-full max-w-xl items-center gap-3 rounded-mu-md border border-mu-line bg-mu-well px-3 py-2"
+    >
+      {recent.length > 1 && (
+        <svg
+          width="120"
+          height="32"
+          viewBox="0 0 120 32"
+          className="shrink-0 text-mu-primary"
+          role="img"
+          aria-label={t("flashcards.history-chart", { scores: recent.map((result) => percent.format(share(result))).join(", ") })}
+        >
+          <polyline points={points} fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      )}
+      <div className="flex min-w-0 flex-col">
+        <span className="mu-label text-mu-text">
+          {t("flashcards.last-quiz", { right: String(last.right), total: String(last.total), date })}
+        </span>
+        <span className="mu-caption text-mu-text-secondary">
+          {t("flashcards.history", { count: String(results.length), best: percent.format(best) })}
+        </span>
+      </div>
+    </div>
   );
 };
 

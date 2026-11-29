@@ -1894,6 +1894,18 @@
     "done": "Iš pirmo karto teisingai atsakėte į {{right}} iš {{total}}.",
     "restart": "Kartoti viktoriną",
     "ai-note": "Neteisingus atsakymus parašė DI.",
-    "choose": "Atsakymai"
+    "choose": "Atsakymai",
+    "note": "Pastaba",
+    "missed": "Neteisingai: {{count}}",
+    "quiz-missed": "Viktorina iš {{count}} neteisingų",
+    "save": "Išsaugoti prie kaladės",
+    "saved": "Išsaugota prie kaladės",
+    "save-failed": "Nepavyko išsaugoti rezultato.",
+    "your-answer": "Jūsų atsakymas",
+    "last-time": "Praeitą kartą {{right}} iš {{total}}",
+    "last-quiz": "Paskutinė viktorina {{right}} iš {{total}} · {{date}}",
+    "history": "Viktorinų: {{count}} · geriausias {{best}}",
+    "history-chart": "Jūsų naujausi rezultatai: {{scores}}",
+    "quiz-trouble": "Viktorina iš kortelių, kuriose dažnai klystu ({{count}})"
   }
 }

@@ -1892,6 +1892,18 @@
     "done": "Ați răspuns corect la {{right}} din {{total}} din prima.",
     "restart": "Din nou testul",
     "ai-note": "Răspunsurile greșite au fost scrise de IA.",
-    "choose": "Răspunsuri"
+    "choose": "Răspunsuri",
+    "note": "Notă",
+    "missed": "Greșite: {{count}}",
+    "quiz-missed": "Test din cele {{count}} greșite",
+    "save": "Salvează la pachet",
+    "saved": "Salvat la pachet",
+    "save-failed": "Rezultatul nu a putut fi salvat.",
+    "your-answer": "Răspunsul dvs.",
+    "last-time": "Data trecută {{right}} din {{total}}",
+    "last-quiz": "Ultimul test {{right}} din {{total}} · {{date}}",
+    "history": "{{count}} teste · cel mai bun {{best}}",
+    "history-chart": "Scorurile dvs. recente: {{scores}}",
+    "quiz-trouble": "Test din cartonașele la care greșesc des ({{count}})"
   }
 }

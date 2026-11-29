@@ -1894,6 +1894,18 @@
     "done": "Napoprvé ste správne odpovedali na {{right}} z {{total}}.",
     "restart": "Znova kvíz",
     "ai-note": "Nesprávne odpovede napísala AI.",
-    "choose": "Odpovede"
+    "choose": "Odpovede",
+    "note": "Poznámka",
+    "missed": "Nesprávne: {{count}}",
+    "quiz-missed": "Kvíz z {{count}} nesprávnych",
+    "save": "Uložiť k balíčku",
+    "saved": "Uložené k balíčku",
+    "save-failed": "Výsledok sa nepodarilo uložiť.",
+    "your-answer": "Vaša odpoveď",
+    "last-time": "Minule {{right}} z {{total}}",
+    "last-quiz": "Posledný kvíz {{right}} z {{total}} · {{date}}",
+    "history": "Kvízov: {{count}} · najlepšie {{best}}",
+    "history-chart": "Vaše nedávne skóre: {{scores}}",
+    "quiz-trouble": "Kvíz z kartičiek, v ktorých často chybujem ({{count}})"
   }
 }

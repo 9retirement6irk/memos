@@ -1891,6 +1891,18 @@
     "done": "N'has encertat {{right}} de {{total}} a la primera.",
     "restart": "Torna a fer el qüestionari",
     "ai-note": "Les respostes incorrectes les ha escrit la IA.",
-    "choose": "Respostes"
+    "choose": "Respostes",
+    "note": "Nota",
+    "missed": "Errades: {{count}}",
+    "quiz-missed": "Repassa les {{count}} que he fallat",
+    "save": "Desa al joc",
+    "saved": "Desat al joc",
+    "save-failed": "No s'ha pogut desar el resultat.",
+    "your-answer": "La teva resposta",
+    "last-time": "L'última vegada {{right}} de {{total}}",
+    "last-quiz": "Últim qüestionari {{right}} de {{total}} · {{date}}",
+    "history": "{{count}} qüestionaris · el millor {{best}}",
+    "history-chart": "Les teves puntuacions recents: {{scores}}",
+    "quiz-trouble": "Repassa les targetes que sempre fallo ({{count}})"
   }
 }

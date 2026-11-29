@@ -1891,6 +1891,18 @@
     "done": "Acertaste {{right}} de {{total}} a la primera.",
     "restart": "Repetir la prueba",
     "ai-note": "Las respuestas incorrectas las escribió una IA.",
-    "choose": "Respuestas"
+    "choose": "Respuestas",
+    "note": "Nota",
+    "missed": "Falladas: {{count}}",
+    "quiz-missed": "Repasar las {{count}} que fallé",
+    "save": "Guardar en el mazo",
+    "saved": "Guardado en el mazo",
+    "save-failed": "No se pudo guardar el resultado.",
+    "your-answer": "Tu respuesta",
+    "last-time": "La última vez {{right}} de {{total}}",
+    "last-quiz": "Última prueba {{right}} de {{total}} · {{date}}",
+    "history": "{{count}} pruebas · mejor {{best}}",
+    "history-chart": "Tus puntuaciones recientes: {{scores}}",
+    "quiz-trouble": "Repasar las tarjetas que siempre fallo ({{count}})"
   }
 }

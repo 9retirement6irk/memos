@@ -1890,6 +1890,18 @@
     "done": "처음에 {{total}}개 중 {{right}}개를 맞혔습니다.",
     "restart": "다시 퀴즈",
     "ai-note": "오답 보기는 AI가 만들었습니다.",
-    "choose": "보기"
+    "choose": "보기",
+    "note": "메모",
+    "missed": "틀린 문제 {{count}}개",
+    "quiz-missed": "틀린 {{count}}개 다시 퀴즈",
+    "save": "덱에 저장",
+    "saved": "덱에 저장됨",
+    "save-failed": "결과를 저장하지 못했습니다.",
+    "your-answer": "내 답",
+    "last-time": "지난번 {{total}}개 중 {{right}}개",
+    "last-quiz": "마지막 퀴즈 {{total}}개 중 {{right}}개 · {{date}}",
+    "history": "퀴즈 {{count}}회 · 최고 {{best}}",
+    "history-chart": "최근 점수: {{scores}}",
+    "quiz-trouble": "자주 틀리는 카드 퀴즈 ({{count}})"
   }
 }

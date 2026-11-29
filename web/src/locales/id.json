@@ -1890,6 +1890,18 @@
     "done": "Kamu menjawab benar {{right}} dari {{total}} pada percobaan pertama.",
     "restart": "Kuis lagi",
     "ai-note": "Jawaban yang salah ditulis oleh AI.",
-    "choose": "Jawaban"
+    "choose": "Jawaban",
+    "note": "Catatan",
+    "missed": "Salah {{count}}",
+    "quiz-missed": "Kuis {{count}} yang salah",
+    "save": "Simpan ke dek",
+    "saved": "Tersimpan ke dek",
+    "save-failed": "Hasil tidak dapat disimpan.",
+    "your-answer": "Jawabanmu",
+    "last-time": "Terakhir kali {{right}} dari {{total}}",
+    "last-quiz": "Kuis terakhir {{right}} dari {{total}} · {{date}}",
+    "history": "{{count}} kuis · terbaik {{best}}",
+    "history-chart": "Skor terbarumu: {{scores}}",
+    "quiz-trouble": "Kuis kartu yang sering kusalah ({{count}})"
   }
 }

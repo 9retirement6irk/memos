@@ -9,7 +9,11 @@ import (
 // flashcard is one question and its answer, as a flashcard deck memo writes it.
 type flashcard struct {
 	Question string
-	Answer   string
+	// Answer is the answer itself, which the quiz offers among its choices.
+	Answer string
+	// Note explains the answer: a callout in it, else what follows its first
+	// paragraph (splitFlashcardAnswer). Empty when there is none.
+	Note string
 }
 
 var (
@@ -18,7 +22,72 @@ var (
 	summaryLine      = regexp.MustCompile(`^\s*<summary>(.*?)</summary>\s*$`)
 	questionLine     = regexp.MustCompile(`^\s*Q:\s*(.*)$`)
 	answerLine       = regexp.MustCompile(`^\s*A:\s*(.*)$`)
+	calloutStart     = regexp.MustCompile(`(?i)^\s*>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][+-]?\s*(.*)$`)
+	quotedLine       = regexp.MustCompile(`^\s*>\s?(.*)$`)
+	blankRun         = regexp.MustCompile(`\n{3,}`)
 )
+
+// splitFlashcardAnswer splits a card's answer from its note, as
+// web/src/lib/flashcards.ts splitAnswer does: a callout (> [!NOTE], or TIP,
+// IMPORTANT, WARNING, CAUTION) is the note and the rest the answer; without
+// one, the first paragraph is the answer and the rest the note. A callout or
+// paragraph in a section folded inside the answer stays where it is.
+func splitFlashcardAnswer(text string) (string, string) {
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	tidy := func(part string) string { return strings.TrimSpace(blankRun.ReplaceAllString(part, "\n\n")) }
+	kept, notes := []string{}, []string{}
+	depth := 0
+	for i := 0; i < len(lines); i++ {
+		if depth == 0 {
+			if start := calloutStart.FindStringSubmatch(lines[i]); start != nil {
+				body := []string{}
+				if title := strings.TrimSpace(start[2]); title != "" {
+					body = append(body, title)
+				}
+				for ; i+1 < len(lines) && quotedLine.MatchString(lines[i+1]); i++ {
+					body = append(body, quotedLine.FindStringSubmatch(lines[i+1])[1])
+				}
+				if note := strings.TrimSpace(strings.Join(body, "\n")); note != "" {
+					notes = append(notes, note)
+				}
+				continue
+			}
+		}
+		depth = nextDetailsDepth(depth, lines[i])
+		kept = append(kept, lines[i])
+	}
+	if len(notes) > 0 {
+		if answer := tidy(strings.Join(kept, "\n")); answer != "" {
+			return answer, strings.Join(notes, "\n\n")
+		}
+		return strings.Join(notes, "\n\n"), ""
+	}
+	depth = 0
+	started := false
+	for i, line := range lines {
+		depth = nextDetailsDepth(depth, line)
+		switch {
+		case depth == 0 && strings.TrimSpace(line) == "" && started:
+			return tidy(strings.Join(lines[:i], "\n")), tidy(strings.Join(lines[i+1:], "\n"))
+		case strings.TrimSpace(line) != "":
+			started = true
+		default:
+		}
+	}
+	return tidy(text), ""
+}
+
+// nextDetailsDepth is how deep in folded sections the line after `line` is.
+func nextDetailsDepth(depth int, line string) int {
+	switch {
+	case detailsOpenLine.MatchString(line):
+		return depth + 1
+	case detailsCloseLine.MatchString(line):
+		return max(0, depth-1)
+	default:
+		return depth
+	}
+}
 
 // parseFlashcards reads the cards of a #flashcards memo, as GZreader writes
 // them and web/src/lib/flashcards.ts reads them: a folded section per card,
@@ -31,7 +100,8 @@ func parseFlashcards(content string) []flashcard {
 	add := func(question, answer string) {
 		question, answer = strings.TrimSpace(question), strings.TrimSpace(answer)
 		if question != "" && answer != "" {
-			cards = append(cards, flashcard{Question: question, Answer: answer})
+			answer, note := splitFlashcardAnswer(answer)
+			cards = append(cards, flashcard{Question: question, Answer: answer, Note: note})
 		}
 	}
 	for i := 0; i < len(lines); i++ {
