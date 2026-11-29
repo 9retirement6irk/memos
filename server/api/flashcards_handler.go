@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
 	"google.golang.org/grpc/codes"
@@ -19,8 +20,12 @@ import (
 )
 
 const (
-	// flashcardChoicesMaxCards bounds how many cards one request sends to the model.
-	flashcardChoicesMaxCards = 50
+	// flashcardChoicesMaxCards bounds how many cards of a deck one quiz asks about.
+	flashcardChoicesMaxCards = 200
+	// flashcardChoicesBatch is how many cards go to the model in one call. The
+	// batches run side by side, so a long deck takes about as long as a short one
+	// and each reply stays small enough to come back whole.
+	flashcardChoicesBatch = 50
 	// flashcardChoiceMaxRunes is the longest question or answer sent; a card
 	// with a longer answer isn't asked about and is checked by hand instead.
 	flashcardChoiceMaxRunes = 300
@@ -122,24 +127,46 @@ func (s *APIService) handleFlashcardChoices(w http.ResponseWriter, r *http.Reque
 	if s.RateLimiter != nil && !s.RateLimiter.Consume(ratelimit.ScopeFlashcardChoicesUser, userKey(user.ID), 1).Allowed {
 		return &httphandler.Error{Code: http.StatusTooManyRequests, Message: "too many quiz requests; try again later"}
 	}
-	wrong, err := ai.FlashcardChoices(ctx, provider, cfg.Model, asked)
-	if err != nil {
-		if ctx.Err() != nil {
-			return &httphandler.Error{Code: http.StatusRequestTimeout, Message: "request cancelled"}
+	// Each batch fills in its own cards; a batch that fails leaves its cards to
+	// be checked by hand, and only a quiz where every batch failed is an error.
+	batches := (len(asked) + flashcardChoicesBatch - 1) / flashcardChoicesBatch
+	failures := make([]error, batches)
+	var group sync.WaitGroup
+	for b := range batches {
+		start := b * flashcardChoicesBatch
+		end := min(start+flashcardChoicesBatch, len(asked))
+		group.Go(func() {
+			wrong, err := ai.FlashcardChoices(ctx, provider, cfg.Model, asked[start:end])
+			if err != nil {
+				failures[b] = err
+				return
+			}
+			for n, i := range askedIndex[start:end] {
+				if n < len(wrong) {
+					response.Cards[i].Wrong = wrong[n]
+				}
+			}
+		})
+	}
+	group.Wait()
+	if ctx.Err() != nil {
+		return &httphandler.Error{Code: http.StatusRequestTimeout, Message: "request cancelled"}
+	}
+	failed := 0
+	for _, err := range failures {
+		if err == nil {
+			continue
 		}
+		failed++
 		// The caller gets a fixed message; the cause goes to the log.
-		failure := ai.ClassifyFailure(err)
-		logAIFailure("flashcard_choices", provider, cfg.Model, failure)
+		logAIFailure("flashcard_choices", provider, cfg.Model, ai.ClassifyFailure(err))
+	}
+	if failed == batches {
 		message := "failed to write answer choices"
-		if st, ok := status.FromError(newAIFailureError("failed to write answer choices: ", provider, failure)); ok && st.Code() != codes.Unknown {
+		if st, ok := status.FromError(newAIFailureError("failed to write answer choices: ", provider, ai.ClassifyFailure(failures[0]))); ok && st.Code() != codes.Unknown {
 			message = st.Message()
 		}
 		return &httphandler.Error{Code: http.StatusBadGateway, Message: message}
-	}
-	for n, i := range askedIndex {
-		if n < len(wrong) {
-			response.Cards[i].Wrong = wrong[n]
-		}
 	}
 	return httphandler.JSON(w, http.StatusOK, response)
 }

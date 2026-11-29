@@ -193,7 +193,7 @@ The rest of the memo, such as its heading, shows above the deck.
   three plausible wrong answers for each card, shown with the right one. Without it, or if that
   fails, you turn each card over and say whether you knew it.
 - **What's sent:** only the questions and answers of the deck you're quizzing on, and only for a
-  memo you can read. Up to 50 cards a quiz, and 20 quizzes an hour for each user.
+  memo you can read. Up to 200 cards a quiz, sent to the AI 50 at a time, and 20 quizzes an hour for each user.
 
 The memo's Markdown isn't changed, so stock Memos shows the cards as collapsed sections.
 
