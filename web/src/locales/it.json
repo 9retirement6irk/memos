@@ -1891,6 +1891,18 @@
     "done": "Ne hai indovinate {{right}} su {{total}} al primo colpo.",
     "restart": "Rifai il quiz",
     "ai-note": "Le risposte sbagliate sono state scritte da un'IA.",
-    "choose": "Risposte"
+    "choose": "Risposte",
+    "note": "Nota",
+    "missed": "Sbagliate: {{count}}",
+    "quiz-missed": "Ripassa le {{count}} sbagliate",
+    "save": "Salva nel mazzo",
+    "saved": "Salvato nel mazzo",
+    "save-failed": "Impossibile salvare il risultato.",
+    "your-answer": "La tua risposta",
+    "last-time": "L'ultima volta {{right}} su {{total}}",
+    "last-quiz": "Ultimo quiz {{right}} su {{total}} · {{date}}",
+    "history": "{{count}} quiz · migliore {{best}}",
+    "history-chart": "I tuoi punteggi recenti: {{scores}}",
+    "quiz-trouble": "Ripassa le carte che sbaglio spesso ({{count}})"
   }
 }

@@ -1890,6 +1890,18 @@
     "done": "{{total}} 問中 {{right}} 問を一回目で正解しました。",
     "restart": "もう一度クイズ",
     "ai-note": "不正解の選択肢は AI が作成しました。",
-    "choose": "選択肢"
+    "choose": "選択肢",
+    "note": "メモ",
+    "missed": "不正解 {{count}} 問",
+    "quiz-missed": "間違えた {{count}} 問をクイズ",
+    "save": "デッキに保存",
+    "saved": "デッキに保存しました",
+    "save-failed": "結果を保存できませんでした。",
+    "your-answer": "あなたの答え",
+    "last-time": "前回 {{total}} 問中 {{right}} 問",
+    "last-quiz": "前回のクイズ {{total}} 問中 {{right}} 問 · {{date}}",
+    "history": "クイズ {{count}} 回 · 最高 {{best}}",
+    "history-chart": "最近のスコア: {{scores}}",
+    "quiz-trouble": "よく間違えるカードをクイズ ({{count}})"
   }
 }

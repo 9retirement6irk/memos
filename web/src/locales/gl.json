@@ -1890,6 +1890,18 @@
     "done": "Acertaches {{right}} de {{total}} á primeira.",
     "restart": "Repetir a proba",
     "ai-note": "As respostas incorrectas escribiunas unha IA.",
-    "choose": "Respostas"
+    "choose": "Respostas",
+    "note": "Nota",
+    "missed": "Falladas: {{count}}",
+    "quiz-missed": "Repasar as {{count}} que fallei",
+    "save": "Gardar no mazo",
+    "saved": "Gardado no mazo",
+    "save-failed": "Non se puido gardar o resultado.",
+    "your-answer": "A túa resposta",
+    "last-time": "A última vez {{right}} de {{total}}",
+    "last-quiz": "Última proba {{right}} de {{total}} · {{date}}",
+    "history": "{{count}} probas · mellor {{best}}",
+    "history-chart": "As túas puntuacións recentes: {{scores}}",
+    "quiz-trouble": "Repasar as tarxetas que sempre fallo ({{count}})"
   }
 }

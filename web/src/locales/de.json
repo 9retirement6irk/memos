@@ -1890,6 +1890,18 @@
     "done": "Du hattest {{right}} von {{total}} beim ersten Mal richtig.",
     "restart": "Nochmal abfragen",
     "ai-note": "Die falschen Antworten hat eine KI geschrieben.",
-    "choose": "Antworten"
+    "choose": "Antworten",
+    "note": "Hinweis",
+    "missed": "Falsch: {{count}}",
+    "quiz-missed": "Die {{count}} falschen nochmal abfragen",
+    "save": "Beim Stapel speichern",
+    "saved": "Beim Stapel gespeichert",
+    "save-failed": "Das Ergebnis konnte nicht gespeichert werden.",
+    "your-answer": "Deine Antwort",
+    "last-time": "Letztes Mal {{right}} von {{total}}",
+    "last-quiz": "Letzte Abfrage {{right}} von {{total}} · {{date}}",
+    "history": "{{count}} Abfragen · Bestwert {{best}}",
+    "history-chart": "Deine letzten Ergebnisse: {{scores}}",
+    "quiz-trouble": "Karten abfragen, die ich oft falsch habe ({{count}})"
   }
 }

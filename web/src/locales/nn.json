@@ -1890,6 +1890,18 @@
     "done": "Du hadde {{right}} av {{total}} rette på første forsøk.",
     "restart": "Quiz igjen",
     "ai-note": "Dei gale svara er skrivne av KI.",
-    "choose": "Svar"
+    "choose": "Svar",
+    "note": "Merknad",
+    "missed": "Feil: {{count}}",
+    "quiz-missed": "Quiz i dei {{count}} eg bomma på",
+    "save": "Lagre i bunken",
+    "saved": "Lagra i bunken",
+    "save-failed": "Kunne ikkje lagre resultatet.",
+    "your-answer": "Svaret ditt",
+    "last-time": "Sist {{right}} av {{total}}",
+    "last-quiz": "Siste quiz {{right}} av {{total}} · {{date}}",
+    "history": "{{count}} quizar · best {{best}}",
+    "history-chart": "Dei siste resultata dine: {{scores}}",
+    "quiz-trouble": "Quiz i korta eg stadig bommar på ({{count}})"
   }
 }

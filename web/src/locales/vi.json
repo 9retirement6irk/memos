@@ -1890,6 +1890,18 @@
     "done": "Bạn trả lời đúng {{right}}/{{total}} ngay lần đầu.",
     "restart": "Làm lại câu đố",
     "ai-note": "Các câu trả lời sai do AI viết.",
-    "choose": "Câu trả lời"
+    "choose": "Câu trả lời",
+    "note": "Ghi chú",
+    "missed": "Sai {{count}}",
+    "quiz-missed": "Ôn lại {{count}} thẻ đã sai",
+    "save": "Lưu vào bộ thẻ",
+    "saved": "Đã lưu vào bộ thẻ",
+    "save-failed": "Không lưu được kết quả.",
+    "your-answer": "Câu trả lời của bạn",
+    "last-time": "Lần trước {{right}}/{{total}}",
+    "last-quiz": "Câu đố gần nhất {{right}}/{{total}} · {{date}}",
+    "history": "{{count}} lần · cao nhất {{best}}",
+    "history-chart": "Điểm gần đây của bạn: {{scores}}",
+    "quiz-trouble": "Ôn các thẻ hay sai ({{count}})"
   }
 }

@@ -1890,6 +1890,18 @@
     "done": "Vastasit ensimmäisellä kerralla oikein {{right}}/{{total}}.",
     "restart": "Uusi visa",
     "ai-note": "Väärät vastaukset kirjoitti tekoäly.",
-    "choose": "Vastaukset"
+    "choose": "Vastaukset",
+    "note": "Huomautus",
+    "missed": "Väärin: {{count}}",
+    "quiz-missed": "Kysy uudelleen {{count}} väärin mennyttä",
+    "save": "Tallenna pakkaan",
+    "saved": "Tallennettu pakkaan",
+    "save-failed": "Tulosta ei voitu tallentaa.",
+    "your-answer": "Vastauksesi",
+    "last-time": "Viime kerralla {{right}}/{{total}}",
+    "last-quiz": "Viimeisin visa {{right}}/{{total}} · {{date}}",
+    "history": "{{count}} visaa · paras {{best}}",
+    "history-chart": "Viimeisimmät tuloksesi: {{scores}}",
+    "quiz-trouble": "Kysy kortit, joissa erehdyn usein ({{count}})"
   }
 }

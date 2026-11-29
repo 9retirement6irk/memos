@@ -13,7 +13,10 @@ export const FLASHCARD_TAG = "flashcards";
 
 export interface Flashcard {
   question: string;
+  /** The answer itself: what the quiz offers among its choices. */
   answer: string;
+  /** What explains the answer, shown once it has been answered: a callout, else what follows the first paragraph. */
+  note: string;
 }
 
 export interface FlashcardDeck {
@@ -27,6 +30,50 @@ const DETAILS_CLOSE = /^\s*<\/details>\s*$/;
 const SUMMARY = /^\s*<summary>(.*?)<\/summary>\s*$/;
 const QUESTION = /^\s*Q:\s*(.*)$/;
 const ANSWER = /^\s*A:\s*(.*)$/;
+
+/** A GitHub-style callout's first line, as Memos draws one: `> [!NOTE]`, with an optional title after it. */
+const CALLOUT_START = /^\s*>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][+-]?\s*(.*)$/i;
+const QUOTED = /^\s*>\s?(.*)$/;
+
+/**
+ * A card's answer and its note. A callout in the answer (`> [!NOTE]`, or TIP, IMPORTANT, WARNING,
+ * CAUTION) is the note and the rest the answer. Without one, the first paragraph is the answer and
+ * what follows it the note. A callout or paragraph inside a section folded in the answer stays put.
+ */
+export const splitAnswer = (text: string): { answer: string; note: string } => {
+  const lines = text.replace(/\r\n/g, "\n").split("\n");
+  const kept: string[] = [];
+  const notes: string[] = [];
+  let depth = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const start = depth === 0 ? CALLOUT_START.exec(lines[i]) : null;
+    if (start) {
+      const body = start[2].trim() ? [start[2].trim()] : [];
+      for (; i + 1 < lines.length && QUOTED.test(lines[i + 1]); i++) body.push(QUOTED.exec(lines[i + 1])?.[1] ?? "");
+      const note = body.join("\n").trim();
+      if (note) notes.push(note);
+      continue;
+    }
+    if (DETAILS_OPEN.test(lines[i])) depth++;
+    else if (DETAILS_CLOSE.test(lines[i])) depth = Math.max(0, depth - 1);
+    kept.push(lines[i]);
+  }
+  const tidy = (part: string) => part.replace(/\n{3,}/g, "\n\n").trim();
+  if (notes.length > 0) {
+    const answer = tidy(kept.join("\n"));
+    return answer ? { answer, note: notes.join("\n\n") } : { answer: notes.join("\n\n"), note: "" };
+  }
+  // No callout: the first paragraph, at the top level, is the answer.
+  depth = 0;
+  for (let i = 0; i < lines.length; i++) {
+    if (DETAILS_OPEN.test(lines[i])) depth++;
+    else if (DETAILS_CLOSE.test(lines[i])) depth = Math.max(0, depth - 1);
+    else if (depth === 0 && lines[i].trim() === "" && lines.slice(0, i).some((line) => line.trim() !== "")) {
+      return { answer: tidy(lines.slice(0, i).join("\n")), note: tidy(lines.slice(i + 1).join("\n")) };
+    }
+  }
+  return { answer: tidy(text), note: "" };
+};
 
 const unescapeHtml = (text: string): string =>
   text.replace(
@@ -58,7 +105,7 @@ export const parseFlashcards = (content: string): FlashcardDeck => {
         .slice(i + 2, end)
         .join("\n")
         .trim();
-      if (question && answer) cards.push({ question, answer });
+      if (question && answer) cards.push({ question, ...splitAnswer(answer) });
       else kept.push(...lines.slice(i, end + 1));
       i = end;
       continue;
@@ -70,7 +117,7 @@ export const parseFlashcards = (content: string): FlashcardDeck => {
       let j = i + 2;
       for (; j < lines.length && lines[j].trim() !== "" && !QUESTION.test(lines[j]); j++) parts.push(lines[j]);
       const answer = parts.join("\n").trim();
-      if (question[1].trim() && answer) cards.push({ question: question[1].trim(), answer });
+      if (question[1].trim() && answer) cards.push({ question: question[1].trim(), ...splitAnswer(answer) });
       else kept.push(...lines.slice(i, j));
       i = j - 1;
       continue;
@@ -104,7 +151,7 @@ export const fetchFlashcardChoices = async (memoName: string, signal?: AbortSign
     body: JSON.stringify({ memo: memoName }),
     signal,
   });
-  return (response.cards ?? []).map((card) => ({ ...card, wrong: Array.isArray(card.wrong) ? card.wrong : [] }));
+  return (response.cards ?? []).map((card) => ({ ...card, note: card.note ?? "", wrong: Array.isArray(card.wrong) ? card.wrong : [] }));
 };
 
 /** The items in a random order (Fisher–Yates), leaving the list as it was. */
@@ -115,4 +162,78 @@ export const shuffled = <T>(items: readonly T[], random: () => number = Math.ran
     [out[i], out[j]] = [out[j], out[i]];
   }
   return out;
+};
+
+/** A card the quiz asked and you missed the first time: what you picked, if it was multiple choice. */
+export interface MissedCard extends Flashcard {
+  picked?: string;
+}
+
+/** A quiz's result, as kept in a comment on the deck. */
+export interface QuizResult {
+  right: number;
+  total: number;
+  /** Seconds the quiz took. */
+  seconds: number;
+  /** The questions missed the first time. */
+  missed: string[];
+  /** When it was saved (the comment's time), when read back. */
+  date?: Date;
+}
+
+const escapeHtml = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** "7:40": a quiz's length in minutes and seconds. */
+export const formatQuizTime = (seconds: number): string =>
+  `${Math.floor(seconds / 60)}:${String(Math.round(seconds) % 60).padStart(2, "0")}`;
+
+/**
+ * A quiz's result as the Markdown of a comment on the deck: a bold first line with the score
+ * ("**Quiz · 46/59** (78%) · 7:40"), and the questions missed in a folded section, each with your
+ * answer and the right one. Stock Memos shows it as an ordinary comment.
+ */
+export const quizResultMarkdown = (
+  result: { right: number; total: number; seconds: number; missed: MissedCard[] },
+  labels: { quiz: string; missed: string },
+): string => {
+  const percent = result.total > 0 ? Math.round((result.right / result.total) * 100) : 0;
+  const lines = [`**${escapeHtml(labels.quiz)} · ${result.right}/${result.total}** (${percent}%) · ${formatQuizTime(result.seconds)}`];
+  if (result.missed.length > 0) {
+    lines.push("", "<details>", `<summary>${escapeHtml(labels.missed)}</summary>`, "");
+    for (const card of result.missed) {
+      lines.push(`- ${escapeHtml(card.question.replace(/\s+/g, " "))}`);
+      const answer = escapeHtml(card.answer.replace(/\s+/g, " "));
+      lines.push(`  ${card.picked ? `~~${escapeHtml(card.picked.replace(/\s+/g, " "))}~~ → ${answer}` : answer}`);
+    }
+    lines.push("", "</details>");
+  }
+  return lines.join("\n");
+};
+
+const RESULT_LINE = /^\*\*[^*\n]* · (\d+)\/(\d+)\*\* \(\d+%\) · (\d+):(\d{2})\s*$/;
+const MISSED_LINE = /^- (.+)$/;
+
+/** A comment's quiz result, if it is one (`quizResultMarkdown`), else null. */
+export const parseQuizResult = (content: string): QuizResult | null => {
+  const lines = content.replace(/\r\n/g, "\n").split("\n");
+  const score = RESULT_LINE.exec(lines[0] ?? "");
+  if (!score) return null;
+  const missed = lines
+    .slice(1)
+    .map((line) => MISSED_LINE.exec(line)?.[1])
+    .filter((question): question is string => Boolean(question))
+    .map((question) => unescapeHtml(question).trim());
+  return {
+    right: Number(score[1]),
+    total: Number(score[2]),
+    seconds: Number(score[3]) * 60 + Number(score[4]),
+    missed,
+  };
+};
+
+/** The questions missed in at least `times` of the `results` given (newest first), to quiz on again. */
+export const oftenMissed = (results: readonly QuizResult[], times = 2): string[] => {
+  const counts = new Map<string, number>();
+  for (const result of results) for (const question of new Set(result.missed)) counts.set(question, (counts.get(question) ?? 0) + 1);
+  return [...counts].filter(([, count]) => count >= times).map(([question]) => question);
 };

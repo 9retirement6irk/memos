@@ -1890,6 +1890,18 @@
     "done": "Du hade {{right}} av {{total}} rätt på första försöket.",
     "restart": "Quiz igen",
     "ai-note": "De felaktiga svaren är skrivna av AI.",
-    "choose": "Svar"
+    "choose": "Svar",
+    "note": "Anteckning",
+    "missed": "Fel: {{count}}",
+    "quiz-missed": "Quiz på de {{count}} jag missade",
+    "save": "Spara i leken",
+    "saved": "Sparat i leken",
+    "save-failed": "Det gick inte att spara resultatet.",
+    "your-answer": "Ditt svar",
+    "last-time": "Förra gången {{right}} av {{total}}",
+    "last-quiz": "Senaste quiz {{right}} av {{total}} · {{date}}",
+    "history": "{{count}} quiz · bäst {{best}}",
+    "history-chart": "Dina senaste resultat: {{scores}}",
+    "quiz-trouble": "Quiz på korten jag ofta missar ({{count}})"
   }
 }

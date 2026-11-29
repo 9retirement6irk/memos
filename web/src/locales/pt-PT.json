@@ -1891,6 +1891,18 @@
     "done": "Acertou {{right}} de {{total}} à primeira.",
     "restart": "Repetir o questionário",
     "ai-note": "As respostas erradas foram escritas por IA.",
-    "choose": "Respostas"
+    "choose": "Respostas",
+    "note": "Nota",
+    "missed": "Erradas: {{count}}",
+    "quiz-missed": "Repetir as {{count}} que errei",
+    "save": "Guardar no baralho",
+    "saved": "Guardado no baralho",
+    "save-failed": "Não foi possível guardar o resultado.",
+    "your-answer": "A sua resposta",
+    "last-time": "Da última vez {{right}} de {{total}}",
+    "last-quiz": "Último questionário {{right}} de {{total}} · {{date}}",
+    "history": "{{count}} questionários · melhor {{best}}",
+    "history-chart": "As suas pontuações recentes: {{scores}}",
+    "quiz-trouble": "Questionário com os cartões que erro sempre ({{count}})"
   }
 }

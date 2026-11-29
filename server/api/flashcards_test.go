@@ -50,11 +50,26 @@ out of Nantucket.
 
 Q: No answer here`
 
+func TestSplitFlashcardAnswer(t *testing.T) {
+	for _, test := range []struct{ text, answer, note string }{
+		{"51\n\n> [!NOTE]\n> AH = 51, ESP = 50.", "51", "AH = 51, ESP = 50."},
+		{"First line\n\nsecond paragraph\n\n> [!tip] Remember\n> both parts", "First line\n\nsecond paragraph", "Remember\nboth parts"},
+		{"> [!NOTE]\n> only a note", "only a note", ""},
+		{"Ishmael.\n\nThe narrator.\n\nAnd more.", "Ishmael.", "The narrator.\n\nAnd more."},
+		{"<details>\n<summary>x</summary>\n\n> [!NOTE]\n> inside\n\n</details>", "<details>\n<summary>x</summary>\n\n> [!NOTE]\n> inside\n\n</details>", ""},
+		{"Just this", "Just this", ""},
+	} {
+		answer, note := splitFlashcardAnswer(test.text)
+		require.Equal(t, test.answer, answer, test.text)
+		require.Equal(t, test.note, note, test.text)
+	}
+}
+
 func TestParseFlashcards(t *testing.T) {
 	cards := parseFlashcards(mobyDickDeck)
 	require.Equal(t, []flashcard{
 		{Question: "Who tells the story?", Answer: "Ishmael."},
-		{Question: "What is a <lay>?", Answer: "A sailor's share\nof the voyage's profit.\n\n<details>\n<summary>Aside</summary>\n\nPaid at the end.\n\n</details>"},
+		{Question: "What is a <lay>?", Answer: "A sailor's share\nof the voyage's profit.", Note: "<details>\n<summary>Aside</summary>\n\nPaid at the end.\n\n</details>"},
 		{Question: "Who is the captain?", Answer: "Ahab."},
 		{Question: "Which ship?", Answer: "The Pequod,\nout of Nantucket."},
 	}, cards)

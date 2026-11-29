@@ -1890,6 +1890,18 @@
     "done": "Vastasid esimesel korral õigesti {{right}} küsimusele {{total}}-st.",
     "restart": "Uus viktoriin",
     "ai-note": "Valed vastused kirjutas tehisintellekt.",
-    "choose": "Vastused"
+    "choose": "Vastused",
+    "note": "Märkus",
+    "missed": "Valesti: {{count}}",
+    "quiz-missed": "Küsi uuesti need {{count}}, mis eksisin",
+    "save": "Salvesta pakki",
+    "saved": "Salvestatud pakki",
+    "save-failed": "Tulemust ei õnnestunud salvestada.",
+    "your-answer": "Sinu vastus",
+    "last-time": "Eelmisel korral {{right}}/{{total}}",
+    "last-quiz": "Viimane viktoriin {{right}}/{{total}} · {{date}}",
+    "history": "Viktoriine: {{count}} · parim {{best}}",
+    "history-chart": "Sinu viimased tulemused: {{scores}}",
+    "quiz-trouble": "Küsi kaarte, millega ma tihti eksin ({{count}})"
   }
 }

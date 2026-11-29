@@ -1894,6 +1894,18 @@
     "done": "V prvem poskusu ste pravilno odgovorili na {{right}} od {{total}}.",
     "restart": "Ponovi kviz",
     "ai-note": "Napačne odgovore je napisala UI.",
-    "choose": "Odgovori"
+    "choose": "Odgovori",
+    "note": "Opomba",
+    "missed": "Napačno: {{count}}",
+    "quiz-missed": "Kviz iz {{count}} napačnih",
+    "save": "Shrani h kompletu",
+    "saved": "Shranjeno h kompletu",
+    "save-failed": "Rezultata ni bilo mogoče shraniti.",
+    "your-answer": "Vaš odgovor",
+    "last-time": "Zadnjič {{right}} od {{total}}",
+    "last-quiz": "Zadnji kviz {{right}} od {{total}} · {{date}}",
+    "history": "Kvizov: {{count}} · najboljše {{best}}",
+    "history-chart": "Vaši nedavni rezultati: {{scores}}",
+    "quiz-trouble": "Kviz iz kartic, pri katerih pogosto zgrešim ({{count}})"
   }
 }

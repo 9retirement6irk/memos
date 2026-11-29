@@ -1890,6 +1890,18 @@
     "done": "你第一次就答對了 {{total}} 題中的 {{right}} 題。",
     "restart": "再測一次",
     "ai-note": "錯誤選項由 AI 撰寫。",
-    "choose": "選項"
+    "choose": "選項",
+    "note": "備註",
+    "missed": "答錯 {{count}} 題",
+    "quiz-missed": "重測答錯的 {{count}} 題",
+    "save": "儲存到卡組",
+    "saved": "已儲存到卡組",
+    "save-failed": "無法儲存結果。",
+    "your-answer": "你的答案",
+    "last-time": "上次 {{total}} 題對 {{right}} 題",
+    "last-quiz": "上次測驗 {{total}} 題對 {{right}} 題 · {{date}}",
+    "history": "{{count}} 次測驗 · 最佳 {{best}}",
+    "history-chart": "你最近的成績：{{scores}}",
+    "quiz-trouble": "測一測我常錯的卡片（{{count}}）"
   }
 }

@@ -1891,6 +1891,18 @@
     "done": "Vous avez eu {{right}} bonnes réponses sur {{total}} du premier coup.",
     "restart": "Refaire le quiz",
     "ai-note": "Les mauvaises réponses ont été écrites par une IA.",
-    "choose": "Réponses"
+    "choose": "Réponses",
+    "note": "Note",
+    "missed": "Ratées : {{count}}",
+    "quiz-missed": "Réviser les {{count}} ratées",
+    "save": "Enregistrer sur le paquet",
+    "saved": "Enregistré sur le paquet",
+    "save-failed": "Impossible d'enregistrer le résultat.",
+    "your-answer": "Votre réponse",
+    "last-time": "La dernière fois {{right}} sur {{total}}",
+    "last-quiz": "Dernier quiz {{right}} sur {{total}} · {{date}}",
+    "history": "{{count}} quiz · meilleur {{best}}",
+    "history-chart": "Vos derniers scores : {{scores}}",
+    "quiz-trouble": "Réviser les cartes que je rate souvent ({{count}})"
   }
 }

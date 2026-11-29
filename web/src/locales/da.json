@@ -1890,6 +1890,18 @@
     "done": "Du havde {{right}} af {{total}} rigtige i første forsøg.",
     "restart": "Quiz igen",
     "ai-note": "De forkerte svar er skrevet af AI.",
-    "choose": "Svar"
+    "choose": "Svar",
+    "note": "Note",
+    "missed": "Forkerte: {{count}}",
+    "quiz-missed": "Quiz i de {{count}}, jeg svarede forkert på",
+    "save": "Gem i bunken",
+    "saved": "Gemt i bunken",
+    "save-failed": "Resultatet kunne ikke gemmes.",
+    "your-answer": "Dit svar",
+    "last-time": "Sidst {{right}} af {{total}}",
+    "last-quiz": "Seneste quiz {{right}} af {{total}} · {{date}}",
+    "history": "{{count}} quizzer · bedst {{best}}",
+    "history-chart": "Dine seneste resultater: {{scores}}",
+    "quiz-trouble": "Quiz i de kort, jeg bliver ved med at svare forkert på ({{count}})"
   }
 }
