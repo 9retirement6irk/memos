@@ -1873,5 +1873,27 @@
     "add-to-memo": "Pridėti prie atmintinės",
     "added": "Tekstas pridėtas prie atmintinės.",
     "add-failed": "Teksto pridėti prie atmintinės nepavyko."
+  },
+  "flashcards": {
+    "deck": "Kortelės",
+    "card-of": "Kortelė {{current}} iš {{total}}",
+    "question": "Klausimas",
+    "answer": "Atsakymas",
+    "turn-over": "Bakstelėkite, kad apverstumėte",
+    "previous": "Ankstesnė kortelė",
+    "next": "Kita kortelė",
+    "quiz": "Viktorina",
+    "show-answer": "Rodyti atsakymą",
+    "again": "Dar kartą",
+    "got-it": "Žinojau",
+    "preparing": "Rašomi atsakymų variantai…",
+    "choices-failed": "Nepavyko parašyti atsakymų variantų, todėl šįkart atsakymus pasitikrinkite patys.",
+    "right": "Teisingai!",
+    "wrong": "Ne visai",
+    "continue": "Toliau",
+    "done": "Iš pirmo karto teisingai atsakėte į {{right}} iš {{total}}.",
+    "restart": "Kartoti viktoriną",
+    "ai-note": "Neteisingus atsakymus parašė DI.",
+    "choose": "Atsakymai"
   }
 }

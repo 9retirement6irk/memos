@@ -1869,5 +1869,27 @@
     "add-to-memo": "Lägg till i anteckningen",
     "added": "Texten lades till i anteckningen.",
     "add-failed": "Texten kunde inte läggas till i anteckningen."
+  },
+  "flashcards": {
+    "deck": "Studiekort",
+    "card-of": "Kort {{current}} av {{total}}",
+    "question": "Fråga",
+    "answer": "Svar",
+    "turn-over": "Tryck för att vända",
+    "previous": "Föregående kort",
+    "next": "Nästa kort",
+    "quiz": "Quiz",
+    "show-answer": "Visa svar",
+    "again": "Igen",
+    "got-it": "Kunde den",
+    "preparing": "Skriver svarsalternativ…",
+    "choices-failed": "Det gick inte att skriva svarsalternativ, så kontrollera dina svar själv den här gången.",
+    "right": "Rätt!",
+    "wrong": "Inte riktigt",
+    "continue": "Nästa",
+    "done": "Du hade {{right}} av {{total}} rätt på första försöket.",
+    "restart": "Quiz igen",
+    "ai-note": "De felaktiga svaren är skrivna av AI.",
+    "choose": "Svar"
   }
 }

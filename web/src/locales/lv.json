@@ -1871,5 +1871,27 @@
     "add-to-memo": "Pievienot piezīmei",
     "added": "Teksts tika pievienots piezīmei.",
     "add-failed": "Tekstu neizdevās pievienot piezīmei."
+  },
+  "flashcards": {
+    "deck": "Zibkartītes",
+    "card-of": "{{current}}. kartīte no {{total}}",
+    "question": "Jautājums",
+    "answer": "Atbilde",
+    "turn-over": "Pieskarieties, lai apgrieztu",
+    "previous": "Iepriekšējā kartīte",
+    "next": "Nākamā kartīte",
+    "quiz": "Viktorīna",
+    "show-answer": "Rādīt atbildi",
+    "again": "Vēlreiz",
+    "got-it": "Zināju",
+    "preparing": "Tiek rakstīti atbilžu varianti…",
+    "choices-failed": "Atbilžu variantus neizdevās uzrakstīt, tāpēc šoreiz pārbaudiet atbildes paši.",
+    "right": "Pareizi!",
+    "wrong": "Ne gluži",
+    "continue": "Tālāk",
+    "done": "Ar pirmo reizi pareizi atbildējāt uz {{right}} no {{total}}.",
+    "restart": "Vēlreiz viktorīna",
+    "ai-note": "Nepareizās atbildes uzrakstīja MI.",
+    "choose": "Atbildes"
   }
 }

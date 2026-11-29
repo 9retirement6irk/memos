@@ -1869,5 +1869,27 @@
     "add-to-memo": "Thêm vào ghi chú",
     "added": "Đã thêm văn bản vào ghi chú.",
     "add-failed": "Không thể thêm văn bản vào ghi chú."
+  },
+  "flashcards": {
+    "deck": "Thẻ ghi nhớ",
+    "card-of": "Thẻ {{current}}/{{total}}",
+    "question": "Câu hỏi",
+    "answer": "Câu trả lời",
+    "turn-over": "Chạm để lật",
+    "previous": "Thẻ trước",
+    "next": "Thẻ sau",
+    "quiz": "Câu đố",
+    "show-answer": "Hiện câu trả lời",
+    "again": "Lần nữa",
+    "got-it": "Đã thuộc",
+    "preparing": "Đang viết các lựa chọn trả lời…",
+    "choices-failed": "Không viết được các lựa chọn trả lời, nên lần này bạn hãy tự kiểm tra câu trả lời.",
+    "right": "Đúng rồi!",
+    "wrong": "Chưa đúng",
+    "continue": "Tiếp",
+    "done": "Bạn trả lời đúng {{right}}/{{total}} ngay lần đầu.",
+    "restart": "Làm lại câu đố",
+    "ai-note": "Các câu trả lời sai do AI viết.",
+    "choose": "Câu trả lời"
   }
 }

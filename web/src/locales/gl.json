@@ -1869,5 +1869,27 @@
     "add-to-memo": "Engadir ao memo",
     "added": "O texto engadiuse ao memo.",
     "add-failed": "Non se puido engadir o texto ao memo."
+  },
+  "flashcards": {
+    "deck": "Tarxetas de estudo",
+    "card-of": "Tarxeta {{current}} de {{total}}",
+    "question": "Pregunta",
+    "answer": "Resposta",
+    "turn-over": "Toca para darlle a volta",
+    "previous": "Tarxeta anterior",
+    "next": "Tarxeta seguinte",
+    "quiz": "Proba",
+    "show-answer": "Amosar a resposta",
+    "again": "Outra vez",
+    "got-it": "Sabíaa",
+    "preparing": "Escribindo opcións de resposta…",
+    "choices-failed": "Non se puideron escribir as opcións de resposta, así que esta vez comproba ti as túas respostas.",
+    "right": "Correcto!",
+    "wrong": "Non de todo",
+    "continue": "Seguinte",
+    "done": "Acertaches {{right}} de {{total}} á primeira.",
+    "restart": "Repetir a proba",
+    "ai-note": "As respostas incorrectas escribiunas unha IA.",
+    "choose": "Respostas"
   }
 }

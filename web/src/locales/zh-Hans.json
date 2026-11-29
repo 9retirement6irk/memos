@@ -1869,5 +1869,27 @@
     "add-to-memo": "添加到备忘录",
     "added": "文字已添加到备忘录。",
     "add-failed": "无法将文字添加到备忘录。"
+  },
+  "flashcards": {
+    "deck": "抽认卡",
+    "card-of": "第 {{current}} 张，共 {{total}} 张",
+    "question": "问题",
+    "answer": "答案",
+    "turn-over": "点按翻面",
+    "previous": "上一张",
+    "next": "下一张",
+    "quiz": "测验",
+    "show-answer": "显示答案",
+    "again": "再来一次",
+    "got-it": "记住了",
+    "preparing": "正在编写选项…",
+    "choices-failed": "无法编写选项，这次请自己核对答案。",
+    "right": "正确！",
+    "wrong": "不太对",
+    "continue": "下一题",
+    "done": "你第一次就答对了 {{total}} 题中的 {{right}} 题。",
+    "restart": "再测一次",
+    "ai-note": "错误选项由 AI 编写。",
+    "choose": "选项"
   }
 }

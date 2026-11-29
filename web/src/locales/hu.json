@@ -1869,5 +1869,27 @@
     "add-to-memo": "Hozzáadás a jegyzethez",
     "added": "A szöveg bekerült a jegyzetbe.",
     "add-failed": "A szöveget nem sikerült a jegyzethez adni."
+  },
+  "flashcards": {
+    "deck": "Tanulókártyák",
+    "card-of": "{{current}}. kártya / {{total}}",
+    "question": "Kérdés",
+    "answer": "Válasz",
+    "turn-over": "Koppints a megfordításhoz",
+    "previous": "Előző kártya",
+    "next": "Következő kártya",
+    "quiz": "Kvíz",
+    "show-answer": "Válasz mutatása",
+    "again": "Újra",
+    "got-it": "Tudtam",
+    "preparing": "Válaszlehetőségek írása…",
+    "choices-failed": "A válaszlehetőségeket nem sikerült megírni, ezért most magad ellenőrizd a válaszaidat.",
+    "right": "Helyes!",
+    "wrong": "Nem egészen",
+    "continue": "Tovább",
+    "done": "Elsőre {{total}} kártyából {{right}} sikerült.",
+    "restart": "Újra kvíz",
+    "ai-note": "A hibás válaszokat MI írta.",
+    "choose": "Válaszok"
   }
 }

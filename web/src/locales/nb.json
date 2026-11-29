@@ -1869,5 +1869,27 @@
     "add-to-memo": "Legg til i memoet",
     "added": "Teksten ble lagt til i memoet.",
     "add-failed": "Teksten kunne ikke legges til i memoet."
+  },
+  "flashcards": {
+    "deck": "Studiekort",
+    "card-of": "Kort {{current}} av {{total}}",
+    "question": "Spørsmål",
+    "answer": "Svar",
+    "turn-over": "Trykk for å snu",
+    "previous": "Forrige kort",
+    "next": "Neste kort",
+    "quiz": "Quiz",
+    "show-answer": "Vis svar",
+    "again": "Igjen",
+    "got-it": "Den kunne jeg",
+    "preparing": "Skriver svaralternativer…",
+    "choices-failed": "Kunne ikke skrive svaralternativer, så sjekk svarene dine selv denne gangen.",
+    "right": "Riktig!",
+    "wrong": "Ikke helt",
+    "continue": "Neste",
+    "done": "Du hadde {{right}} av {{total}} riktige på første forsøk.",
+    "restart": "Quiz igjen",
+    "ai-note": "De gale svarene er skrevet av KI.",
+    "choose": "Svar"
   }
 }

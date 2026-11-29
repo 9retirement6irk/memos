@@ -1870,5 +1870,27 @@
     "add-to-memo": "Aggiungi al memo",
     "added": "Il testo è stato aggiunto al memo.",
     "add-failed": "Impossibile aggiungere il testo al memo."
+  },
+  "flashcards": {
+    "deck": "Flashcard",
+    "card-of": "Carta {{current}} di {{total}}",
+    "question": "Domanda",
+    "answer": "Risposta",
+    "turn-over": "Tocca per girare",
+    "previous": "Carta precedente",
+    "next": "Carta successiva",
+    "quiz": "Quiz",
+    "show-answer": "Mostra risposta",
+    "again": "Di nuovo",
+    "got-it": "La sapevo",
+    "preparing": "Scrittura delle risposte in corso…",
+    "choices-failed": "Non è stato possibile scrivere le risposte, quindi questa volta controlla tu le tue risposte.",
+    "right": "Giusto!",
+    "wrong": "Non proprio",
+    "continue": "Avanti",
+    "done": "Ne hai indovinate {{right}} su {{total}} al primo colpo.",
+    "restart": "Rifai il quiz",
+    "ai-note": "Le risposte sbagliate sono state scritte da un'IA.",
+    "choose": "Risposte"
   }
 }

@@ -2,6 +2,7 @@ import { Button } from "@usememos/ui";
 import { EyeIcon } from "lucide-react";
 import { useMemo } from "react";
 import ClampedSection from "@/components/ClampedSection";
+import FlashcardDeckView from "@/components/Flashcards/FlashcardDeckView";
 import { JournalStatePanel } from "@/components/Journal/JournalStatePanel";
 import { MemoEditor } from "@/components/MemoEditor/MemoEditor";
 import { useTagNavigation } from "@/components/MemoEditor/view/useTagNavigation";
@@ -10,6 +11,7 @@ import { isInlinePdf, separateAttachments } from "@/components/MemoMetadata/Atta
 import { isReferenceRelation } from "@/components/MemoMetadata/Relation/relationHelpers";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useJournalSettings } from "@/hooks/useJournalQueries";
+import { flashcardDeck } from "@/lib/flashcards";
 import { journalState } from "@/lib/journal/state";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
@@ -67,6 +69,8 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   const { settings: journalSettings } = useJournalSettings();
   const state = useMemo(() => journalState(memo.tags, journalSettings), [memo.tags, journalSettings]);
   const navigateToTag = useTagNavigation(parentPage);
+  // A memo tagged #flashcards draws its cards as a deck, below the rest of its text.
+  const deck = useMemo(() => flashcardDeck(memo.content, memo.tags), [memo.content, memo.tags]);
 
   // Editing takes the body's place inside the card's own frame: the session brings its
   // attachments, metadata and toolbar, so the read-only rows and reactions step aside.
@@ -102,7 +106,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
               Reactions stay outside so they never hide under the fade. */}
           <ClampedSection enabled={Boolean(compact)}>
             {/* A memo of attachments alone has no text: an empty editor would still take a line and a gap. */}
-            {hasText && (
+            {hasText && (!deck || deck.rest !== "") && (
               <MemoEditor
                 name={memo.name}
                 parentPage={parentPage}
@@ -110,10 +114,12 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
                 journalTags={state?.shownTags}
                 // The view's own attachments: on a share link's page their links carry the share token.
                 attachments={memo.attachments}
+                content={deck?.rest}
                 onClick={handleMemoContentClick}
                 onDoubleClick={handleMemoContentDoubleClick}
               />
             )}
+            {deck && <FlashcardDeckView memoName={memo.name} cards={deck.cards} />}
             {state && <JournalStatePanel state={state} onTagClick={navigateToTag} />}
             <AttachmentGallery
               visual={visual}

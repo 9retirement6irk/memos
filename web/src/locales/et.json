@@ -1869,5 +1869,27 @@
     "add-to-memo": "Lisa memosse",
     "added": "Tekst lisati memosse.",
     "add-failed": "Teksti ei õnnestunud memosse lisada."
+  },
+  "flashcards": {
+    "deck": "Õppekaardid",
+    "card-of": "Kaart {{current}}/{{total}}",
+    "question": "Küsimus",
+    "answer": "Vastus",
+    "turn-over": "Ümberpööramiseks puuduta",
+    "previous": "Eelmine kaart",
+    "next": "Järgmine kaart",
+    "quiz": "Viktoriin",
+    "show-answer": "Näita vastust",
+    "again": "Uuesti",
+    "got-it": "Teadsin",
+    "preparing": "Vastusevariante kirjutatakse…",
+    "choices-failed": "Vastusevariante ei õnnestunud kirjutada, seega kontrolli seekord oma vastuseid ise.",
+    "right": "Õige!",
+    "wrong": "Mitte päris",
+    "continue": "Edasi",
+    "done": "Vastasid esimesel korral õigesti {{right}} küsimusele {{total}}-st.",
+    "restart": "Uus viktoriin",
+    "ai-note": "Valed vastused kirjutas tehisintellekt.",
+    "choose": "Vastused"
   }
 }

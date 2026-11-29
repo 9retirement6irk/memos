@@ -1873,5 +1873,27 @@
     "add-to-memo": "Dodaj v beležko",
     "added": "Besedilo je bilo dodano v beležko.",
     "add-failed": "Besedila ni bilo mogoče dodati v beležko."
+  },
+  "flashcards": {
+    "deck": "Kartice",
+    "card-of": "Kartica {{current}} od {{total}}",
+    "question": "Vprašanje",
+    "answer": "Odgovor",
+    "turn-over": "Tapnite, da obrnete",
+    "previous": "Prejšnja kartica",
+    "next": "Naslednja kartica",
+    "quiz": "Kviz",
+    "show-answer": "Pokaži odgovor",
+    "again": "Znova",
+    "got-it": "Sem vedel/a",
+    "preparing": "Pišejo se možni odgovori…",
+    "choices-failed": "Možnih odgovorov ni bilo mogoče napisati, zato tokrat odgovore preverite sami.",
+    "right": "Pravilno!",
+    "wrong": "Ne čisto",
+    "continue": "Naprej",
+    "done": "V prvem poskusu ste pravilno odgovorili na {{right}} od {{total}}.",
+    "restart": "Ponovi kviz",
+    "ai-note": "Napačne odgovore je napisala UI.",
+    "choose": "Odgovori"
   }
 }

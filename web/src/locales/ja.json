@@ -1869,5 +1869,27 @@
     "add-to-memo": "メモに追加",
     "added": "テキストをメモに追加しました。",
     "add-failed": "テキストをメモに追加できませんでした。"
+  },
+  "flashcards": {
+    "deck": "フラッシュカード",
+    "card-of": "{{total}} 枚中 {{current}} 枚目",
+    "question": "問題",
+    "answer": "答え",
+    "turn-over": "タップして裏返す",
+    "previous": "前のカード",
+    "next": "次のカード",
+    "quiz": "クイズ",
+    "show-answer": "答えを見る",
+    "again": "もう一度",
+    "got-it": "わかった",
+    "preparing": "選択肢を作成しています…",
+    "choices-failed": "選択肢を作成できなかったため、今回は自分で答え合わせをしてください。",
+    "right": "正解！",
+    "wrong": "惜しい",
+    "continue": "次へ",
+    "done": "{{total}} 問中 {{right}} 問を一回目で正解しました。",
+    "restart": "もう一度クイズ",
+    "ai-note": "不正解の選択肢は AI が作成しました。",
+    "choose": "選択肢"
   }
 }

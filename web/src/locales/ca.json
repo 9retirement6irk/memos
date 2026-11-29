@@ -1870,5 +1870,27 @@
     "add-to-memo": "Afegeix al memo",
     "added": "El text s'ha afegit al memo.",
     "add-failed": "No s'ha pogut afegir el text al memo."
+  },
+  "flashcards": {
+    "deck": "Targetes de memòria",
+    "card-of": "Targeta {{current}} de {{total}}",
+    "question": "Pregunta",
+    "answer": "Resposta",
+    "turn-over": "Toca per girar-la",
+    "previous": "Targeta anterior",
+    "next": "Targeta següent",
+    "quiz": "Qüestionari",
+    "show-answer": "Mostra la resposta",
+    "again": "Una altra vegada",
+    "got-it": "Me la sabia",
+    "preparing": "S'estan escrivint les opcions de resposta…",
+    "choices-failed": "No s'han pogut escriure les opcions de resposta, així que aquesta vegada comprova tu mateix les respostes.",
+    "right": "Correcte!",
+    "wrong": "No del tot",
+    "continue": "Següent",
+    "done": "N'has encertat {{right}} de {{total}} a la primera.",
+    "restart": "Torna a fer el qüestionari",
+    "ai-note": "Les respostes incorrectes les ha escrit la IA.",
+    "choose": "Respostes"
   }
 }
