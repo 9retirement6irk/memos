@@ -5,9 +5,9 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
-	"golang.org/x/sync/errgroup"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
@@ -131,25 +131,24 @@ func (s *APIService) handleFlashcardChoices(w http.ResponseWriter, r *http.Reque
 	// be checked by hand, and only a quiz where every batch failed is an error.
 	batches := (len(asked) + flashcardChoicesBatch - 1) / flashcardChoicesBatch
 	failures := make([]error, batches)
-	group, groupCtx := errgroup.WithContext(ctx)
+	var group sync.WaitGroup
 	for b := range batches {
 		start := b * flashcardChoicesBatch
 		end := min(start+flashcardChoicesBatch, len(asked))
-		group.Go(func() error {
-			wrong, err := ai.FlashcardChoices(groupCtx, provider, cfg.Model, asked[start:end])
+		group.Go(func() {
+			wrong, err := ai.FlashcardChoices(ctx, provider, cfg.Model, asked[start:end])
 			if err != nil {
 				failures[b] = err
-				return nil
+				return
 			}
 			for n, i := range askedIndex[start:end] {
 				if n < len(wrong) {
 					response.Cards[i].Wrong = wrong[n]
 				}
 			}
-			return nil
 		})
 	}
-	_ = group.Wait()
+	group.Wait()
 	if ctx.Err() != nil {
 		return &httphandler.Error{Code: http.StatusRequestTimeout, Message: "request cancelled"}
 	}
