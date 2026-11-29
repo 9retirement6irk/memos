@@ -1615,7 +1615,19 @@
       "p5": "Ən çox enerjini nə apardı?",
       "p6": "Kimlə vaxt keçirdin?",
       "p7": "Nəyi fərqli edərdin?",
-      "p8": "Nəyi səbirsizliklə gözləyirsən?"
+      "p8": "Nəyi səbirsizliklə gözləyirsən?",
+      "p9": "Gününüzün ən yaxşı anı nə idi?",
+      "p10": "Bu gün nə çətin idi və onun öhdəsindən necə gəldiniz?",
+      "p11": "Yalnız özünüz üçün nə etdiniz?",
+      "p12": "Bu gün sizi nə təəccübləndirdi?",
+      "p13": "Sabahı yaxşı gün nə edərdi?",
+      "p14": "Nə ilə fəxr edirsiniz?",
+      "p15": "Bu gün adətən gözünüzdən qaçan nəyi gördünüz?",
+      "p16": "Son vaxtlar ağlınızı nə məşğul edir?",
+      "p17": "Bu gün kim sizin üçün fərq yaratdı?",
+      "p18": "Bu gün hansı yaxşılığı etdiniz və ya gördünüz?",
+      "p19": "Nədən əl çəkmək istəyirsiniz?",
+      "p20": "Gələcəkdəki özünüzə nə deyərdiniz?"
     },
     "goals": "Hədəflər · {{done}}/{{total}}",
     "weather": {

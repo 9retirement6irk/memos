@@ -1615,7 +1615,19 @@
       "p5": "Wat kostte je de meeste energie?",
       "p6": "Met wie heb je tijd doorgebracht?",
       "p7": "Wat zou je anders doen?",
-      "p8": "Waar kijk je naar uit?"
+      "p8": "Waar kijk je naar uit?",
+      "p9": "Wat was het beste deel van je dag?",
+      "p10": "Wat was er moeilijk vandaag, en hoe ging je ermee om?",
+      "p11": "Wat heb je alleen voor jezelf gedaan?",
+      "p12": "Wat verraste je vandaag?",
+      "p13": "Wat zou morgen een goede dag maken?",
+      "p14": "Waar ben je trots op?",
+      "p15": "Wat viel je vandaag op dat je meestal mist?",
+      "p16": "Waar loop je de laatste tijd mee rond?",
+      "p17": "Wie maakte vandaag het verschil voor je?",
+      "p18": "Welke vriendelijkheid gaf of kreeg je vandaag?",
+      "p19": "Wat wil je loslaten?",
+      "p20": "Wat zou je tegen je toekomstige zelf zeggen?"
     },
     "goals": "Doelen · {{done}} van {{total}}",
     "weather": {

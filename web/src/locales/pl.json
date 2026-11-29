@@ -1619,7 +1619,19 @@
       "p5": "Co zabrało ci najwięcej energii?",
       "p6": "Z kim spędziłeś czas?",
       "p7": "Co zrobiłbyś inaczej?",
-      "p8": "Na co czekasz z niecierpliwością?"
+      "p8": "Na co czekasz z niecierpliwością?",
+      "p9": "Co było najlepsze w twoim dniu?",
+      "p10": "Co było dziś trudne i jak sobie z tym poradziłeś?",
+      "p11": "Co zrobiłeś tylko dla siebie?",
+      "p12": "Co cię dziś zaskoczyło?",
+      "p13": "Co sprawiłoby, że jutro będzie dobrym dniem?",
+      "p14": "Z czego jesteś dumny?",
+      "p15": "Co dziś zauważyłeś, a co zwykle ci umyka?",
+      "p16": "Co ostatnio chodzi ci po głowie?",
+      "p17": "Kto dziś coś dla ciebie zmienił?",
+      "p18": "Jaką życzliwość dziś okazałeś lub otrzymałeś?",
+      "p19": "Co chcesz puścić?",
+      "p20": "Co powiedziałbyś sobie z przyszłości?"
     },
     "goals": "Cele · {{done}} z {{total}}",
     "weather": {

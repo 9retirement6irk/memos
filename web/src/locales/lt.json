@@ -1619,7 +1619,19 @@
       "p5": "Kas atėmė daugiausia energijos?",
       "p6": "Su kuo leidai laiką?",
       "p7": "Ką darytum kitaip?",
-      "p8": "Ko labai lauki?"
+      "p8": "Ko labai lauki?",
+      "p9": "Kas buvo geriausia jūsų dienos dalis?",
+      "p10": "Kas šiandien buvo sunku ir kaip su tuo susitvarkėte?",
+      "p11": "Ką padarėte tik sau?",
+      "p12": "Kas jus šiandien nustebino?",
+      "p13": "Kas padarytų rytojų gera diena?",
+      "p14": "Kuo didžiuojatės?",
+      "p15": "Ką šiandien pastebėjote, ko paprastai nepastebite?",
+      "p16": "Kas pastaruoju metu sukasi jūsų galvoje?",
+      "p17": "Kas šiandien jums ką nors pakeitė?",
+      "p18": "Kokį gerumą šiandien parodėte ar patyrėte?",
+      "p19": "Ką norite paleisti?",
+      "p20": "Ką pasakytumėte savo būsimam aš?"
     },
     "goals": "Tikslai · {{done}} iš {{total}}",
     "weather": {

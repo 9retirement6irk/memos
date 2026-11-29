@@ -1616,7 +1616,19 @@
       "p5": "Qu’est-ce qui vous a pris le plus d’énergie ?",
       "p6": "Avec qui avez-vous passé du temps ?",
       "p7": "Que feriez-vous différemment ?",
-      "p8": "Qu’attendez-vous avec impatience ?"
+      "p8": "Qu’attendez-vous avec impatience ?",
+      "p9": "Quel a été le meilleur moment de votre journée ?",
+      "p10": "Qu'est-ce qui a été difficile aujourd'hui, et comment l'avez-vous géré ?",
+      "p11": "Qu'avez-vous fait rien que pour vous ?",
+      "p12": "Qu'est-ce qui vous a surpris aujourd'hui ?",
+      "p13": "Qu'est-ce qui ferait de demain une bonne journée ?",
+      "p14": "De quoi êtes-vous fier ?",
+      "p15": "Qu'avez-vous remarqué aujourd'hui qui vous échappe d'habitude ?",
+      "p16": "Qu'est-ce qui vous occupe l'esprit ces temps-ci ?",
+      "p17": "Qui a fait une différence pour vous aujourd'hui ?",
+      "p18": "Quelle gentillesse avez-vous donnée ou reçue aujourd'hui ?",
+      "p19": "De quoi voulez-vous vous libérer ?",
+      "p20": "Que diriez-vous à votre futur vous ?"
     },
     "goals": "Objectifs · {{done}} sur {{total}}",
     "weather": {

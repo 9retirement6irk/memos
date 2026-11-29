@@ -1616,7 +1616,19 @@
       "p5": "Cosa ti ha preso più energia?",
       "p6": "Con chi hai passato del tempo?",
       "p7": "Cosa faresti diversamente?",
-      "p8": "Cosa non vedi l’ora di fare?"
+      "p8": "Cosa non vedi l’ora di fare?",
+      "p9": "Qual è stata la parte migliore della tua giornata?",
+      "p10": "Cosa è stato difficile oggi e come l'hai affrontato?",
+      "p11": "Cosa hai fatto solo per te?",
+      "p12": "Cosa ti ha sorpreso oggi?",
+      "p13": "Cosa renderebbe domani una bella giornata?",
+      "p14": "Di cosa sei orgoglioso?",
+      "p15": "Cosa hai notato oggi che di solito ti sfugge?",
+      "p16": "Cosa ti passa per la testa ultimamente?",
+      "p17": "Chi ha fatto la differenza per te oggi?",
+      "p18": "Quale gentilezza hai dato o ricevuto oggi?",
+      "p19": "Di cosa vuoi liberarti?",
+      "p20": "Cosa diresti al te stesso del futuro?"
     },
     "goals": "Obiettivi · {{done}} su {{total}}",
     "weather": {

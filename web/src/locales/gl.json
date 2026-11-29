@@ -1615,7 +1615,19 @@
       "p5": "Que che levou máis enerxía?",
       "p6": "Con quen pasaches tempo?",
       "p7": "Que farías doutro xeito?",
-      "p8": "Que agardas con ilusión?"
+      "p8": "Que agardas con ilusión?",
+      "p9": "Cal foi a mellor parte do teu día?",
+      "p10": "Que foi difícil hoxe e como o levaches?",
+      "p11": "Que fixeches só para ti?",
+      "p12": "Que te sorprendeu hoxe?",
+      "p13": "Que faría que mañá fose un bo día?",
+      "p14": "De que estás orgulloso?",
+      "p15": "Que notaches hoxe que adoita escapárseche?",
+      "p16": "Que che anda pola cabeza últimamente?",
+      "p17": "Quen marcou a diferenza para ti hoxe?",
+      "p18": "Que amabilidade deches ou recibiches hoxe?",
+      "p19": "De que te queres desprender?",
+      "p20": "Que lle dirías ao teu eu do futuro?"
     },
     "goals": "Metas · {{done}} de {{total}}",
     "weather": {

@@ -1615,7 +1615,19 @@
       "p5": "Mikä vei eniten energiaasi?",
       "p6": "Kenen kanssa vietit aikaa?",
       "p7": "Mitä tekisit toisin?",
-      "p8": "Mitä odotat innolla?"
+      "p8": "Mitä odotat innolla?",
+      "p9": "Mikä oli päiväsi paras hetki?",
+      "p10": "Mikä oli tänään vaikeaa, ja miten selvisit siitä?",
+      "p11": "Mitä teit vain itsellesi?",
+      "p12": "Mikä yllätti sinut tänään?",
+      "p13": "Mikä tekisi huomisesta hyvän päivän?",
+      "p14": "Mistä olet ylpeä?",
+      "p15": "Mitä huomasit tänään, mikä tavallisesti jää huomaamatta?",
+      "p16": "Mikä on pyörinyt mielessäsi viime aikoina?",
+      "p17": "Kuka teki tänään sinulle eron?",
+      "p18": "Mitä ystävällisyyttä annoit tai sait tänään?",
+      "p19": "Mistä haluat päästää irti?",
+      "p20": "Mitä sanoisit tulevalle itsellesi?"
     },
     "goals": "Tavoitteet · {{done}}/{{total}}",
     "weather": {

@@ -1616,7 +1616,19 @@
       "p5": "O que tomou mais da sua energia?",
       "p6": "Com quem você passou tempo?",
       "p7": "O que você faria diferente?",
-      "p8": "O que você está esperando ansiosamente?"
+      "p8": "O que você está esperando ansiosamente?",
+      "p9": "Qual foi a melhor parte do seu dia?",
+      "p10": "O que foi difícil hoje, e como você lidou com isso?",
+      "p11": "O que você fez só para você?",
+      "p12": "O que te surpreendeu hoje?",
+      "p13": "O que faria de amanhã um bom dia?",
+      "p14": "Do que você se orgulha?",
+      "p15": "O que você notou hoje que normalmente passa despercebido?",
+      "p16": "O que tem passado pela sua cabeça ultimamente?",
+      "p17": "Quem fez diferença para você hoje?",
+      "p18": "Que gentileza você fez ou recebeu hoje?",
+      "p19": "Do que você quer se desapegar?",
+      "p20": "O que você diria ao seu eu do futuro?"
     },
     "goals": "Metas · {{done}} de {{total}}",
     "weather": {

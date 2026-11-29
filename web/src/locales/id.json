@@ -1615,7 +1615,19 @@
       "p5": "Apa yang paling menguras energimu?",
       "p6": "Dengan siapa kamu menghabiskan waktu?",
       "p7": "Apa yang akan kamu lakukan dengan cara lain?",
-      "p8": "Apa yang kamu nantikan?"
+      "p8": "Apa yang kamu nantikan?",
+      "p9": "Apa bagian terbaik dari harimu?",
+      "p10": "Apa yang sulit hari ini, dan bagaimana kamu menghadapinya?",
+      "p11": "Apa yang kamu lakukan khusus untuk dirimu sendiri?",
+      "p12": "Apa yang mengejutkanmu hari ini?",
+      "p13": "Apa yang akan membuat besok menjadi hari yang baik?",
+      "p14": "Apa yang kamu banggakan?",
+      "p15": "Apa yang kamu perhatikan hari ini yang biasanya terlewat?",
+      "p16": "Apa yang belakangan ini ada di pikiranmu?",
+      "p17": "Siapa yang membuat perbedaan bagimu hari ini?",
+      "p18": "Kebaikan apa yang kamu berikan atau terima hari ini?",
+      "p19": "Apa yang ingin kamu lepaskan?",
+      "p20": "Apa yang akan kamu katakan kepada dirimu di masa depan?"
     },
     "goals": "Target · {{done}} dari {{total}}",
     "weather": {

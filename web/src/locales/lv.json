@@ -1617,7 +1617,19 @@
       "p5": "Kas paņēma visvairāk enerģijas?",
       "p6": "Ar ko tu pavadīji laiku?",
       "p7": "Ko tu darītu citādi?",
-      "p8": "Ko tu gaidi ar nepacietību?"
+      "p8": "Ko tu gaidi ar nepacietību?",
+      "p9": "Kas bija labākā jūsu dienas daļa?",
+      "p10": "Kas šodien bija grūti, un kā jūs ar to tikāt galā?",
+      "p11": "Ko jūs darījāt tikai sev?",
+      "p12": "Kas jūs šodien pārsteidza?",
+      "p13": "Kas padarītu rītdienu par labu dienu?",
+      "p14": "Ar ko jūs lepojaties?",
+      "p15": "Ko jūs šodien pamanījāt, kas parasti paslīd garām?",
+      "p16": "Kas jums pēdējā laikā prātā?",
+      "p17": "Kas šodien jums kaut ko mainīja?",
+      "p18": "Kādu laipnību jūs šodien sniedzāt vai saņēmāt?",
+      "p19": "No kā jūs vēlaties atbrīvoties?",
+      "p20": "Ko jūs teiktu savam nākotnes es?"
     },
     "goals": "Mērķi · {{done}} no {{total}}",
     "weather": {

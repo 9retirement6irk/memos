@@ -1615,7 +1615,19 @@
       "p5": "Enerjinin çoğunu ne aldı?",
       "p6": "Kiminle vakit geçirdin?",
       "p7": "Neyi farklı yapardın?",
-      "p8": "Neyi dört gözle bekliyorsun?"
+      "p8": "Neyi dört gözle bekliyorsun?",
+      "p9": "Gününün en güzel anı neydi?",
+      "p10": "Bugün ne zordu ve bununla nasıl başa çıktın?",
+      "p11": "Yalnızca kendin için ne yaptın?",
+      "p12": "Bugün seni ne şaşırttı?",
+      "p13": "Yarını iyi bir gün yapacak şey ne olurdu?",
+      "p14": "Neyle gurur duyuyorsun?",
+      "p15": "Bugün genellikle gözünden kaçan neyi fark ettin?",
+      "p16": "Son zamanlarda aklını ne meşgul ediyor?",
+      "p17": "Bugün senin için kim fark yarattı?",
+      "p18": "Bugün hangi iyiliği yaptın ya da gördün?",
+      "p19": "Neyi bırakmak istiyorsun?",
+      "p20": "Gelecekteki kendine ne söylerdin?"
     },
     "goals": "Hedefler · {{done}}/{{total}}",
     "weather": {

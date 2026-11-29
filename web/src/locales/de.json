@@ -1615,7 +1615,19 @@
       "p5": "Was hat dich die meiste Energie gekostet?",
       "p6": "Mit wem hast du Zeit verbracht?",
       "p7": "Was würdest du anders machen?",
-      "p8": "Worauf freust du dich?"
+      "p8": "Worauf freust du dich?",
+      "p9": "Was war das Schönste an deinem Tag?",
+      "p10": "Was war heute schwer, und wie bist du damit umgegangen?",
+      "p11": "Was hast du nur für dich getan?",
+      "p12": "Was hat dich heute überrascht?",
+      "p13": "Was würde morgen zu einem guten Tag machen?",
+      "p14": "Worauf bist du stolz?",
+      "p15": "Was ist dir heute aufgefallen, das du sonst übersiehst?",
+      "p16": "Was geht dir in letzter Zeit durch den Kopf?",
+      "p17": "Wer hat heute für dich einen Unterschied gemacht?",
+      "p18": "Welche Freundlichkeit hast du heute geschenkt oder erfahren?",
+      "p19": "Was möchtest du loslassen?",
+      "p20": "Was würdest du deinem zukünftigen Ich sagen?"
     },
     "goals": "Ziele · {{done}} von {{total}}",
     "weather": {
