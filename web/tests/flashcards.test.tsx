@@ -105,7 +105,11 @@ describe("lib/flashcards", () => {
 
   it("takes a callout as the card's note, else what follows the first paragraph", () => {
     expect(splitAnswer("51\n\n> [!NOTE]\n> AH = 51, ESP = 50.")).toEqual({ answer: "51", note: "AH = 51, ESP = 50.", noteKind: "note" });
-    expect(splitAnswer("First\n\nsecond\n\n> [!tip] Remember\n> both")).toEqual({ answer: "First\n\nsecond", note: "Remember\nboth", noteKind: "tip" });
+    expect(splitAnswer("First\n\nsecond\n\n> [!tip] Remember\n> both")).toEqual({
+      answer: "First\n\nsecond",
+      note: "Remember\nboth",
+      noteKind: "tip",
+    });
     expect(splitAnswer("> [!NOTE]\n> only a note")).toEqual({ answer: "only a note", note: "" });
     expect(splitAnswer("Ishmael.\n\nThe narrator.\n\nAnd more.")).toEqual({ answer: "Ishmael.", note: "The narrator.\n\nAnd more." });
     const folded = "<details>\n<summary>x</summary>\n\n> [!NOTE]\n> inside\n\n</details>";
