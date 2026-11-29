@@ -17,7 +17,11 @@ export interface Flashcard {
   answer: string;
   /** What explains the answer, shown once it has been answered: a callout, else what follows the first paragraph. */
   note: string;
+  /** The note's callout kind (note, tip, important, warning, caution); none when the note is plain paragraphs. */
+  noteKind?: CalloutKind;
 }
+
+export type CalloutKind = "note" | "tip" | "important" | "warning" | "caution";
 
 export interface FlashcardDeck {
   cards: Flashcard[];
@@ -40,10 +44,11 @@ const QUOTED = /^\s*>\s?(.*)$/;
  * CAUTION) is the note and the rest the answer. Without one, the first paragraph is the answer and
  * what follows it the note. A callout or paragraph inside a section folded in the answer stays put.
  */
-export const splitAnswer = (text: string): { answer: string; note: string } => {
+export const splitAnswer = (text: string): { answer: string; note: string; noteKind?: CalloutKind } => {
   const lines = text.replace(/\r\n/g, "\n").split("\n");
   const kept: string[] = [];
   const notes: string[] = [];
+  let kind: CalloutKind | undefined;
   let depth = 0;
   for (let i = 0; i < lines.length; i++) {
     const start = depth === 0 ? CALLOUT_START.exec(lines[i]) : null;
@@ -52,6 +57,7 @@ export const splitAnswer = (text: string): { answer: string; note: string } => {
       for (; i + 1 < lines.length && QUOTED.test(lines[i + 1]); i++) body.push(QUOTED.exec(lines[i + 1])?.[1] ?? "");
       const note = body.join("\n").trim();
       if (note) notes.push(note);
+      kind ??= start[1].toLowerCase() as CalloutKind;
       continue;
     }
     if (DETAILS_OPEN.test(lines[i])) depth++;
@@ -61,7 +67,7 @@ export const splitAnswer = (text: string): { answer: string; note: string } => {
   const tidy = (part: string) => part.replace(/\n{3,}/g, "\n\n").trim();
   if (notes.length > 0) {
     const answer = tidy(kept.join("\n"));
-    return answer ? { answer, note: notes.join("\n\n") } : { answer: notes.join("\n\n"), note: "" };
+    return answer ? { answer, note: notes.join("\n\n"), noteKind: kind } : { answer: notes.join("\n\n"), note: "" };
   }
   // No callout: the first paragraph, at the top level, is the answer.
   depth = 0;

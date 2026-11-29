@@ -104,14 +104,14 @@ describe("lib/flashcards", () => {
   });
 
   it("takes a callout as the card's note, else what follows the first paragraph", () => {
-    expect(splitAnswer("51\n\n> [!NOTE]\n> AH = 51, ESP = 50.")).toEqual({ answer: "51", note: "AH = 51, ESP = 50." });
-    expect(splitAnswer("First\n\nsecond\n\n> [!tip] Remember\n> both")).toEqual({ answer: "First\n\nsecond", note: "Remember\nboth" });
+    expect(splitAnswer("51\n\n> [!NOTE]\n> AH = 51, ESP = 50.")).toEqual({ answer: "51", note: "AH = 51, ESP = 50.", noteKind: "note" });
+    expect(splitAnswer("First\n\nsecond\n\n> [!tip] Remember\n> both")).toEqual({ answer: "First\n\nsecond", note: "Remember\nboth", noteKind: "tip" });
     expect(splitAnswer("> [!NOTE]\n> only a note")).toEqual({ answer: "only a note", note: "" });
     expect(splitAnswer("Ishmael.\n\nThe narrator.\n\nAnd more.")).toEqual({ answer: "Ishmael.", note: "The narrator.\n\nAnd more." });
     const folded = "<details>\n<summary>x</summary>\n\n> [!NOTE]\n> inside\n\n</details>";
     expect(splitAnswer(folded)).toEqual({ answer: folded, note: "" });
     expect(parseFlashcards("<details>\n<summary>AH?</summary>\n\n51\n\n> [!NOTE]\n> ESP = 50.\n\n</details>").cards).toEqual([
-      { question: "AH?", answer: "51", note: "ESP = 50." },
+      { question: "AH?", answer: "51", note: "ESP = 50.", noteKind: "note" },
     ]);
   });
 
@@ -186,6 +186,7 @@ describe("<FlashcardDeckView />", () => {
     expect(screen.queryByText("He signs on in chapter one.")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /flashcards\.question/ }));
     expect(screen.getByText("He signs on in chapter one.")).toBeInTheDocument();
+    expect(document.querySelector("[data-flashcard-note]")).toHaveAttribute("data-flashcard-note", "note");
   });
 
   it("shows your saved results and quizzes the cards you keep missing", () => {

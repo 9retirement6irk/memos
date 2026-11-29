@@ -7,6 +7,7 @@ import { useMemoComments } from "@/hooks/useMemoQueries";
 import { type Flashcard, oftenMissed, parseQuizResult, type QuizResult } from "@/lib/flashcards";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
+import FlashcardNote from "./FlashcardNote";
 import FlashcardQuiz from "./FlashcardQuiz";
 
 interface Props {
@@ -89,15 +90,7 @@ const FlashcardDeckView = ({ memoName, cards, className }: Props) => {
           <span className={cn("max-w-full whitespace-pre-line break-words text-mu-text", flipped ? "mu-body" : "mu-title")}>
             {flipped ? card.answer : card.question}
           </span>
-          {flipped && card.note && (
-            <span
-              data-flashcard-note=""
-              className="max-w-full whitespace-pre-line break-words rounded-mu-md border border-mu-line bg-mu-well px-3 py-2 text-left mu-caption text-mu-text"
-            >
-              <span className="sr-only">{t("flashcards.note")}: </span>
-              {card.note}
-            </span>
-          )}
+          {flipped && card.note && <FlashcardNote note={card.note} kind={card.noteKind} />}
           {!flipped && (
             <span className="inline-flex items-center gap-1.5 mu-caption text-mu-text-secondary">
               <RefreshCwIcon className="size-3.5" aria-hidden="true" />

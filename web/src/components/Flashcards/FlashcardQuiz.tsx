@@ -19,6 +19,7 @@ import { showErrorToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { MemoSchema, Visibility } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
+import FlashcardNote from "./FlashcardNote";
 
 interface Props {
   memoName: string;
@@ -77,8 +78,16 @@ const FlashcardQuiz = ({ memoName, cards, open, onOpenChange, only, previous }: 
     if (!open || !withChoices) return;
     const controller = new AbortController();
     const handBack = () => cards.map((card) => ({ ...card, wrong: [] }));
+    // The server sends each note's text; its callout kind comes from the deck as read here.
+    const kinds = new Map(cards.map((card) => [card.question, card.noteKind]));
     fetchFlashcardChoices(memoName, controller.signal)
-      .then((made) => setChoices({ status: "ready", cards: made.length > 0 ? made : handBack(), failed: made.length === 0 }))
+      .then((made) =>
+        setChoices({
+          status: "ready",
+          cards: made.length > 0 ? made.map((card) => ({ ...card, noteKind: kinds.get(card.question) })) : handBack(),
+          failed: made.length === 0,
+        }),
+      )
       .catch(() => {
         if (!controller.signal.aborted) setChoices({ status: "ready", cards: handBack(), failed: true });
       });
@@ -201,12 +210,7 @@ const QuizRun = ({ memoName, cards, failed, whole, canSave, previous, onQuizMiss
     setPicked(option);
     finish(turn.options[option] === turn.card.answer, turn.options[option]);
   };
-  const note = turn.card.note && answered && (
-    <div data-flashcard-note="" className="rounded-mu-md border border-mu-line bg-mu-well px-3 py-2 mu-body text-mu-text">
-      <span className="sr-only">{t("flashcards.note")}: </span>
-      <span className="whitespace-pre-line break-words">{turn.card.note}</span>
-    </div>
-  );
+  const note = turn.card.note && answered && <FlashcardNote note={turn.card.note} kind={turn.card.noteKind} />;
 
   return (
     <div data-slot="flashcard-quiz" className="flex flex-col gap-4">
