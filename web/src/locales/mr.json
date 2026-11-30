@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "तुमच्या लिखाणासह {{name}} उघडा",
-    "download-with-writing": "तुमच्या लिखाणासह {{name}} डाउनलोड करा",
-    "download-original": "मूळ {{name}} डाउनलोड करा",
+    "download-with-writing": "तुमच्या लेखनासह",
+    "download-original": "मूळ",
     "with-writing-failed": "तुमच्या लिखाणासह PDF तयार करता आली नाही.",
     "write-on": "यावर लिहा",
     "write-on-name": "{{name}} वर लिहा",

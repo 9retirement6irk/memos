@@ -1598,8 +1598,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Отвори {{name}} са написаним",
-    "download-with-writing": "Преузми {{name}} са написаним",
-    "download-original": "Преузми изворни {{name}}",
+    "download-with-writing": "Са вашим писањем",
+    "download-original": "Оригинал",
     "with-writing-failed": "PDF са написаним није било могуће направити.",
     "write-on": "Пиши по њему",
     "write-on-name": "Пиши по {{name}}",

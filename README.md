@@ -146,13 +146,13 @@ too: a tap or click on one follows it (another page turns to it; anything else o
 tab), while a stylus, and any drag, still writes. Each page written on is saved as a drawing named
 for the PDF and the page (`plan.pdf.p4.canvas.png`), right after the PDF, and the memo shows the
 writing over the page rather than as a separate image. Opening it again loads the writing back.
-**Open** and **Download** under a written-on PDF give a copy with the writing on its pages, made
-in your browser when you ask for it (its text, links and pages kept as they were); **Download
-original** gives the PDF as uploaded. The writing looks as it does on the sheet, in the memo, the
-viewer and the PDF alike: GZreader's pencil as graphite, its fountain pen and marker as drawn, and
-a highlight as a wash the text shows through. Text written as a link on a page (a memo's address
-on your instance, or a web address) can be tapped there. The PDF itself isn't changed; stock Memos
-shows the written pages as images.
+**Open** under a written-on PDF gives a copy with the writing on its pages, made in your browser
+when you ask for it (its text, links and pages kept as they were). **Download** asks which you
+want: **With your writing**, that copy, or **Original**, the PDF as uploaded. The writing looks as
+it does on the sheet, in the memo, the viewer and the PDF alike: GZreader's pencil as graphite,
+its fountain pen and marker as drawn, and a highlight as a wash the text shows through. Text
+written as a link on a page (a memo's address on your instance, or a web address) can be tapped
+there. The PDF itself isn't changed; stock Memos shows the written pages as images.
 
 ### Text colours and highlights
 

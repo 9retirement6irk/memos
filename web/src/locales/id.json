@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Buka {{name}} beserta tulisanmu",
-    "download-with-writing": "Unduh {{name}} beserta tulisanmu",
-    "download-original": "Unduh {{name}} asli",
+    "download-with-writing": "Dengan tulisan Anda",
+    "download-original": "Asli",
     "with-writing-failed": "PDF beserta tulisanmu tidak dapat dibuat.",
     "write-on": "Tulis di atasnya",
     "write-on-name": "Tulis di {{name}}",

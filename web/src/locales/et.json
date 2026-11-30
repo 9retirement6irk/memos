@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Ava {{name}} koos sinu kirjutatuga",
-    "download-with-writing": "Laadi {{name}} alla koos sinu kirjutatuga",
-    "download-original": "Laadi alla algne {{name}}",
+    "download-with-writing": "Koos sinu kirjutatuga",
+    "download-original": "Originaal",
     "with-writing-failed": "Sinu kirjutatuga PDF-i ei õnnestunud teha.",
     "write-on": "Kirjuta peale",
     "write-on-name": "Kirjuta faili {{name}} peale",

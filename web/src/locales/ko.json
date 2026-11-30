@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "쓴 내용과 함께 {{name}} 열기",
-    "download-with-writing": "쓴 내용과 함께 {{name}} 다운로드",
-    "download-original": "원본 {{name}} 다운로드",
+    "download-with-writing": "내가 쓴 내용 포함",
+    "download-original": "원본",
     "with-writing-failed": "쓴 내용이 담긴 PDF를 만들지 못했습니다.",
     "write-on": "위에 쓰기",
     "write-on-name": "{{name}}에 쓰기",

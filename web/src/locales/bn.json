@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "আপনার লেখাসহ {{name}} খুলুন",
-    "download-with-writing": "আপনার লেখাসহ {{name}} ডাউনলোড করুন",
-    "download-original": "আসল {{name}} ডাউনলোড করুন",
+    "download-with-writing": "আপনার লেখাসহ",
+    "download-original": "মূল",
     "with-writing-failed": "আপনার লেখাসহ PDF তৈরি করা যায়নি।",
     "write-on": "এর ওপর লিখুন",
     "write-on-name": "{{name}}-এর ওপর লিখুন",

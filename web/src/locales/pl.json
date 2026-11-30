@@ -1600,8 +1600,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Otwórz {{name}} z tym, co napisałeś",
-    "download-with-writing": "Pobierz {{name}} z tym, co napisałeś",
-    "download-original": "Pobierz oryginalny {{name}}",
+    "download-with-writing": "Z Twoim pismem",
+    "download-original": "Oryginał",
     "with-writing-failed": "Nie udało się utworzyć PDF z tym, co napisałeś.",
     "write-on": "Pisz po nim",
     "write-on-name": "Pisz po {{name}}",

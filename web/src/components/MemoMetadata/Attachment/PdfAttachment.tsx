@@ -1,10 +1,9 @@
-import { Button, buttonClasses } from "@usememos/ui";
+import { Button, buttonClasses, Menu } from "@usememos/ui";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   DownloadIcon,
   ExternalLinkIcon,
-  FileDownIcon,
   FileTextIcon,
   PencilLineIcon,
   ScanTextIcon,
@@ -124,6 +123,12 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
       setBuilding(false);
     }
   };
+  const downloadOriginal = () => {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = attachment.filename;
+    link.click();
+  };
 
   useEffect(() => {
     setPageNumber(1);
@@ -217,24 +222,29 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
               aria-label={t("attachment-pdf.open-with-writing", { name: attachment.filename })}
               onClick={() => void shareWritten("open")}
             />
-            <Button
-              variant="ghost"
-              size="xs"
-              icon={<DownloadIcon />}
-              disabled={building}
-              title={t("attachment-pdf.download-with-writing", { name: attachment.filename })}
-              aria-label={t("attachment-pdf.download-with-writing", { name: attachment.filename })}
-              onClick={() => void shareWritten("download")}
-            />
-            <a
-              href={url}
-              download
-              title={t("attachment-pdf.download-original", { name: attachment.filename })}
-              aria-label={t("attachment-pdf.download-original", { name: attachment.filename })}
-              className={buttonClasses({ variant: "ghost", size: "xs", iconOnly: true })}
-            >
-              <FileDownIcon className="mu-icon-sm" />
-            </a>
+            {/* One Download, asking which: the PDF with the writing on it, or the file as uploaded. */}
+            <Menu.Root>
+              <Menu.Trigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    icon={<DownloadIcon />}
+                    disabled={building}
+                    title={t("common.download")}
+                    aria-label={t("common.download-name", { name: attachment.filename })}
+                  />
+                }
+              />
+              <Menu.Popup align="end">
+                <Menu.Item icon={<PencilLineIcon />} onClick={() => void shareWritten("download")}>
+                  {t("attachment-pdf.download-with-writing")}
+                </Menu.Item>
+                <Menu.Item icon={<FileTextIcon />} onClick={downloadOriginal}>
+                  {t("attachment-pdf.download-original")}
+                </Menu.Item>
+              </Menu.Popup>
+            </Menu.Root>
           </>
         ) : (
           <>

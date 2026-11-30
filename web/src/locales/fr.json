@@ -1597,8 +1597,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Ouvrir {{name}} avec vos écrits",
-    "download-with-writing": "Télécharger {{name}} avec vos écrits",
-    "download-original": "Télécharger l'original de {{name}}",
+    "download-with-writing": "Avec vos annotations",
+    "download-original": "Original",
     "with-writing-failed": "Impossible de créer le PDF avec vos écrits.",
     "write-on": "Écrire dessus",
     "write-on-name": "Écrire sur {{name}}",
