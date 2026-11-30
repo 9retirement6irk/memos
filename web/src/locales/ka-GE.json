@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "ზედ დაწერა",
     "write-on-name": "{{name}}-ზე დაწერა",
-    "link-memo": "ჩანაწერის გახსნა",
-    "link-url": "{{url}}-ის გახსნა",
     "page-of": "გვერდი {{current}} / {{total}}",
     "previous-page": "წინა",
-    "next-page": "შემდეგი"
+    "next-page": "შემდეგი",
+    "go-to-page": "{{page}} გვერდზე გადასვლა",
+    "open-memo": "ჩანაწერის გახსნა",
+    "open-link": "{{url}}-ის გახსნა"
   },
   "attachment-preview": {
     "title": "დანართის გადახედვა",

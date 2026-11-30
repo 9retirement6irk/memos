@@ -13,7 +13,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchDrawingFile, readDrawing } from "@/components/DrawingSheet";
 import { useReadText } from "@/components/TextExtraction";
-import { type InkLink, inkLinks, inkSvg, pdfMarkups } from "@/lib/pdfMarkup";
+import { type PdfLink, readPageLinks } from "@/lib/pdfLinks";
+import { inkLinks, inkSvg, pdfMarkups } from "@/lib/pdfMarkup";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
@@ -123,13 +124,89 @@ const usePageRender = (
   return { aspectRatio, rendered };
 };
 
+/** The links on the page on show, once it has been read; none while it loads or if it can't be. */
+const usePageLinks = (pdf: PDFDocumentProxy | undefined, pageNumber: number): PdfLink[] => {
+  const [links, setLinks] = useState<PdfLink[]>([]);
+  useEffect(() => {
+    setLinks([]);
+    if (!pdf) return;
+    let cancelled = false;
+    pdf
+      .getPage(pageNumber)
+      .then((page) => readPageLinks(pdf, page, window.location.origin))
+      .then(
+        (read) => !cancelled && setLinks(read),
+        () => undefined,
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [pdf, pageNumber]);
+  return links;
+};
+
+/** A link's area over the page: a page of the PDF, a memo of this instance, or a web page. */
+const PdfLinkArea = ({ link, onPage }: { link: PdfLink; onPage: (page: number) => void }) => {
+  const t = useTranslate();
+  const { box, target } = link;
+  const style = { left: `${box.left * 100}%`, top: `${box.top * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` };
+  const className = "mu-focus absolute block cursor-pointer rounded-mu-sm hover:bg-mu-accent/15 focus-visible:bg-mu-accent/15";
+  // The memo card handles clicks of its own (opening, editing); a link's click stays the link's.
+  const stop = (event: React.MouseEvent) => event.stopPropagation();
+  if (target.kind === "page") {
+    const label = t("attachment-pdf.go-to-page", { page: target.page });
+    return (
+      <button
+        type="button"
+        data-pdf-link="page"
+        className={className}
+        style={style}
+        aria-label={label}
+        title={label}
+        onClick={(event) => {
+          stop(event);
+          onPage(target.page);
+        }}
+      />
+    );
+  }
+  if (target.kind === "memo") {
+    const label = t("attachment-pdf.open-memo");
+    return (
+      <Link
+        data-pdf-link="memo"
+        to={`/memos/${target.uid}`}
+        className={className}
+        style={style}
+        aria-label={label}
+        title={label}
+        onClick={stop}
+      />
+    );
+  }
+  const label = t("attachment-pdf.open-link", { url: target.url });
+  return (
+    <a
+      data-pdf-link="url"
+      href={target.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      style={style}
+      aria-label={label}
+      title={target.url}
+      onClick={stop}
+    />
+  );
+};
+
 /**
  * The writing saved on a page, as an image to lay over it (lib/pdfMarkup, `inkSvg`); none while
  * it loads, or for a page not written on.
  */
-const useInk = (markup: Attachment | undefined): { url?: string; links: InkLink[] } => {
+const useInk = (markup: Attachment | undefined): { url?: string; links: PdfLink[] } => {
   const [url, setUrl] = useState<string>();
-  const [links, setLinks] = useState<InkLink[]>([]);
+  const [links, setLinks] = useState<PdfLink[]>([]);
   useEffect(() => {
     setUrl(undefined);
     setLinks([]);
@@ -159,48 +236,13 @@ const useInk = (markup: Attachment | undefined): { url?: string; links: InkLink[
   return { url, links };
 };
 
-/** A link written on the page: a memo of this instance opens in the app, anything else in a new tab. */
-const InkLinkArea = ({ link }: { link: InkLink }) => {
-  const t = useTranslate();
-  const { box, target } = link;
-  const style = { left: `${box.left * 100}%`, top: `${box.top * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` };
-  const className = "mu-focus absolute block cursor-pointer rounded-mu-sm hover:bg-mu-accent/15 focus-visible:bg-mu-accent/15";
-  // The memo card handles clicks of its own (opening, editing); a link's click stays the link's.
-  const stop = (event: React.MouseEvent) => event.stopPropagation();
-  if (target.kind === "memo") {
-    const label = t("attachment-pdf.link-memo");
-    return (
-      <Link
-        data-ink-link="memo"
-        to={`/memos/${target.uid}`}
-        className={className}
-        style={style}
-        aria-label={label}
-        title={label}
-        onClick={stop}
-      />
-    );
-  }
-  const label = t("attachment-pdf.link-url", { url: target.url });
-  return (
-    <a
-      data-ink-link="url"
-      href={target.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-      style={style}
-      aria-label={label}
-      title={target.url}
-      onClick={stop}
-    />
-  );
-};
-
 /**
  * A PDF attachment shown in the memo: its pages, one at a time, on a sheet the width of the
  * memo (up to a readable size), with the page count and controls underneath. It falls back to
  * the file row when the PDF can't be opened (damaged, encrypted, or not a PDF after all).
+ *
+ * The page's links work: one to another page of the PDF turns to it, one to a memo of this
+ * instance opens it in the app, and one to a web or mail address opens it in a new tab.
  */
 interface PdfAttachmentProps {
   attachment: Attachment;
@@ -224,9 +266,9 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
   const pageCount = pdf?.numPages ?? 0;
   const [pageNumber, setPageNumber] = useState(1);
   const { aspectRatio, rendered } = usePageRender(pdf, pageNumber, frameRef, canvasRef);
+  const links = usePageLinks(pdf, pageNumber);
   const markups = useMemo(() => (memo ? pdfMarkups(attachment, memo.attachments) : new Map<number, Attachment>()), [attachment, memo]);
   const ink = useInk(markups.get(pageNumber));
-  const inkLinkAreas = ink.links;
   const [writing, setWriting] = useState(false);
 
   useEffect(() => {
@@ -255,7 +297,9 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
         />
         {!rendered && <Skeleton className="absolute inset-0 rounded-none" />}
         {rendered && ink.url && <img data-pdf-ink src={ink.url} alt="" className="pointer-events-none absolute inset-0 size-full" />}
-        {rendered && inkLinkAreas.map((link) => <InkLinkArea key={`${link.box.left},${link.box.top}`} link={link} />)}
+        {rendered &&
+          // The PDF's own links, then the links written on the page, over the writing.
+          [...links, ...ink.links].map((link, index) => <PdfLinkArea key={index} link={link} onPage={setPageNumber} />)}
       </div>
       <figcaption className="mu-compact flex min-w-0 items-center gap-1">
         <FileTextIcon aria-hidden="true" className="mu-icon-sm shrink-0 text-mu-text-secondary" />

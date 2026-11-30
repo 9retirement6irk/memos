@@ -132,6 +132,11 @@ Each page is still an ordinary `.canvas.png` attachment, so stock Memos shows ev
 A PDF attached to a memo shows in the memo, one page at a time, with page turning, open and
 download. PDFs load only when they scroll into view.
 
+Its links work, so a linked planner (like the Kindle Scribe ones, with tabs and an index) is
+used as it is on the Scribe: a link to another page turns to it, a link to a memo on your instance
+(`https://your-instance/memos/…`) opens that memo, and a web or mail link opens in a new tab.
+Other kinds of link (`javascript:`, `file:`) are ignored.
+
 **Write on it** (the pencil under the PDF, for whoever may edit the memo) opens the drawing sheet
 with each page of the PDF locked under the pen, as on a Kindle Scribe. Each page written on is
 saved as a drawing named for the PDF and the page (`plan.pdf.p4.canvas.png`), right after the

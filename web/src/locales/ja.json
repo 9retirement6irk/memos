@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "書き込む",
     "write-on-name": "{{name}} に書き込む",
-    "link-memo": "メモを開く",
-    "link-url": "{{url}} を開く",
     "page-of": "{{total}} ページ中 {{current}} ページ",
     "previous-page": "前へ",
-    "next-page": "次へ"
+    "next-page": "次へ",
+    "go-to-page": "{{page}} ページへ移動",
+    "open-memo": "メモを開く",
+    "open-link": "{{url}} を開く"
   },
   "attachment-preview": {
     "title": "添付ファイルのプレビュー",

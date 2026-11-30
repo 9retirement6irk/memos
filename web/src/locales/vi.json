@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Viết lên",
     "write-on-name": "Viết lên {{name}}",
-    "link-memo": "Mở ghi chú",
-    "link-url": "Mở {{url}}",
     "page-of": "Trang {{current}} / {{total}}",
     "previous-page": "Trước",
-    "next-page": "Tiếp"
+    "next-page": "Tiếp",
+    "go-to-page": "Đến trang {{page}}",
+    "open-memo": "Mở ghi chú",
+    "open-link": "Mở {{url}}"
   },
   "attachment-preview": {
     "title": "Xem trước tệp đính kèm",

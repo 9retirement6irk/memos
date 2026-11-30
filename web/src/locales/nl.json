@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Erop schrijven",
     "write-on-name": "Op {{name}} schrijven",
-    "link-memo": "Memo openen",
-    "link-url": "{{url}} openen",
     "page-of": "Pagina {{current}} van {{total}}",
     "previous-page": "Vorige",
-    "next-page": "Volgende"
+    "next-page": "Volgende",
+    "go-to-page": "Naar pagina {{page}}",
+    "open-memo": "Memo openen",
+    "open-link": "{{url}} openen"
   },
   "attachment-preview": {
     "title": "Voorbeeld van bijlage",

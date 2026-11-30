@@ -1605,11 +1605,12 @@
   "attachment-pdf": {
     "write-on": "اكتب عليه",
     "write-on-name": "اكتب على {{name}}",
-    "link-memo": "فتح المذكرة",
-    "link-url": "فتح {{url}}",
     "page-of": "الصفحة {{current}} من {{total}}",
     "previous-page": "السابق",
-    "next-page": "التالي"
+    "next-page": "التالي",
+    "go-to-page": "الانتقال إلى الصفحة {{page}}",
+    "open-memo": "فتح المذكرة",
+    "open-link": "فتح {{url}}"
   },
   "attachment-preview": {
     "title": "معاينة المرفق",

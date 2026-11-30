@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Skriv på han",
     "write-on-name": "Skriv på {{name}}",
-    "link-memo": "Opne notat",
-    "link-url": "Opne {{url}}",
     "page-of": "Side {{current}} av {{total}}",
     "previous-page": "Førre",
-    "next-page": "Neste"
+    "next-page": "Neste",
+    "go-to-page": "Gå til side {{page}}",
+    "open-memo": "Opne notat",
+    "open-link": "Opne {{url}}"
   },
   "attachment-preview": {
     "title": "Førehandsvising av vedlegg",

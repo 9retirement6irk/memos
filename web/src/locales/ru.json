@@ -1601,11 +1601,12 @@
   "attachment-pdf": {
     "write-on": "Писать поверх",
     "write-on-name": "Писать поверх {{name}}",
-    "link-memo": "Открыть заметку",
-    "link-url": "Открыть {{url}}",
     "page-of": "Страница {{current}} из {{total}}",
     "previous-page": "Назад",
-    "next-page": "Далее"
+    "next-page": "Далее",
+    "go-to-page": "Перейти на страницу {{page}}",
+    "open-memo": "Открыть заметку",
+    "open-link": "Открыть {{url}}"
   },
   "attachment-preview": {
     "title": "Просмотр вложения",

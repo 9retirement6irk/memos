@@ -1598,11 +1598,12 @@
   "attachment-pdf": {
     "write-on": "Escriu-hi",
     "write-on-name": "Escriu a {{name}}",
-    "link-memo": "Obre la nota",
-    "link-url": "Obre {{url}}",
     "page-of": "Pàgina {{current}} de {{total}}",
     "previous-page": "Anterior",
-    "next-page": "Següent"
+    "next-page": "Següent",
+    "go-to-page": "Ves a la pàgina {{page}}",
+    "open-memo": "Obre la nota",
+    "open-link": "Obre {{url}}"
   },
   "attachment-preview": {
     "title": "Previsualització de l'adjunt",

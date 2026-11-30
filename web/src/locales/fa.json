@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "روی آن بنویسید",
     "write-on-name": "روی {{name}} بنویسید",
-    "link-memo": "باز کردن یادداشت",
-    "link-url": "باز کردن {{url}}",
     "page-of": "صفحهٔ {{current}} از {{total}}",
     "previous-page": "قبلی",
-    "next-page": "بعدی"
+    "next-page": "بعدی",
+    "go-to-page": "رفتن به صفحهٔ {{page}}",
+    "open-memo": "باز کردن یادداشت",
+    "open-link": "باز کردن {{url}}"
   },
   "attachment-preview": {
     "title": "پیش‌نمایش پیوست",

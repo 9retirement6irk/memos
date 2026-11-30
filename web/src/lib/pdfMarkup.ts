@@ -1,6 +1,7 @@
 import type { Scene } from "@usememos/canvas";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
+import { type PdfLink, type PdfLinkTarget, urlTarget } from "./pdfLinks";
 
 /**
  * Writing on a PDF: each page written on is a drawing (a PNG with its scene, like any other) on
@@ -87,40 +88,25 @@ export const inkSvg = async (scene: Scene): Promise<string | null> => {
   );
 };
 
-/** Where a link written on a page goes: a memo of this instance, or a web or mail address. */
-export type InkLinkTarget = { kind: "memo"; uid: string } | { kind: "url"; url: string };
-
-export interface InkLink {
-  /** The text's area as fractions of the page, from its top left. */
-  box: { left: number; top: number; width: number; height: number };
-  target: InkLinkTarget;
-}
-
-const MEMO_PATH = /^\/memos\/([A-Za-z0-9_-]+)\/?$/;
-
-/** A written link's target: only a whole web or mail address, or a memo's address on this instance. */
-export const inkLinkTarget = (text: string, origin: string): InkLinkTarget | null => {
+/**
+ * A written link's target: only a whole web or mail address, or a memo's address on this instance
+ * (`/memos/<uid>`), by the PDF links' rules (lib/pdfLinks). A word that only looks like a path isn't one.
+ */
+export const inkLinkTarget = (text: string, origin: string): PdfLinkTarget | null => {
   const written = text.trim();
   if (!written || /\s/.test(written)) return null;
-  let url: URL;
-  try {
-    url = written.startsWith("/memos/") ? new URL(written, origin) : new URL(written);
-  } catch {
-    return null;
-  }
-  if (url.protocol !== "http:" && url.protocol !== "https:" && url.protocol !== "mailto:") return null;
-  const memo = url.origin === origin ? MEMO_PATH.exec(url.pathname) : null;
-  return memo ? { kind: "memo", uid: memo[1] } : { kind: "url", url: url.href };
+  if (!written.startsWith("/memos/") && !/^(https?:\/\/|mailto:)/i.test(written)) return null;
+  return urlTarget(written, origin);
 };
 
 /**
  * The links written on a page: each text that is only a link (a memo's address on this
  * instance, or a web or mail address) is a tap target over its own area.
  */
-export const inkLinks = (scene: Scene, origin: string): InkLink[] => {
+export const inkLinks = (scene: Scene, origin: string): PdfLink[] => {
   const page = pageElement(scene);
   if (!page) return [];
-  const links: InkLink[] = [];
+  const links: PdfLink[] = [];
   for (const element of scene.elements as unknown as (SceneBox & { text?: string })[]) {
     if (element.isDeleted || element.type !== "text" || typeof element.text !== "string" || element.angle) continue;
     const target = inkLinkTarget(element.text, origin);

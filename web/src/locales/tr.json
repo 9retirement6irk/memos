@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Üzerine yaz",
     "write-on-name": "{{name}} üzerine yaz",
-    "link-memo": "Notu aç",
-    "link-url": "{{url}} aç",
     "page-of": "Sayfa {{current}} / {{total}}",
     "previous-page": "Önceki",
-    "next-page": "Sonraki"
+    "next-page": "Sonraki",
+    "go-to-page": "{{page}}. sayfaya git",
+    "open-memo": "Notu aç",
+    "open-link": "{{url}} aç"
   },
   "attachment-preview": {
     "title": "Ek önizlemesi",

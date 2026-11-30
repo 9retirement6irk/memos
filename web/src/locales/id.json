@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Tulis di atasnya",
     "write-on-name": "Tulis di {{name}}",
-    "link-memo": "Buka memo",
-    "link-url": "Buka {{url}}",
     "page-of": "Halaman {{current}} dari {{total}}",
     "previous-page": "Sebelumnya",
-    "next-page": "Berikutnya"
+    "next-page": "Berikutnya",
+    "go-to-page": "Ke halaman {{page}}",
+    "open-memo": "Buka memo",
+    "open-link": "Buka {{url}}"
   },
   "attachment-preview": {
     "title": "Pratinjau lampiran",

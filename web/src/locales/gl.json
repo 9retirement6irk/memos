@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Escribir enriba",
     "write-on-name": "Escribir en {{name}}",
-    "link-memo": "Abrir a nota",
-    "link-url": "Abrir {{url}}",
     "page-of": "Páxina {{current}} de {{total}}",
     "previous-page": "Anterior",
-    "next-page": "Seguinte"
+    "next-page": "Seguinte",
+    "go-to-page": "Ir á páxina {{page}}",
+    "open-memo": "Abrir a nota",
+    "open-link": "Abrir {{url}}"
   },
   "attachment-preview": {
     "title": "Vista previa do anexo",

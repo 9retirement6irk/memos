@@ -1599,11 +1599,12 @@
   "attachment-pdf": {
     "write-on": "Rakstīt uz tā",
     "write-on-name": "Rakstīt uz {{name}}",
-    "link-memo": "Atvērt piezīmi",
-    "link-url": "Atvērt {{url}}",
     "page-of": "{{current}}. lapa no {{total}}",
     "previous-page": "Iepriekšējais",
-    "next-page": "Nākamais"
+    "next-page": "Nākamais",
+    "go-to-page": "Pāriet uz {{page}}. lapu",
+    "open-memo": "Atvērt piezīmi",
+    "open-link": "Atvērt {{url}}"
   },
   "attachment-preview": {
     "title": "Pielikuma priekšskatījums",

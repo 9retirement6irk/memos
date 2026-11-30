@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Üzərində yaz",
     "write-on-name": "{{name}} üzərində yaz",
-    "link-memo": "Qeydi aç",
-    "link-url": "{{url}} aç",
     "page-of": "Səhifə {{current}} / {{total}}",
     "previous-page": "Əvvəlki",
-    "next-page": "Növbəti"
+    "next-page": "Növbəti",
+    "go-to-page": "{{page}} səhifəsinə keç",
+    "open-memo": "Qeydi aç",
+    "open-link": "{{url}} aç"
   },
   "attachment-preview": {
     "title": "Qoşma önizləməsi",

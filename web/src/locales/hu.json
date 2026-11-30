@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Írás rá",
     "write-on-name": "Írás erre: {{name}}",
-    "link-memo": "Jegyzet megnyitása",
-    "link-url": "{{url}} megnyitása",
     "page-of": "{{current}}. oldal, összesen {{total}}",
     "previous-page": "Előző",
-    "next-page": "Következő"
+    "next-page": "Következő",
+    "go-to-page": "Ugrás a(z) {{page}}. oldalra",
+    "open-memo": "Jegyzet megnyitása",
+    "open-link": "{{url}} megnyitása"
   },
   "attachment-preview": {
     "title": "Melléklet előnézete",

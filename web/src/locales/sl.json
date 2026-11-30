@@ -1601,11 +1601,12 @@
   "attachment-pdf": {
     "write-on": "Piši nanj",
     "write-on-name": "Piši na {{name}}",
-    "link-memo": "Odpri zapisek",
-    "link-url": "Odpri {{url}}",
     "page-of": "Stran {{current}} od {{total}}",
     "previous-page": "Prejšnje",
-    "next-page": "Naslednje"
+    "next-page": "Naslednje",
+    "go-to-page": "Pojdi na stran {{page}}",
+    "open-memo": "Odpri zapisek",
+    "open-link": "Odpri {{url}}"
   },
   "attachment-preview": {
     "title": "Predogled priloge",

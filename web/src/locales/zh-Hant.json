@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "在上面書寫",
     "write-on-name": "在 {{name}} 上書寫",
-    "link-memo": "開啟備忘錄",
-    "link-url": "開啟 {{url}}",
     "page-of": "第 {{current}} 頁，共 {{total}} 頁",
     "previous-page": "上一個",
-    "next-page": "下一個"
+    "next-page": "下一個",
+    "go-to-page": "前往第 {{page}} 頁",
+    "open-memo": "開啟備忘錄",
+    "open-link": "開啟 {{url}}"
   },
   "attachment-preview": {
     "title": "附件預覽",

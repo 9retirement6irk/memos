@@ -1599,11 +1599,12 @@
   "attachment-pdf": {
     "write-on": "Пиши по њему",
     "write-on-name": "Пиши по {{name}}",
-    "link-memo": "Отвори белешку",
-    "link-url": "Отвори {{url}}",
     "page-of": "Страна {{current}} од {{total}}",
     "previous-page": "Претходно",
-    "next-page": "Следеће"
+    "next-page": "Следеће",
+    "go-to-page": "Иди на страницу {{page}}",
+    "open-memo": "Отвори белешку",
+    "open-link": "Отвори {{url}}"
   },
   "attachment-preview": {
     "title": "Преглед прилога",

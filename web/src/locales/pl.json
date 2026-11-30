@@ -1601,11 +1601,12 @@
   "attachment-pdf": {
     "write-on": "Pisz po nim",
     "write-on-name": "Pisz po {{name}}",
-    "link-memo": "Otwórz notatkę",
-    "link-url": "Otwórz {{url}}",
     "page-of": "Strona {{current}} z {{total}}",
     "previous-page": "Poprzedni",
-    "next-page": "Następny"
+    "next-page": "Następny",
+    "go-to-page": "Przejdź do strony {{page}}",
+    "open-memo": "Otwórz notatkę",
+    "open-link": "Otwórz {{url}}"
   },
   "attachment-preview": {
     "title": "Podgląd załącznika",

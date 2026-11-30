@@ -1597,11 +1597,12 @@
   "attachment-pdf": {
     "write-on": "Kirjuta peale",
     "write-on-name": "Kirjuta faili {{name}} peale",
-    "link-memo": "Ava märge",
-    "link-url": "Ava {{url}}",
     "page-of": "Leht {{current}} / {{total}}",
     "previous-page": "Eelmine",
-    "next-page": "Järgmine"
+    "next-page": "Järgmine",
+    "go-to-page": "Mine lehele {{page}}",
+    "open-memo": "Ava märge",
+    "open-link": "Ava {{url}}"
   },
   "attachment-preview": {
     "title": "Manuse eelvaade",

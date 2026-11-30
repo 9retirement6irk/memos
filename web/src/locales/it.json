@@ -1598,11 +1598,12 @@
   "attachment-pdf": {
     "write-on": "Scrivici sopra",
     "write-on-name": "Scrivi su {{name}}",
-    "link-memo": "Apri la nota",
-    "link-url": "Apri {{url}}",
     "page-of": "Pagina {{current}} di {{total}}",
     "previous-page": "Precedente",
-    "next-page": "Successivo"
+    "next-page": "Successivo",
+    "go-to-page": "Vai alla pagina {{page}}",
+    "open-memo": "Apri la nota",
+    "open-link": "Apri {{url}}"
   },
   "attachment-preview": {
     "title": "Anteprima allegato",

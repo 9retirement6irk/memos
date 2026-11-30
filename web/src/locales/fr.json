@@ -1598,11 +1598,12 @@
   "attachment-pdf": {
     "write-on": "Écrire dessus",
     "write-on-name": "Écrire sur {{name}}",
-    "link-memo": "Ouvrir la note",
-    "link-url": "Ouvrir {{url}}",
     "page-of": "Page {{current}} sur {{total}}",
     "previous-page": "Précédent",
-    "next-page": "Suivant"
+    "next-page": "Suivant",
+    "go-to-page": "Aller à la page {{page}}",
+    "open-memo": "Ouvrir la note",
+    "open-link": "Ouvrir {{url}}"
   },
   "attachment-preview": {
     "title": "Aperçu de la pièce jointe",
