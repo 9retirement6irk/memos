@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   render: vi.fn(),
   links: vi.fn(),
   readDrawing: vi.fn(),
-  inkSvg: vi.fn(),
+  inkPicture: vi.fn(),
   inkLinks: vi.fn(),
   buildWrittenPdf: vi.fn(),
 }));
@@ -28,9 +28,9 @@ vi.mock("@/components/MemoMetadata/Attachment/PdfMarkup", () => ({
 }));
 vi.mock("@/lib/pdfMarkup", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/pdfMarkup")>()),
-  inkSvg: mocks.inkSvg,
   inkLinks: mocks.inkLinks,
 }));
+vi.mock("@/components/MemoMetadata/Attachment/pdfInk", () => ({ inkPicture: mocks.inkPicture }));
 
 vi.mock("@/hooks/useMediaQuery", () => ({ default: () => true }));
 vi.mock("@/lib/pdfLinks", () => ({ readPageLinks: mocks.links }));
@@ -59,7 +59,7 @@ describe("PdfAttachment", () => {
     mocks.open.mockReset();
     mocks.render.mockReset();
     mocks.readDrawing.mockReset();
-    mocks.inkSvg.mockReset();
+    mocks.inkPicture.mockReset();
     mocks.inkLinks.mockReset();
     mocks.buildWrittenPdf.mockReset();
     mocks.links.mockReset();
@@ -67,11 +67,13 @@ describe("PdfAttachment", () => {
   });
 
   it("shows the writing saved on a page over it, with the links written there, and opens the sheet to write", async () => {
-    URL.createObjectURL = vi.fn(() => "blob:ink");
+    const ink = new Blob(["ink"]);
+    const wash = new Blob(["wash"]);
+    URL.createObjectURL = vi.fn((blob: Blob) => (blob === ink ? "blob:ink" : "blob:wash"));
     URL.revokeObjectURL = vi.fn();
     mocks.open.mockReturnValue({ document: Promise.resolve(fakePdf(3)), close: vi.fn() });
     mocks.readDrawing.mockResolvedValue({ scene: { elements: [] } });
-    mocks.inkSvg.mockResolvedValue("<svg/>");
+    mocks.inkPicture.mockResolvedValue({ width: 2, height: 2, ink, wash });
     mocks.inkLinks.mockReturnValue([{ box: { left: 0.5, top: 0.5, width: 0.2, height: 0.05 }, target: { kind: "memo", uid: "goals" } }]);
     const pdf = pdfAttachment();
     const memo = create(MemoSchema, {
@@ -85,6 +87,9 @@ describe("PdfAttachment", () => {
     );
 
     await waitFor(() => expect(document.querySelector("[data-pdf-ink]")).toHaveAttribute("src", "blob:ink"));
+    // A highlighter's wash is multiplied over the page, as on the sheet.
+    expect(document.querySelector("[data-pdf-wash]")).toHaveAttribute("src", "blob:wash");
+    expect(document.querySelector("[data-pdf-wash]")).toHaveClass("mix-blend-multiply");
     expect(screen.getByRole("link", { name: "attachment-pdf.open-memo" })).toHaveAttribute("href", "/memos/goals");
     fireEvent.click(screen.getByRole("button", { name: 'attachment-pdf.write-on-name {"name":"quote.pdf"}' }));
     expect(await screen.findByTestId("pdf-markup")).toHaveTextContent("1");
@@ -154,7 +159,7 @@ describe("PdfAttachment", () => {
     URL.revokeObjectURL = vi.fn();
     mocks.open.mockReturnValue({ document: Promise.resolve(fakePdf(2)), close: vi.fn() });
     mocks.readDrawing.mockResolvedValue({ scene: { elements: [] } });
-    mocks.inkSvg.mockResolvedValue(null);
+    mocks.inkPicture.mockResolvedValue(null);
     mocks.inkLinks.mockReturnValue([]);
     mocks.buildWrittenPdf.mockResolvedValue(new Blob(["%PDF"]));
     const pdf = pdfAttachment();

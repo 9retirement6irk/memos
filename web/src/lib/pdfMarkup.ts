@@ -48,7 +48,7 @@ export const placeMarkups = (names: readonly string[], pdfName: string, markups:
   return [...rest.slice(0, at + 1), ...ordered, ...rest.slice(at + 1)];
 };
 
-interface SceneBox {
+export interface SceneBox {
   type: string;
   x: number;
   y: number;
@@ -60,7 +60,7 @@ interface SceneBox {
 }
 
 /** The PDF page a drawing was written on: the locked picture at the bottom of its scene. */
-const pageElement = (scene: Scene): SceneBox | null => {
+export const pageElement = (scene: Scene): SceneBox | null => {
   const bottom = (scene.elements as unknown as SceneBox[]).find((element) => !element.isDeleted);
   return bottom && bottom.type === "image" && bottom.locked && !bottom.angle && bottom.width > 0 && bottom.height > 0 ? bottom : null;
 };
@@ -68,13 +68,17 @@ const pageElement = (scene: Scene): SceneBox | null => {
 /**
  * The writing on a PDF page, as an SVG to lay over the page: the drawing without its page and
  * its paper, framed to the page, so it lines up at any size. Writing past the page's edges is
- * cut off. Null for a drawing that isn't written on a page.
+ * cut off. With `keep`, only the elements it keeps. Null for a drawing that isn't written on a
+ * page, or with nothing on it.
  */
-export const inkSvg = async (scene: Scene): Promise<string | null> => {
+export const inkSvg = async (scene: Scene, keep?: (element: Scene["elements"][number]) => boolean): Promise<string | null> => {
   const page = pageElement(scene);
   if (!page) return null;
   const { sceneToSvg } = await import("@usememos/canvas");
-  const ink: Scene = { ...scene, elements: scene.elements.filter((element) => element !== (page as unknown)) };
+  const ink: Scene = {
+    ...scene,
+    elements: scene.elements.filter((element) => element !== (page as unknown) && (!keep || keep(element))),
+  };
   if (!ink.elements.some((element) => !(element as SceneBox).isDeleted)) return null;
   const svg = sceneToSvg(ink, { padding: 0 });
   return (
@@ -141,43 +145,21 @@ export const renderPdfPage = async (pdf: PDFDocumentProxy, pageNumber: number, w
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no image"))), "image/png"));
 };
 
-/** The longest side, in pixels, of the picture each page's writing is laid on the PDF as. */
-const INK_MAX_SIDE = 3000;
-
-/** The writing as a transparent PNG, `width` by `height` pixels, from its SVG. */
-const inkPng = async (svg: string, width: number, height: number): Promise<Uint8Array> => {
-  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-  try {
-    const image = new Image();
-    image.decoding = "async";
-    image.src = url;
-    await image.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("no canvas");
-    context.drawImage(image, 0, 0, width, height);
-    const blob = await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob((made) => (made ? resolve(made) : reject(new Error("no image"))), "image/png"),
-    );
-    return new Uint8Array(await blob.arrayBuffer());
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-};
-
 /**
- * The PDF with the writing on it: each written page gets its writing laid over it as a
- * transparent picture, the size of the page as shown (its crop box, turned by its rotation). The
- * rest of the file is kept as it is, its text, links and outline included. pdf-lib loads only
- * when this runs.
+ * The PDF with the writing on it: each written page gets its writing laid over it as
+ * transparent pictures (see `InkPicture` in MemoMetadata/Attachment/pdfInk), the size of the page
+ * as shown (its crop box, turned by its rotation); a highlighter's wash is multiplied over the
+ * page, so the text under it stays as dark as it was. The rest of the file is kept as it is, its
+ * text, links and outline included. pdf-lib loads only when this runs.
  */
-export const pdfWithWriting = async (original: ArrayBuffer, writing: ReadonlyMap<number, string>): Promise<Blob> => {
-  const { PDFDocument, degrees } = await import("pdf-lib");
+export const pdfWithWriting = async (
+  original: ArrayBuffer,
+  writing: ReadonlyMap<number, { ink: Blob | null; wash: Blob | null }>,
+): Promise<Blob> => {
+  const { BlendMode, PDFDocument, degrees } = await import("pdf-lib");
   const document = await PDFDocument.load(original, { ignoreEncryption: true });
   const pages = document.getPages();
-  for (const [number, svg] of writing) {
+  for (const [number, picture] of writing) {
     const page = pages[number - 1];
     if (!page) continue;
     const { x, y, width, height } = page.getCropBox();
@@ -186,8 +168,6 @@ export const pdfWithWriting = async (original: ArrayBuffer, writing: ReadonlyMap
     // The page as a reader shows it, which is how the writing was drawn.
     const shownWidth = turned ? height : width;
     const shownHeight = turned ? width : height;
-    const scale = Math.min(4, INK_MAX_SIDE / Math.max(shownWidth, shownHeight));
-    const png = await document.embedPng(await inkPng(svg, Math.round(shownWidth * scale), Math.round(shownHeight * scale)));
     // pdf-lib turns a picture counterclockwise about its lower left corner; the reader then turns
     // the page clockwise by its rotation, which brings the writing back upright over the page.
     const placement =
@@ -198,7 +178,14 @@ export const pdfWithWriting = async (original: ArrayBuffer, writing: ReadonlyMap
           : rotation === 270
             ? { x, y: y + height, rotate: degrees(270) }
             : { x, y, rotate: degrees(0) };
-    page.drawImage(png, { ...placement, width: shownWidth, height: shownHeight });
+    for (const [layer, blendMode] of [
+      [picture.ink, BlendMode.Normal],
+      [picture.wash, BlendMode.Multiply],
+    ] as const) {
+      if (!layer) continue;
+      const png = await document.embedPng(new Uint8Array(await layer.arrayBuffer()));
+      page.drawImage(png, { ...placement, width: shownWidth, height: shownHeight, blendMode });
+    }
   }
   const bytes = await document.save();
   return new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
