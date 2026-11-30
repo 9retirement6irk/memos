@@ -19,6 +19,11 @@ vi.mock("@/components/ImmichPicker/ImmichPickerDialog", () => ({ default: () => 
 const dawarich = vi.hoisted(() => ({ connection: { configured: false, url: "" } }));
 vi.mock("@/hooks/useDawarichQueries", () => ({ useDawarichConnection: () => ({ data: dawarich.connection }) }));
 vi.mock("@/components/DawarichRoute/RoutePickerDialog", () => ({ default: () => null }));
+const mealie = vi.hoisted(() => ({ connection: { configured: false, url: "" } }));
+vi.mock("@/hooks/useMealieQueries", () => ({ useMealieConnection: () => ({ data: mealie.connection }) }));
+vi.mock("@/components/MealieRecipe/RecipePickerDialog", () => ({
+  default: ({ open }: { open: boolean }) => (open ? <div data-testid="recipe-picker" /> : null),
+}));
 
 beforeAll(() => {
   Element.prototype.scrollIntoView = vi.fn();
@@ -78,18 +83,30 @@ describe("InsertMenu", () => {
     }
   });
 
-  test("offers a route from Dawarich right after Insert image once Dawarich is connected", () => {
+  test("offers Add route, then Add recipe, right after Add location once Dawarich and Mealie are connected", async () => {
     immich.connection = { configured: true, url: "http://immich.example.com" };
     dawarich.connection = { configured: true, url: "http://dawarich.example.com" };
+    mealie.connection = { configured: true, url: "http://mealie.example.com" };
     try {
       renderMenu(vi.fn(), false, false, richMode, vi.fn());
       fireEvent.click(screen.getByRole("button", { name: "common.add" }));
       const labels = screen.getAllByRole("menuitem").map((item) => item.textContent);
-      expect(labels.indexOf("dawarich.route.insert")).toBe(labels.indexOf("editor.insert-menu.insert-image") + 1);
+      const location = labels.indexOf("editor.insert-menu.add-location");
+      expect(labels.slice(location, location + 3)).toEqual(["editor.insert-menu.add-location", "dawarich.route.insert", "mealie.insert"]);
+
+      fireEvent.click(screen.getByRole("menuitem", { name: "mealie.insert" }));
+      expect(await screen.findByTestId("recipe-picker")).toBeInTheDocument();
     } finally {
       immich.connection = { configured: false, url: "" };
       dawarich.connection = { configured: false, url: "" };
+      mealie.connection = { configured: false, url: "" };
     }
+  });
+
+  test("offers no recipes until Mealie is connected", () => {
+    renderMenu(vi.fn(), false, false, richMode, vi.fn());
+    fireEvent.click(screen.getByRole("button", { name: "common.add" }));
+    expect(screen.queryByRole("menuitem", { name: "mealie.insert" })).not.toBeInTheDocument();
   });
 
   test("shows attachment and inline-image actions in the intended order", () => {

@@ -27,10 +27,12 @@ const (
 	UserRecordDawarichConnection UserRecordKind = "DAWARICH_CONNECTION_"
 	// UserRecordJournalReminder holds the user's Home Assistant reminder.
 	UserRecordJournalReminder UserRecordKind = "JOURNAL_REMINDER_"
+	// UserRecordMealieConnection holds the user's Mealie address and API token.
+	UserRecordMealieConnection UserRecordKind = "MEALIE_CONNECTION_"
 )
 
 // userRecordKinds lists every kind, so a deleted user's records all go.
-var userRecordKinds = []UserRecordKind{UserRecordJournalSettings, UserRecordDawarichConnection, UserRecordJournalReminder}
+var userRecordKinds = []UserRecordKind{UserRecordJournalSettings, UserRecordDawarichConnection, UserRecordJournalReminder, UserRecordMealieConnection}
 
 func userRecordName(kind UserRecordKind, userID int32) string {
 	return string(kind) + strconv.FormatInt(int64(userID), 10)

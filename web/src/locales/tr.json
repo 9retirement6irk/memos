@@ -1393,6 +1393,13 @@
       "expired": "Süresi doldu",
       "memo-archived": "Not arşivlendi",
       "load-failed": "Paylaşım bağlantılarınız yüklenemedi."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Kendi tariflerin; herhangi bir nota tarif kartı olarak eklemek için. API belirtecin bu sunucuda kalır.",
+      "token": "API belirteci",
+      "token-keep": "Kayıtlı belirteci korumak için boş bırak",
+      "token-help": "Mealie'de profilin › API Belirteçleri bölümünden bir tane oluştur."
     }
   },
   "space": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Dawarich’ten rota",
+      "insert": "Rota ekle",
       "title": "Dawarich’ten rota ekle",
       "day": "Gün",
       "which": "Hangi rota",
@@ -1987,6 +1994,32 @@
       "all-count": "Tümü {{count}}",
       "start": "Testi başlat ({{count}})",
       "saved-hint": "Yanlış yaptığınız kartlarla çalışmak için bir testi desteye kaydedin."
+    }
+  },
+  "mealie": {
+    "insert": "Tarif ekle",
+    "title": "Mealie'den tarif ekle",
+    "search": "Tariflerinde ara",
+    "photo": "Fotoğrafı ekle",
+    "recipes": "Tarifler",
+    "empty": "Tarif bulunamadı.",
+    "pick": "Kartını görmek için bir tarif seç.",
+    "preview": "Tarif kartı önizlemesi",
+    "add": "Kartı ekle",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}} kişilik",
+      "makes": "Verim: {{yield}}",
+      "prep": "Hazırlık {{time}}",
+      "cook": "Pişirme {{time}}",
+      "total": "Toplam {{time}}",
+      "ingredients": "Malzemeler",
+      "steps": "Yapılışı",
+      "notes": "Notlar",
+      "more": "Gerisi Mealie'de.",
+      "footer": "Mealie'den: {{link}}"
     }
   }
 }

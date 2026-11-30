@@ -1427,6 +1427,13 @@
       "expired": "已過期",
       "memo-archived": "備忘錄已封存",
       "load-failed": "無法載入你的分享連結。"
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "你自己的食譜，可作為食譜卡片加入任何備忘錄。你的 API 權杖保存在此伺服器上。",
+      "token": "API 權杖",
+      "token-keep": "留空以保留已儲存的權杖",
+      "token-help": "在 Mealie 的個人檔案 › API 權杖中建立一個。"
     }
   },
   "space": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "來自 Dawarich 的路線",
+      "insert": "新增路線",
       "title": "從 Dawarich 加入路線",
       "day": "日期",
       "which": "哪條路線",
@@ -1987,6 +1994,32 @@
       "all-count": "全部 {{count}}",
       "start": "開始測驗（{{count}}）",
       "saved-hint": "把一次測驗儲存到卡組，就能複習答錯的卡片。"
+    }
+  },
+  "mealie": {
+    "insert": "新增食譜",
+    "title": "從 Mealie 新增食譜",
+    "search": "搜尋你的食譜",
+    "photo": "包含照片",
+    "recipes": "食譜",
+    "empty": "找不到食譜。",
+    "pick": "選擇一個食譜即可查看卡片。",
+    "preview": "食譜卡片預覽",
+    "add": "新增卡片",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}} 人份",
+      "makes": "份量：{{yield}}",
+      "prep": "準備 {{time}}",
+      "cook": "烹調 {{time}}",
+      "total": "總計 {{time}}",
+      "ingredients": "食材",
+      "steps": "步驟",
+      "notes": "備註",
+      "more": "其餘內容在 Mealie 中。",
+      "footer": "來自 Mealie：{{link}}"
     }
   }
 }

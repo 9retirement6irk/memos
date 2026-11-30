@@ -1347,6 +1347,13 @@
       "expired": "期限切れ",
       "memo-archived": "メモはアーカイブ済み",
       "load-failed": "共有リンクを読み込めませんでした。"
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "あなた自身のレシピを、どのメモにもレシピカードとして追加できます。API トークンはこのサーバーに保管されます。",
+      "token": "API トークン",
+      "token-keep": "保存済みのトークンを使う場合は空欄のままにします",
+      "token-help": "Mealie のプロフィール › API トークンで作成してください。"
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Dawarich の経路",
+      "insert": "ルートを追加",
       "title": "Dawarich から経路を追加",
       "day": "日付",
       "which": "どの経路",
@@ -1987,6 +1994,32 @@
       "all-count": "すべて {{count}}",
       "start": "クイズを開始 ({{count}})",
       "saved-hint": "間違えたカードで復習するには、クイズの結果をデッキに保存してください。"
+    }
+  },
+  "mealie": {
+    "insert": "レシピを追加",
+    "title": "Mealie からレシピを追加",
+    "search": "レシピを検索",
+    "photo": "写真を含める",
+    "recipes": "レシピ",
+    "empty": "レシピが見つかりません。",
+    "pick": "レシピを選ぶとカードが表示されます。",
+    "preview": "レシピカードのプレビュー",
+    "add": "カードを追加",
+    "previous": "前のページ",
+    "next": "次のページ",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}} 人分",
+      "makes": "できあがり: {{yield}}",
+      "prep": "下準備 {{time}}",
+      "cook": "調理 {{time}}",
+      "total": "合計 {{time}}",
+      "ingredients": "材料",
+      "steps": "作り方",
+      "notes": "メモ",
+      "more": "続きは Mealie にあります。",
+      "footer": "Mealie より: {{link}}"
     }
   }
 }

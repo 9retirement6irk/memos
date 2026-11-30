@@ -1385,6 +1385,13 @@
       "expired": "Vanhentunut",
       "memo-archived": "Muistiinpano on arkistoitu",
       "load-failed": "Jakolinkkien lataaminen epäonnistui."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Omat reseptisi, lisättäviksi mihin tahansa muistioon reseptikorttina. API-tunnuksesi pysyy tällä palvelimella.",
+      "token": "API-tunnus",
+      "token-keep": "Jätä tyhjäksi, niin tallennettu tunnus säilyy",
+      "token-help": "Luo sellainen Mealiessa profiilisi kohdasta › API-tunnukset."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Reitti Dawarichista",
+      "insert": "Lisää reitti",
       "title": "Lisää reitti Dawarichista",
       "day": "Päivä",
       "which": "Mikä reitti",
@@ -1987,6 +1994,32 @@
       "all-count": "Kaikki {{count}}",
       "start": "Aloita visa ({{count}})",
       "saved-hint": "Tallenna visa pakkaan, niin voit kerrata väärin menneet kortit."
+    }
+  },
+  "mealie": {
+    "insert": "Lisää resepti",
+    "title": "Lisää resepti Mealiesta",
+    "search": "Hae reseptejäsi",
+    "photo": "Ota kuva mukaan",
+    "recipes": "Reseptit",
+    "empty": "Reseptejä ei löytynyt.",
+    "pick": "Valitse resepti nähdäksesi sen kortin.",
+    "preview": "Reseptikortin esikatselu",
+    "add": "Lisää kortti",
+    "previous": "Edellinen sivu",
+    "next": "Seuraava sivu",
+    "page-of": "{{current}}/{{total}}",
+    "card": {
+      "serves": "{{servings}} annosta",
+      "makes": "Määrä: {{yield}}",
+      "prep": "Valmistelu {{time}}",
+      "cook": "Kypsennys {{time}}",
+      "total": "Yhteensä {{time}}",
+      "ingredients": "Ainekset",
+      "steps": "Valmistus",
+      "notes": "Muistiinpanot",
+      "more": "Loput ovat Mealiessa.",
+      "footer": "Mealiesta: {{link}}"
     }
   }
 }

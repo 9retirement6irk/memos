@@ -1305,6 +1305,13 @@
       "expired": "Expirado",
       "memo-archived": "Memo arquivado",
       "load-failed": "Não foi possível carregar seus links de compartilhamento."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Suas próprias receitas, para adicionar a qualquer memo como cartão. Seu token de API fica neste servidor.",
+      "token": "Token de API",
+      "token-keep": "Deixe vazio para manter o token salvo",
+      "token-help": "Crie um no Mealie, em seu perfil › Tokens de API."
     }
   },
   "tooltip": {
@@ -1892,7 +1899,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Trajeto do Dawarich",
+      "insert": "Adicionar rota",
       "title": "Adicionar um trajeto do Dawarich",
       "day": "Dia",
       "which": "Qual trajeto",
@@ -1988,6 +1995,32 @@
       "all-count": "Todos os {{count}}",
       "start": "Começar o quiz ({{count}})",
       "saved-hint": "Salve um quiz no baralho para revisar os cartões que você errou."
+    }
+  },
+  "mealie": {
+    "insert": "Adicionar receita",
+    "title": "Adicionar uma receita do Mealie",
+    "search": "Pesquisar suas receitas",
+    "photo": "Incluir a foto",
+    "recipes": "Receitas",
+    "empty": "Nenhuma receita encontrada.",
+    "pick": "Escolha uma receita para ver o cartão.",
+    "preview": "Prévia do cartão da receita",
+    "add": "Adicionar cartão",
+    "previous": "Página anterior",
+    "next": "Próxima página",
+    "page-of": "{{current}} de {{total}}",
+    "card": {
+      "serves": "Serve {{servings}}",
+      "makes": "Rende {{yield}}",
+      "prep": "Preparo {{time}}",
+      "cook": "Cozimento {{time}}",
+      "total": "Total {{time}}",
+      "ingredients": "Ingredientes",
+      "steps": "Modo de preparo",
+      "notes": "Observações",
+      "more": "O resto está no Mealie.",
+      "footer": "Do Mealie: {{link}}"
     }
   }
 }

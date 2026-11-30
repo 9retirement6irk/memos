@@ -1348,6 +1348,13 @@
       "expired": "Expiré",
       "memo-archived": "Mémo archivé",
       "load-failed": "Impossible de charger vos liens de partage."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Vos propres recettes, à ajouter à n’importe quel mémo sous forme de fiche. Votre jeton d’API reste sur ce serveur.",
+      "token": "Jeton d’API",
+      "token-keep": "Laisser vide pour garder le jeton enregistré",
+      "token-help": "Créez-en un dans Mealie, dans votre profil › Jetons d’API."
     }
   },
   "tooltip": {
@@ -1892,7 +1899,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Trajet depuis Dawarich",
+      "insert": "Ajouter un itinéraire",
       "title": "Ajouter un trajet depuis Dawarich",
       "day": "Jour",
       "which": "Quel trajet",
@@ -1988,6 +1995,32 @@
       "all-count": "Toutes ({{count}})",
       "start": "Commencer le quiz ({{count}})",
       "saved-hint": "Enregistrez un quiz sur le paquet pour réviser les cartes ratées."
+    }
+  },
+  "mealie": {
+    "insert": "Ajouter une recette",
+    "title": "Ajouter une recette depuis Mealie",
+    "search": "Rechercher vos recettes",
+    "photo": "Inclure la photo",
+    "recipes": "Recettes",
+    "empty": "Aucune recette trouvée.",
+    "pick": "Choisissez une recette pour voir sa fiche.",
+    "preview": "Aperçu de la fiche recette",
+    "add": "Ajouter la fiche",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page-of": "{{current}} sur {{total}}",
+    "card": {
+      "serves": "Pour {{servings}} personnes",
+      "makes": "Donne {{yield}}",
+      "prep": "Préparation {{time}}",
+      "cook": "Cuisson {{time}}",
+      "total": "Total {{time}}",
+      "ingredients": "Ingrédients",
+      "steps": "Étapes",
+      "notes": "Notes",
+      "more": "La suite est dans Mealie.",
+      "footer": "Depuis Mealie : {{link}}"
     }
   }
 }

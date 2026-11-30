@@ -1347,6 +1347,13 @@
       "expired": "Verlopen",
       "memo-archived": "Memo gearchiveerd",
       "load-failed": "Je deellinks konden niet worden geladen."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Je eigen recepten, als receptkaart in elke memo. Je API-token blijft op deze server.",
+      "token": "API-token",
+      "token-keep": "Laat leeg om het opgeslagen token te houden",
+      "token-help": "Maak er een in Mealie onder je profiel › API-tokens."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Route uit Dawarich",
+      "insert": "Route toevoegen",
       "title": "Route uit Dawarich toevoegen",
       "day": "Dag",
       "which": "Welke route",
@@ -1987,6 +1994,32 @@
       "all-count": "Alle {{count}}",
       "start": "Quiz starten ({{count}})",
       "saved-hint": "Sla een quiz op bij de stapel om de kaarten te oefenen die je fout had."
+    }
+  },
+  "mealie": {
+    "insert": "Recept toevoegen",
+    "title": "Recept uit Mealie toevoegen",
+    "search": "Zoek in je recepten",
+    "photo": "Foto meenemen",
+    "recipes": "Recepten",
+    "empty": "Geen recepten gevonden.",
+    "pick": "Kies een recept om de kaart te zien.",
+    "preview": "Voorbeeld van de receptkaart",
+    "add": "Kaart toevoegen",
+    "previous": "Vorige pagina",
+    "next": "Volgende pagina",
+    "page-of": "{{current}} van {{total}}",
+    "card": {
+      "serves": "Voor {{servings}} personen",
+      "makes": "Levert {{yield}}",
+      "prep": "Voorbereiding {{time}}",
+      "cook": "Kooktijd {{time}}",
+      "total": "Totaal {{time}}",
+      "ingredients": "Ingrediënten",
+      "steps": "Bereiding",
+      "notes": "Notities",
+      "more": "De rest staat in Mealie.",
+      "footer": "Uit Mealie: {{link}}"
     }
   }
 }

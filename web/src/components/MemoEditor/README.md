@@ -61,7 +61,11 @@ Formatting is the editor's own: its toolbar appears over selected text, the slas
 
 ### Routes from Dawarich
 
-When the user has connected Dawarich (Settings → Dawarich), the ＋ menu offers "Route from Dawarich" (Lucide `Route`). `components/DawarichRoute/RoutePickerDialog` lists the chosen day's journeys from `/api/dawarich/tracks`, plus the whole day from `/api/dawarich/points`, and `lib/routeImage.ts` draws the pick as a 640×400 PNG that is attached like any file. Dawarich's own posters are made in its web app and are not in its API, so the image is drawn here. OpenStreetMap's tiles go under the line unless the user turns the map off (remembered per browser); without them, or when they fail, the line is drawn on plain paper.
+When the user has connected Dawarich (Settings → Dawarich), the ＋ menu offers "Add route" (Lucide `Route`), right after "Add location". `components/DawarichRoute/RoutePickerDialog` lists the chosen day's journeys from `/api/dawarich/tracks`, plus the whole day from `/api/dawarich/points`, and `lib/routeImage.ts` draws the pick as a 640×400 PNG that is attached like any file. Dawarich's own posters are made in its web app and are not in its API, so the image is drawn here. OpenStreetMap's tiles go under the line unless the user turns the map off (remembered per browser); without them, or when they fail, the line is drawn on plain paper.
+
+### Recipe cards from Mealie
+
+When the user has connected Mealie (Settings → Mealie), the ＋ menu offers "Add recipe" (Lucide `ChefHat`) after "Add route". `components/MealieRecipe/RecipePickerDialog` searches the user's recipes through `/api/mealie/recipes`, reads the chosen one from `/api/mealie/recipes/{slug}` and its photo from `/api/mealie/images/{id}`, and `lib/recipeCard.ts` draws a 640-pixel-wide PNG card (photo, title, facts, ingredients, numbered steps, notes, and the recipe's Mealie address), cut at a whole line past 3600 pixels. The card is attached like any file.
 
 ### Journaling mode
 

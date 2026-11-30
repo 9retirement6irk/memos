@@ -1464,6 +1464,13 @@
       "expired": "Müddəti bitib",
       "memo-archived": "Qeyd arxivləşdirilib",
       "load-failed": "Paylaşım keçidlərinizi yükləmək mümkün olmadı."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Öz reseptlərin; istənilən qeydə resept kartı kimi əlavə etmək üçün. API tokenin bu serverdə qalır.",
+      "token": "API tokeni",
+      "token-keep": "Saxlanmış tokeni saxlamaq üçün boş burax",
+      "token-help": "Mealie-də profilin › API tokenləri bölməsində yarat."
     }
   },
   "space": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Dawarich-dən marşrut",
+      "insert": "Marşrut əlavə et",
       "title": "Dawarich-dən marşrut əlavə et",
       "day": "Gün",
       "which": "Hansı marşrut",
@@ -1987,6 +1994,32 @@
       "all-count": "Hamısı {{count}}",
       "start": "Sınağa başla ({{count}})",
       "saved-hint": "Səhv etdiyiniz kartlarla sınaq üçün sınağı dəstəyə saxlayın."
+    }
+  },
+  "mealie": {
+    "insert": "Resept əlavə et",
+    "title": "Mealie-dən resept əlavə et",
+    "search": "Reseptlərində axtar",
+    "photo": "Fotonu əlavə et",
+    "recipes": "Reseptlər",
+    "empty": "Resept tapılmadı.",
+    "pick": "Kartını görmək üçün resept seç.",
+    "preview": "Resept kartının önizləməsi",
+    "add": "Kartı əlavə et",
+    "previous": "Əvvəlki səhifə",
+    "next": "Növbəti səhifə",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}} porsiya",
+      "makes": "Çıxım: {{yield}}",
+      "prep": "Hazırlıq {{time}}",
+      "cook": "Bişirmə {{time}}",
+      "total": "Cəmi {{time}}",
+      "ingredients": "Tərkib",
+      "steps": "Hazırlanması",
+      "notes": "Qeydlər",
+      "more": "Qalanı Mealie-dədir.",
+      "footer": "Mealie-dən: {{link}}"
     }
   }
 }

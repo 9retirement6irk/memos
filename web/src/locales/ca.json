@@ -1348,6 +1348,13 @@
       "expired": "Caducat",
       "memo-archived": "Nota arxivada",
       "load-failed": "No s'han pogut carregar els enllaços per compartir."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Les teves receptes, per afegir-les a qualsevol nota com a fitxa. El teu testimoni d'API es queda en aquest servidor.",
+      "token": "Testimoni d'API",
+      "token-keep": "Deixa-ho buit per mantenir el testimoni desat",
+      "token-help": "Crea'n un a Mealie, al teu perfil › Testimonis d'API."
     }
   },
   "tooltip": {
@@ -1892,7 +1899,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Recorregut de Dawarich",
+      "insert": "Afegeix una ruta",
       "title": "Afegeix un recorregut de Dawarich",
       "day": "Dia",
       "which": "Quin recorregut",
@@ -1988,6 +1995,32 @@
       "all-count": "Totes {{count}}",
       "start": "Comença el qüestionari ({{count}})",
       "saved-hint": "Desa un qüestionari al joc per repassar les targetes que has fallat."
+    }
+  },
+  "mealie": {
+    "insert": "Afegeix una recepta",
+    "title": "Afegeix una recepta de Mealie",
+    "search": "Cerca a les teves receptes",
+    "photo": "Inclou la foto",
+    "recipes": "Receptes",
+    "empty": "No s'han trobat receptes.",
+    "pick": "Tria una recepta per veure'n la fitxa.",
+    "preview": "Previsualització de la fitxa de la recepta",
+    "add": "Afegeix la fitxa",
+    "previous": "Pàgina anterior",
+    "next": "Pàgina següent",
+    "page-of": "{{current}} de {{total}}",
+    "card": {
+      "serves": "Per a {{servings}} persones",
+      "makes": "Surt {{yield}}",
+      "prep": "Preparació {{time}}",
+      "cook": "Cocció {{time}}",
+      "total": "Total {{time}}",
+      "ingredients": "Ingredients",
+      "steps": "Passos",
+      "notes": "Notes",
+      "more": "La resta és a Mealie.",
+      "footer": "De Mealie: {{link}}"
     }
   }
 }

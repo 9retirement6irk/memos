@@ -1304,6 +1304,13 @@
       "expired": "Kedaluwarsa",
       "memo-archived": "Memo diarsipkan",
       "load-failed": "Tautan berbagi Anda tidak dapat dimuat."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Resep Anda sendiri, untuk ditambahkan ke memo mana pun sebagai kartu resep. Token API Anda tetap di server ini.",
+      "token": "Token API",
+      "token-keep": "Biarkan kosong untuk mempertahankan token yang tersimpan",
+      "token-help": "Buat di Mealie pada profil Anda › Token API."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Rute dari Dawarich",
+      "insert": "Tambah rute",
       "title": "Tambahkan rute dari Dawarich",
       "day": "Hari",
       "which": "Rute mana",
@@ -1987,6 +1994,32 @@
       "all-count": "Semua {{count}}",
       "start": "Mulai kuis ({{count}})",
       "saved-hint": "Simpan kuis ke dek untuk berlatih kartu yang salah."
+    }
+  },
+  "mealie": {
+    "insert": "Tambah resep",
+    "title": "Tambah resep dari Mealie",
+    "search": "Cari resep Anda",
+    "photo": "Sertakan foto",
+    "recipes": "Resep",
+    "empty": "Resep tidak ditemukan.",
+    "pick": "Pilih resep untuk melihat kartunya.",
+    "preview": "Pratinjau kartu resep",
+    "add": "Tambah kartu",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "page-of": "{{current}} dari {{total}}",
+    "card": {
+      "serves": "Untuk {{servings}} porsi",
+      "makes": "Menghasilkan {{yield}}",
+      "prep": "Persiapan {{time}}",
+      "cook": "Memasak {{time}}",
+      "total": "Total {{time}}",
+      "ingredients": "Bahan",
+      "steps": "Langkah",
+      "notes": "Catatan",
+      "more": "Sisanya ada di Mealie.",
+      "footer": "Dari Mealie: {{link}}"
     }
   }
 }

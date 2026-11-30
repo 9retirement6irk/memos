@@ -1347,6 +1347,13 @@
       "expired": "Caducada",
       "memo-archived": "Nota arquivada",
       "load-failed": "Non se puideron cargar as túas ligazóns para compartir."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "As túas propias receitas, para engadir a calquera nota como ficha. O teu token de API queda neste servidor.",
+      "token": "Token de API",
+      "token-keep": "Déixao baleiro para manter o token gardado",
+      "token-help": "Crea un en Mealie, no teu perfil › Tokens de API."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Ruta de Dawarich",
+      "insert": "Engadir ruta",
       "title": "Engadir unha ruta de Dawarich",
       "day": "Día",
       "which": "Que ruta",
@@ -1987,6 +1994,32 @@
       "all-count": "Todas {{count}}",
       "start": "Comezar a proba ({{count}})",
       "saved-hint": "Garda unha proba no mazo para repasar as tarxetas que fallaches."
+    }
+  },
+  "mealie": {
+    "insert": "Engadir receita",
+    "title": "Engadir unha receita de Mealie",
+    "search": "Buscar nas túas receitas",
+    "photo": "Incluír a foto",
+    "recipes": "Receitas",
+    "empty": "Non se atoparon receitas.",
+    "pick": "Escolle unha receita para ver a súa ficha.",
+    "preview": "Vista previa da ficha da receita",
+    "add": "Engadir ficha",
+    "previous": "Páxina anterior",
+    "next": "Páxina seguinte",
+    "page-of": "{{current}} de {{total}}",
+    "card": {
+      "serves": "Para {{servings}} persoas",
+      "makes": "Dá {{yield}}",
+      "prep": "Preparación {{time}}",
+      "cook": "Cocción {{time}}",
+      "total": "Total {{time}}",
+      "ingredients": "Ingredientes",
+      "steps": "Pasos",
+      "notes": "Notas",
+      "more": "O resto está en Mealie.",
+      "footer": "De Mealie: {{link}}"
     }
   }
 }

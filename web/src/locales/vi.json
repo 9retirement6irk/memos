@@ -1304,6 +1304,13 @@
       "expired": "Đã hết hạn",
       "memo-archived": "Ghi chú đã được lưu trữ",
       "load-failed": "Không thể tải các liên kết chia sẻ của bạn."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Công thức của riêng bạn, để thêm vào bất kỳ ghi chú nào dưới dạng thẻ công thức. Mã API của bạn được giữ trên máy chủ này.",
+      "token": "Mã API",
+      "token-keep": "Để trống để giữ mã đã lưu",
+      "token-help": "Tạo một mã trong Mealie tại hồ sơ của bạn › Mã API."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Lộ trình từ Dawarich",
+      "insert": "Thêm lộ trình",
       "title": "Thêm lộ trình từ Dawarich",
       "day": "Ngày",
       "which": "Lộ trình nào",
@@ -1987,6 +1994,32 @@
       "all-count": "Tất cả {{count}}",
       "start": "Bắt đầu ({{count}})",
       "saved-hint": "Lưu một câu đố vào bộ thẻ để ôn các thẻ bạn đã sai."
+    }
+  },
+  "mealie": {
+    "insert": "Thêm công thức",
+    "title": "Thêm công thức từ Mealie",
+    "search": "Tìm trong công thức của bạn",
+    "photo": "Kèm ảnh",
+    "recipes": "Công thức",
+    "empty": "Không tìm thấy công thức nào.",
+    "pick": "Chọn một công thức để xem thẻ của nó.",
+    "preview": "Xem trước thẻ công thức",
+    "add": "Thêm thẻ",
+    "previous": "Trang trước",
+    "next": "Trang sau",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "Khẩu phần: {{servings}}",
+      "makes": "Được {{yield}}",
+      "prep": "Sơ chế {{time}}",
+      "cook": "Nấu {{time}}",
+      "total": "Tổng {{time}}",
+      "ingredients": "Nguyên liệu",
+      "steps": "Cách làm",
+      "notes": "Ghi chú",
+      "more": "Phần còn lại ở trong Mealie.",
+      "footer": "Từ Mealie: {{link}}"
     }
   }
 }

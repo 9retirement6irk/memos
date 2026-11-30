@@ -2,6 +2,7 @@ import { Button, Menu, Spinner, Tooltip } from "@usememos/ui";
 import { uniqBy } from "lodash-es";
 import {
   BookHeartIcon,
+  ChefHatIcon,
   CodeXmlIcon,
   ImageIcon,
   ImagesIcon,
@@ -18,12 +19,14 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import RoutePickerDialog from "@/components/DawarichRoute/RoutePickerDialog";
 import ImmichPickerDialog from "@/components/ImmichPicker/ImmichPickerDialog";
+import RecipePickerDialog from "@/components/MealieRecipe/RecipePickerDialog";
 import { LinkMemoDialog, LocationDialog } from "@/components/MemoMetadata";
 import type { MapPoint } from "@/components/map/types";
 import { useReverseGeocoding } from "@/components/map/useReverseGeocoding";
 import { useDebouncedEffect } from "@/hooks";
 import { useDawarichConnection } from "@/hooks/useDawarichQueries";
 import { useImmichConnection } from "@/hooks/useImmichQueries";
+import { useMealieConnection } from "@/hooks/useMealieQueries";
 import type { MemoRelation } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
 import { useFileUpload, useHeicConversion, useLinkMemo, useLocation } from "../hooks";
@@ -47,6 +50,10 @@ const InsertMenu = (props: InsertMenuProps) => {
   // Likewise for Dawarich, whose routes become images.
   const { data: dawarichConnection } = useDawarichConnection();
   const routeAvailable = Boolean(dawarichConnection?.configured && props.onAttachFiles);
+  const [recipeDialogOpen, setRecipeDialogOpen] = useState(false);
+  // And for Mealie, whose recipes become cards.
+  const { data: mealieConnection } = useMealieConnection();
+  const recipeAvailable = Boolean(mealieConnection?.configured && props.onAttachFiles);
   const createTime = useEditorSelector((s) => s.timestamps.createTime);
   const inlineImageInputRef = useRef<HTMLInputElement>(null);
 
@@ -157,15 +164,17 @@ const InsertMenu = (props: InsertMenuProps) => {
     ...(props.onDrawingClick
       ? [{ key: "drawing", label: t("editor.insert-menu.drawing"), icon: PaletteIcon, onClick: props.onDrawingClick }]
       : []),
-    ...(routeAvailable
-      ? [{ key: "route", label: t("dawarich.route.insert"), icon: RouteIcon, onClick: () => setRouteDialogOpen(true) }]
-      : []),
     ...(props.journalMode?.onLogMood && !props.journalMode.active
       ? [{ key: "mood", label: t("journal.checkin.insert"), icon: SmilePlusIcon, onClick: props.journalMode.onLogMood }]
       : []),
     { key: "audio", label: t("editor.audio-recorder.trigger"), icon: MicIcon, onClick: props.onAudioRecorderClick },
     { key: "link", label: t("editor.insert-menu.link-memo"), icon: LinkIcon, onClick: handleOpenLinkDialog },
     { key: "location", label: t("editor.insert-menu.add-location"), icon: MapPinIcon, onClick: handleLocationClick },
+    // Routes sit with the location: both say where the memo happened.
+    ...(routeAvailable
+      ? [{ key: "route", label: t("dawarich.route.insert"), icon: RouteIcon, onClick: () => setRouteDialogOpen(true) }]
+      : []),
+    ...(recipeAvailable ? [{ key: "recipe", label: t("mealie.insert"), icon: ChefHatIcon, onClick: () => setRecipeDialogOpen(true) }] : []),
   ];
 
   return (
@@ -291,6 +300,9 @@ const InsertMenu = (props: InsertMenuProps) => {
       )}
       {routeAvailable && props.onAttachFiles && (
         <RoutePickerDialog open={routeDialogOpen} onOpenChange={setRouteDialogOpen} day={createTime} onPick={props.onAttachFiles} />
+      )}
+      {recipeAvailable && props.onAttachFiles && (
+        <RecipePickerDialog open={recipeDialogOpen} onOpenChange={setRecipeDialogOpen} onPick={props.onAttachFiles} />
       )}
     </>
   );

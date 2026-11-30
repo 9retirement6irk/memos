@@ -1160,7 +1160,7 @@
     --vi-hide: 0;
     opacity: 1;
   }
-  & svg.lucide:is(.lucide-file-code, .lucide-scroll-text, .lucide-scan-text) {
+  & svg.lucide:is(.lucide-file-code, .lucide-scroll-text, .lucide-scan-text, .lucide-chef-hat) {
     --vi: url("./icons/notepad_2.png");
     --vi-hide: 0;
     opacity: 1;
