@@ -1597,6 +1597,8 @@
     "link-identity-failed": "Povezivanje računa nije uspjelo započeti. Pokušajte ponovno."
   },
   "attachment-pdf": {
+    "write-on": "Piši po njemu",
+    "write-on-name": "Piši po {{name}}",
     "page-of": "Stranica {{current}} od {{total}}",
     "previous-page": "Prethodno",
     "next-page": "Sljedeće",

@@ -1595,6 +1595,8 @@
     "link-identity-failed": "Konto sidumist ei õnnestunud alustada. Proovi uuesti."
   },
   "attachment-pdf": {
+    "write-on": "Kirjuta peale",
+    "write-on-name": "Kirjuta faili {{name}} peale",
     "page-of": "Leht {{current}} / {{total}}",
     "previous-page": "Eelmine",
     "next-page": "Järgmine",

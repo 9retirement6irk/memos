@@ -1595,6 +1595,8 @@
     "link-identity-failed": "無法開始連結帳號，請再試一次。"
   },
   "attachment-pdf": {
+    "write-on": "在上面書寫",
+    "write-on-name": "在 {{name}} 上書寫",
     "page-of": "第 {{current}} 頁，共 {{total}} 頁",
     "previous-page": "上一個",
     "next-page": "下一個",

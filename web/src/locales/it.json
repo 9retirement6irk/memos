@@ -1596,6 +1596,8 @@
     "link-identity-failed": "Impossibile avviare il collegamento dell'account. Riprova."
   },
   "attachment-pdf": {
+    "write-on": "Scrivici sopra",
+    "write-on-name": "Scrivi su {{name}}",
     "page-of": "Pagina {{current}} di {{total}}",
     "previous-page": "Precedente",
     "next-page": "Successivo",

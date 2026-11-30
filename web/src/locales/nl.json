@@ -1595,6 +1595,8 @@
     "link-identity-failed": "Koppelen van het account kon niet worden gestart. Probeer het opnieuw."
   },
   "attachment-pdf": {
+    "write-on": "Erop schrijven",
+    "write-on-name": "Op {{name}} schrijven",
     "page-of": "Pagina {{current}} van {{total}}",
     "previous-page": "Vorige",
     "next-page": "Volgende",

@@ -137,6 +137,14 @@ used as it is on the Scribe: a link to another page turns to it, a link to a mem
 (`https://your-instance/memos/…`) opens that memo, and a web or mail link opens in a new tab.
 Other kinds of link (`javascript:`, `file:`) are ignored.
 
+**Write on it** (the pencil under the PDF, for whoever may edit the memo) opens the drawing sheet
+with each page of the PDF locked under the pen, as on a Kindle Scribe. Each page written on is
+saved as a drawing named for the PDF and the page (`plan.pdf.p4.canvas.png`), right after the
+PDF, and the memo shows the writing over the page rather than as a separate image. Opening it
+again loads the writing back. Text written as a link on a page (a memo's address on your
+instance, or a web address) can be tapped there. The PDF itself isn't changed; stock Memos
+shows the written pages as images.
+
 ### Text colours and highlights
 
 The formatting toolbar has a colour button (after the link button): nine text colours and five

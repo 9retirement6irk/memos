@@ -1596,6 +1596,8 @@
     "link-identity-failed": "No s'ha pogut iniciar la vinculació del compte. Torna-ho a provar."
   },
   "attachment-pdf": {
+    "write-on": "Escriu-hi",
+    "write-on-name": "Escriu a {{name}}",
     "page-of": "Pàgina {{current}} de {{total}}",
     "previous-page": "Anterior",
     "next-page": "Següent",

@@ -13,6 +13,7 @@ import useCurrentUser from "@/hooks/useCurrentUser";
 import { useJournalSettings } from "@/hooks/useJournalQueries";
 import { flashcardDeck } from "@/lib/flashcards";
 import { journalState } from "@/lib/journal/state";
+import { isPdfMarkup } from "@/lib/pdfMarkup";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import { filterInlineManagedAttachments } from "@/utils/managed-attachment";
@@ -60,9 +61,11 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
     () => filterInlineManagedAttachments(memo.content, memo.attachments),
     [memo.content, memo.attachments],
   );
-  const { visual, audio, docs } = useMemo(() => separateAttachments(attachmentOnlyItems), [attachmentOnlyItems]);
+  const { visual: allVisual, audio, docs } = useMemo(() => separateAttachments(attachmentOnlyItems), [attachmentOnlyItems]);
   // PDFs this instance serves show their pages in the memo; other files stay rows.
   const pdfs = useMemo(() => docs.filter(isInlinePdf), [docs]);
+  // Writing on a PDF shows over its pages, not again as images.
+  const visual = useMemo(() => allVisual.filter((attachment) => !isPdfMarkup(attachment, pdfs)), [allVisual, pdfs]);
   const otherDocs = useMemo(() => docs.filter((attachment) => !isInlinePdf(attachment)), [docs]);
   // A journal entry's mood, feelings and activities show as a panel at its foot, in place of
   // the line of tags that records them.
@@ -131,6 +134,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
                 key={attachment.name}
                 attachment={attachment}
                 memoName={memo.name}
+                memo={memo}
                 canEdit={!readonly && canManageMemo(memo, currentUser)}
               />
             ))}

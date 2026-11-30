@@ -1595,6 +1595,8 @@
     "link-identity-failed": "Δεν ήταν δυνατή η έναρξη της σύνδεσης λογαριασμού. Δοκιμάστε ξανά."
   },
   "attachment-pdf": {
+    "write-on": "Γράψτε πάνω του",
+    "write-on-name": "Γράψτε πάνω στο {{name}}",
     "page-of": "Σελίδα {{current}} από {{total}}",
     "previous-page": "Προηγούμενο",
     "next-page": "Επόμενο",

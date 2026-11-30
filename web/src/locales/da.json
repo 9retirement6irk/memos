@@ -1595,6 +1595,8 @@
     "link-identity-failed": "Kunne ikke starte tilknytning af kontoen. Prøv igen."
   },
   "attachment-pdf": {
+    "write-on": "Skriv på den",
+    "write-on-name": "Skriv på {{name}}",
     "page-of": "Side {{current}} af {{total}}",
     "previous-page": "Forrige",
     "next-page": "Næste",

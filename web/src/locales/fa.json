@@ -1595,6 +1595,8 @@
     "link-identity-failed": "شروع اتصال حساب ناموفق بود. دوباره تلاش کنید."
   },
   "attachment-pdf": {
+    "write-on": "روی آن بنویسید",
+    "write-on-name": "روی {{name}} بنویسید",
     "page-of": "صفحهٔ {{current}} از {{total}}",
     "previous-page": "قبلی",
     "next-page": "بعدی",

@@ -1,16 +1,30 @@
 import { Button, buttonClasses, Skeleton } from "@usememos/ui";
-import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, ExternalLinkIcon, FileTextIcon, ScanTextIcon } from "lucide-react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+  PencilLineIcon,
+  ScanTextIcon,
+} from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { fetchDrawingFile, readDrawing } from "@/components/DrawingSheet";
 import { useReadText } from "@/components/TextExtraction";
 import { type PdfLink, readPageLinks } from "@/lib/pdfLinks";
+import { inkLinks, inkSvg, pdfMarkups } from "@/lib/pdfMarkup";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
+import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { getAttachmentUrl } from "@/utils/attachment";
 import { useTranslate } from "@/utils/i18n";
 import { DocumentRow } from "./AttachmentListView";
 import { openPdf } from "./pdfDocument";
+
+/** Writing on the PDF loads the drawing sheet and the canvas engine only when it's asked for. */
+const PdfMarkup = lazy(() => import("./PdfMarkup"));
 
 /** A US Letter page, until the real first page says otherwise. */
 const DEFAULT_ASPECT_RATIO = 8.5 / 11;
@@ -187,6 +201,42 @@ const PdfLinkArea = ({ link, onPage }: { link: PdfLink; onPage: (page: number) =
 };
 
 /**
+ * The writing saved on a page, as an image to lay over it (lib/pdfMarkup, `inkSvg`); none while
+ * it loads, or for a page not written on.
+ */
+const useInk = (markup: Attachment | undefined): { url?: string; links: PdfLink[] } => {
+  const [url, setUrl] = useState<string>();
+  const [links, setLinks] = useState<PdfLink[]>([]);
+  useEffect(() => {
+    setUrl(undefined);
+    setLinks([]);
+    if (!markup) return;
+    const controller = new AbortController();
+    let made: string | undefined;
+    fetchDrawingFile(markup, controller.signal)
+      .then(readDrawing)
+      .then(async (content) => {
+        if (!content.scene || controller.signal.aborted) return null;
+        setLinks(inkLinks(content.scene, window.location.origin));
+        return inkSvg(content.scene);
+      })
+      .then(
+        (svg) => {
+          if (!svg || controller.signal.aborted) return;
+          made = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+          setUrl(made);
+        },
+        () => undefined,
+      );
+    return () => {
+      controller.abort();
+      if (made) URL.revokeObjectURL(made);
+    };
+  }, [markup]);
+  return { url, links };
+};
+
+/**
  * A PDF attachment shown in the memo: its pages, one at a time, on a sheet the width of the
  * memo (up to a readable size), with the page count and controls underneath. It falls back to
  * the file row when the PDF can't be opened (damaged, encrypted, or not a PDF after all).
@@ -198,10 +248,12 @@ interface PdfAttachmentProps {
   attachment: Attachment;
   /** The memo the PDF belongs to; with `canEdit`, text read from it can be added to the memo. */
   memoName?: string;
+  /** The memo's attachments, where the writing on the PDF is kept; with `canEdit`, the PDF can be written on. */
+  memo?: Pick<Memo, "name" | "attachments">;
   canEdit?: boolean;
 }
 
-const PdfAttachment = ({ attachment, memoName, canEdit = false }: PdfAttachmentProps) => {
+const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttachmentProps) => {
   const t = useTranslate();
   const readText = useReadText(attachment, { memoName, canEdit });
   const url = getAttachmentUrl(attachment);
@@ -215,6 +267,9 @@ const PdfAttachment = ({ attachment, memoName, canEdit = false }: PdfAttachmentP
   const [pageNumber, setPageNumber] = useState(1);
   const { aspectRatio, rendered } = usePageRender(pdf, pageNumber, frameRef, canvasRef);
   const links = usePageLinks(pdf, pageNumber);
+  const markups = useMemo(() => (memo ? pdfMarkups(attachment, memo.attachments) : new Map<number, Attachment>()), [attachment, memo]);
+  const ink = useInk(markups.get(pageNumber));
+  const [writing, setWriting] = useState(false);
 
   useEffect(() => {
     setPageNumber(1);
@@ -241,7 +296,10 @@ const PdfAttachment = ({ attachment, memoName, canEdit = false }: PdfAttachmentP
           className={cn("block size-full", !rendered && "invisible")}
         />
         {!rendered && <Skeleton className="absolute inset-0 rounded-none" />}
-        {rendered && links.map((link, index) => <PdfLinkArea key={index} link={link} onPage={setPageNumber} />)}
+        {rendered && ink.url && <img data-pdf-ink src={ink.url} alt="" className="pointer-events-none absolute inset-0 size-full" />}
+        {rendered &&
+          // The PDF's own links, then the links written on the page, over the writing.
+          [...links, ...ink.links].map((link, index) => <PdfLinkArea key={index} link={link} onPage={setPageNumber} />)}
       </div>
       <figcaption className="mu-compact flex min-w-0 items-center gap-1">
         <FileTextIcon aria-hidden="true" className="mu-icon-sm shrink-0 text-mu-text-secondary" />
@@ -268,6 +326,16 @@ const PdfAttachment = ({ attachment, memoName, canEdit = false }: PdfAttachmentP
               onClick={() => setPageNumber((current) => Math.min(pageCount, current + 1))}
             />
           </>
+        )}
+        {canEdit && memo && pdf && (
+          <Button
+            variant="ghost"
+            size="xs"
+            icon={<PencilLineIcon />}
+            title={t("attachment-pdf.write-on")}
+            aria-label={t("attachment-pdf.write-on-name", { name: attachment.filename })}
+            onClick={() => setWriting(true)}
+          />
         )}
         {readText.available && (
           <Button
@@ -300,6 +368,11 @@ const PdfAttachment = ({ attachment, memoName, canEdit = false }: PdfAttachmentP
         </a>
       </figcaption>
       {readText.dialog}
+      {writing && pdf && memo && (
+        <Suspense fallback={null}>
+          <PdfMarkup pdf={pdf} attachment={attachment} memo={memo} initialPage={pageNumber} onClose={() => setWriting(false)} />
+        </Suspense>
+      )}
     </figure>
   );
 };

@@ -1595,6 +1595,8 @@
     "link-identity-failed": "Gagal memulai penautan akun. Silakan coba lagi."
   },
   "attachment-pdf": {
+    "write-on": "Tulis di atasnya",
+    "write-on-name": "Tulis di {{name}}",
     "page-of": "Halaman {{current}} dari {{total}}",
     "previous-page": "Sebelumnya",
     "next-page": "Berikutnya",

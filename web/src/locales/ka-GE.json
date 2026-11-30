@@ -1595,6 +1595,8 @@
     "link-identity-failed": "ანგარიშის დაკავშირების დაწყება ვერ მოხერხდა. სცადეთ ხელახლა."
   },
   "attachment-pdf": {
+    "write-on": "ზედ დაწერა",
+    "write-on-name": "{{name}}-ზე დაწერა",
     "page-of": "გვერდი {{current}} / {{total}}",
     "previous-page": "წინა",
     "next-page": "შემდეგი",

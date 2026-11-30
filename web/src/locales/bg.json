@@ -1595,6 +1595,8 @@
     "link-identity-failed": "Неуспешно започване на свързването на акаунта. Опитайте отново."
   },
   "attachment-pdf": {
+    "write-on": "Пиши върху него",
+    "write-on-name": "Пиши върху {{name}}",
     "page-of": "Страница {{current}} от {{total}}",
     "previous-page": "Предишен",
     "next-page": "Следващ",

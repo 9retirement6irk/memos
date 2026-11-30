@@ -1595,6 +1595,8 @@
     "link-identity-failed": "Nem sikerült elindítani a fiók összekapcsolását. Próbáld újra."
   },
   "attachment-pdf": {
+    "write-on": "Írás rá",
+    "write-on-name": "Írás erre: {{name}}",
     "page-of": "{{current}}. oldal, összesen {{total}}",
     "previous-page": "Előző",
     "next-page": "Következő",
