@@ -20,7 +20,17 @@ import {
   VolumeXIcon,
   XIcon,
 } from "lucide-react";
-import { type ClipboardEvent, type ComponentProps, lazy, type ReactElement, Suspense, useEffect, useRef, useState } from "react";
+import {
+  type ClipboardEvent,
+  type ComponentProps,
+  lazy,
+  type ReactElement,
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import ImmichPickerDialog from "@/components/ImmichPicker/ImmichPickerDialog";
 import { useImmichConnection } from "@/hooks/useImmichQueries";
 import useMediaQuery from "@/hooks/useMediaQuery";
@@ -33,6 +43,7 @@ import { DrawingActionError, type DrawingContent } from "./drawing";
 import kidPixToolsUrl from "./kidpix/assets/tools.png";
 import type { KidPixHandle, KidPixView } from "./kidpix/KidPixLayer";
 import { PageTabs } from "./PageTabs";
+import { linkAt, type SheetLink, TAP_SLOP } from "./pageLinks";
 import { type DrawingPage, type DrawingPagesResult, newPageKey } from "./pages";
 import { findPaperElement, loadPaper, PAPERS, type PaperId } from "./paper/papers";
 import { DRAWING_HUES, DRAWING_PAPER, useCanvasTheme } from "./useCanvasTheme";
@@ -92,6 +103,11 @@ export interface DrawingSheetProps {
    */
   onDone: (result: DrawingPagesResult) => void | Promise<void>;
   onClose: () => void;
+  /**
+   * The tap targets on a page (a PDF's links, under writing on it), read when the page is first
+   * shown. A tap or click on one follows it; a stylus, and any drag, still draws.
+   */
+  pageLinks?: (key: string) => Promise<readonly SheetLink[]>;
 }
 
 /** A page's content: not read yet, being read, failed to read, or ready (blank when `content` is absent). */
@@ -110,7 +126,7 @@ const initialPageState = (page: DrawingPage): PageState | undefined =>
  * read when it is first shown, and its canvas stays mounted (hidden) after that, so its undo
  * history survives a switch. Done exports only the pages that changed.
  */
-const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onDone, onClose }: DrawingSheetProps) => {
+const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onDone, onClose, pageLinks }: DrawingSheetProps) => {
   const t = useTranslate();
   const isWide = useMediaQuery("sm");
   // Small controls on a desktop; a phone keeps the 32px ones, 44px apart, for touch.
@@ -255,6 +271,76 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     }
     syncHistory();
   };
+
+  // A page's tap targets, read once when it is first shown.
+  const [links, setLinks] = useState<Record<string, readonly SheetLink[] | undefined>>({});
+  const readingLinks = useRef(new Set<string>());
+  useEffect(() => {
+    if (!pageLinks || readingLinks.current.has(activeKey)) return;
+    readingLinks.current.add(activeKey);
+    pageLinks(activeKey).then(
+      (read) => setLinks((current) => ({ ...current, [activeKey]: read })),
+      () => undefined,
+    );
+  }, [pageLinks, activeKey]);
+
+  // A tap or click on a page's link follows it, before the canvas sees the press. A stylus still
+  // writes, as on a Kindle Scribe, and a press that moves (a drag) does nothing.
+  // The surface mounts with the dialog, after the sheet's first render.
+  const [surfaceElement, setSurfaceElement] = useState<HTMLDivElement | null>(null);
+  const pressedLink = useRef<{ link: SheetLink; id: number; x: number; y: number } | null>(null);
+  const followLink = useEffectEvent((link: SheetLink) => {
+    if ("pageKey" in link.target) {
+      if (pages.some((page) => page.key === (link.target as { pageKey: string }).pageKey)) showPage(link.target.pageKey);
+    } else {
+      window.open(link.target.href, "_blank", "noopener,noreferrer");
+    }
+  });
+  const linkUnder = useEffectEvent((event: PointerEvent): SheetLink | undefined => {
+    const shown = surfaceRef.current?.querySelector<HTMLElement>("[data-drawing-page='shown']");
+    const canvas = activeCanvas();
+    const pageLinksShown = links[activeRef.current];
+    if (!shown || !canvas || !pageLinksShown || kidPix) return undefined;
+    const box = shown.getBoundingClientRect();
+    return linkAt(canvas, pageLinksShown, event.clientX - box.left, event.clientY - box.top);
+  });
+  useEffect(() => {
+    const surface = surfaceElement;
+    if (!surface || !pageLinks) return;
+    const down = (event: PointerEvent) => {
+      if (event.pointerType === "pen" || event.button !== 0) return;
+      const link = linkUnder(event);
+      if (!link) return;
+      event.stopPropagation();
+      event.preventDefault();
+      pressedLink.current = { link, id: event.pointerId, x: event.clientX, y: event.clientY };
+    };
+    const up = (event: PointerEvent) => {
+      const pressed = pressedLink.current;
+      if (!pressed || pressed.id !== event.pointerId) return;
+      pressedLink.current = null;
+      event.stopPropagation();
+      if (Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) <= TAP_SLOP) followLink(pressed.link);
+    };
+    const move = (event: PointerEvent) => {
+      if (pressedLink.current?.id === event.pointerId) event.stopPropagation();
+      // A link shows the hand, as in the memo.
+      else if (event.pointerType === "mouse" && event.buttons === 0) surface.style.cursor = linkUnder(event) ? "pointer" : "";
+    };
+    const cancel = (event: PointerEvent) => {
+      if (pressedLink.current?.id === event.pointerId) pressedLink.current = null;
+    };
+    surface.addEventListener("pointerdown", down, true);
+    surface.addEventListener("pointerup", up, true);
+    surface.addEventListener("pointermove", move, true);
+    surface.addEventListener("pointercancel", cancel, true);
+    return () => {
+      surface.removeEventListener("pointerdown", down, true);
+      surface.removeEventListener("pointerup", up, true);
+      surface.removeEventListener("pointermove", move, true);
+      surface.removeEventListener("pointercancel", cancel, true);
+    };
+  }, [pageLinks, surfaceElement]);
 
   // A new page goes right after the one on show, on the same paper, as in a notebook. The paper
   // goes in as the page's starting picture, so a page left blank is still dropped at Done.
@@ -802,7 +888,10 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
 
           {/* Undo and redo follow every gesture and shortcut as it ends; onChange alone is debounced. */}
           <div
-            ref={surfaceRef}
+            ref={(element) => {
+              surfaceRef.current = element;
+              setSurfaceElement(element);
+            }}
             className={cn("absolute inset-0", isPreparing && "pointer-events-none")}
             // While the zoom menu is open the paper holds still, so a click on it closes the menu without drawing.
             inert={zoomMenuOpen}

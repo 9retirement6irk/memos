@@ -138,7 +138,9 @@ used as it is on the Scribe: a link to another page turns to it, a link to a mem
 Other kinds of link (`javascript:`, `file:`) are ignored.
 
 **Write on it** (the pencil under the PDF, for whoever may edit the memo) opens the drawing sheet
-with each page of the PDF locked under the pen, as on a Kindle Scribe. Each page written on is
+with each page of the PDF locked under the pen, as on a Kindle Scribe. The PDF's links work there
+too: a tap or click on one follows it (another page turns to it; anything else opens in a new
+tab), while a stylus, and any drag, still writes. Each page written on is
 saved as a drawing named for the PDF and the page (`plan.pdf.p4.canvas.png`), right after the
 PDF, and the memo shows the writing over the page rather than as a separate image. Opening it
 again loads the writing back. Text written as a link on a page (a memo's address on your
