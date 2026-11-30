@@ -1389,6 +1389,13 @@
       "expired": "Platnosť vypršala",
       "memo-archived": "Poznámka je archivovaná",
       "load-failed": "Odkazy na zdieľanie sa nepodarilo načítať."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Vaše vlastné recepty, ktoré pridáte do ľubovoľnej poznámky ako kartu receptu. Váš token API zostáva na tomto serveri.",
+      "token": "Token API",
+      "token-keep": "Nechajte prázdne, ak chcete zachovať uložený token",
+      "token-help": "Vytvorte ho v Mealie vo svojom profile › Tokeny API."
     }
   },
   "tooltip": {
@@ -1895,7 +1902,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Trasa z Dawarich",
+      "insert": "Pridať trasu",
       "title": "Pridať trasu z Dawarich",
       "day": "Deň",
       "which": "Ktorá trasa",
@@ -1991,6 +1998,32 @@
       "all-count": "Všetky {{count}}",
       "start": "Spustiť kvíz ({{count}})",
       "saved-hint": "Uložte kvíz k balíčku, aby ste si mohli zopakovať nesprávne kartičky."
+    }
+  },
+  "mealie": {
+    "insert": "Pridať recept",
+    "title": "Pridať recept z Mealie",
+    "search": "Hľadať vo svojich receptoch",
+    "photo": "Priložiť fotku",
+    "recipes": "Recepty",
+    "empty": "Nenašli sa žiadne recepty.",
+    "pick": "Vyberte recept a uvidíte jeho kartu.",
+    "preview": "Náhľad karty receptu",
+    "add": "Pridať kartu",
+    "previous": "Predchádzajúca strana",
+    "next": "Ďalšia strana",
+    "page-of": "{{current}} z {{total}}",
+    "card": {
+      "serves": "Porcie: {{servings}}",
+      "makes": "Výťažnosť: {{yield}}",
+      "prep": "Príprava {{time}}",
+      "cook": "Varenie {{time}}",
+      "total": "Spolu {{time}}",
+      "ingredients": "Suroviny",
+      "steps": "Postup",
+      "notes": "Poznámky",
+      "more": "Zvyšok je v Mealie.",
+      "footer": "Z Mealie: {{link}}"
     }
   }
 }

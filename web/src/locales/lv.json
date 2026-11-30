@@ -1387,6 +1387,13 @@
       "expired": "Beigusies",
       "memo-archived": "Piezīme ir arhivēta",
       "load-failed": "Neizdevās ielādēt kopīgošanas saites."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Jūsu pašu receptes, ko pievienot jebkurai piezīmei kā receptes kartīti. Jūsu API marķieris paliek šajā serverī.",
+      "token": "API marķieris",
+      "token-keep": "Atstājiet tukšu, lai paturētu saglabāto marķieri",
+      "token-help": "Izveidojiet to Mealie sava profila sadaļā › API marķieri."
     }
   },
   "tooltip": {
@@ -1893,7 +1900,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Maršruts no Dawarich",
+      "insert": "Pievienot maršrutu",
       "title": "Pievienot maršrutu no Dawarich",
       "day": "Diena",
       "which": "Kurš maršruts",
@@ -1989,6 +1996,32 @@
       "all-count": "Visas {{count}}",
       "start": "Sākt viktorīnu ({{count}})",
       "saved-hint": "Saglabājiet viktorīnu kavā, lai atkārtotu kļūdainās kartītes."
+    }
+  },
+  "mealie": {
+    "insert": "Pievienot recepti",
+    "title": "Pievienot recepti no Mealie",
+    "search": "Meklēt savās receptēs",
+    "photo": "Iekļaut fotoattēlu",
+    "recipes": "Receptes",
+    "empty": "Receptes netika atrastas.",
+    "pick": "Izvēlieties recepti, lai redzētu tās kartīti.",
+    "preview": "Receptes kartītes priekšskatījums",
+    "add": "Pievienot kartīti",
+    "previous": "Iepriekšējā lapa",
+    "next": "Nākamā lapa",
+    "page-of": "{{current}} no {{total}}",
+    "card": {
+      "serves": "{{servings}} porcijas",
+      "makes": "Iznākums: {{yield}}",
+      "prep": "Sagatavošana {{time}}",
+      "cook": "Gatavošana {{time}}",
+      "total": "Kopā {{time}}",
+      "ingredients": "Sastāvdaļas",
+      "steps": "Pagatavošana",
+      "notes": "Piezīmes",
+      "more": "Pārējais ir Mealie.",
+      "footer": "No Mealie: {{link}}"
     }
   }
 }

@@ -1341,6 +1341,13 @@
       "expired": "已过期",
       "memo-archived": "备忘录已归档",
       "load-failed": "无法加载你的分享链接。"
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "你自己的食谱，可作为食谱卡片添加到任意备忘录。你的 API 令牌保存在此服务器上。",
+      "token": "API 令牌",
+      "token-keep": "留空以保留已保存的令牌",
+      "token-help": "在 Mealie 的个人资料 › API 令牌中创建一个。"
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "来自 Dawarich 的路线",
+      "insert": "添加路线",
       "title": "从 Dawarich 添加路线",
       "day": "日期",
       "which": "哪条路线",
@@ -1987,6 +1994,32 @@
       "all-count": "全部 {{count}}",
       "start": "开始测验（{{count}}）",
       "saved-hint": "把一次测验保存到卡组，就能复习答错的卡片。"
+    }
+  },
+  "mealie": {
+    "insert": "添加食谱",
+    "title": "从 Mealie 添加食谱",
+    "search": "搜索你的食谱",
+    "photo": "包含照片",
+    "recipes": "食谱",
+    "empty": "没有找到食谱。",
+    "pick": "选择一个食谱即可查看卡片。",
+    "preview": "食谱卡片预览",
+    "add": "添加卡片",
+    "previous": "上一页",
+    "next": "下一页",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}} 人份",
+      "makes": "份量：{{yield}}",
+      "prep": "准备 {{time}}",
+      "cook": "烹饪 {{time}}",
+      "total": "总计 {{time}}",
+      "ingredients": "食材",
+      "steps": "步骤",
+      "notes": "备注",
+      "more": "其余内容在 Mealie 中。",
+      "footer": "来自 Mealie：{{link}}"
     }
   }
 }

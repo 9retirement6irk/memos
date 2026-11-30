@@ -26,6 +26,7 @@ import (
 	"github.com/usememos/memos/server/immich"
 	"github.com/usememos/memos/server/journal"
 	"github.com/usememos/memos/server/mcp"
+	"github.com/usememos/memos/server/mealie"
 	"github.com/usememos/memos/server/textextraction"
 	"github.com/usememos/memos/store"
 )
@@ -124,6 +125,8 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	immich.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Each user's Dawarich location history: their saved connection and a read-only proxy.
 	dawarich.NewService(s.Store, s.Secret).RegisterRoutes(mux)
+	// Each user's Mealie recipes: their saved connection and a read-only recipe proxy.
+	mealie.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Which AI provider reads text out of images, drawings and PDFs.
 	textextraction.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Every share link a user has made, in one list.

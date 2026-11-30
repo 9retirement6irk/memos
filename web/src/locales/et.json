@@ -1385,6 +1385,13 @@
       "expired": "Aegunud",
       "memo-archived": "Märge on arhiveeritud",
       "load-failed": "Jagamislinke ei õnnestunud laadida."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Sinu enda retseptid, mida lisada igasse memosse retseptikaardina. Sinu API-tõend jääb sellesse serverisse.",
+      "token": "API-tõend",
+      "token-keep": "Jäta tühjaks, et salvestatud tõend alles jääks",
+      "token-help": "Loo see Mealies oma profiili alt › API-tõendid."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Marsruut Dawarichist",
+      "insert": "Lisa marsruut",
       "title": "Lisa marsruut Dawarichist",
       "day": "Päev",
       "which": "Milline marsruut",
@@ -1987,6 +1994,32 @@
       "all-count": "Kõik {{count}}",
       "start": "Alusta viktoriini ({{count}})",
       "saved-hint": "Salvesta viktoriin pakki, et harjutada valesti vastatud kaarte."
+    }
+  },
+  "mealie": {
+    "insert": "Lisa retsept",
+    "title": "Lisa retsept Mealiest",
+    "search": "Otsi oma retsepte",
+    "photo": "Lisa foto",
+    "recipes": "Retseptid",
+    "empty": "Retsepte ei leitud.",
+    "pick": "Vali retsept, et näha selle kaarti.",
+    "preview": "Retseptikaardi eelvaade",
+    "add": "Lisa kaart",
+    "previous": "Eelmine leht",
+    "next": "Järgmine leht",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}} portsjonit",
+      "makes": "Saagis {{yield}}",
+      "prep": "Ettevalmistus {{time}}",
+      "cook": "Küpsetamine {{time}}",
+      "total": "Kokku {{time}}",
+      "ingredients": "Koostisosad",
+      "steps": "Valmistamine",
+      "notes": "Märkmed",
+      "more": "Ülejäänu on Mealies.",
+      "footer": "Mealiest: {{link}}"
     }
   }
 }

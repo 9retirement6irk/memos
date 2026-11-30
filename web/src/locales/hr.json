@@ -1349,6 +1349,13 @@
       "expired": "Isteklo",
       "memo-archived": "Bilješka je arhivirana",
       "load-failed": "Poveznice za dijeljenje nije moguće učitati."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Vaši vlastiti recepti, za dodavanje u bilo koju bilješku kao kartica recepta. Vaš API token ostaje na ovom poslužitelju.",
+      "token": "API token",
+      "token-keep": "Ostavite prazno da zadržite spremljeni token",
+      "token-help": "Izradite ga u Mealieju pod svojim profilom › API tokeni."
     }
   },
   "tooltip": {
@@ -1893,7 +1900,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Ruta iz Dawaricha",
+      "insert": "Dodaj rutu",
       "title": "Dodaj rutu iz Dawaricha",
       "day": "Dan",
       "which": "Koja ruta",
@@ -1989,6 +1996,32 @@
       "all-count": "Sve {{count}}",
       "start": "Pokreni kviz ({{count}})",
       "saved-hint": "Spremite kviz uz špil da biste vježbali kartice koje ste promašili."
+    }
+  },
+  "mealie": {
+    "insert": "Dodaj recept",
+    "title": "Dodaj recept iz Mealieja",
+    "search": "Pretraži svoje recepte",
+    "photo": "Uključi fotografiju",
+    "recipes": "Recepti",
+    "empty": "Nema pronađenih recepata.",
+    "pick": "Odaberite recept da vidite njegovu karticu.",
+    "preview": "Pregled kartice recepta",
+    "add": "Dodaj karticu",
+    "previous": "Prethodna stranica",
+    "next": "Sljedeća stranica",
+    "page-of": "{{current}} od {{total}}",
+    "card": {
+      "serves": "Porcije: {{servings}}",
+      "makes": "Količina: {{yield}}",
+      "prep": "Priprema {{time}}",
+      "cook": "Kuhanje {{time}}",
+      "total": "Ukupno {{time}}",
+      "ingredients": "Sastojci",
+      "steps": "Postupak",
+      "notes": "Bilješke",
+      "more": "Ostatak je u Mealieju.",
+      "footer": "Iz Mealieja: {{link}}"
     }
   }
 }

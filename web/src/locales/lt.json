@@ -1389,6 +1389,13 @@
       "expired": "Nebegalioja",
       "memo-archived": "Įrašas suarchyvuotas",
       "load-failed": "Nepavyko įkelti bendrinimo nuorodų."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Jūsų pačių receptai, kuriuos galima pridėti prie bet kurio įrašo kaip recepto kortelę. Jūsų API raktas lieka šiame serveryje.",
+      "token": "API raktas",
+      "token-keep": "Palikite tuščią, kad būtų išsaugotas įrašytas raktas",
+      "token-help": "Susikurkite jį Mealie savo profilyje › API raktai."
     }
   },
   "tooltip": {
@@ -1895,7 +1902,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Maršrutas iš Dawarich",
+      "insert": "Pridėti maršrutą",
       "title": "Pridėti maršrutą iš Dawarich",
       "day": "Diena",
       "which": "Kuris maršrutas",
@@ -1991,6 +1998,32 @@
       "all-count": "Visos {{count}}",
       "start": "Pradėti viktoriną ({{count}})",
       "saved-hint": "Išsaugokite viktoriną prie kaladės, kad galėtumėte kartoti klaidingas korteles."
+    }
+  },
+  "mealie": {
+    "insert": "Pridėti receptą",
+    "title": "Pridėti receptą iš Mealie",
+    "search": "Ieškoti savo receptų",
+    "photo": "Įtraukti nuotrauką",
+    "recipes": "Receptai",
+    "empty": "Receptų nerasta.",
+    "pick": "Pasirinkite receptą, kad pamatytumėte jo kortelę.",
+    "preview": "Recepto kortelės peržiūra",
+    "add": "Pridėti kortelę",
+    "previous": "Ankstesnis puslapis",
+    "next": "Kitas puslapis",
+    "page-of": "{{current}} iš {{total}}",
+    "card": {
+      "serves": "Porcijų: {{servings}}",
+      "makes": "Išeiga: {{yield}}",
+      "prep": "Paruošimas {{time}}",
+      "cook": "Gaminimas {{time}}",
+      "total": "Iš viso {{time}}",
+      "ingredients": "Ingredientai",
+      "steps": "Gaminimo eiga",
+      "notes": "Pastabos",
+      "more": "Likusi dalis – Mealie.",
+      "footer": "Iš Mealie: {{link}}"
     }
   }
 }

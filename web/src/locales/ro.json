@@ -1387,6 +1387,13 @@
       "expired": "Expirat",
       "memo-archived": "Notiță arhivată",
       "load-failed": "Linkurile de partajare nu au putut fi încărcate."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Propriile tale rețete, de adăugat în orice notiță ca fișă. Tokenul tău API rămâne pe acest server.",
+      "token": "Token API",
+      "token-keep": "Lasă gol pentru a păstra tokenul salvat",
+      "token-help": "Creează unul în Mealie, în profilul tău › Tokenuri API."
     }
   },
   "tooltip": {
@@ -1893,7 +1900,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Traseu din Dawarich",
+      "insert": "Adaugă traseu",
       "title": "Adaugă un traseu din Dawarich",
       "day": "Zi",
       "which": "Ce traseu",
@@ -1989,6 +1996,32 @@
       "all-count": "Toate {{count}}",
       "start": "Începe testul ({{count}})",
       "saved-hint": "Salvați un test la pachet ca să repetați cartonașele greșite."
+    }
+  },
+  "mealie": {
+    "insert": "Adaugă rețetă",
+    "title": "Adaugă o rețetă din Mealie",
+    "search": "Caută în rețetele tale",
+    "photo": "Include fotografia",
+    "recipes": "Rețete",
+    "empty": "Nu s-au găsit rețete.",
+    "pick": "Alege o rețetă pentru a-i vedea fișa.",
+    "preview": "Previzualizarea fișei rețetei",
+    "add": "Adaugă fișa",
+    "previous": "Pagina anterioară",
+    "next": "Pagina următoare",
+    "page-of": "{{current}} din {{total}}",
+    "card": {
+      "serves": "Porții: {{servings}}",
+      "makes": "Rezultă {{yield}}",
+      "prep": "Pregătire {{time}}",
+      "cook": "Gătire {{time}}",
+      "total": "Total {{time}}",
+      "ingredients": "Ingrediente",
+      "steps": "Mod de preparare",
+      "notes": "Note",
+      "more": "Restul e în Mealie.",
+      "footer": "Din Mealie: {{link}}"
     }
   }
 }

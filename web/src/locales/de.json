@@ -1347,6 +1347,13 @@
       "expired": "Abgelaufen",
       "memo-archived": "Memo archiviert",
       "load-failed": "Deine Freigabelinks konnten nicht geladen werden."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Deine eigenen Rezepte, als Rezeptkarte in jedem Memo. Dein API-Token bleibt auf diesem Server.",
+      "token": "API-Token",
+      "token-keep": "Leer lassen, um das gespeicherte Token zu behalten",
+      "token-help": "Erstelle eins in Mealie unter deinem Profil › API-Tokens."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Route aus Dawarich",
+      "insert": "Route hinzufügen",
       "title": "Route aus Dawarich hinzufügen",
       "day": "Tag",
       "which": "Welche Route",
@@ -1987,6 +1994,32 @@
       "all-count": "Alle {{count}}",
       "start": "Abfrage starten ({{count}})",
       "saved-hint": "Speichere eine Abfrage beim Stapel, um die falschen Karten zu üben."
+    }
+  },
+  "mealie": {
+    "insert": "Rezept hinzufügen",
+    "title": "Rezept aus Mealie hinzufügen",
+    "search": "Rezepte durchsuchen",
+    "photo": "Foto einbeziehen",
+    "recipes": "Rezepte",
+    "empty": "Keine Rezepte gefunden.",
+    "pick": "Wähle ein Rezept, um seine Karte zu sehen.",
+    "preview": "Vorschau der Rezeptkarte",
+    "add": "Karte hinzufügen",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "page-of": "{{current}} von {{total}}",
+    "card": {
+      "serves": "Für {{servings}} Personen",
+      "makes": "Ergibt {{yield}}",
+      "prep": "Vorbereitung {{time}}",
+      "cook": "Kochen {{time}}",
+      "total": "Gesamt {{time}}",
+      "ingredients": "Zutaten",
+      "steps": "Zubereitung",
+      "notes": "Notizen",
+      "more": "Der Rest steht in Mealie.",
+      "footer": "Aus Mealie: {{link}}"
     }
   }
 }

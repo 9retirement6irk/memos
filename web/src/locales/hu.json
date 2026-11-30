@@ -1347,6 +1347,13 @@
       "expired": "Lejárt",
       "memo-archived": "A jegyzet archiválva van",
       "load-failed": "A megosztási linkeket nem sikerült betölteni."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "A saját receptjeid, receptkártyaként bármelyik jegyzetbe. Az API-tokened ezen a szerveren marad.",
+      "token": "API-token",
+      "token-keep": "Hagyd üresen a mentett token megtartásához",
+      "token-help": "Hozz létre egyet a Mealie-ben a profilodnál › API-tokenek."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Útvonal a Dawarichból",
+      "insert": "Útvonal hozzáadása",
       "title": "Útvonal hozzáadása a Dawarichból",
       "day": "Nap",
       "which": "Melyik útvonal",
@@ -1987,6 +1994,32 @@
       "all-count": "Mind a(z) {{count}}",
       "start": "Kvíz indítása ({{count}})",
       "saved-hint": "Ments el egy kvízt a paklihoz, hogy az elrontott kártyákat gyakorolhasd."
+    }
+  },
+  "mealie": {
+    "insert": "Recept hozzáadása",
+    "title": "Recept hozzáadása a Mealie-ből",
+    "search": "Keresés a receptjeid között",
+    "photo": "Fotó hozzáadása",
+    "recipes": "Receptek",
+    "empty": "Nincs találat.",
+    "pick": "Válassz egy receptet a kártyája megtekintéséhez.",
+    "preview": "A receptkártya előnézete",
+    "add": "Kártya hozzáadása",
+    "previous": "Előző oldal",
+    "next": "Következő oldal",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}} adag",
+      "makes": "Mennyiség: {{yield}}",
+      "prep": "Előkészítés {{time}}",
+      "cook": "Főzés {{time}}",
+      "total": "Összesen {{time}}",
+      "ingredients": "Hozzávalók",
+      "steps": "Elkészítés",
+      "notes": "Jegyzetek",
+      "more": "A többi a Mealie-ben van.",
+      "footer": "A Mealie-ből: {{link}}"
     }
   }
 }

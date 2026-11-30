@@ -1304,6 +1304,13 @@
       "expired": "만료됨",
       "memo-archived": "메모가 보관됨",
       "load-failed": "공유 링크를 불러오지 못했습니다."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "내 레시피를 어떤 메모에든 레시피 카드로 추가할 수 있습니다. API 토큰은 이 서버에만 보관됩니다.",
+      "token": "API 토큰",
+      "token-keep": "저장된 토큰을 유지하려면 비워 두세요",
+      "token-help": "Mealie의 프로필 › API 토큰에서 만드세요."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Dawarich 경로",
+      "insert": "경로 추가",
       "title": "Dawarich에서 경로 추가",
       "day": "날짜",
       "which": "어떤 경로",
@@ -1987,6 +1994,32 @@
       "all-count": "전체 {{count}}",
       "start": "퀴즈 시작 ({{count}})",
       "saved-hint": "틀린 카드로 퀴즈를 보려면 퀴즈 결과를 덱에 저장하세요."
+    }
+  },
+  "mealie": {
+    "insert": "레시피 추가",
+    "title": "Mealie에서 레시피 추가",
+    "search": "내 레시피 검색",
+    "photo": "사진 포함",
+    "recipes": "레시피",
+    "empty": "레시피를 찾을 수 없습니다.",
+    "pick": "레시피를 선택하면 카드가 표시됩니다.",
+    "preview": "레시피 카드 미리보기",
+    "add": "카드 추가",
+    "previous": "이전 페이지",
+    "next": "다음 페이지",
+    "page-of": "{{current}} / {{total}}",
+    "card": {
+      "serves": "{{servings}}인분",
+      "makes": "분량: {{yield}}",
+      "prep": "준비 {{time}}",
+      "cook": "조리 {{time}}",
+      "total": "총 {{time}}",
+      "ingredients": "재료",
+      "steps": "만드는 법",
+      "notes": "메모",
+      "more": "나머지는 Mealie에 있습니다.",
+      "footer": "Mealie에서: {{link}}"
     }
   }
 }

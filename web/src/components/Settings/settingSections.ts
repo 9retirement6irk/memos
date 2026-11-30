@@ -2,6 +2,7 @@ import {
   ArrowLeftRightIcon,
   AstroidIcon,
   BarChart3Icon,
+  ChefHatIcon,
   CogIcon,
   DatabaseIcon,
   FileCogIcon,
@@ -31,6 +32,7 @@ import EditorSection from "@/components/Settings/EditorSection";
 import ImmichSection from "@/components/Settings/ImmichSection";
 import InstanceSection from "@/components/Settings/InstanceSection";
 import JournalSection from "@/components/Settings/JournalSection";
+import MealieSection from "@/components/Settings/MealieSection";
 import MemberSection from "@/components/Settings/MemberSection";
 import MemoExportSection from "@/components/Settings/MemoExportSection";
 import MyAccountSection from "@/components/Settings/MyAccountSection";
@@ -57,6 +59,7 @@ export type SettingSectionKey =
   | "webhook"
   | "immich"
   | "dawarich"
+  | "mealie"
   | "journal"
   | "member"
   | "system"
@@ -143,6 +146,13 @@ export const SETTINGS_SECTIONS: SettingSectionDefinition[] = [
     labelKey: "setting.dawarich.label",
     icon: RouteIcon,
     component: DawarichSection,
+  },
+  {
+    key: "mealie",
+    scope: "basic",
+    labelKey: "setting.mealie.label",
+    icon: ChefHatIcon,
+    component: MealieSection,
   },
   {
     key: "journal",

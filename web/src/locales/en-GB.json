@@ -1347,6 +1347,13 @@
       "expired": "Expired",
       "memo-archived": "Memo archived",
       "load-failed": "Couldn't load your share links."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Your own recipes, to add to any memo as a recipe card. Your API token stays on this server.",
+      "token": "API token",
+      "token-keep": "Leave empty to keep the saved token",
+      "token-help": "Make one in Mealie under your profile › API Tokens."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Route from Dawarich",
+      "insert": "Add route",
       "title": "Add a route from Dawarich",
       "day": "Day",
       "which": "Which route",
@@ -1987,6 +1994,32 @@
       "all-count": "All {{count}}",
       "start": "Start quiz ({{count}})",
       "saved-hint": "Save a quiz to the deck to quiz on the cards you missed."
+    }
+  },
+  "mealie": {
+    "insert": "Add recipe",
+    "title": "Add a recipe from Mealie",
+    "search": "Search your recipes",
+    "photo": "Include the photo",
+    "recipes": "Recipes",
+    "empty": "No recipes found.",
+    "pick": "Pick a recipe to see its card.",
+    "preview": "Preview of the recipe card",
+    "add": "Add card",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page-of": "{{current}} of {{total}}",
+    "card": {
+      "serves": "Serves {{servings}}",
+      "makes": "Makes {{yield}}",
+      "prep": "Prep {{time}}",
+      "cook": "Cook {{time}}",
+      "total": "Total {{time}}",
+      "ingredients": "Ingredients",
+      "steps": "Method",
+      "notes": "Notes",
+      "more": "The rest is in Mealie.",
+      "footer": "From Mealie: {{link}}"
     }
   }
 }

@@ -1,10 +1,10 @@
 # Memos
 
 A personal fork of [Memos](https://github.com/usememos/memos), the self-hosted note-taking app. It
-adds Windows Vista's Aero look, a journaling mode, connections to Immich, Dawarich and Home
-Assistant, multi-page drawings with Kid Pix mode, and inline PDFs. It stays close to upstream:
-upstream changes come in every day, and the database is left exactly as stock Memos expects, so
-you can go back to stock Memos at any time.
+adds Windows Vista's Aero look, a journaling mode, connections to Immich, Dawarich, Mealie and
+Home Assistant, multi-page drawings with Kid Pix mode, and inline PDFs. It stays close to
+upstream: upstream changes come in every day, and the database is left exactly as stock Memos
+expects, so you can go back to stock Memos at any time.
 
 - [What this fork adds](#what-this-fork-adds)
 - [Your data stays stock Memos](#your-data-stays-stock-memos)
@@ -83,9 +83,20 @@ Your API key stays on the Memos server and is never sent back to the browser.
 
 Connect [Dawarich](https://dawarich.app) in **Settings → Dawarich**, again per user.
 
-- **Route from Dawarich** in the ＋ menu attaches a map of a day's travel, or of one journey. It
-  shows the times and distance, over OpenStreetMap tiles that you can turn off.
+- **Add route** in the ＋ menu, under **Add location**, attaches a map of a day's travel, or of
+  one journey. It shows the times and distance, over OpenStreetMap tiles that you can turn off.
 - The journal uses your visits to name places.
+
+### Mealie
+
+Connect [Mealie](https://mealie.io) in **Settings → Mealie**, per user, with an API token from your
+Mealie profile.
+
+- **Add recipe** in the ＋ menu, under **Add route**, finds one of your recipes by name and attaches
+  it as a recipe card: a picture with its photo (you can leave it off), the servings and times, the
+  ingredients, the numbered steps and any notes, with the recipe's Mealie address in the small
+  print. A very long recipe is cut short at a whole line and says the rest is in Mealie.
+- Memos only reads from Mealie. The card is an ordinary image, so stock Memos shows it too.
 
 ### Drawings
 
@@ -283,15 +294,15 @@ The fork's extras reach outside your server only when you use them:
 
 | Service | When | What it sends |
 | --- | --- | --- |
-| Immich, Dawarich, Home Assistant | After you connect them in Settings | Requests from the Memos server, with the key you gave it. Keys never go back to the browser. |
+| Immich, Dawarich, Mealie, Home Assistant | After you connect them in Settings | Requests from the Memos server, with the key you gave it. Keys never go back to the browser. |
 | [Open-Meteo](https://open-meteo.com) | Weather in a journal entry | The entry's place and hour, from your browser |
 | [Nominatim](https://nominatim.openstreetmap.org) (OpenStreetMap) | Searching for, or naming, a place | The search text or coordinates, from your browser |
 | OpenStreetMap tiles | Route maps with the map turned on | The map area shown, from your browser |
 | Anthropic (Claude) or Google (Gemini), whichever an admin chose | Read text | The picture of an image, drawing or scanned PDF page, from the Memos server with the instance's key |
 
-Addresses you enter for Immich, Dawarich and Home Assistant are checked before the server
-connects, and so is the address of the provider that **Read text** calls. Loopback, link-local
-and cloud metadata addresses are refused, and redirects are followed only on the same host.
+Addresses you enter for Immich, Dawarich, Mealie and Home Assistant are checked before the server
+connects, and so is the address of the provider that **Read text** calls. Loopback, link-local and
+cloud metadata addresses are refused, and redirects are followed only on the same host.
 
 ## Based on Memos
 

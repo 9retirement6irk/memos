@@ -1347,6 +1347,13 @@
       "expired": "Utløpt",
       "memo-archived": "Notatet er arkivert",
       "load-failed": "Kunne ikke laste inn delingslenkene dine."
+    },
+    "mealie": {
+      "label": "Mealie",
+      "description": "Dine egne oppskrifter, som oppskriftskort i et hvilket som helst memo. API-tokenet ditt blir på denne serveren.",
+      "token": "API-token",
+      "token-keep": "La stå tomt for å beholde det lagrede tokenet",
+      "token-help": "Lag et i Mealie under profilen din › API-tokens."
     }
   },
   "tooltip": {
@@ -1891,7 +1898,7 @@
   },
   "dawarich": {
     "route": {
-      "insert": "Rute fra Dawarich",
+      "insert": "Legg til rute",
       "title": "Legg til en rute fra Dawarich",
       "day": "Dag",
       "which": "Hvilken rute",
@@ -1987,6 +1994,32 @@
       "all-count": "Alle {{count}}",
       "start": "Start quiz ({{count}})",
       "saved-hint": "Lagre en quiz i bunken for å øve på kortene du bommet på."
+    }
+  },
+  "mealie": {
+    "insert": "Legg til oppskrift",
+    "title": "Legg til en oppskrift fra Mealie",
+    "search": "Søk i oppskriftene dine",
+    "photo": "Ta med bildet",
+    "recipes": "Oppskrifter",
+    "empty": "Fant ingen oppskrifter.",
+    "pick": "Velg en oppskrift for å se kortet.",
+    "preview": "Forhåndsvisning av oppskriftskortet",
+    "add": "Legg til kort",
+    "previous": "Forrige side",
+    "next": "Neste side",
+    "page-of": "{{current}} av {{total}}",
+    "card": {
+      "serves": "{{servings}} porsjoner",
+      "makes": "Gir {{yield}}",
+      "prep": "Forberedelse {{time}}",
+      "cook": "Tilberedning {{time}}",
+      "total": "Totalt {{time}}",
+      "ingredients": "Ingredienser",
+      "steps": "Fremgangsmåte",
+      "notes": "Notater",
+      "more": "Resten står i Mealie.",
+      "footer": "Fra Mealie: {{link}}"
     }
   }
 }
