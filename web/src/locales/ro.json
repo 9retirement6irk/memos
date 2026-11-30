@@ -1599,7 +1599,10 @@
   "attachment-pdf": {
     "page-of": "Pagina {{current}} din {{total}}",
     "previous-page": "Anterior",
-    "next-page": "Următor"
+    "next-page": "Următor",
+    "go-to-page": "Mergi la pagina {{page}}",
+    "open-memo": "Deschide notița",
+    "open-link": "Deschide {{url}}"
   },
   "attachment-preview": {
     "title": "Previzualizare atașament",

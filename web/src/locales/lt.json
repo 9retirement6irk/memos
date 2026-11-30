@@ -1601,7 +1601,10 @@
   "attachment-pdf": {
     "page-of": "{{current}} puslapis iš {{total}}",
     "previous-page": "Ankstesnis",
-    "next-page": "Kitas"
+    "next-page": "Kitas",
+    "go-to-page": "Eiti į {{page}} puslapį",
+    "open-memo": "Atidaryti įrašą",
+    "open-link": "Atidaryti {{url}}"
   },
   "attachment-preview": {
     "title": "Priedo peržiūra",

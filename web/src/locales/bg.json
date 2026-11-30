@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "Страница {{current}} от {{total}}",
     "previous-page": "Предишен",
-    "next-page": "Следващ"
+    "next-page": "Следващ",
+    "go-to-page": "Към страница {{page}}",
+    "open-memo": "Отвори бележката",
+    "open-link": "Отвори {{url}}"
   },
   "attachment-preview": {
     "title": "Преглед на прикачен файл",

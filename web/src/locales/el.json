@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "Σελίδα {{current}} από {{total}}",
     "previous-page": "Προηγούμενο",
-    "next-page": "Επόμενο"
+    "next-page": "Επόμενο",
+    "go-to-page": "Μετάβαση στη σελίδα {{page}}",
+    "open-memo": "Άνοιγμα σημείωσης",
+    "open-link": "Άνοιγμα {{url}}"
   },
   "attachment-preview": {
     "title": "Προεπισκόπηση συνημμένου",

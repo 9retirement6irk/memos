@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "第 {{current}} 页，共 {{total}} 页",
     "previous-page": "上一个",
-    "next-page": "下一个"
+    "next-page": "下一个",
+    "go-to-page": "转到第 {{page}} 页",
+    "open-memo": "打开备忘录",
+    "open-link": "打开 {{url}}"
   },
   "attachment-preview": {
     "title": "附件预览",

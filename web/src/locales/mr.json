@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "पृष्ठ {{current}} / {{total}}",
     "previous-page": "मागील",
-    "next-page": "पुढील"
+    "next-page": "पुढील",
+    "go-to-page": "पृष्ठ {{page}} वर जा",
+    "open-memo": "मेमो उघडा",
+    "open-link": "{{url}} उघडा"
   },
   "attachment-preview": {
     "title": "संलग्नक पूर्वावलोकन",

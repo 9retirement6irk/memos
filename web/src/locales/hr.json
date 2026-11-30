@@ -1599,7 +1599,10 @@
   "attachment-pdf": {
     "page-of": "Stranica {{current}} od {{total}}",
     "previous-page": "Prethodno",
-    "next-page": "Sljedeće"
+    "next-page": "Sljedeće",
+    "go-to-page": "Idi na stranicu {{page}}",
+    "open-memo": "Otvori bilješku",
+    "open-link": "Otvori {{url}}"
   },
   "attachment-preview": {
     "title": "Pregled privitka",
