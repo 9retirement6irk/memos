@@ -9,10 +9,12 @@ import {
   readDrawing,
 } from "@/components/DrawingSheet";
 import { DrawingActionError } from "@/components/DrawingSheet/drawing";
+import type { SheetLink } from "@/components/DrawingSheet/pageLinks";
 import { uploadService } from "@/components/MemoEditor/edit/services/uploadService";
 import { memoServiceClient } from "@/connect";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useUpdateMemo } from "@/hooks/useMemoQueries";
+import { readPageLinks } from "@/lib/pdfLinks";
 import { markupFilename, pdfMarkups, placeMarkups, renderPdfPage } from "@/lib/pdfMarkup";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
@@ -52,6 +54,19 @@ const PdfMarkup = ({ pdf, attachment, memo, initialPage, onClose }: Props) => {
       load: async (signal) => (saved ? readDrawing(await fetchDrawingFile(saved, signal)) : { background: await renderPdfPage(pdf, page) }),
     };
   });
+
+  // The PDF's own links work in the sheet too: a page link turns to that page, anything else opens
+  // in a new tab, so the writing in progress stays.
+  const pageLinks = async (key: string): Promise<SheetLink[]> => {
+    const page = keyPage(key);
+    if (page === null) return [];
+    const links = await readPageLinks(pdf, await pdf.getPage(page), window.location.origin);
+    return links.map(({ box, target }) => ({
+      box,
+      target:
+        target.kind === "page" ? { pageKey: pageKey(target.page) } : { href: target.kind === "memo" ? `/memos/${target.uid}` : target.url },
+    }));
+  };
 
   const save = async ({ order, files }: DrawingPagesResult) => {
     const current = await memoServiceClient.getMemo({ name: memo.name }).catch(() => {
@@ -111,6 +126,7 @@ const PdfMarkup = ({ pdf, attachment, memo, initialPage, onClose }: Props) => {
       initialPage={pageKey(Math.min(Math.max(1, initialPage), pdf.numPages))}
       onDone={save}
       onClose={onClose}
+      pageLinks={pageLinks}
     />
   );
 };
