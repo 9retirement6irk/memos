@@ -1941,7 +1941,6 @@
     "last-quiz": "Kuis terakhir {{right}} dari {{total}} · {{date}}",
     "history": "{{count}} kuis · terbaik {{best}}",
     "history-chart": "Skor terbarumu: {{scores}}",
-    "quiz-trouble": "Kuis kartu yang sering kusalah ({{count}})",
     "choose-all": "Pilih semua {{count}} jawaban benar",
     "check": "Periksa",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Judul dek",
       "deck-subtitle": "Bagian atau topik (opsional)",
       "deck-tags": "Tag"
+    },
+    "setup": {
+      "which": "Kartu mana",
+      "all": "Semua kartu ({{count}})",
+      "missed-last": "Salah terakhir kali ({{count}})",
+      "missed-often": "Salah lebih dari sekali ({{count}})",
+      "how-many": "Berapa",
+      "all-count": "Semua {{count}}",
+      "start": "Mulai kuis ({{count}})",
+      "saved-hint": "Simpan kuis ke dek untuk berlatih kartu yang salah."
     }
   }
 }

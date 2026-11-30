@@ -1941,7 +1941,6 @@
     "last-quiz": "上次测验 {{total}} 题对 {{right}} 题 · {{date}}",
     "history": "{{count}} 次测验 · 最佳 {{best}}",
     "history-chart": "你最近的成绩：{{scores}}",
-    "quiz-trouble": "测一测我常错的卡片（{{count}}）",
     "choose-all": "选出全部 {{count}} 个正确答案",
     "check": "核对",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "卡组标题",
       "deck-subtitle": "部分或主题（可选）",
       "deck-tags": "标签"
+    },
+    "setup": {
+      "which": "哪些卡片",
+      "all": "全部卡片（{{count}}）",
+      "missed-last": "上次答错（{{count}}）",
+      "missed-often": "答错不止一次（{{count}}）",
+      "how-many": "多少张",
+      "all-count": "全部 {{count}}",
+      "start": "开始测验（{{count}}）",
+      "saved-hint": "把一次测验保存到卡组，就能复习答错的卡片。"
     }
   }
 }

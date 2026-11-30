@@ -1945,7 +1945,6 @@
     "last-quiz": "Posledný kvíz {{right}} z {{total}} · {{date}}",
     "history": "Kvízov: {{count}} · najlepšie {{best}}",
     "history-chart": "Vaše nedávne skóre: {{scores}}",
-    "quiz-trouble": "Kvíz z kartičiek, v ktorých často chybujem ({{count}})",
     "choose-all": "Vyberte všetky správne odpovede ({{count}})",
     "check": "Skontrolovať",
     "editor": {
@@ -1972,6 +1971,16 @@
       "deck-title-label": "Názov balíčka",
       "deck-subtitle": "Časť alebo téma (voliteľné)",
       "deck-tags": "Štítky"
+    },
+    "setup": {
+      "which": "Ktoré kartičky",
+      "all": "Všetky kartičky ({{count}})",
+      "missed-last": "Nesprávne minule ({{count}})",
+      "missed-often": "Nesprávne viackrát ({{count}})",
+      "how-many": "Koľko",
+      "all-count": "Všetky {{count}}",
+      "start": "Spustiť kvíz ({{count}})",
+      "saved-hint": "Uložte kvíz k balíčku, aby ste si mohli zopakovať nesprávne kartičky."
     }
   }
 }

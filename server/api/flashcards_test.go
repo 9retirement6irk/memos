@@ -141,4 +141,19 @@ func TestFlashcardChoicesRoute(t *testing.T) {
 
 	// A deck with no text generation set up is refused before any call.
 	require.Equal(t, http.StatusPreconditionFailed, post(willToken, `{"memo":"memos/deck"}`).Code)
+
+	// A quiz on some of the cards asks only about those; a question with its own
+	// answers to choose from needs no model either.
+	_, err = service.Store.CreateMemo(ctx, &store.Memo{
+		UID:        "questions",
+		CreatorID:  will.ID,
+		Content:    "#flashcards\n\n<details>\n<summary>AH?</summary>\n\n- [x] 51\n- [ ] 50\n\n</details>\n\nQ: Captain?\nA: Ahab.",
+		Visibility: store.Private,
+	})
+	require.NoError(t, err)
+	recorder = post(willToken, `{"memo":"memos/questions","questions":["AH?"]}`)
+	require.Equal(t, http.StatusOK, recorder.Code, recorder.Body.String())
+	response = flashcardChoicesResponse{}
+	require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &response))
+	require.Equal(t, []flashcardChoice{{Question: "AH?", Answer: "51", Wrong: []string{"50"}}}, response.Cards)
 }

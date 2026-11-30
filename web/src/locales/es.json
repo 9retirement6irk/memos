@@ -1942,7 +1942,6 @@
     "last-quiz": "Última prueba {{right}} de {{total}} · {{date}}",
     "history": "{{count}} pruebas · mejor {{best}}",
     "history-chart": "Tus puntuaciones recientes: {{scores}}",
-    "quiz-trouble": "Repasar las tarjetas que siempre fallo ({{count}})",
     "choose-all": "Elige las {{count}} respuestas correctas",
     "check": "Comprobar",
     "editor": {
@@ -1969,6 +1968,16 @@
       "deck-title-label": "Título del mazo",
       "deck-subtitle": "Parte o tema (opcional)",
       "deck-tags": "Etiquetas"
+    },
+    "setup": {
+      "which": "Qué tarjetas",
+      "all": "Todas las tarjetas ({{count}})",
+      "missed-last": "Falladas la última vez ({{count}})",
+      "missed-often": "Falladas más de una vez ({{count}})",
+      "how-many": "Cuántas",
+      "all-count": "Todas {{count}}",
+      "start": "Empezar la prueba ({{count}})",
+      "saved-hint": "Guarda una prueba en el mazo para repasar las tarjetas que fallaste."
     }
   }
 }

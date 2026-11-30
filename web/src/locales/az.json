@@ -1941,7 +1941,6 @@
     "last-quiz": "Son sınaq {{total}}-dən {{right}} · {{date}}",
     "history": "{{count}} sınaq · ən yaxşı {{best}}",
     "history-chart": "Son nəticələriniz: {{scores}}",
-    "quiz-trouble": "Tez-tez səhv etdiyim kartları sına ({{count}})",
     "choose-all": "Bütün {{count}} düzgün cavabı seçin",
     "check": "Yoxla",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Dəstin adı",
       "deck-subtitle": "Hissə və ya mövzu (istəyə bağlı)",
       "deck-tags": "Teqlər"
+    },
+    "setup": {
+      "which": "Hansı kartlar",
+      "all": "Bütün kartlar ({{count}})",
+      "missed-last": "Keçən dəfə səhv olanlar ({{count}})",
+      "missed-often": "Bir dəfədən çox səhv olanlar ({{count}})",
+      "how-many": "Neçə kart",
+      "all-count": "Hamısı {{count}}",
+      "start": "Sınağa başla ({{count}})",
+      "saved-hint": "Səhv etdiyiniz kartlarla sınaq üçün sınağı dəstəyə saxlayın."
     }
   }
 }

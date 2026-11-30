@@ -1941,7 +1941,6 @@
     "last-quiz": "Letzte Abfrage {{right}} von {{total}} · {{date}}",
     "history": "{{count}} Abfragen · Bestwert {{best}}",
     "history-chart": "Deine letzten Ergebnisse: {{scores}}",
-    "quiz-trouble": "Karten abfragen, die ich oft falsch habe ({{count}})",
     "choose-all": "Alle {{count}} richtigen Antworten wählen",
     "check": "Prüfen",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Titel des Stapels",
       "deck-subtitle": "Teil oder Thema (optional)",
       "deck-tags": "Tags"
+    },
+    "setup": {
+      "which": "Welche Karten",
+      "all": "Alle Karten ({{count}})",
+      "missed-last": "Letztes Mal falsch ({{count}})",
+      "missed-often": "Mehrmals falsch ({{count}})",
+      "how-many": "Wie viele",
+      "all-count": "Alle {{count}}",
+      "start": "Abfrage starten ({{count}})",
+      "saved-hint": "Speichere eine Abfrage beim Stapel, um die falschen Karten zu üben."
     }
   }
 }

@@ -1941,7 +1941,6 @@
     "last-quiz": "آخرین آزمونک {{right}} از {{total}} · {{date}}",
     "history": "{{count}} آزمونک · بهترین {{best}}",
     "history-chart": "امتیازهای اخیر شما: {{scores}}",
-    "quiz-trouble": "آزمونک کارت‌هایی که مدام اشتباه می‌کنم ({{count}})",
     "choose-all": "هر {{count}} پاسخ درست را انتخاب کنید",
     "check": "بررسی",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "عنوان دسته",
       "deck-subtitle": "بخش یا موضوع (اختیاری)",
       "deck-tags": "برچسب‌ها"
+    },
+    "setup": {
+      "which": "کدام کارت‌ها",
+      "all": "همهٔ کارت‌ها ({{count}})",
+      "missed-last": "نادرست در دفعهٔ قبل ({{count}})",
+      "missed-often": "نادرست بیش از یک بار ({{count}})",
+      "how-many": "چند تا",
+      "all-count": "همه {{count}}",
+      "start": "شروع آزمونک ({{count}})",
+      "saved-hint": "برای آزمونک کارت‌هایی که اشتباه کردید، یک آزمونک را در دسته ذخیره کنید."
     }
   }
 }

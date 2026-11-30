@@ -1941,7 +1941,6 @@
     "last-quiz": "Son test {{total}} karttan {{right}} · {{date}}",
     "history": "{{count}} test · en iyi {{best}}",
     "history-chart": "Son puanlarınız: {{scores}}",
-    "quiz-trouble": "Sık yanlış yaptığım kartlarla test ({{count}})",
     "choose-all": "{{count}} doğru cevabın hepsini seçin",
     "check": "Kontrol et",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Deste adı",
       "deck-subtitle": "Bölüm veya konu (isteğe bağlı)",
       "deck-tags": "Etiketler"
+    },
+    "setup": {
+      "which": "Hangi kartlar",
+      "all": "Tüm kartlar ({{count}})",
+      "missed-last": "Geçen sefer yanlış ({{count}})",
+      "missed-often": "Birden fazla yanlış ({{count}})",
+      "how-many": "Kaç tane",
+      "all-count": "Tümü {{count}}",
+      "start": "Testi başlat ({{count}})",
+      "saved-hint": "Yanlış yaptığınız kartlarla çalışmak için bir testi desteye kaydedin."
     }
   }
 }

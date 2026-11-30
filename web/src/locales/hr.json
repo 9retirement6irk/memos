@@ -1943,7 +1943,6 @@
     "last-quiz": "Zadnji kviz {{right}} od {{total}} · {{date}}",
     "history": "Kvizova: {{count}} · najbolje {{best}}",
     "history-chart": "Vaši nedavni rezultati: {{scores}}",
-    "quiz-trouble": "Kviz od kartica koje stalno promašujem ({{count}})",
     "choose-all": "Odaberite sva {{count}} točna odgovora",
     "check": "Provjeri",
     "editor": {
@@ -1970,6 +1969,16 @@
       "deck-title-label": "Naziv špila",
       "deck-subtitle": "Dio ili tema (neobavezno)",
       "deck-tags": "Oznake"
+    },
+    "setup": {
+      "which": "Koje kartice",
+      "all": "Sve kartice ({{count}})",
+      "missed-last": "Netočne prošli put ({{count}})",
+      "missed-often": "Netočne više puta ({{count}})",
+      "how-many": "Koliko",
+      "all-count": "Sve {{count}}",
+      "start": "Pokreni kviz ({{count}})",
+      "saved-hint": "Spremite kviz uz špil da biste vježbali kartice koje ste promašili."
     }
   }
 }

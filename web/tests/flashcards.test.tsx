@@ -75,6 +75,9 @@ const CARDS = [
   { question: "Who is the captain?", answer: "Ahab.", note: "" },
 ];
 
+/** Starts the quiz from its setup with what it offers first: every card. */
+const start = (count = 2) => fireEvent.click(screen.getByRole("button", { name: `flashcards.setup.start count=${count}` }));
+
 afterEach(() => {
   mocks.user = undefined;
   mocks.textGeneration = false;
@@ -193,7 +196,7 @@ describe("<FlashcardDeckView />", () => {
     expect(document.querySelector("[data-flashcard-note]")).toHaveAttribute("data-flashcard-note", "note");
   });
 
-  it("shows your saved results and quizzes the cards you keep missing", () => {
+  it("shows your saved results and offers the cards you missed in the quiz's setup", () => {
     mocks.user = { name: "users/1" };
     const saved = (right: number, missed: string[]) =>
       quizResultMarkdown(
@@ -209,9 +212,30 @@ describe("<FlashcardDeckView />", () => {
     render(<FlashcardDeckView memoName="memos/1" cards={CARDS} />);
     expect(screen.getByText(/flashcards\.last-quiz right=1 total=2/)).toBeInTheDocument();
     expect(screen.getByText(/flashcards\.history count=2/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "flashcards.quiz-trouble count=1" }));
-    expect(screen.getByText("Who is the captain?")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "flashcards.quiz" }));
+    expect(screen.getByRole("button", { name: "flashcards.setup.missed-last count=1" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "flashcards.setup.missed-often count=1" }));
+    start(1);
     expect(screen.getByText("flashcards.card-of current=1 total=1")).toBeInTheDocument();
+    expect(screen.getAllByText("Who is the captain?").length).toBeGreaterThan(0);
+  });
+
+  it("quizzes on some of the cards, chosen at random, and asks the AI only about those", async () => {
+    mocks.user = { name: "users/1" };
+    mocks.textGeneration = true;
+    mocks.fetchChoices.mockResolvedValue([]);
+    const many = Array.from({ length: 30 }, (_, i) => ({ question: `Q${i}`, answer: `A${i}`, note: "" }));
+    render(<FlashcardQuiz memoName="memos/1" cards={many} open onOpenChange={vi.fn()} />);
+    // More than 20 cards starts at 20; 10 and all 30 are offered too.
+    expect(screen.getByRole("button", { name: "20" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "flashcards.setup.missed-last count=0" })).toBeDisabled();
+    expect(screen.getByText("flashcards.setup.saved-hint")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "10" }));
+    start(10);
+    const questions = mocks.fetchChoices.mock.calls[0][2] as string[];
+    expect(questions).toHaveLength(10);
+    expect(new Set(questions).size).toBe(10);
+    await waitFor(() => expect(screen.getByText("flashcards.card-of current=1 total=10")).toBeInTheDocument());
   });
 
   it("counts a long deck instead of drawing dots", () => {
@@ -231,10 +255,12 @@ describe("<FlashcardQuiz />", () => {
       { ...CARDS[1], wrong: ["Flask.", "Fedallah.", "Bildad."] },
     ]);
     render(<FlashcardQuiz memoName="memos/1" cards={CARDS} open onOpenChange={vi.fn()} />);
+    expect(mocks.fetchChoices).not.toHaveBeenCalled();
+    start();
 
     expect(screen.getByText("flashcards.preparing")).toBeInTheDocument();
     await waitFor(() => expect(document.querySelectorAll("[data-flashcard-option]")).toHaveLength(4));
-    expect(mocks.fetchChoices).toHaveBeenCalledWith("memos/1", expect.any(AbortSignal));
+    expect(mocks.fetchChoices).toHaveBeenCalledWith("memos/1", expect.any(AbortSignal), undefined);
     expect(screen.getByText("flashcards.ai-note")).toBeInTheDocument();
 
     const option = (text: string) => screen.getByRole("button", { name: (name) => name.startsWith(text) });
@@ -279,14 +305,16 @@ describe("<FlashcardQuiz />", () => {
     fireEvent.click(option(answerOf()));
     fireEvent.click(screen.getByRole("button", { name: "flashcards.continue" }));
     expect(screen.getByText("flashcards.done right=1 total=1")).toBeInTheDocument();
-    // A quiz on part of the deck isn't saved, so scores stay comparable.
-    expect(screen.queryByRole("button", { name: "flashcards.save" })).not.toBeInTheDocument();
+    // A quiz on the missed cards can be saved too, so the next "missed last time" is what's still wrong.
+    expect(screen.getByRole("button", { name: "flashcards.save" })).toBeInTheDocument();
+    // Quiz again goes back to the setup.
     fireEvent.click(screen.getByRole("button", { name: "flashcards.restart" }));
-    expect(document.querySelectorAll("[data-flashcard-option]")).toHaveLength(4);
+    expect(screen.getByRole("button", { name: "flashcards.setup.start count=2" })).toBeInTheDocument();
   });
 
   it("checks by hand when text generation isn't set up", () => {
     render(<FlashcardQuiz memoName="memos/1" cards={CARDS} open onOpenChange={vi.fn()} />);
+    start();
     expect(mocks.fetchChoices).not.toHaveBeenCalled();
     expect(screen.queryByText("flashcards.ai-note")).not.toBeInTheDocument();
 
@@ -310,6 +338,7 @@ describe("<FlashcardQuiz />", () => {
     mocks.textGeneration = true;
     mocks.fetchChoices.mockRejectedValue(new Error("unavailable"));
     render(<FlashcardQuiz memoName="memos/1" cards={CARDS} open onOpenChange={vi.fn()} />);
+    start();
     expect(await screen.findByText("flashcards.choices-failed")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "flashcards.show-answer" })).toBeInTheDocument();
   });
@@ -317,6 +346,7 @@ describe("<FlashcardQuiz />", () => {
   it("asks for every right answer of a question with several, from the card's own choices", () => {
     const cards = [{ question: "Which are block ciphers?", answer: "AES, DES", answers: ["AES", "DES"], choices: ["RC4"], note: "" }];
     render(<FlashcardQuiz memoName="memos/1" cards={cards} open onOpenChange={vi.fn()} />);
+    start(1);
     expect(mocks.fetchChoices).not.toHaveBeenCalled();
     expect(screen.getByText("flashcards.choose-all count=2")).toBeInTheDocument();
     expect(screen.queryByText("flashcards.ai-note")).not.toBeInTheDocument();

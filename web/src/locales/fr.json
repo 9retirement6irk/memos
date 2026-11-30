@@ -1942,7 +1942,6 @@
     "last-quiz": "Dernier quiz {{right}} sur {{total}} · {{date}}",
     "history": "{{count}} quiz · meilleur {{best}}",
     "history-chart": "Vos derniers scores : {{scores}}",
-    "quiz-trouble": "Réviser les cartes que je rate souvent ({{count}})",
     "choose-all": "Choisissez les {{count}} bonnes réponses",
     "check": "Vérifier",
     "editor": {
@@ -1969,6 +1968,16 @@
       "deck-title-label": "Titre du paquet",
       "deck-subtitle": "Partie ou thème (facultatif)",
       "deck-tags": "Étiquettes"
+    },
+    "setup": {
+      "which": "Quelles cartes",
+      "all": "Toutes les cartes ({{count}})",
+      "missed-last": "Ratées la dernière fois ({{count}})",
+      "missed-often": "Ratées plus d'une fois ({{count}})",
+      "how-many": "Combien",
+      "all-count": "Toutes ({{count}})",
+      "start": "Commencer le quiz ({{count}})",
+      "saved-hint": "Enregistrez un quiz sur le paquet pour réviser les cartes ratées."
     }
   }
 }

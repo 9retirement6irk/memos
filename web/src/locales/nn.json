@@ -1941,7 +1941,6 @@
     "last-quiz": "Siste quiz {{right}} av {{total}} · {{date}}",
     "history": "{{count}} quizar · best {{best}}",
     "history-chart": "Dei siste resultata dine: {{scores}}",
-    "quiz-trouble": "Quiz i korta eg stadig bommar på ({{count}})",
     "choose-all": "Vel alle dei {{count}} rette svara",
     "check": "Sjekk",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Tittel på kortstokken",
       "deck-subtitle": "Del eller emne (valfritt)",
       "deck-tags": "Taggar"
+    },
+    "setup": {
+      "which": "Kva kort",
+      "all": "Alle kort ({{count}})",
+      "missed-last": "Feil sist ({{count}})",
+      "missed-often": "Feil meir enn éin gong ({{count}})",
+      "how-many": "Kor mange",
+      "all-count": "Alle {{count}}",
+      "start": "Start quiz ({{count}})",
+      "saved-hint": "Lagre ein quiz i bunken for å øve på korta du bomma på."
     }
   }
 }

@@ -1941,7 +1941,6 @@
     "last-quiz": "Última proba {{right}} de {{total}} · {{date}}",
     "history": "{{count}} probas · mellor {{best}}",
     "history-chart": "As túas puntuacións recentes: {{scores}}",
-    "quiz-trouble": "Repasar as tarxetas que sempre fallo ({{count}})",
     "choose-all": "Escolle as {{count}} respostas correctas",
     "check": "Comprobar",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Título do mazo",
       "deck-subtitle": "Parte ou tema (opcional)",
       "deck-tags": "Etiquetas"
+    },
+    "setup": {
+      "which": "Que tarxetas",
+      "all": "Todas as tarxetas ({{count}})",
+      "missed-last": "Falladas a última vez ({{count}})",
+      "missed-often": "Falladas máis dunha vez ({{count}})",
+      "how-many": "Cantas",
+      "all-count": "Todas {{count}}",
+      "start": "Comezar a proba ({{count}})",
+      "saved-hint": "Garda unha proba no mazo para repasar as tarxetas que fallaches."
     }
   }
 }

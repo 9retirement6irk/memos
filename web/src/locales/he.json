@@ -1943,7 +1943,6 @@
     "last-quiz": "הבוחן האחרון {{right}} מתוך {{total}} · {{date}}",
     "history": "{{count}} בחנים · הכי טוב {{best}}",
     "history-chart": "התוצאות האחרונות שלך: {{scores}}",
-    "quiz-trouble": "בוחן על הכרטיסיות שאני טועה בהן שוב ושוב ({{count}})",
     "choose-all": "בחרו את כל {{count}} התשובות הנכונות",
     "check": "בדיקה",
     "editor": {
@@ -1970,6 +1969,16 @@
       "deck-title-label": "שם החפיסה",
       "deck-subtitle": "חלק או נושא (רשות)",
       "deck-tags": "תגיות"
+    },
+    "setup": {
+      "which": "אילו כרטיסיות",
+      "all": "כל הכרטיסיות ({{count}})",
+      "missed-last": "שגויות בפעם הקודמת ({{count}})",
+      "missed-often": "שגויות יותר מפעם אחת ({{count}})",
+      "how-many": "כמה",
+      "all-count": "כל {{count}}",
+      "start": "התחלת בוחן ({{count}})",
+      "saved-hint": "שמרו בוחן בחפיסה כדי להיבחן על הכרטיסיות שטעיתם בהן."
     }
   }
 }

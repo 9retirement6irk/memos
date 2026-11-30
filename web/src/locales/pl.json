@@ -1945,7 +1945,6 @@
     "last-quiz": "Ostatni quiz {{right}} z {{total}} · {{date}}",
     "history": "Quizy: {{count}} · najlepszy {{best}}",
     "history-chart": "Twoje ostatnie wyniki: {{scores}}",
-    "quiz-trouble": "Quiz z fiszek, które często mylę ({{count}})",
     "choose-all": "Wybierz wszystkie {{count}} poprawne odpowiedzi",
     "check": "Sprawdź",
     "editor": {
@@ -1972,6 +1971,16 @@
       "deck-title-label": "Tytuł talii",
       "deck-subtitle": "Część lub temat (opcjonalnie)",
       "deck-tags": "Tagi"
+    },
+    "setup": {
+      "which": "Które fiszki",
+      "all": "Wszystkie fiszki ({{count}})",
+      "missed-last": "Błędne ostatnio ({{count}})",
+      "missed-often": "Błędne więcej niż raz ({{count}})",
+      "how-many": "Ile",
+      "all-count": "Wszystkie {{count}}",
+      "start": "Zacznij quiz ({{count}})",
+      "saved-hint": "Zapisz quiz w talii, aby powtarzać fiszki, które pomyliłeś."
     }
   }
 }

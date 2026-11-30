@@ -184,10 +184,10 @@ export interface QuizCard extends Flashcard {
 }
 
 /** The deck's cards with wrong answers written by the instance's text generation provider (the fork's `/api/flashcards/choices`). */
-export const fetchFlashcardChoices = async (memoName: string, signal?: AbortSignal): Promise<QuizCard[]> => {
+export const fetchFlashcardChoices = async (memoName: string, signal?: AbortSignal, questions?: readonly string[]): Promise<QuizCard[]> => {
   const response = await apiJSON<{ cards: QuizCard[] }>("/api/flashcards/choices", {
     method: "POST",
-    body: JSON.stringify({ memo: memoName }),
+    body: JSON.stringify(questions ? { memo: memoName, questions } : { memo: memoName }),
     signal,
   });
   return (response.cards ?? []).map((card) => ({ ...card, note: card.note ?? "", wrong: Array.isArray(card.wrong) ? card.wrong : [] }));
@@ -269,6 +269,9 @@ export const parseQuizResult = (content: string): QuizResult | null => {
     missed,
   };
 };
+
+/** The questions missed in the newest of the `results` given (newest first). */
+export const lastMissed = (results: readonly QuizResult[]): string[] => [...new Set(results[0]?.missed ?? [])];
 
 /** The questions missed in at least `times` of the `results` given (newest first), to quiz on again. */
 export const oftenMissed = (results: readonly QuizResult[], times = 2): string[] => {

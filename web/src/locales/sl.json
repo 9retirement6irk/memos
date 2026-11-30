@@ -1945,7 +1945,6 @@
     "last-quiz": "Zadnji kviz {{right}} od {{total}} · {{date}}",
     "history": "Kvizov: {{count}} · najboljše {{best}}",
     "history-chart": "Vaši nedavni rezultati: {{scores}}",
-    "quiz-trouble": "Kviz iz kartic, pri katerih pogosto zgrešim ({{count}})",
     "choose-all": "Izberite vse pravilne odgovore ({{count}})",
     "check": "Preveri",
     "editor": {
@@ -1972,6 +1971,16 @@
       "deck-title-label": "Ime kompleta",
       "deck-subtitle": "Del ali tema (neobvezno)",
       "deck-tags": "Oznake"
+    },
+    "setup": {
+      "which": "Katere kartice",
+      "all": "Vse kartice ({{count}})",
+      "missed-last": "Napačne zadnjič ({{count}})",
+      "missed-often": "Napačne večkrat ({{count}})",
+      "how-many": "Koliko",
+      "all-count": "Vse {{count}}",
+      "start": "Začni kviz ({{count}})",
+      "saved-hint": "Shranite kviz h kompletu, da boste ponovili zgrešene kartice."
     }
   }
 }

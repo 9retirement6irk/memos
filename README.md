@@ -197,21 +197,22 @@ The rest of the memo, such as its heading, shows above the deck.
   its note, such as why the answer is right. Without one, whatever follows the answer's first
   paragraph is the note. The note shows under the answer on the back of the card, and in the
   quiz only once you've answered, so it never gives the right choice away.
-- **Quiz:** asks each card in a random order. A card you miss comes round once more. The end
-  shows how many you got right the first time, how long it took, and each card you missed with
-  your answer, the right one and its note, with a button to quiz just those.
+- **Quiz:** first choose which cards (all of them, the ones you missed last time, or the ones you
+  missed more than once in your last five saved quizzes) and how many (10, 20, 50 or all), picked at
+  random. A card you miss comes round once more. The end shows how many you got right the first
+  time, how long it took, and each card you missed with your answer, the right one and its note,
+  with a button to quiz just those.
 - **Multiple choice:** a multiple-choice question offers the answers written into it, and asks
   for all of them when more than one is right. For other cards, when an admin has set up **Text
   generation** in Settings → AI, the AI writes three plausible wrong answers, shown with the right
   one. Without it, or if that fails, you turn each card over and say whether you knew it.
 - **Saved results:** **Save to the deck** adds the result as a private comment on the deck: the
   score and a collapsed list of the cards you missed, which stock Memos shows as an ordinary
-  comment. The deck then shows your last score, a line of your recent scores, and a quiz on the
-  cards you missed in two of your last five. Only quizzes on the whole deck are saved. GZreader's
-  review boxes on the Kindle aren't changed.
-- **What's sent:** only the questions and answers of the deck you're quizzing on, and only for a
-  memo you can read. Up to 200 cards a quiz, sent to the AI 50 at a time, and 20 quizzes an hour
-  for each user.
+  comment. The deck then shows your last score and a line of your scores on the whole deck, and
+  the quiz offers the cards you missed. Save a quiz on just your missed cards too, so the next
+  "missed last time" is what's still wrong. GZreader's review boxes on the Kindle aren't changed.
+- **What's sent:** only the questions and answers of the cards chosen for the quiz, and only for a
+  memo you can read: up to 200, sent to the AI 50 at a time, and 20 quizzes an hour for each user.
 
 The memo's Markdown isn't changed, so stock Memos shows the cards as collapsed sections.
 
