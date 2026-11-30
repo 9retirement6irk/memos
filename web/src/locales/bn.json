@@ -1601,6 +1601,7 @@
     "with-writing-failed": "আপনার লেখাসহ PDF তৈরি করা যায়নি।",
     "write-on": "এর ওপর লিখুন",
     "write-on-name": "{{name}}-এর ওপর লিখুন",
+    "view-name": "{{name}} দেখুন",
     "page-of": "{{total}}-এর মধ্যে পৃষ্ঠা {{current}}",
     "previous-page": "আগের পৃষ্ঠা",
     "next-page": "পরের পৃষ্ঠা",

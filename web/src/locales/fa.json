@@ -1601,6 +1601,7 @@
     "with-writing-failed": "ساختن PDF با نوشته‌های شما ممکن نشد.",
     "write-on": "روی آن بنویسید",
     "write-on-name": "روی {{name}} بنویسید",
+    "view-name": "مشاهده {{name}}",
     "page-of": "صفحهٔ {{current}} از {{total}}",
     "previous-page": "قبلی",
     "next-page": "بعدی",

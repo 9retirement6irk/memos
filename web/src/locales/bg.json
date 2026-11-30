@@ -1601,6 +1601,7 @@
     "with-writing-failed": "PDF файлът с написаното не можа да се създаде.",
     "write-on": "Пиши върху него",
     "write-on-name": "Пиши върху {{name}}",
+    "view-name": "Преглед на {{name}}",
     "page-of": "Страница {{current}} от {{total}}",
     "previous-page": "Предишен",
     "next-page": "Следващ",

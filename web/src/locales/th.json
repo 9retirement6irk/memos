@@ -1601,6 +1601,7 @@
     "with-writing-failed": "สร้าง PDF พร้อมสิ่งที่คุณเขียนไม่สำเร็จ",
     "write-on": "เขียนลงบนไฟล์",
     "write-on-name": "เขียนลงบน {{name}}",
+    "view-name": "ดู {{name}}",
     "page-of": "หน้า {{current}} จาก {{total}}",
     "previous-page": "ก่อนหน้า",
     "next-page": "ถัดไป",

@@ -1601,6 +1601,7 @@
     "with-writing-failed": "쓴 내용이 담긴 PDF를 만들지 못했습니다.",
     "write-on": "위에 쓰기",
     "write-on-name": "{{name}}에 쓰기",
+    "view-name": "{{name}} 보기",
     "page-of": "{{total}}페이지 중 {{current}}페이지",
     "previous-page": "이전",
     "next-page": "다음",

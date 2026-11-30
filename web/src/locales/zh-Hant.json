@@ -1601,6 +1601,7 @@
     "with-writing-failed": "無法產生含書寫內容的 PDF。",
     "write-on": "在上面書寫",
     "write-on-name": "在 {{name}} 上書寫",
+    "view-name": "檢視 {{name}}",
     "page-of": "第 {{current}} 頁，共 {{total}} 頁",
     "previous-page": "上一個",
     "next-page": "下一個",

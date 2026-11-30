@@ -1601,6 +1601,7 @@
     "with-writing-failed": "თქვენი ნაწერით PDF-ის შექმნა ვერ მოხერხდა.",
     "write-on": "ზედ დაწერა",
     "write-on-name": "{{name}}-ზე დაწერა",
+    "view-name": "{{name}}-ის ნახვა",
     "page-of": "გვერდი {{current}} / {{total}}",
     "previous-page": "წინა",
     "next-page": "შემდეგი",

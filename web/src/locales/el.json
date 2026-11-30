@@ -1601,6 +1601,7 @@
     "with-writing-failed": "Δεν ήταν δυνατή η δημιουργία του PDF με όσα γράψατε.",
     "write-on": "Γράψτε πάνω του",
     "write-on-name": "Γράψτε πάνω στο {{name}}",
+    "view-name": "Προβολή {{name}}",
     "page-of": "Σελίδα {{current}} από {{total}}",
     "previous-page": "Προηγούμενο",
     "next-page": "Επόμενο",

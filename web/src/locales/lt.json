@@ -1605,6 +1605,7 @@
     "with-writing-failed": "Nepavyko sukurti PDF su jūsų užrašais.",
     "write-on": "Rašyti ant jo",
     "write-on-name": "Rašyti ant {{name}}",
+    "view-name": "Peržiūrėti {{name}}",
     "page-of": "{{current}} puslapis iš {{total}}",
     "previous-page": "Ankstesnis",
     "next-page": "Kitas",

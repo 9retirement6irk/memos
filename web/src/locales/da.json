@@ -1601,6 +1601,7 @@
     "with-writing-failed": "PDF'en med det, du har skrevet, kunne ikke laves.",
     "write-on": "Skriv på den",
     "write-on-name": "Skriv på {{name}}",
+    "view-name": "Vis {{name}}",
     "page-of": "Side {{current}} af {{total}}",
     "previous-page": "Forrige",
     "next-page": "Næste",

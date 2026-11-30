@@ -1601,6 +1601,7 @@
     "with-writing-failed": "तुमच्या लिखाणासह PDF तयार करता आली नाही.",
     "write-on": "यावर लिहा",
     "write-on-name": "{{name}} वर लिहा",
+    "view-name": "{{name}} पहा",
     "page-of": "पृष्ठ {{current}} / {{total}}",
     "previous-page": "मागील",
     "next-page": "पुढील",

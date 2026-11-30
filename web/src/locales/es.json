@@ -1602,6 +1602,7 @@
     "with-writing-failed": "No se pudo crear el PDF con lo que escribiste.",
     "write-on": "Escribir encima",
     "write-on-name": "Escribir en {{name}}",
+    "view-name": "Ver {{name}}",
     "page-of": "Página {{current}} de {{total}}",
     "previous-page": "Anterior",
     "next-page": "Siguiente",

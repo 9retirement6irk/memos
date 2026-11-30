@@ -1601,6 +1601,7 @@
     "with-writing-failed": "De pdf met wat je hebt geschreven kon niet worden gemaakt.",
     "write-on": "Erop schrijven",
     "write-on-name": "Op {{name}} schrijven",
+    "view-name": "{{name}} bekijken",
     "page-of": "Pagina {{current}} van {{total}}",
     "previous-page": "Vorige",
     "next-page": "Volgende",

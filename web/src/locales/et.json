@@ -1601,6 +1601,7 @@
     "with-writing-failed": "Sinu kirjutatuga PDF-i ei õnnestunud teha.",
     "write-on": "Kirjuta peale",
     "write-on-name": "Kirjuta faili {{name}} peale",
+    "view-name": "Vaata faili {{name}}",
     "page-of": "Leht {{current}} / {{total}}",
     "previous-page": "Eelmine",
     "next-page": "Järgmine",

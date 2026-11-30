@@ -1601,6 +1601,7 @@
     "with-writing-failed": "Không tạo được PDF kèm nội dung bạn viết.",
     "write-on": "Viết lên",
     "write-on-name": "Viết lên {{name}}",
+    "view-name": "Xem {{name}}",
     "page-of": "Trang {{current}} / {{total}}",
     "previous-page": "Trước",
     "next-page": "Tiếp",

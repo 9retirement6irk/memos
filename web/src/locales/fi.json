@@ -1601,6 +1601,7 @@
     "with-writing-failed": "PDF:ää kirjoituksinesi ei voitu tehdä.",
     "write-on": "Kirjoita päälle",
     "write-on-name": "Kirjoita tiedostoon {{name}}",
+    "view-name": "Näytä {{name}}",
     "page-of": "Sivu {{current}} / {{total}}",
     "previous-page": "Edellinen",
     "next-page": "Seuraava",

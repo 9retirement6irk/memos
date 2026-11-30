@@ -1605,6 +1605,7 @@
     "with-writing-failed": "PDF s vaším psaním se nepodařilo vytvořit.",
     "write-on": "Psát do něj",
     "write-on-name": "Psát do {{name}}",
+    "view-name": "Zobrazit {{name}}",
     "page-of": "Strana {{current}} z {{total}}",
     "previous-page": "Předchozí",
     "next-page": "Další",

@@ -1603,6 +1603,7 @@
     "with-writing-failed": "לא ניתן היה ליצור את ה-PDF עם מה שכתבת.",
     "write-on": "כתיבה עליו",
     "write-on-name": "כתיבה על {{name}}",
+    "view-name": "הצגת {{name}}",
     "page-of": "עמוד {{current}} מתוך {{total}}",
     "previous-page": "הקודם",
     "next-page": "הבא",

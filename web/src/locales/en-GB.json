@@ -1601,6 +1601,7 @@
     "with-writing-failed": "Couldn't make the PDF with your writing.",
     "write-on": "Write on it",
     "write-on-name": "Write on {{name}}",
+    "view-name": "View {{name}}",
     "page-of": "Page {{current}} of {{total}}",
     "previous-page": "Previous page",
     "next-page": "Next page",

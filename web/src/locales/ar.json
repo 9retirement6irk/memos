@@ -1609,6 +1609,7 @@
     "with-writing-failed": "تعذّر إنشاء ملف PDF مع كتابتك.",
     "write-on": "اكتب عليه",
     "write-on-name": "اكتب على {{name}}",
+    "view-name": "عرض {{name}}",
     "page-of": "الصفحة {{current}} من {{total}}",
     "previous-page": "السابق",
     "next-page": "التالي",

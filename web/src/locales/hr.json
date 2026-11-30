@@ -1603,6 +1603,7 @@
     "with-writing-failed": "PDF s napisanim nije bilo moguće izraditi.",
     "write-on": "Piši po njemu",
     "write-on-name": "Piši po {{name}}",
+    "view-name": "Prikaži {{name}}",
     "page-of": "Stranica {{current}} od {{total}}",
     "previous-page": "Prethodno",
     "next-page": "Sljedeće",

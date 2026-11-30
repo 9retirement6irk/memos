@@ -1605,6 +1605,7 @@
     "with-writing-failed": "Не вдалося створити PDF з вашими записами.",
     "write-on": "Писати поверх",
     "write-on-name": "Писати поверх {{name}}",
+    "view-name": "Переглянути {{name}}",
     "page-of": "Сторінка {{current}} з {{total}}",
     "previous-page": "Назад",
     "next-page": "Далі",

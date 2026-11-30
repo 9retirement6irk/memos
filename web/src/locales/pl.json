@@ -1605,6 +1605,7 @@
     "with-writing-failed": "Nie udało się utworzyć PDF z tym, co napisałeś.",
     "write-on": "Pisz po nim",
     "write-on-name": "Pisz po {{name}}",
+    "view-name": "Wyświetl {{name}}",
     "page-of": "Strona {{current}} z {{total}}",
     "previous-page": "Poprzedni",
     "next-page": "Następny",

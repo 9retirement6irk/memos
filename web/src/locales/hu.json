@@ -1601,6 +1601,7 @@
     "with-writing-failed": "Az írásodat tartalmazó PDF-et nem sikerült elkészíteni.",
     "write-on": "Írás rá",
     "write-on-name": "Írás erre: {{name}}",
+    "view-name": "{{name}} megtekintése",
     "page-of": "{{current}}. oldal, összesen {{total}}",
     "previous-page": "Előző",
     "next-page": "Következő",

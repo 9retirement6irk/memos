@@ -1601,6 +1601,7 @@
     "with-writing-failed": "Det gick inte att skapa PDF:en med det du skrivit.",
     "write-on": "Skriv på den",
     "write-on-name": "Skriv på {{name}}",
+    "view-name": "Visa {{name}}",
     "page-of": "Sida {{current}} av {{total}}",
     "previous-page": "Föregående",
     "next-page": "Nästa",
