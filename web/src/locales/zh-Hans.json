@@ -1595,6 +1595,10 @@
     "link-identity-failed": "无法开始关联账号，请重试。"
   },
   "attachment-pdf": {
+    "open-with-writing": "打开带有书写内容的 {{name}}",
+    "download-with-writing": "下载带有书写内容的 {{name}}",
+    "download-original": "下载原始 {{name}}",
+    "with-writing-failed": "无法生成带有书写内容的 PDF。",
     "write-on": "在上面书写",
     "write-on-name": "在 {{name}} 上书写",
     "page-of": "第 {{current}} 页，共 {{total}} 页",

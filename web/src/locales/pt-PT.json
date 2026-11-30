@@ -1596,6 +1596,10 @@
     "link-identity-failed": "Não foi possível iniciar a associação da conta. Tente novamente."
   },
   "attachment-pdf": {
+    "open-with-writing": "Abrir {{name}} com o que escreveu",
+    "download-with-writing": "Transferir {{name}} com o que escreveu",
+    "download-original": "Transferir o {{name}} original",
+    "with-writing-failed": "Não foi possível criar o PDF com o que escreveu.",
     "write-on": "Escrever nele",
     "write-on-name": "Escrever em {{name}}",
     "page-of": "Página {{current}} de {{total}}",

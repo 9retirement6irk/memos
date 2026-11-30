@@ -140,3 +140,72 @@ export const renderPdfPage = async (pdf: PDFDocumentProxy, pageNumber: number, w
   await page.render({ canvas, viewport }).promise;
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("no image"))), "image/png"));
 };
+
+/** The longest side, in pixels, of the picture each page's writing is laid on the PDF as. */
+const INK_MAX_SIDE = 3000;
+
+/** The writing as a transparent PNG, `width` by `height` pixels, from its SVG. */
+const inkPng = async (svg: string, width: number, height: number): Promise<Uint8Array> => {
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  try {
+    const image = new Image();
+    image.decoding = "async";
+    image.src = url;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("no canvas");
+    context.drawImage(image, 0, 0, width, height);
+    const blob = await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((made) => (made ? resolve(made) : reject(new Error("no image"))), "image/png"),
+    );
+    return new Uint8Array(await blob.arrayBuffer());
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+};
+
+/**
+ * The PDF with the writing on it: each written page gets its writing laid over it as a
+ * transparent picture, the size of the page as shown (its crop box, turned by its rotation). The
+ * rest of the file is kept as it is, its text, links and outline included. pdf-lib loads only
+ * when this runs.
+ */
+export const pdfWithWriting = async (original: ArrayBuffer, writing: ReadonlyMap<number, string>): Promise<Blob> => {
+  const { PDFDocument, degrees } = await import("pdf-lib");
+  const document = await PDFDocument.load(original, { ignoreEncryption: true });
+  const pages = document.getPages();
+  for (const [number, svg] of writing) {
+    const page = pages[number - 1];
+    if (!page) continue;
+    const { x, y, width, height } = page.getCropBox();
+    const rotation = ((page.getRotation().angle % 360) + 360) % 360;
+    const turned = rotation === 90 || rotation === 270;
+    // The page as a reader shows it, which is how the writing was drawn.
+    const shownWidth = turned ? height : width;
+    const shownHeight = turned ? width : height;
+    const scale = Math.min(4, INK_MAX_SIDE / Math.max(shownWidth, shownHeight));
+    const png = await document.embedPng(await inkPng(svg, Math.round(shownWidth * scale), Math.round(shownHeight * scale)));
+    // pdf-lib turns a picture counterclockwise about its lower left corner; the reader then turns
+    // the page clockwise by its rotation, which brings the writing back upright over the page.
+    const placement =
+      rotation === 90
+        ? { x: x + width, y, rotate: degrees(90) }
+        : rotation === 180
+          ? { x: x + width, y: y + height, rotate: degrees(180) }
+          : rotation === 270
+            ? { x, y: y + height, rotate: degrees(270) }
+            : { x, y, rotate: degrees(0) };
+    page.drawImage(png, { ...placement, width: shownWidth, height: shownHeight });
+  }
+  const bytes = await document.save();
+  return new Blob([bytes as Uint8Array<ArrayBuffer>], { type: "application/pdf" });
+};
+
+/** The name of the PDF with the writing on it: `plan (with writing).pdf`. */
+export const writtenPdfFilename = (filename: string): string => {
+  const dot = filename.toLowerCase().endsWith(".pdf") ? filename.length - 4 : filename.length;
+  return `${filename.slice(0, dot)} (with writing).pdf`;
+};
