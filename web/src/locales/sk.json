@@ -1601,7 +1601,10 @@
   "attachment-pdf": {
     "page-of": "Strana {{current}} z {{total}}",
     "previous-page": "Predchádzajúce",
-    "next-page": "Ďalšie"
+    "next-page": "Ďalšie",
+    "go-to-page": "Prejsť na stranu {{page}}",
+    "open-memo": "Otvoriť poznámku",
+    "open-link": "Otvoriť {{url}}"
   },
   "attachment-preview": {
     "title": "Ukážka prílohy",

@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "{{total}}-এর মধ্যে পৃষ্ঠা {{current}}",
     "previous-page": "আগের পৃষ্ঠা",
-    "next-page": "পরের পৃষ্ঠা"
+    "next-page": "পরের পৃষ্ঠা",
+    "go-to-page": "{{page}} পৃষ্ঠায় যান",
+    "open-memo": "মেমো খুলুন",
+    "open-link": "{{url}} খুলুন"
   },
   "attachment-preview": {
     "title": "সংযুক্তির প্রিভিউ",

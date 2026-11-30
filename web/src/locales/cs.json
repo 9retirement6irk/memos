@@ -1601,7 +1601,10 @@
   "attachment-pdf": {
     "page-of": "Strana {{current}} z {{total}}",
     "previous-page": "Předchozí",
-    "next-page": "Další"
+    "next-page": "Další",
+    "go-to-page": "Přejít na stránku {{page}}",
+    "open-memo": "Otevřít poznámku",
+    "open-link": "Otevřít {{url}}"
   },
   "attachment-preview": {
     "title": "Náhled přílohy",

@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "Halaman {{current}} dari {{total}}",
     "previous-page": "Sebelumnya",
-    "next-page": "Berikutnya"
+    "next-page": "Berikutnya",
+    "go-to-page": "Ke halaman {{page}}",
+    "open-memo": "Buka memo",
+    "open-link": "Buka {{url}}"
   },
   "attachment-preview": {
     "title": "Pratinjau lampiran",

@@ -1599,7 +1599,10 @@
   "attachment-pdf": {
     "page-of": "עמוד {{current}} מתוך {{total}}",
     "previous-page": "הקודם",
-    "next-page": "הבא"
+    "next-page": "הבא",
+    "go-to-page": "מעבר לעמוד {{page}}",
+    "open-memo": "פתיחת התזכיר",
+    "open-link": "פתיחת {{url}}"
   },
   "attachment-preview": {
     "title": "תצוגה מקדימה של קובץ מצורף",

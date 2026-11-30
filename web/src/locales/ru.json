@@ -1601,7 +1601,10 @@
   "attachment-pdf": {
     "page-of": "Страница {{current}} из {{total}}",
     "previous-page": "Назад",
-    "next-page": "Далее"
+    "next-page": "Далее",
+    "go-to-page": "Перейти на страницу {{page}}",
+    "open-memo": "Открыть заметку",
+    "open-link": "Открыть {{url}}"
   },
   "attachment-preview": {
     "title": "Просмотр вложения",

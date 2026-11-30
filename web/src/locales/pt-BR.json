@@ -1598,7 +1598,10 @@
   "attachment-pdf": {
     "page-of": "Página {{current}} de {{total}}",
     "previous-page": "Anterior",
-    "next-page": "Próximo"
+    "next-page": "Próximo",
+    "go-to-page": "Ir para a página {{page}}",
+    "open-memo": "Abrir memo",
+    "open-link": "Abrir {{url}}"
   },
   "attachment-preview": {
     "title": "Visualização do anexo",

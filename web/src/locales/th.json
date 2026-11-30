@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "หน้า {{current}} จาก {{total}}",
     "previous-page": "ก่อนหน้า",
-    "next-page": "ถัดไป"
+    "next-page": "ถัดไป",
+    "go-to-page": "ไปที่หน้า {{page}}",
+    "open-memo": "เปิดบันทึก",
+    "open-link": "เปิด {{url}}"
   },
   "attachment-preview": {
     "title": "ตัวอย่างไฟล์แนบ",

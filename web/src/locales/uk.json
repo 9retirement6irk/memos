@@ -1601,7 +1601,10 @@
   "attachment-pdf": {
     "page-of": "Сторінка {{current}} з {{total}}",
     "previous-page": "Назад",
-    "next-page": "Далі"
+    "next-page": "Далі",
+    "go-to-page": "Перейти на сторінку {{page}}",
+    "open-memo": "Відкрити нотатку",
+    "open-link": "Відкрити {{url}}"
   },
   "attachment-preview": {
     "title": "Перегляд вкладення",

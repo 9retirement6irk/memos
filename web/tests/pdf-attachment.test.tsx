@@ -1,5 +1,6 @@
 import { create } from "@bufbuild/protobuf";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { isInlinePdf } from "@/components/MemoMetadata/Attachment/attachmentHelpers";
 import PdfAttachment from "@/components/MemoMetadata/Attachment/PdfAttachment";
@@ -8,7 +9,10 @@ import { AttachmentSchema } from "@/types/proto/api/attachment_service_pb";
 const mocks = vi.hoisted(() => ({
   open: vi.fn(),
   render: vi.fn(),
+  links: vi.fn(),
 }));
+
+vi.mock("@/lib/pdfLinks", () => ({ readPageLinks: mocks.links }));
 
 vi.mock("@/components/MemoMetadata/Attachment/pdfDocument", () => ({ openPdf: mocks.open }));
 vi.mock("@/utils/i18n", () => ({
@@ -33,6 +37,42 @@ describe("PdfAttachment", () => {
   beforeEach(() => {
     mocks.open.mockReset();
     mocks.render.mockReset();
+    mocks.links.mockReset();
+    mocks.links.mockResolvedValue([]);
+  });
+
+  it("makes the page's links work: to a page, a memo, and a web page", async () => {
+    mocks.open.mockReturnValue({ document: Promise.resolve(fakePdf(3)), close: vi.fn() });
+    const box = { left: 0.1, top: 0.2, width: 0.3, height: 0.05 };
+    mocks.links.mockImplementation(async (_pdf: unknown, page: unknown) =>
+      page
+        ? [
+            { box, target: { kind: "page", page: 3 } },
+            { box, target: { kind: "memo", uid: "goals" } },
+            { box, target: { kind: "url", url: "https://example.com/planner" } },
+          ]
+        : [],
+    );
+    const onCard = vi.fn();
+    render(
+      <MemoryRouter>
+        <div onClick={onCard}>
+          <PdfAttachment attachment={pdfAttachment()} />
+        </div>
+      </MemoryRouter>,
+    );
+
+    const toPage = await screen.findByRole("button", { name: 'attachment-pdf.go-to-page {"page":3}' });
+    expect(toPage).toHaveStyle({ left: "10%", top: "20%", width: "30%", height: "5%" });
+    expect(screen.getByRole("link", { name: "attachment-pdf.open-memo" })).toHaveAttribute("href", "/memos/goals");
+    const web = screen.getByRole("link", { name: 'attachment-pdf.open-link {"url":"https://example.com/planner"}' });
+    expect(web).toHaveAttribute("target", "_blank");
+    expect(web).toHaveAttribute("rel", "noopener noreferrer");
+
+    fireEvent.click(toPage);
+    await waitFor(() => expect(mocks.render).toHaveBeenCalledWith(3, expect.anything()));
+    expect(screen.getByText('attachment-pdf.page-of {"current":3,"total":3}')).toBeInTheDocument();
+    expect(onCard).not.toHaveBeenCalled();
   });
 
   it("opens the file from this instance and draws its first page", async () => {

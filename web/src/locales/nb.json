@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "Side {{current}} av {{total}}",
     "previous-page": "Forrige",
-    "next-page": "Neste"
+    "next-page": "Neste",
+    "go-to-page": "Gå til side {{page}}",
+    "open-memo": "Åpne notat",
+    "open-link": "Åpne {{url}}"
   },
   "attachment-preview": {
     "title": "Forhåndsvisning av vedlegg",

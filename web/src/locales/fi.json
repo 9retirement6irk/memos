@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "Sivu {{current}} / {{total}}",
     "previous-page": "Edellinen",
-    "next-page": "Seuraava"
+    "next-page": "Seuraava",
+    "go-to-page": "Siirry sivulle {{page}}",
+    "open-memo": "Avaa muistiinpano",
+    "open-link": "Avaa {{url}}"
   },
   "attachment-preview": {
     "title": "Liitteen esikatselu",

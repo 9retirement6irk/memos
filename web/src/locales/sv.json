@@ -1597,7 +1597,10 @@
   "attachment-pdf": {
     "page-of": "Sida {{current}} av {{total}}",
     "previous-page": "Föregående",
-    "next-page": "Nästa"
+    "next-page": "Nästa",
+    "go-to-page": "Gå till sidan {{page}}",
+    "open-memo": "Öppna anteckning",
+    "open-link": "Öppna {{url}}"
   },
   "attachment-preview": {
     "title": "Förhandsgranskning av bilaga",

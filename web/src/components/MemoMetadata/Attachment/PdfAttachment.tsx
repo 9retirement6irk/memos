@@ -2,7 +2,9 @@ import { Button, buttonClasses, Skeleton } from "@usememos/ui";
 import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, ExternalLinkIcon, FileTextIcon, ScanTextIcon } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useReadText } from "@/components/TextExtraction";
+import { type PdfLink, readPageLinks } from "@/lib/pdfLinks";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import { getAttachmentUrl } from "@/utils/attachment";
@@ -108,10 +110,89 @@ const usePageRender = (
   return { aspectRatio, rendered };
 };
 
+/** The links on the page on show, once it has been read; none while it loads or if it can't be. */
+const usePageLinks = (pdf: PDFDocumentProxy | undefined, pageNumber: number): PdfLink[] => {
+  const [links, setLinks] = useState<PdfLink[]>([]);
+  useEffect(() => {
+    setLinks([]);
+    if (!pdf) return;
+    let cancelled = false;
+    pdf
+      .getPage(pageNumber)
+      .then((page) => readPageLinks(pdf, page, window.location.origin))
+      .then(
+        (read) => !cancelled && setLinks(read),
+        () => undefined,
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [pdf, pageNumber]);
+  return links;
+};
+
+/** A link's area over the page: a page of the PDF, a memo of this instance, or a web page. */
+const PdfLinkArea = ({ link, onPage }: { link: PdfLink; onPage: (page: number) => void }) => {
+  const t = useTranslate();
+  const { box, target } = link;
+  const style = { left: `${box.left * 100}%`, top: `${box.top * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` };
+  const className = "mu-focus absolute block cursor-pointer rounded-mu-sm hover:bg-mu-accent/15 focus-visible:bg-mu-accent/15";
+  // The memo card handles clicks of its own (opening, editing); a link's click stays the link's.
+  const stop = (event: React.MouseEvent) => event.stopPropagation();
+  if (target.kind === "page") {
+    const label = t("attachment-pdf.go-to-page", { page: target.page });
+    return (
+      <button
+        type="button"
+        data-pdf-link="page"
+        className={className}
+        style={style}
+        aria-label={label}
+        title={label}
+        onClick={(event) => {
+          stop(event);
+          onPage(target.page);
+        }}
+      />
+    );
+  }
+  if (target.kind === "memo") {
+    const label = t("attachment-pdf.open-memo");
+    return (
+      <Link
+        data-pdf-link="memo"
+        to={`/memos/${target.uid}`}
+        className={className}
+        style={style}
+        aria-label={label}
+        title={label}
+        onClick={stop}
+      />
+    );
+  }
+  const label = t("attachment-pdf.open-link", { url: target.url });
+  return (
+    <a
+      data-pdf-link="url"
+      href={target.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      style={style}
+      aria-label={label}
+      title={target.url}
+      onClick={stop}
+    />
+  );
+};
+
 /**
  * A PDF attachment shown in the memo: its pages, one at a time, on a sheet the width of the
  * memo (up to a readable size), with the page count and controls underneath. It falls back to
  * the file row when the PDF can't be opened (damaged, encrypted, or not a PDF after all).
+ *
+ * The page's links work: one to another page of the PDF turns to it, one to a memo of this
+ * instance opens it in the app, and one to a web or mail address opens it in a new tab.
  */
 interface PdfAttachmentProps {
   attachment: Attachment;
@@ -133,6 +214,7 @@ const PdfAttachment = ({ attachment, memoName, canEdit = false }: PdfAttachmentP
   const pageCount = pdf?.numPages ?? 0;
   const [pageNumber, setPageNumber] = useState(1);
   const { aspectRatio, rendered } = usePageRender(pdf, pageNumber, frameRef, canvasRef);
+  const links = usePageLinks(pdf, pageNumber);
 
   useEffect(() => {
     setPageNumber(1);
@@ -159,6 +241,7 @@ const PdfAttachment = ({ attachment, memoName, canEdit = false }: PdfAttachmentP
           className={cn("block size-full", !rendered && "invisible")}
         />
         {!rendered && <Skeleton className="absolute inset-0 rounded-none" />}
+        {rendered && links.map((link, index) => <PdfLinkArea key={index} link={link} onPage={setPageNumber} />)}
       </div>
       <figcaption className="mu-compact flex min-w-0 items-center gap-1">
         <FileTextIcon aria-hidden="true" className="mu-icon-sm shrink-0 text-mu-text-secondary" />
