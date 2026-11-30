@@ -1598,8 +1598,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Atvērt {{name}} ar jūsu rakstīto",
-    "download-with-writing": "Lejupielādēt {{name}} ar jūsu rakstīto",
-    "download-original": "Lejupielādēt sākotnējo {{name}}",
+    "download-with-writing": "Ar jūsu rakstīto",
+    "download-original": "Oriģināls",
     "with-writing-failed": "PDF ar jūsu rakstīto neizdevās izveidot.",
     "write-on": "Rakstīt uz tā",
     "write-on-name": "Rakstīt uz {{name}}",

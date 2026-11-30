@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "{{name}} openen met wat je hebt geschreven",
-    "download-with-writing": "{{name}} downloaden met wat je hebt geschreven",
-    "download-original": "Het origineel van {{name}} downloaden",
+    "download-with-writing": "Met je aantekeningen",
+    "download-original": "Origineel",
     "with-writing-failed": "De pdf met wat je hebt geschreven kon niet worden gemaakt.",
     "write-on": "Erop schrijven",
     "write-on-name": "Op {{name}} schrijven",

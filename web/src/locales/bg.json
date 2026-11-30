@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Отвори {{name}} с написаното",
-    "download-with-writing": "Изтегли {{name}} с написаното",
-    "download-original": "Изтегли оригиналния {{name}}",
+    "download-with-writing": "С написаното от вас",
+    "download-original": "Оригинал",
     "with-writing-failed": "PDF файлът с написаното не можа да се създаде.",
     "write-on": "Пиши върху него",
     "write-on-name": "Пиши върху {{name}}",

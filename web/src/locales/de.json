@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "{{name}} mit deinen Notizen öffnen",
-    "download-with-writing": "{{name}} mit deinen Notizen herunterladen",
-    "download-original": "Original von {{name}} herunterladen",
+    "download-with-writing": "Mit Ihren Notizen",
+    "download-original": "Original",
     "with-writing-failed": "Das PDF mit deinen Notizen konnte nicht erstellt werden.",
     "write-on": "Darauf schreiben",
     "write-on-name": "Auf {{name}} schreiben",

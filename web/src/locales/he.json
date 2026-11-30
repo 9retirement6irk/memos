@@ -1598,8 +1598,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "פתיחת {{name}} עם מה שכתבת",
-    "download-with-writing": "הורדת {{name}} עם מה שכתבת",
-    "download-original": "הורדת {{name}} המקורי",
+    "download-with-writing": "עם מה שכתבת",
+    "download-original": "המקור",
     "with-writing-failed": "לא ניתן היה ליצור את ה-PDF עם מה שכתבת.",
     "write-on": "כתיבה עליו",
     "write-on-name": "כתיבה על {{name}}",
