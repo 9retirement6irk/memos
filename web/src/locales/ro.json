@@ -1597,6 +1597,10 @@
     "link-identity-failed": "Nu s-a putut începe conectarea contului. Încearcă din nou."
   },
   "attachment-pdf": {
+    "open-with-writing": "Deschide {{name}} cu ce ați scris",
+    "download-with-writing": "Descarcă {{name}} cu ce ați scris",
+    "download-original": "Descarcă originalul {{name}}",
+    "with-writing-failed": "PDF-ul cu ce ați scris nu a putut fi creat.",
     "write-on": "Scrie pe el",
     "write-on-name": "Scrie pe {{name}}",
     "view-name": "Vezi {{name}}",

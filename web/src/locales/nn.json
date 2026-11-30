@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Kunne ikkje starte tilkopling av kontoen. Prøv igjen."
   },
   "attachment-pdf": {
+    "open-with-writing": "Opne {{name}} med det du har skrive",
+    "download-with-writing": "Last ned {{name}} med det du har skrive",
+    "download-original": "Last ned den opphavlege {{name}}",
+    "with-writing-failed": "Kunne ikkje lage PDF-en med det du har skrive.",
     "write-on": "Skriv på han",
     "write-on-name": "Skriv på {{name}}",
     "view-name": "Vis {{name}}",

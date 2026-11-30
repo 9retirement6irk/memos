@@ -1596,6 +1596,10 @@
     "link-identity-failed": "Impossibile avviare il collegamento dell'account. Riprova."
   },
   "attachment-pdf": {
+    "open-with-writing": "Apri {{name}} con ciò che hai scritto",
+    "download-with-writing": "Scarica {{name}} con ciò che hai scritto",
+    "download-original": "Scarica l'originale di {{name}}",
+    "with-writing-failed": "Impossibile creare il PDF con ciò che hai scritto.",
     "write-on": "Scrivici sopra",
     "write-on-name": "Scrivi su {{name}}",
     "view-name": "Visualizza {{name}}",

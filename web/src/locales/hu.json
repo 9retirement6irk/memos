@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Nem sikerült elindítani a fiók összekapcsolását. Próbáld újra."
   },
   "attachment-pdf": {
+    "open-with-writing": "{{name}} megnyitása az írásoddal",
+    "download-with-writing": "{{name}} letöltése az írásoddal",
+    "download-original": "Az eredeti {{name}} letöltése",
+    "with-writing-failed": "Az írásodat tartalmazó PDF-et nem sikerült elkészíteni.",
     "write-on": "Írás rá",
     "write-on-name": "Írás erre: {{name}}",
     "view-name": "{{name}} megtekintése",

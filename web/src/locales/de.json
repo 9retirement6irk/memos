@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Kontoverknüpfung konnte nicht gestartet werden. Bitte versuche es erneut."
   },
   "attachment-pdf": {
+    "open-with-writing": "{{name}} mit deinen Notizen öffnen",
+    "download-with-writing": "{{name}} mit deinen Notizen herunterladen",
+    "download-original": "Original von {{name}} herunterladen",
+    "with-writing-failed": "Das PDF mit deinen Notizen konnte nicht erstellt werden.",
     "write-on": "Darauf schreiben",
     "write-on-name": "Auf {{name}} schreiben",
     "view-name": "{{name}} ansehen",

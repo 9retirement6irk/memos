@@ -1595,6 +1595,10 @@
     "link-identity-failed": "ไม่สามารถเริ่มการเชื่อมโยงบัญชีได้ ลองอีกครั้ง"
   },
   "attachment-pdf": {
+    "open-with-writing": "เปิด {{name}} พร้อมสิ่งที่คุณเขียน",
+    "download-with-writing": "ดาวน์โหลด {{name}} พร้อมสิ่งที่คุณเขียน",
+    "download-original": "ดาวน์โหลด {{name}} ต้นฉบับ",
+    "with-writing-failed": "สร้าง PDF พร้อมสิ่งที่คุณเขียนไม่สำเร็จ",
     "write-on": "เขียนลงบนไฟล์",
     "write-on-name": "เขียนลงบน {{name}}",
     "view-name": "ดู {{name}}",

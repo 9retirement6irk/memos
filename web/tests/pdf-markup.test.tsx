@@ -1,7 +1,17 @@
 import { create } from "@bufbuild/protobuf";
 import { createScene, type Scene } from "@usememos/canvas";
 import { describe, expect, it } from "vitest";
-import { inkLinks, inkLinkTarget, inkSvg, isPdfMarkup, markupFilename, markupPage, pdfMarkups, placeMarkups } from "@/lib/pdfMarkup";
+import {
+  inkLinks,
+  inkLinkTarget,
+  inkSvg,
+  isPdfMarkup,
+  markupFilename,
+  markupPage,
+  pdfMarkups,
+  placeMarkups,
+  writtenPdfFilename,
+} from "@/lib/pdfMarkup";
 import { AttachmentSchema } from "@/types/proto/api/attachment_service_pb";
 
 const attachment = (name: string, filename: string, externalLink = "") =>
@@ -137,5 +147,11 @@ describe("writing on a PDF", () => {
     expect(inkLinkTarget("/memos/abc", "https://notes.example.com")).toEqual({ kind: "memo", uid: "abc" });
     expect(inkLinkTarget("see https://example.com", "https://notes.example.com")).toBeNull();
     expect(inkLinkTarget("javascript:alert(1)", "https://notes.example.com")).toBeNull();
+  });
+
+  it("names the PDF with the writing on it after the original", () => {
+    expect(writtenPdfFilename("Monthly goals.pdf")).toBe("Monthly goals (with writing).pdf");
+    expect(writtenPdfFilename("PLAN.PDF")).toBe("PLAN (with writing).pdf");
+    expect(writtenPdfFilename("notes")).toBe("notes (with writing).pdf");
   });
 });

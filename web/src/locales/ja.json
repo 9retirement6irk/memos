@@ -1595,6 +1595,10 @@
     "link-identity-failed": "アカウント連携を開始できませんでした。もう一度お試しください。"
   },
   "attachment-pdf": {
+    "open-with-writing": "書き込み入りで {{name}} を開く",
+    "download-with-writing": "書き込み入りで {{name}} をダウンロード",
+    "download-original": "元の {{name}} をダウンロード",
+    "with-writing-failed": "書き込み入りの PDF を作成できませんでした。",
     "write-on": "書き込む",
     "write-on-name": "{{name}} に書き込む",
     "view-name": "{{name}} を表示",

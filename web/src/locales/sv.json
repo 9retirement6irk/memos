@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Det gick inte att starta kontokopplingen. Försök igen."
   },
   "attachment-pdf": {
+    "open-with-writing": "Öppna {{name}} med det du skrivit",
+    "download-with-writing": "Ladda ned {{name}} med det du skrivit",
+    "download-original": "Ladda ned originalet {{name}}",
+    "with-writing-failed": "Det gick inte att skapa PDF:en med det du skrivit.",
     "write-on": "Skriv på den",
     "write-on-name": "Skriv på {{name}}",
     "view-name": "Visa {{name}}",

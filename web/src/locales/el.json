@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Δεν ήταν δυνατή η έναρξη της σύνδεσης λογαριασμού. Δοκιμάστε ξανά."
   },
   "attachment-pdf": {
+    "open-with-writing": "Άνοιγμα του {{name}} με όσα γράψατε",
+    "download-with-writing": "Λήψη του {{name}} με όσα γράψατε",
+    "download-original": "Λήψη του αρχικού {{name}}",
+    "with-writing-failed": "Δεν ήταν δυνατή η δημιουργία του PDF με όσα γράψατε.",
     "write-on": "Γράψτε πάνω του",
     "write-on-name": "Γράψτε πάνω στο {{name}}",
     "view-name": "Προβολή {{name}}",

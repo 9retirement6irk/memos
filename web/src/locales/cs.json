@@ -1599,6 +1599,10 @@
     "link-identity-failed": "Propojení účtu se nepodařilo zahájit. Zkuste to znovu."
   },
   "attachment-pdf": {
+    "open-with-writing": "Otevřít {{name}} s vaším psaním",
+    "download-with-writing": "Stáhnout {{name}} s vaším psaním",
+    "download-original": "Stáhnout původní {{name}}",
+    "with-writing-failed": "PDF s vaším psaním se nepodařilo vytvořit.",
     "write-on": "Psát do něj",
     "write-on-name": "Psát do {{name}}",
     "view-name": "Zobrazit {{name}}",

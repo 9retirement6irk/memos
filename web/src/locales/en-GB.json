@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Failed to initiate account linking. Please try again."
   },
   "attachment-pdf": {
+    "open-with-writing": "Open {{name}} with your writing",
+    "download-with-writing": "Download {{name}} with your writing",
+    "download-original": "Download the original {{name}}",
+    "with-writing-failed": "Couldn't make the PDF with your writing.",
     "write-on": "Write on it",
     "write-on-name": "Write on {{name}}",
     "view-name": "View {{name}}",

@@ -4,6 +4,7 @@ import {
   ChevronRightIcon,
   DownloadIcon,
   ExternalLinkIcon,
+  FileDownIcon,
   FileTextIcon,
   PencilLineIcon,
   ScanTextIcon,
@@ -11,7 +12,8 @@ import {
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useReadText } from "@/components/TextExtraction";
-import { pdfMarkups } from "@/lib/pdfMarkup";
+import { pdfMarkups, writtenPdfFilename } from "@/lib/pdfMarkup";
+import { showErrorToast } from "@/lib/toast";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { getAttachmentUrl } from "@/utils/attachment";
@@ -94,6 +96,34 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
   const markups = useMemo(() => (memo ? pdfMarkups(attachment, memo.attachments) : new Map<number, Attachment>()), [attachment, memo]);
   const [writing, setWriting] = useState(false);
   const [viewing, setViewing] = useState(false);
+  const [building, setBuilding] = useState(false);
+  // Open and Download give the PDF with the writing on it, made here when asked for.
+  const shareWritten = async (how: "open" | "download") => {
+    // A tab opened now, while the click counts as the user's, so no popup blocker stops it.
+    const tab = how === "open" ? window.open("", "_blank") : null;
+    setBuilding(true);
+    try {
+      const { buildWrittenPdf } = await import("./writtenPdf");
+      const href = URL.createObjectURL(await buildWrittenPdf(url, markups));
+      // Long enough for the tab or the download to read it.
+      setTimeout(() => URL.revokeObjectURL(href), 60_000);
+      if (tab) {
+        tab.opener = null;
+        tab.location.href = href;
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = writtenPdfFilename(attachment.filename);
+      link.click();
+    } catch (error) {
+      console.error(error);
+      tab?.close();
+      showErrorToast(t("attachment-pdf.with-writing-failed"));
+    } finally {
+      setBuilding(false);
+    }
+  };
 
   useEffect(() => {
     setPageNumber(1);
@@ -176,25 +206,59 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
             onClick={readText.open}
           />
         )}
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          title={t("common.open-name", { name: attachment.filename })}
-          aria-label={t("common.open-name", { name: attachment.filename })}
-          className={buttonClasses({ variant: "ghost", size: "xs", iconOnly: true })}
-        >
-          <ExternalLinkIcon className="mu-icon-sm" />
-        </a>
-        <a
-          href={url}
-          download
-          title={t("common.download")}
-          aria-label={t("common.download-name", { name: attachment.filename })}
-          className={buttonClasses({ variant: "ghost", size: "xs", iconOnly: true })}
-        >
-          <DownloadIcon className="mu-icon-sm" />
-        </a>
+        {markups.size > 0 ? (
+          <>
+            <Button
+              variant="ghost"
+              size="xs"
+              icon={<ExternalLinkIcon />}
+              disabled={building}
+              title={t("attachment-pdf.open-with-writing", { name: attachment.filename })}
+              aria-label={t("attachment-pdf.open-with-writing", { name: attachment.filename })}
+              onClick={() => void shareWritten("open")}
+            />
+            <Button
+              variant="ghost"
+              size="xs"
+              icon={<DownloadIcon />}
+              disabled={building}
+              title={t("attachment-pdf.download-with-writing", { name: attachment.filename })}
+              aria-label={t("attachment-pdf.download-with-writing", { name: attachment.filename })}
+              onClick={() => void shareWritten("download")}
+            />
+            <a
+              href={url}
+              download
+              title={t("attachment-pdf.download-original", { name: attachment.filename })}
+              aria-label={t("attachment-pdf.download-original", { name: attachment.filename })}
+              className={buttonClasses({ variant: "ghost", size: "xs", iconOnly: true })}
+            >
+              <FileDownIcon className="mu-icon-sm" />
+            </a>
+          </>
+        ) : (
+          <>
+            <a
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              title={t("common.open-name", { name: attachment.filename })}
+              aria-label={t("common.open-name", { name: attachment.filename })}
+              className={buttonClasses({ variant: "ghost", size: "xs", iconOnly: true })}
+            >
+              <ExternalLinkIcon className="mu-icon-sm" />
+            </a>
+            <a
+              href={url}
+              download
+              title={t("common.download")}
+              aria-label={t("common.download-name", { name: attachment.filename })}
+              className={buttonClasses({ variant: "ghost", size: "xs", iconOnly: true })}
+            >
+              <DownloadIcon className="mu-icon-sm" />
+            </a>
+          </>
+        )}
       </figcaption>
       {readText.dialog}
       {viewing && pdf && (

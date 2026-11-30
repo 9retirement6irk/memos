@@ -1595,6 +1595,10 @@
     "link-identity-failed": "ანგარიშის დაკავშირების დაწყება ვერ მოხერხდა. სცადეთ ხელახლა."
   },
   "attachment-pdf": {
+    "open-with-writing": "{{name}}-ის გახსნა თქვენი ნაწერით",
+    "download-with-writing": "{{name}}-ის ჩამოტვირთვა თქვენი ნაწერით",
+    "download-original": "ორიგინალი {{name}}-ის ჩამოტვირთვა",
+    "with-writing-failed": "თქვენი ნაწერით PDF-ის შექმნა ვერ მოხერხდა.",
     "write-on": "ზედ დაწერა",
     "write-on-name": "{{name}}-ზე დაწერა",
     "view-name": "{{name}}-ის ნახვა",

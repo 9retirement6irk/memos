@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Konto sidumist ei õnnestunud alustada. Proovi uuesti."
   },
   "attachment-pdf": {
+    "open-with-writing": "Ava {{name}} koos sinu kirjutatuga",
+    "download-with-writing": "Laadi {{name}} alla koos sinu kirjutatuga",
+    "download-original": "Laadi alla algne {{name}}",
+    "with-writing-failed": "Sinu kirjutatuga PDF-i ei õnnestunud teha.",
     "write-on": "Kirjuta peale",
     "write-on-name": "Kirjuta faili {{name}} peale",
     "view-name": "Vaata faili {{name}}",

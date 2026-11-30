@@ -1595,6 +1595,10 @@
     "link-identity-failed": "無法開始連結帳號，請再試一次。"
   },
   "attachment-pdf": {
+    "open-with-writing": "開啟含書寫內容的 {{name}}",
+    "download-with-writing": "下載含書寫內容的 {{name}}",
+    "download-original": "下載原始 {{name}}",
+    "with-writing-failed": "無法產生含書寫內容的 PDF。",
     "write-on": "在上面書寫",
     "write-on-name": "在 {{name}} 上書寫",
     "view-name": "檢視 {{name}}",

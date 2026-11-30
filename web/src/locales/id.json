@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Gagal memulai penautan akun. Silakan coba lagi."
   },
   "attachment-pdf": {
+    "open-with-writing": "Buka {{name}} beserta tulisanmu",
+    "download-with-writing": "Unduh {{name}} beserta tulisanmu",
+    "download-original": "Unduh {{name}} asli",
+    "with-writing-failed": "PDF beserta tulisanmu tidak dapat dibuat.",
     "write-on": "Tulis di atasnya",
     "write-on-name": "Tulis di {{name}}",
     "view-name": "Lihat {{name}}",

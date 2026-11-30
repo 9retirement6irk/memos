@@ -1597,6 +1597,10 @@
     "link-identity-failed": "Neizdevās sākt konta sasaisti. Mēģiniet vēlreiz."
   },
   "attachment-pdf": {
+    "open-with-writing": "Atvērt {{name}} ar jūsu rakstīto",
+    "download-with-writing": "Lejupielādēt {{name}} ar jūsu rakstīto",
+    "download-original": "Lejupielādēt sākotnējo {{name}}",
+    "with-writing-failed": "PDF ar jūsu rakstīto neizdevās izveidot.",
     "write-on": "Rakstīt uz tā",
     "write-on-name": "Rakstīt uz {{name}}",
     "view-name": "Skatīt {{name}}",
