@@ -4,10 +4,11 @@ import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 
 import { Link } from "react-router-dom";
 import { fetchDrawingFile, readDrawing } from "@/components/DrawingSheet";
 import { type PdfLink, readPageLinks } from "@/lib/pdfLinks";
-import { inkLinks, inkSvg } from "@/lib/pdfMarkup";
+import { inkLinks } from "@/lib/pdfMarkup";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import { useTranslate } from "@/utils/i18n";
+import { inkPicture } from "./pdfInk";
 
 /** A US Letter page, until the real first page says otherwise. */
 const DEFAULT_ASPECT_RATIO = 8.5 / 11;
@@ -144,40 +145,53 @@ const PdfLinkArea = ({ link, onPage }: { link: PdfLink; onPage: (page: number) =
   );
 };
 
+/** The longest side, in pixels, of the pictures of a page's writing laid over it on screen. */
+const INK_MAX_SIDE = 2400;
+
+interface InkUrls {
+  ink?: string;
+  wash?: string;
+}
+
 /**
- * The writing saved on a page, as an image to lay over it (lib/pdfMarkup, `inkSvg`); none while
- * it loads, or for a page not written on.
+ * The writing saved on a page, as pictures to lay over it (pdfInk, `inkPicture`), and the links
+ * written on it; none while it loads, or for a page not written on.
  */
-const useInk = (markup: Attachment | undefined): { url?: string; links: PdfLink[] } => {
-  const [url, setUrl] = useState<string>();
+const useInk = (markup: Attachment | undefined): InkUrls & { links: PdfLink[] } => {
+  const [urls, setUrls] = useState<InkUrls>({});
   const [links, setLinks] = useState<PdfLink[]>([]);
   useEffect(() => {
-    setUrl(undefined);
+    setUrls({});
     setLinks([]);
     if (!markup) return;
     const controller = new AbortController();
-    let made: string | undefined;
+    const made: string[] = [];
+    const urlOf = (blob: Blob | null) => {
+      if (!blob) return undefined;
+      const url = URL.createObjectURL(blob);
+      made.push(url);
+      return url;
+    };
     fetchDrawingFile(markup, controller.signal)
       .then(readDrawing)
       .then(async (content) => {
         if (!content.scene || controller.signal.aborted) return null;
         setLinks(inkLinks(content.scene, window.location.origin));
-        return inkSvg(content.scene);
+        return inkPicture(content.scene, INK_MAX_SIDE);
       })
       .then(
-        (svg) => {
-          if (!svg || controller.signal.aborted) return;
-          made = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-          setUrl(made);
+        (picture) => {
+          if (!picture || controller.signal.aborted) return;
+          setUrls({ ink: urlOf(picture.ink), wash: urlOf(picture.wash) });
         },
         () => undefined,
       );
     return () => {
       controller.abort();
-      if (made) URL.revokeObjectURL(made);
+      for (const url of made) URL.revokeObjectURL(url);
     };
   }, [markup]);
-  return { url, links };
+  return { ...urls, links };
 };
 
 interface PdfPageProps {
@@ -218,7 +232,11 @@ export const PdfPage = ({ pdf, pageNumber, markup, onPage, label, fit, className
     >
       <canvas ref={canvasRef} role="img" aria-label={label} className={cn("block size-full", !rendered && "invisible")} />
       {!rendered && <Skeleton className="absolute inset-0 rounded-none" />}
-      {rendered && ink.url && <img data-pdf-ink src={ink.url} alt="" className="pointer-events-none absolute inset-0 size-full" />}
+      {rendered && ink.ink && <img data-pdf-ink src={ink.ink} alt="" className="pointer-events-none absolute inset-0 size-full" />}
+      {rendered && ink.wash && (
+        // Multiplied over the page and the writing, as the sheet lays a highlight.
+        <img data-pdf-wash src={ink.wash} alt="" className="pointer-events-none absolute inset-0 size-full mix-blend-multiply" />
+      )}
       {children}
       {rendered &&
         // The PDF's own links, then the links written on the page, over the writing.
