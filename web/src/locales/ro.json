@@ -1943,6 +1943,33 @@
     "last-quiz": "Ultimul test {{right}} din {{total}} · {{date}}",
     "history": "{{count}} teste · cel mai bun {{best}}",
     "history-chart": "Scorurile dvs. recente: {{scores}}",
-    "quiz-trouble": "Test din cartonașele la care greșesc des ({{count}})"
+    "quiz-trouble": "Test din cartonașele la care greșesc des ({{count}})",
+    "choose-all": "Alegeți toate cele {{count}} răspunsuri corecte",
+    "check": "Verifică",
+    "editor": {
+      "card": "Cartonaș",
+      "multiple-choice": "Variante multiple",
+      "delete": "Șterge cartonașul",
+      "mark-right": "Răspuns corect",
+      "right-answer": "Răspuns corect",
+      "wrong-answer": "Răspuns greșit",
+      "remove-choice": "Elimină răspunsul",
+      "add-choice": "Adaugă un răspuns greșit",
+      "note-placeholder": "De ce e corect (opțional)",
+      "add-note": "Adaugă o notă",
+      "new-card": "Cartonaș",
+      "new-question": "Întrebare cu variante",
+      "new-deck": "Pachet de cartonașe",
+      "deck-title": "Pachet fără titlu",
+      "type": "Tipul cartonașului",
+      "tick-right": "Bifați fiecare răspuns corect",
+      "add-card": "Adaugă cartonaș",
+      "add-question": "Adaugă întrebare",
+      "deck": "Pachet de cartonașe",
+      "card-count": "Cartonașe: {{count}}",
+      "deck-title-label": "Titlul pachetului",
+      "deck-subtitle": "Parte sau temă (opțional)",
+      "deck-tags": "Etichete"
+    }
   }
 }

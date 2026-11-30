@@ -44,9 +44,12 @@ interface Turn {
 type Choices = { status: "pending" } | { status: "ready"; cards: QuizCard[]; failed: boolean };
 
 /** The turns for a quiz on `cards`, in a random order, each card's answers shuffled. */
+/** A card's right answers: all of them for a question with several, else its one answer. */
+const rightAnswers = (card: QuizCard): string[] => (card.answers && card.answers.length > 1 ? card.answers : [card.answer]);
+
 export const quizTurns = (cards: readonly QuizCard[], random: () => number = Math.random): Turn[] =>
   shuffled(
-    cards.map((card, id) => ({ card, id, options: card.wrong.length > 0 ? shuffled([card.answer, ...card.wrong], random) : [] })),
+    cards.map((card, id) => ({ card, id, options: card.wrong.length > 0 ? shuffled([...rightAnswers(card), ...card.wrong], random) : [] })),
     random,
   );
 
@@ -69,7 +72,9 @@ const FlashcardQuiz = ({ memoName, cards, open, onOpenChange, only, previous }: 
   // The AI's wrong answers need a signed-in user and a text generation provider.
   const withChoices = Boolean(currentUser && profile.aiFeatures?.tagSuggestions);
   const [choices, setChoices] = useState<Choices>(() =>
-    withChoices ? { status: "pending" } : { status: "ready", cards: cards.map((card) => ({ ...card, wrong: [] })), failed: false },
+    withChoices
+      ? { status: "pending" }
+      : { status: "ready", cards: cards.map((card) => ({ ...card, wrong: card.choices ?? [] })), failed: false },
   );
   // The questions this run asks, or null for the whole deck; "Quiz the cards I missed" narrows it.
   const [subset, setSubset] = useState<ReadonlySet<string> | null>(() => (only ? new Set(only) : null));
@@ -77,14 +82,22 @@ const FlashcardQuiz = ({ memoName, cards, open, onOpenChange, only, previous }: 
   useEffect(() => {
     if (!open || !withChoices) return;
     const controller = new AbortController();
-    const handBack = () => cards.map((card) => ({ ...card, wrong: [] }));
-    // The server sends each note's text; its callout kind comes from the deck as read here.
-    const kinds = new Map(cards.map((card) => [card.question, card.noteKind]));
+    // Cards with their own wrong answers keep them; the rest are checked by hand.
+    const handBack = () => cards.map((card) => ({ ...card, wrong: card.choices ?? [] }));
+    // The server sends each note's text; its callout kind, and any wrong answers written into
+    // the card, come from the deck as read here.
+    const local = new Map(cards.map((card) => [card.question, card]));
     fetchFlashcardChoices(memoName, controller.signal)
       .then((made) =>
         setChoices({
           status: "ready",
-          cards: made.length > 0 ? made.map((card) => ({ ...card, noteKind: kinds.get(card.question) })) : handBack(),
+          cards:
+            made.length > 0
+              ? made.map((card) => {
+                  const own = local.get(card.question);
+                  return { ...card, noteKind: own?.noteKind, wrong: own?.choices?.length ? own.choices : card.wrong };
+                })
+              : handBack(),
           failed: made.length === 0,
         }),
       )
@@ -143,18 +156,22 @@ const QuizRun = ({ memoName, cards, failed, whole, canSave, previous, onQuizMiss
   const [queue, setQueue] = useState<Turn[]>(firstTurns);
   const [position, setPosition] = useState(0);
   const [picked, setPicked] = useState<number>();
+  // A question with several right answers: the options ticked so far, then checked all at once.
+  const [ticked, setTicked] = useState<number[]>([]);
   const [revealed, setRevealed] = useState(false);
   const [asked, setAsked] = useState<ReadonlySet<number>>(new Set());
   const [right, setRight] = useState(0);
   const [missed, setMissed] = useState<MissedCard[]>([]);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [seconds, setSeconds] = useState<number>();
-  const usesChoices = cards.some((card) => card.wrong.length > 0);
+  // The note about AI shows only when some wrong answers came from it, not from the card itself.
+  const usesChoices = cards.some((card) => card.wrong.length > 0 && !card.choices?.length);
 
   useEffect(() => {
     setQueue(firstTurns);
     setPosition(0);
     setPicked(undefined);
+    setTicked([]);
     setRevealed(false);
     setAsked(new Set());
     setRight(0);
@@ -203,13 +220,32 @@ const QuizRun = ({ memoName, cards, failed, whole, canSave, previous, onQuizMiss
   const next = () => {
     setPosition((value) => value + 1);
     setPicked(undefined);
+    setTicked([]);
     setRevealed(false);
   };
+  const rights = rightAnswers(turn.card);
+  const several = rights.length > 1;
   const pick = (option: number) => {
     if (picked !== undefined) return;
+    if (several) {
+      setTicked((previous) => (previous.includes(option) ? previous.filter((i) => i !== option) : [...previous, option]));
+      return;
+    }
     setPicked(option);
-    finish(turn.options[option] === turn.card.answer, turn.options[option]);
+    finish(rights.includes(turn.options[option]), turn.options[option]);
   };
+  // Several right answers are checked together: right only when exactly those are ticked.
+  const check = () => {
+    const chosen = ticked.map((i) => turn.options[i]);
+    setPicked(-1);
+    finish(chosen.length === rights.length && chosen.every((option) => rights.includes(option)), chosen.join(", "));
+  };
+  const gotIt =
+    picked === undefined
+      ? false
+      : several
+        ? ticked.length === rights.length && ticked.every((i) => rights.includes(turn.options[i]))
+        : rights.includes(turn.options[picked]);
   const note = turn.card.note && answered && <FlashcardNote note={turn.card.note} kind={turn.card.noteKind} />;
 
   return (
@@ -238,25 +274,42 @@ const QuizRun = ({ memoName, cards, failed, whole, canSave, previous, onQuizMiss
 
       {turn.options.length > 0 ? (
         <>
+          {several && (
+            <p className="m-0 mu-caption text-mu-text-secondary">{t("flashcards.choose-all", { count: String(rights.length) })}</p>
+          )}
           <div className="flex flex-col gap-2" role="group" aria-label={t("flashcards.choose")}>
             {turn.options.map((option, index) => {
-              const isAnswer = option === turn.card.answer;
-              const state = picked === undefined ? undefined : isAnswer ? "right" : picked === index ? "wrong" : undefined;
+              const isAnswer = rights.includes(option);
+              const chosen = several ? ticked.includes(index) : picked === index;
+              const state = picked === undefined ? undefined : isAnswer ? "right" : chosen ? "wrong" : undefined;
               return (
                 <button
                   key={index}
                   type="button"
                   data-flashcard-option=""
                   data-state={state}
+                  aria-pressed={several ? chosen : undefined}
                   disabled={picked !== undefined}
                   onClick={() => pick(index)}
                   className={cn(
                     "mu-focus flex min-h-11 w-full items-center gap-2 rounded-mu-md border px-3 py-2 text-left mu-body text-mu-text",
                     state === "right" && "border-mu-success bg-mu-success-soft",
                     state === "wrong" && "border-mu-danger bg-mu-danger-soft",
-                    !state && "border-mu-line bg-mu-surface enabled:cursor-pointer enabled:hover:bg-mu-hover",
+                    !state && chosen && "border-mu-primary bg-mu-hover",
+                    !state && !chosen && "border-mu-line bg-mu-surface enabled:cursor-pointer enabled:hover:bg-mu-hover",
                   )}
                 >
+                  {several && (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "flex size-4 shrink-0 items-center justify-center rounded-mu-sm border",
+                        chosen ? "border-mu-primary bg-mu-primary text-white" : "border-mu-line",
+                      )}
+                    >
+                      {chosen && <CheckIcon className="size-3" />}
+                    </span>
+                  )}
                   <span className="min-w-0 flex-1 whitespace-pre-line break-words">{option}</span>
                   {state === "right" && <CheckIcon className="size-4 shrink-0 text-mu-success" aria-label={t("flashcards.right")} />}
                   {state === "wrong" && <XIcon className="size-4 shrink-0 text-mu-danger" aria-label={t("flashcards.wrong")} />}
@@ -265,13 +318,15 @@ const QuizRun = ({ memoName, cards, failed, whole, canSave, previous, onQuizMiss
             })}
           </div>
           {note}
+          {several && picked === undefined && (
+            <Button variant="primary" className="self-end" disabled={ticked.length === 0} onClick={check}>
+              {t("flashcards.check")}
+            </Button>
+          )}
           {picked !== undefined && (
             <div className="flex items-center justify-between gap-3">
-              <span
-                className={cn("mu-label", turn.options[picked] === turn.card.answer ? "text-mu-success" : "text-mu-danger")}
-                role="status"
-              >
-                {turn.options[picked] === turn.card.answer ? t("flashcards.right") : t("flashcards.wrong")}
+              <span className={cn("mu-label", gotIt ? "text-mu-success" : "text-mu-danger")} role="status">
+                {gotIt ? t("flashcards.right") : t("flashcards.wrong")}
               </span>
               <Button variant="primary" onClick={next} autoFocus>
                 {t("flashcards.continue")}

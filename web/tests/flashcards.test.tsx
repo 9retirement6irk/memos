@@ -313,4 +313,22 @@ describe("<FlashcardQuiz />", () => {
     expect(await screen.findByText("flashcards.choices-failed")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "flashcards.show-answer" })).toBeInTheDocument();
   });
+
+  it("asks for every right answer of a question with several, from the card's own choices", () => {
+    const cards = [{ question: "Which are block ciphers?", answer: "AES, DES", answers: ["AES", "DES"], choices: ["RC4"], note: "" }];
+    render(<FlashcardQuiz memoName="memos/1" cards={cards} open onOpenChange={vi.fn()} />);
+    expect(mocks.fetchChoices).not.toHaveBeenCalled();
+    expect(screen.getByText("flashcards.choose-all count=2")).toBeInTheDocument();
+    expect(screen.queryByText("flashcards.ai-note")).not.toBeInTheDocument();
+    const check = screen.getByRole("button", { name: "flashcards.check" });
+    expect(check).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /^AES/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^DES/ }));
+    expect(screen.getByRole("button", { name: /^DES/ })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(check);
+    expect(screen.getByRole("status")).toHaveTextContent("flashcards.right");
+    expect(screen.getByRole("button", { name: /^RC4/ })).not.toHaveAttribute("data-state");
+    fireEvent.click(screen.getByRole("button", { name: "flashcards.continue" }));
+    expect(screen.getByText("flashcards.done right=1 total=1")).toBeInTheDocument();
+  });
 });

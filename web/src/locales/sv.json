@@ -1941,6 +1941,33 @@
     "last-quiz": "Senaste quiz {{right}} av {{total}} · {{date}}",
     "history": "{{count}} quiz · bäst {{best}}",
     "history-chart": "Dina senaste resultat: {{scores}}",
-    "quiz-trouble": "Quiz på korten jag ofta missar ({{count}})"
+    "quiz-trouble": "Quiz på korten jag ofta missar ({{count}})",
+    "choose-all": "Välj alla {{count}} rätta svar",
+    "check": "Kontrollera",
+    "editor": {
+      "card": "Studiekort",
+      "multiple-choice": "Flerval",
+      "delete": "Ta bort kort",
+      "mark-right": "Rätt svar",
+      "right-answer": "Rätt svar",
+      "wrong-answer": "Fel svar",
+      "remove-choice": "Ta bort svar",
+      "add-choice": "Lägg till ett fel svar",
+      "note-placeholder": "Varför det är rätt (valfritt)",
+      "add-note": "Lägg till en anteckning",
+      "new-card": "Studiekort",
+      "new-question": "Flervalsfråga",
+      "new-deck": "Kortlek",
+      "deck-title": "Namnlös kortlek",
+      "type": "Korttyp",
+      "tick-right": "Bocka för alla rätta svar",
+      "add-card": "Lägg till kort",
+      "add-question": "Lägg till fråga",
+      "deck": "Kortlek",
+      "card-count": "Kort: {{count}}",
+      "deck-title-label": "Kortlekens titel",
+      "deck-subtitle": "Del eller ämne (valfritt)",
+      "deck-tags": "Taggar"
+    }
   }
 }

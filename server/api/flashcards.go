@@ -14,6 +14,48 @@ type flashcard struct {
 	// Note explains the answer: a callout in it, else what follows its first
 	// paragraph (splitFlashcardAnswer). Empty when there is none.
 	Note string
+	// Choices are wrong answers written into the card: an answer that is a
+	// task list with the right answer ticked and the wrong ones not
+	// (readFlashcardChoices). The quiz offers them instead of asking the AI.
+	Choices []string
+}
+
+// newFlashcard is a card from its question and the text of its answer, with
+// the note and any written choices taken out.
+func newFlashcard(question, text string) flashcard {
+	answer, note := splitFlashcardAnswer(text)
+	card := flashcard{Question: question, Answer: answer, Note: note}
+	if right, wrong, ok := readFlashcardChoices(answer); ok {
+		card.Answer, card.Choices = right, wrong
+	}
+	return card
+}
+
+// readFlashcardChoices reads a multiple-choice answer, as
+// web/src/lib/flashcards.ts readChoices does: only task list items, at least
+// one ticked (a right answer; several are listed together) and one not.
+func readFlashcardChoices(answer string) (string, []string, bool) {
+	right, wrong := []string{}, []string{}
+	lines := 0
+	for line := range strings.SplitSeq(answer, "\n") {
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		lines++
+		item := taskItemLine.FindStringSubmatch(line)
+		if item == nil {
+			return "", nil, false
+		}
+		if item[1] == " " {
+			wrong = append(wrong, item[2])
+		} else {
+			right = append(right, item[2])
+		}
+	}
+	if lines < 2 || len(right) == 0 || len(wrong) == 0 {
+		return "", nil, false
+	}
+	return strings.Join(right, ", "), wrong, true
 }
 
 var (
@@ -25,6 +67,7 @@ var (
 	calloutStart     = regexp.MustCompile(`(?i)^\s*>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][+-]?\s*(.*)$`)
 	quotedLine       = regexp.MustCompile(`^\s*>\s?(.*)$`)
 	blankRun         = regexp.MustCompile(`\n{3,}`)
+	taskItemLine     = regexp.MustCompile(`^\s*[-*+]\s+\[([ xX])\]\s+(.*\S)\s*$`)
 )
 
 // splitFlashcardAnswer splits a card's answer from its note, as
@@ -100,8 +143,7 @@ func parseFlashcards(content string) []flashcard {
 	add := func(question, answer string) {
 		question, answer = strings.TrimSpace(question), strings.TrimSpace(answer)
 		if question != "" && answer != "" {
-			answer, note := splitFlashcardAnswer(answer)
-			cards = append(cards, flashcard{Question: question, Answer: answer, Note: note})
+			cards = append(cards, newFlashcard(question, answer))
 		}
 	}
 	for i := 0; i < len(lines); i++ {

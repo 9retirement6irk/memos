@@ -1941,6 +1941,33 @@
     "last-quiz": "Letzte Abfrage {{right}} von {{total}} · {{date}}",
     "history": "{{count}} Abfragen · Bestwert {{best}}",
     "history-chart": "Deine letzten Ergebnisse: {{scores}}",
-    "quiz-trouble": "Karten abfragen, die ich oft falsch habe ({{count}})"
+    "quiz-trouble": "Karten abfragen, die ich oft falsch habe ({{count}})",
+    "choose-all": "Alle {{count}} richtigen Antworten wählen",
+    "check": "Prüfen",
+    "editor": {
+      "card": "Lernkarte",
+      "multiple-choice": "Multiple Choice",
+      "delete": "Karte löschen",
+      "mark-right": "Richtige Antwort",
+      "right-answer": "Richtige Antwort",
+      "wrong-answer": "Falsche Antwort",
+      "remove-choice": "Antwort entfernen",
+      "add-choice": "Falsche Antwort hinzufügen",
+      "note-placeholder": "Warum sie richtig ist (optional)",
+      "add-note": "Notiz hinzufügen",
+      "new-card": "Lernkarte",
+      "new-question": "Multiple-Choice-Frage",
+      "new-deck": "Kartenstapel",
+      "deck-title": "Unbenannter Stapel",
+      "type": "Kartentyp",
+      "tick-right": "Jede richtige Antwort ankreuzen",
+      "add-card": "Karte hinzufügen",
+      "add-question": "Frage hinzufügen",
+      "deck": "Kartenstapel",
+      "card-count": "Karten: {{count}}",
+      "deck-title-label": "Titel des Stapels",
+      "deck-subtitle": "Teil oder Thema (optional)",
+      "deck-tags": "Tags"
+    }
   }
 }

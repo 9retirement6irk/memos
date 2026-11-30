@@ -1941,6 +1941,33 @@
     "last-quiz": "Laatste quiz {{right}} van de {{total}} · {{date}}",
     "history": "{{count}} quizzen · beste {{best}}",
     "history-chart": "Je recente scores: {{scores}}",
-    "quiz-trouble": "Overhoor de kaarten die ik steeds fout heb ({{count}})"
+    "quiz-trouble": "Overhoor de kaarten die ik steeds fout heb ({{count}})",
+    "choose-all": "Kies alle {{count}} goede antwoorden",
+    "check": "Controleren",
+    "editor": {
+      "card": "Flashcard",
+      "multiple-choice": "Meerkeuze",
+      "delete": "Kaart verwijderen",
+      "mark-right": "Goed antwoord",
+      "right-answer": "Goed antwoord",
+      "wrong-answer": "Fout antwoord",
+      "remove-choice": "Antwoord verwijderen",
+      "add-choice": "Fout antwoord toevoegen",
+      "note-placeholder": "Waarom het klopt (optioneel)",
+      "add-note": "Notitie toevoegen",
+      "new-card": "Flashcard",
+      "new-question": "Meerkeuzevraag",
+      "new-deck": "Stapel flashcards",
+      "deck-title": "Naamloze stapel",
+      "type": "Soort kaart",
+      "tick-right": "Vink elk goed antwoord aan",
+      "add-card": "Kaart toevoegen",
+      "add-question": "Vraag toevoegen",
+      "deck": "Stapel flashcards",
+      "card-count": "Kaarten: {{count}}",
+      "deck-title-label": "Titel van de stapel",
+      "deck-subtitle": "Deel of onderwerp (optioneel)",
+      "deck-tags": "Tags"
+    }
   }
 }

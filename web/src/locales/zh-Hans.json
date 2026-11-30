@@ -1941,6 +1941,33 @@
     "last-quiz": "上次测验 {{total}} 题对 {{right}} 题 · {{date}}",
     "history": "{{count}} 次测验 · 最佳 {{best}}",
     "history-chart": "你最近的成绩：{{scores}}",
-    "quiz-trouble": "测一测我常错的卡片（{{count}}）"
+    "quiz-trouble": "测一测我常错的卡片（{{count}}）",
+    "choose-all": "选出全部 {{count}} 个正确答案",
+    "check": "核对",
+    "editor": {
+      "card": "抽认卡",
+      "multiple-choice": "选择题",
+      "delete": "删除卡片",
+      "mark-right": "正确答案",
+      "right-answer": "正确答案",
+      "wrong-answer": "错误答案",
+      "remove-choice": "移除答案",
+      "add-choice": "添加错误答案",
+      "note-placeholder": "为什么正确（可选）",
+      "add-note": "添加备注",
+      "new-card": "抽认卡",
+      "new-question": "选择题",
+      "new-deck": "抽认卡组",
+      "deck-title": "未命名卡组",
+      "type": "卡片类型",
+      "tick-right": "勾选所有正确答案",
+      "add-card": "添加抽认卡",
+      "add-question": "添加题目",
+      "deck": "抽认卡组",
+      "card-count": "卡片：{{count}}",
+      "deck-title-label": "卡组标题",
+      "deck-subtitle": "部分或主题（可选）",
+      "deck-tags": "标签"
+    }
   }
 }

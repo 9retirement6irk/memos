@@ -1942,6 +1942,33 @@
     "last-quiz": "Últim qüestionari {{right}} de {{total}} · {{date}}",
     "history": "{{count}} qüestionaris · el millor {{best}}",
     "history-chart": "Les teves puntuacions recents: {{scores}}",
-    "quiz-trouble": "Repassa les targetes que sempre fallo ({{count}})"
+    "quiz-trouble": "Repassa les targetes que sempre fallo ({{count}})",
+    "choose-all": "Tria les {{count}} respostes correctes",
+    "check": "Comprova",
+    "editor": {
+      "card": "Targeta",
+      "multiple-choice": "Opció múltiple",
+      "delete": "Suprimeix la targeta",
+      "mark-right": "Resposta correcta",
+      "right-answer": "Resposta correcta",
+      "wrong-answer": "Resposta incorrecta",
+      "remove-choice": "Treu la resposta",
+      "add-choice": "Afegeix una resposta incorrecta",
+      "note-placeholder": "Per què és correcta (opcional)",
+      "add-note": "Afegeix una nota",
+      "new-card": "Targeta",
+      "new-question": "Pregunta d'opció múltiple",
+      "new-deck": "Joc de targetes",
+      "deck-title": "Joc sense títol",
+      "type": "Tipus de targeta",
+      "tick-right": "Marca totes les respostes correctes",
+      "add-card": "Afegeix una targeta",
+      "add-question": "Afegeix una pregunta",
+      "deck": "Joc de targetes",
+      "card-count": "Targetes: {{count}}",
+      "deck-title-label": "Títol del joc",
+      "deck-subtitle": "Part o tema (opcional)",
+      "deck-tags": "Etiquetes"
+    }
   }
 }

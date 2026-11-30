@@ -1941,6 +1941,33 @@
     "last-quiz": "前回のクイズ {{total}} 問中 {{right}} 問 · {{date}}",
     "history": "クイズ {{count}} 回 · 最高 {{best}}",
     "history-chart": "最近のスコア: {{scores}}",
-    "quiz-trouble": "よく間違えるカードをクイズ ({{count}})"
+    "quiz-trouble": "よく間違えるカードをクイズ ({{count}})",
+    "choose-all": "正解 {{count}} つをすべて選んでください",
+    "check": "答え合わせ",
+    "editor": {
+      "card": "フラッシュカード",
+      "multiple-choice": "選択式",
+      "delete": "カードを削除",
+      "mark-right": "正解",
+      "right-answer": "正解",
+      "wrong-answer": "不正解",
+      "remove-choice": "選択肢を削除",
+      "add-choice": "不正解の選択肢を追加",
+      "note-placeholder": "正解の理由（任意）",
+      "add-note": "メモを追加",
+      "new-card": "フラッシュカード",
+      "new-question": "選択式の問題",
+      "new-deck": "フラッシュカードのデッキ",
+      "deck-title": "無題のデッキ",
+      "type": "カードの種類",
+      "tick-right": "正解すべてにチェック",
+      "add-card": "カードを追加",
+      "add-question": "問題を追加",
+      "deck": "フラッシュカードのデッキ",
+      "card-count": "カード: {{count}}",
+      "deck-title-label": "デッキ名",
+      "deck-subtitle": "パートやテーマ（任意）",
+      "deck-tags": "タグ"
+    }
   }
 }

@@ -1949,6 +1949,33 @@
     "last-quiz": "آخر اختبار {{right}} من {{total}} · {{date}}",
     "history": "{{count}} اختبارات · الأفضل {{best}}",
     "history-chart": "نتائجك الأخيرة: {{scores}}",
-    "quiz-trouble": "اختبرني في البطاقات التي أخطئ فيها دائمًا ({{count}})"
+    "quiz-trouble": "اختبرني في البطاقات التي أخطئ فيها دائمًا ({{count}})",
+    "choose-all": "اختر الإجابات الصحيحة الـ {{count}} كلها",
+    "check": "تحقّق",
+    "editor": {
+      "card": "بطاقة تعليمية",
+      "multiple-choice": "اختيار من متعدد",
+      "delete": "حذف البطاقة",
+      "mark-right": "إجابة صحيحة",
+      "right-answer": "الإجابة الصحيحة",
+      "wrong-answer": "إجابة خاطئة",
+      "remove-choice": "إزالة الإجابة",
+      "add-choice": "إضافة إجابة خاطئة",
+      "note-placeholder": "لماذا هي صحيحة (اختياري)",
+      "add-note": "إضافة ملاحظة",
+      "new-card": "بطاقة تعليمية",
+      "new-question": "سؤال اختيار من متعدد",
+      "new-deck": "مجموعة بطاقات",
+      "deck-title": "مجموعة بلا عنوان",
+      "type": "نوع البطاقة",
+      "tick-right": "حدّد كل إجابة صحيحة",
+      "add-card": "إضافة بطاقة",
+      "add-question": "إضافة سؤال",
+      "deck": "مجموعة بطاقات",
+      "card-count": "البطاقات: {{count}}",
+      "deck-title-label": "عنوان المجموعة",
+      "deck-subtitle": "الجزء أو الموضوع (اختياري)",
+      "deck-tags": "الوسوم"
+    }
   }
 }

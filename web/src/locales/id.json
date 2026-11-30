@@ -1941,6 +1941,33 @@
     "last-quiz": "Kuis terakhir {{right}} dari {{total}} · {{date}}",
     "history": "{{count}} kuis · terbaik {{best}}",
     "history-chart": "Skor terbarumu: {{scores}}",
-    "quiz-trouble": "Kuis kartu yang sering kusalah ({{count}})"
+    "quiz-trouble": "Kuis kartu yang sering kusalah ({{count}})",
+    "choose-all": "Pilih semua {{count}} jawaban benar",
+    "check": "Periksa",
+    "editor": {
+      "card": "Kartu belajar",
+      "multiple-choice": "Pilihan ganda",
+      "delete": "Hapus kartu",
+      "mark-right": "Jawaban benar",
+      "right-answer": "Jawaban benar",
+      "wrong-answer": "Jawaban salah",
+      "remove-choice": "Hapus jawaban",
+      "add-choice": "Tambah jawaban salah",
+      "note-placeholder": "Mengapa benar (opsional)",
+      "add-note": "Tambah catatan",
+      "new-card": "Kartu belajar",
+      "new-question": "Soal pilihan ganda",
+      "new-deck": "Dek kartu",
+      "deck-title": "Dek tanpa judul",
+      "type": "Jenis kartu",
+      "tick-right": "Centang setiap jawaban yang benar",
+      "add-card": "Tambah kartu",
+      "add-question": "Tambah soal",
+      "deck": "Dek kartu",
+      "card-count": "Kartu: {{count}}",
+      "deck-title-label": "Judul dek",
+      "deck-subtitle": "Bagian atau topik (opsional)",
+      "deck-tags": "Tag"
+    }
   }
 }

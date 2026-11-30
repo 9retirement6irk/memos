@@ -1941,6 +1941,33 @@
     "last-quiz": "마지막 퀴즈 {{total}}개 중 {{right}}개 · {{date}}",
     "history": "퀴즈 {{count}}회 · 최고 {{best}}",
     "history-chart": "최근 점수: {{scores}}",
-    "quiz-trouble": "자주 틀리는 카드 퀴즈 ({{count}})"
+    "quiz-trouble": "자주 틀리는 카드 퀴즈 ({{count}})",
+    "choose-all": "정답 {{count}}개를 모두 고르세요",
+    "check": "확인",
+    "editor": {
+      "card": "플래시카드",
+      "multiple-choice": "객관식",
+      "delete": "카드 삭제",
+      "mark-right": "정답",
+      "right-answer": "정답",
+      "wrong-answer": "오답",
+      "remove-choice": "보기 삭제",
+      "add-choice": "오답 추가",
+      "note-placeholder": "정답인 이유 (선택)",
+      "add-note": "메모 추가",
+      "new-card": "플래시카드",
+      "new-question": "객관식 문제",
+      "new-deck": "플래시카드 덱",
+      "deck-title": "제목 없는 덱",
+      "type": "카드 종류",
+      "tick-right": "정답을 모두 체크하세요",
+      "add-card": "카드 추가",
+      "add-question": "문제 추가",
+      "deck": "플래시카드 덱",
+      "card-count": "카드: {{count}}",
+      "deck-title-label": "덱 제목",
+      "deck-subtitle": "파트 또는 주제 (선택)",
+      "deck-tags": "태그"
+    }
   }
 }

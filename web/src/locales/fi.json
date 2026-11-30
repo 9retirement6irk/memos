@@ -1941,6 +1941,33 @@
     "last-quiz": "Viimeisin visa {{right}}/{{total}} · {{date}}",
     "history": "{{count}} visaa · paras {{best}}",
     "history-chart": "Viimeisimmät tuloksesi: {{scores}}",
-    "quiz-trouble": "Kysy kortit, joissa erehdyn usein ({{count}})"
+    "quiz-trouble": "Kysy kortit, joissa erehdyn usein ({{count}})",
+    "choose-all": "Valitse kaikki {{count}} oikeaa vastausta",
+    "check": "Tarkista",
+    "editor": {
+      "card": "Muistikortti",
+      "multiple-choice": "Monivalinta",
+      "delete": "Poista kortti",
+      "mark-right": "Oikea vastaus",
+      "right-answer": "Oikea vastaus",
+      "wrong-answer": "Väärä vastaus",
+      "remove-choice": "Poista vastaus",
+      "add-choice": "Lisää väärä vastaus",
+      "note-placeholder": "Miksi se on oikein (valinnainen)",
+      "add-note": "Lisää huomautus",
+      "new-card": "Muistikortti",
+      "new-question": "Monivalintakysymys",
+      "new-deck": "Korttipakka",
+      "deck-title": "Nimetön pakka",
+      "type": "Kortin tyyppi",
+      "tick-right": "Merkitse kaikki oikeat vastaukset",
+      "add-card": "Lisää kortti",
+      "add-question": "Lisää kysymys",
+      "deck": "Korttipakka",
+      "card-count": "Kortteja: {{count}}",
+      "deck-title-label": "Pakan nimi",
+      "deck-subtitle": "Osa tai aihe (valinnainen)",
+      "deck-tags": "Tunnisteet"
+    }
   }
 }

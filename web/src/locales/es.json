@@ -1942,6 +1942,33 @@
     "last-quiz": "Última prueba {{right}} de {{total}} · {{date}}",
     "history": "{{count}} pruebas · mejor {{best}}",
     "history-chart": "Tus puntuaciones recientes: {{scores}}",
-    "quiz-trouble": "Repasar las tarjetas que siempre fallo ({{count}})"
+    "quiz-trouble": "Repasar las tarjetas que siempre fallo ({{count}})",
+    "choose-all": "Elige las {{count}} respuestas correctas",
+    "check": "Comprobar",
+    "editor": {
+      "card": "Tarjeta",
+      "multiple-choice": "Opción múltiple",
+      "delete": "Eliminar tarjeta",
+      "mark-right": "Respuesta correcta",
+      "right-answer": "Respuesta correcta",
+      "wrong-answer": "Respuesta incorrecta",
+      "remove-choice": "Quitar respuesta",
+      "add-choice": "Añadir una respuesta incorrecta",
+      "note-placeholder": "Por qué es correcta (opcional)",
+      "add-note": "Añadir una nota",
+      "new-card": "Tarjeta",
+      "new-question": "Pregunta de opción múltiple",
+      "new-deck": "Mazo de tarjetas",
+      "deck-title": "Mazo sin título",
+      "type": "Tipo de tarjeta",
+      "tick-right": "Marca todas las respuestas correctas",
+      "add-card": "Añadir tarjeta",
+      "add-question": "Añadir pregunta",
+      "deck": "Mazo de tarjetas",
+      "card-count": "Tarjetas: {{count}}",
+      "deck-title-label": "Título del mazo",
+      "deck-subtitle": "Parte o tema (opcional)",
+      "deck-tags": "Etiquetas"
+    }
   }
 }

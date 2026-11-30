@@ -1941,6 +1941,33 @@
     "last-quiz": "शेवटची प्रश्नमंजूषा {{total}} पैकी {{right}} · {{date}}",
     "history": "{{count}} प्रश्नमंजूषा · सर्वोत्तम {{best}}",
     "history-chart": "तुमचे अलीकडचे गुण: {{scores}}",
-    "quiz-trouble": "वारंवार चुकणाऱ्या कार्डांची प्रश्नमंजूषा ({{count}})"
+    "quiz-trouble": "वारंवार चुकणाऱ्या कार्डांची प्रश्नमंजूषा ({{count}})",
+    "choose-all": "सर्व {{count}} बरोबर उत्तरे निवडा",
+    "check": "तपासा",
+    "editor": {
+      "card": "फ्लॅशकार्ड",
+      "multiple-choice": "बहुपर्यायी",
+      "delete": "कार्ड हटवा",
+      "mark-right": "बरोबर उत्तर",
+      "right-answer": "बरोबर उत्तर",
+      "wrong-answer": "चुकीचे उत्तर",
+      "remove-choice": "उत्तर काढा",
+      "add-choice": "एक चुकीचे उत्तर जोडा",
+      "note-placeholder": "ते बरोबर का आहे (ऐच्छिक)",
+      "add-note": "टीप जोडा",
+      "new-card": "फ्लॅशकार्ड",
+      "new-question": "बहुपर्यायी प्रश्न",
+      "new-deck": "फ्लॅशकार्ड डेक",
+      "deck-title": "शीर्षक नसलेला डेक",
+      "type": "कार्डचा प्रकार",
+      "tick-right": "प्रत्येक बरोबर उत्तरावर खूण करा",
+      "add-card": "फ्लॅशकार्ड जोडा",
+      "add-question": "प्रश्न जोडा",
+      "deck": "फ्लॅशकार्ड डेक",
+      "card-count": "कार्ड: {{count}}",
+      "deck-title-label": "डेकचे शीर्षक",
+      "deck-subtitle": "भाग किंवा विषय (ऐच्छिक)",
+      "deck-tags": "टॅग"
+    }
   }
 }

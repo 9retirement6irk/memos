@@ -1941,6 +1941,33 @@
     "last-quiz": "पिछला क्विज़ {{total}} में से {{right}} · {{date}}",
     "history": "{{count}} क्विज़ · सबसे अच्छा {{best}}",
     "history-chart": "आपके हाल के स्कोर: {{scores}}",
-    "quiz-trouble": "जिन कार्डों में बार-बार ग़लती होती है उनका क्विज़ ({{count}})"
+    "quiz-trouble": "जिन कार्डों में बार-बार ग़लती होती है उनका क्विज़ ({{count}})",
+    "choose-all": "सभी {{count}} सही उत्तर चुनें",
+    "check": "जाँचें",
+    "editor": {
+      "card": "फ़्लैशकार्ड",
+      "multiple-choice": "बहुविकल्पी",
+      "delete": "कार्ड हटाएँ",
+      "mark-right": "सही उत्तर",
+      "right-answer": "सही उत्तर",
+      "wrong-answer": "ग़लत उत्तर",
+      "remove-choice": "उत्तर हटाएँ",
+      "add-choice": "एक ग़लत उत्तर जोड़ें",
+      "note-placeholder": "यह सही क्यों है (वैकल्पिक)",
+      "add-note": "टिप्पणी जोड़ें",
+      "new-card": "फ़्लैशकार्ड",
+      "new-question": "बहुविकल्पी प्रश्न",
+      "new-deck": "फ़्लैशकार्ड डेक",
+      "deck-title": "बिना नाम का डेक",
+      "type": "कार्ड का प्रकार",
+      "tick-right": "हर सही उत्तर पर टिक करें",
+      "add-card": "फ़्लैशकार्ड जोड़ें",
+      "add-question": "प्रश्न जोड़ें",
+      "deck": "फ़्लैशकार्ड डेक",
+      "card-count": "कार्ड: {{count}}",
+      "deck-title-label": "डेक का शीर्षक",
+      "deck-subtitle": "भाग या विषय (वैकल्पिक)",
+      "deck-tags": "टैग"
+    }
   }
 }

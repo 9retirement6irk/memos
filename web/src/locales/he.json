@@ -1943,6 +1943,33 @@
     "last-quiz": "הבוחן האחרון {{right}} מתוך {{total}} · {{date}}",
     "history": "{{count}} בחנים · הכי טוב {{best}}",
     "history-chart": "התוצאות האחרונות שלך: {{scores}}",
-    "quiz-trouble": "בוחן על הכרטיסיות שאני טועה בהן שוב ושוב ({{count}})"
+    "quiz-trouble": "בוחן על הכרטיסיות שאני טועה בהן שוב ושוב ({{count}})",
+    "choose-all": "בחרו את כל {{count}} התשובות הנכונות",
+    "check": "בדיקה",
+    "editor": {
+      "card": "כרטיסייה",
+      "multiple-choice": "רב-ברירה",
+      "delete": "מחיקת הכרטיסייה",
+      "mark-right": "תשובה נכונה",
+      "right-answer": "תשובה נכונה",
+      "wrong-answer": "תשובה שגויה",
+      "remove-choice": "הסרת התשובה",
+      "add-choice": "הוספת תשובה שגויה",
+      "note-placeholder": "למה היא נכונה (רשות)",
+      "add-note": "הוספת הערה",
+      "new-card": "כרטיסייה",
+      "new-question": "שאלת רב-ברירה",
+      "new-deck": "חפיסת כרטיסיות",
+      "deck-title": "חפיסה ללא שם",
+      "type": "סוג הכרטיסייה",
+      "tick-right": "סמנו כל תשובה נכונה",
+      "add-card": "הוספת כרטיסייה",
+      "add-question": "הוספת שאלה",
+      "deck": "חפיסת כרטיסיות",
+      "card-count": "כרטיסיות: {{count}}",
+      "deck-title-label": "שם החפיסה",
+      "deck-subtitle": "חלק או נושא (רשות)",
+      "deck-tags": "תגיות"
+    }
   }
 }

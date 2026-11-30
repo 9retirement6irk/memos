@@ -1945,6 +1945,33 @@
     "last-quiz": "Zadnji kviz {{right}} od {{total}} · {{date}}",
     "history": "Kvizov: {{count}} · najboljše {{best}}",
     "history-chart": "Vaši nedavni rezultati: {{scores}}",
-    "quiz-trouble": "Kviz iz kartic, pri katerih pogosto zgrešim ({{count}})"
+    "quiz-trouble": "Kviz iz kartic, pri katerih pogosto zgrešim ({{count}})",
+    "choose-all": "Izberite vse pravilne odgovore ({{count}})",
+    "check": "Preveri",
+    "editor": {
+      "card": "Kartica",
+      "multiple-choice": "Več možnih odgovorov",
+      "delete": "Izbriši kartico",
+      "mark-right": "Pravilen odgovor",
+      "right-answer": "Pravilen odgovor",
+      "wrong-answer": "Napačen odgovor",
+      "remove-choice": "Odstrani odgovor",
+      "add-choice": "Dodaj napačen odgovor",
+      "note-placeholder": "Zakaj je pravilen (neobvezno)",
+      "add-note": "Dodaj opombo",
+      "new-card": "Kartica",
+      "new-question": "Vprašanje z izbiro",
+      "new-deck": "Komplet kartic",
+      "deck-title": "Komplet brez imena",
+      "type": "Vrsta kartice",
+      "tick-right": "Označite vsak pravilen odgovor",
+      "add-card": "Dodaj kartico",
+      "add-question": "Dodaj vprašanje",
+      "deck": "Komplet kartic",
+      "card-count": "Kartice: {{count}}",
+      "deck-title-label": "Ime kompleta",
+      "deck-subtitle": "Del ali tema (neobvezno)",
+      "deck-tags": "Oznake"
+    }
   }
 }

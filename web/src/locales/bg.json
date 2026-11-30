@@ -1941,6 +1941,33 @@
     "last-quiz": "Последен тест {{right}} от {{total}} · {{date}}",
     "history": "{{count}} теста · най-добро {{best}}",
     "history-chart": "Последните ви резултати: {{scores}}",
-    "quiz-trouble": "Тест на картите, които често бъркам ({{count}})"
+    "quiz-trouble": "Тест на картите, които често бъркам ({{count}})",
+    "choose-all": "Изберете всички {{count}} верни отговора",
+    "check": "Провери",
+    "editor": {
+      "card": "Флашкарта",
+      "multiple-choice": "Избор от няколко",
+      "delete": "Изтрий картата",
+      "mark-right": "Верен отговор",
+      "right-answer": "Верен отговор",
+      "wrong-answer": "Грешен отговор",
+      "remove-choice": "Премахни отговора",
+      "add-choice": "Добави грешен отговор",
+      "note-placeholder": "Защо е верен (по избор)",
+      "add-note": "Добави бележка",
+      "new-card": "Флашкарта",
+      "new-question": "Въпрос с избор",
+      "new-deck": "Тесте флашкарти",
+      "deck-title": "Тесте без име",
+      "type": "Вид карта",
+      "tick-right": "Отметнете всеки верен отговор",
+      "add-card": "Добави карта",
+      "add-question": "Добави въпрос",
+      "deck": "Тесте флашкарти",
+      "card-count": "Карти: {{count}}",
+      "deck-title-label": "Име на тестето",
+      "deck-subtitle": "Част или тема (по избор)",
+      "deck-tags": "Етикети"
+    }
   }
 }
