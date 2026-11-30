@@ -1941,7 +1941,6 @@
     "last-quiz": "पिछला क्विज़ {{total}} में से {{right}} · {{date}}",
     "history": "{{count}} क्विज़ · सबसे अच्छा {{best}}",
     "history-chart": "आपके हाल के स्कोर: {{scores}}",
-    "quiz-trouble": "जिन कार्डों में बार-बार ग़लती होती है उनका क्विज़ ({{count}})",
     "choose-all": "सभी {{count}} सही उत्तर चुनें",
     "check": "जाँचें",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "डेक का शीर्षक",
       "deck-subtitle": "भाग या विषय (वैकल्पिक)",
       "deck-tags": "टैग"
+    },
+    "setup": {
+      "which": "कौन-से कार्ड",
+      "all": "सभी कार्ड ({{count}})",
+      "missed-last": "पिछली बार ग़लत ({{count}})",
+      "missed-often": "एक से ज़्यादा बार ग़लत ({{count}})",
+      "how-many": "कितने",
+      "all-count": "सभी {{count}}",
+      "start": "क्विज़ शुरू करें ({{count}})",
+      "saved-hint": "ग़लत हुए कार्डों का क्विज़ देने के लिए कोई क्विज़ डेक में सहेजें।"
     }
   }
 }

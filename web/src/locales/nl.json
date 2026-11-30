@@ -1941,7 +1941,6 @@
     "last-quiz": "Laatste quiz {{right}} van de {{total}} · {{date}}",
     "history": "{{count}} quizzen · beste {{best}}",
     "history-chart": "Je recente scores: {{scores}}",
-    "quiz-trouble": "Overhoor de kaarten die ik steeds fout heb ({{count}})",
     "choose-all": "Kies alle {{count}} goede antwoorden",
     "check": "Controleren",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Titel van de stapel",
       "deck-subtitle": "Deel of onderwerp (optioneel)",
       "deck-tags": "Tags"
+    },
+    "setup": {
+      "which": "Welke kaarten",
+      "all": "Alle kaarten ({{count}})",
+      "missed-last": "Vorige keer fout ({{count}})",
+      "missed-often": "Vaker dan eens fout ({{count}})",
+      "how-many": "Hoeveel",
+      "all-count": "Alle {{count}}",
+      "start": "Quiz starten ({{count}})",
+      "saved-hint": "Sla een quiz op bij de stapel om de kaarten te oefenen die je fout had."
     }
   }
 }

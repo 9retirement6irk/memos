@@ -1941,7 +1941,6 @@
     "last-quiz": "前回のクイズ {{total}} 問中 {{right}} 問 · {{date}}",
     "history": "クイズ {{count}} 回 · 最高 {{best}}",
     "history-chart": "最近のスコア: {{scores}}",
-    "quiz-trouble": "よく間違えるカードをクイズ ({{count}})",
     "choose-all": "正解 {{count}} つをすべて選んでください",
     "check": "答え合わせ",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "デッキ名",
       "deck-subtitle": "パートやテーマ（任意）",
       "deck-tags": "タグ"
+    },
+    "setup": {
+      "which": "出題するカード",
+      "all": "すべてのカード ({{count}})",
+      "missed-last": "前回間違えたカード ({{count}})",
+      "missed-often": "2 回以上間違えたカード ({{count}})",
+      "how-many": "問題数",
+      "all-count": "すべて {{count}}",
+      "start": "クイズを開始 ({{count}})",
+      "saved-hint": "間違えたカードで復習するには、クイズの結果をデッキに保存してください。"
     }
   }
 }

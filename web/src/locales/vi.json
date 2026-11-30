@@ -1941,7 +1941,6 @@
     "last-quiz": "Câu đố gần nhất {{right}}/{{total}} · {{date}}",
     "history": "{{count}} lần · cao nhất {{best}}",
     "history-chart": "Điểm gần đây của bạn: {{scores}}",
-    "quiz-trouble": "Ôn các thẻ hay sai ({{count}})",
     "choose-all": "Chọn cả {{count}} đáp án đúng",
     "check": "Kiểm tra",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Tên bộ thẻ",
       "deck-subtitle": "Phần hoặc chủ đề (không bắt buộc)",
       "deck-tags": "Thẻ tag"
+    },
+    "setup": {
+      "which": "Thẻ nào",
+      "all": "Tất cả thẻ ({{count}})",
+      "missed-last": "Sai lần trước ({{count}})",
+      "missed-often": "Sai nhiều hơn một lần ({{count}})",
+      "how-many": "Bao nhiêu",
+      "all-count": "Tất cả {{count}}",
+      "start": "Bắt đầu ({{count}})",
+      "saved-hint": "Lưu một câu đố vào bộ thẻ để ôn các thẻ bạn đã sai."
     }
   }
 }

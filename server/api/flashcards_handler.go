@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"unicode/utf8"
@@ -22,6 +23,9 @@ import (
 const (
 	// flashcardChoicesMaxCards bounds how many cards of a deck one quiz asks about.
 	flashcardChoicesMaxCards = 200
+	// flashcardChoicesMaxBody bounds the request: a memo name and up to the
+	// quiz's questions.
+	flashcardChoicesMaxBody = 256 << 10
 	// flashcardChoicesBatch is how many cards go to the model in one call. The
 	// batches run side by side, so a long deck takes about as long as a short one
 	// and each reply stays small enough to come back whole.
@@ -34,6 +38,9 @@ const (
 type flashcardChoicesRequest struct {
 	// Memo is the deck's resource name, memos/{memo}.
 	Memo string `json:"memo"`
+	// Questions limits the quiz to the deck's cards with these questions,
+	// when the quiz asks only some of them; empty asks about the whole deck.
+	Questions []string `json:"questions"`
 }
 
 type flashcardChoice struct {
@@ -74,7 +81,7 @@ func (s *APIService) handleFlashcardChoices(w http.ResponseWriter, r *http.Reque
 		return &httphandler.Error{Code: http.StatusUnauthorized, Message: "authentication required"}
 	}
 	request := flashcardChoicesRequest{}
-	if err := json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&request); err != nil {
+	if err := json.NewDecoder(io.LimitReader(r.Body, flashcardChoicesMaxBody)).Decode(&request); err != nil {
 		return &httphandler.Error{Code: http.StatusBadRequest, Message: "invalid request body"}
 	}
 	notFound := &httphandler.Error{Code: http.StatusNotFound, Message: "memo not found"}
@@ -95,6 +102,13 @@ func (s *APIService) handleFlashcardChoices(w http.ResponseWriter, r *http.Reque
 	}
 
 	cards := parseFlashcards(memo.Content)
+	if len(request.Questions) > 0 {
+		wanted := make(map[string]bool, len(request.Questions))
+		for _, question := range request.Questions {
+			wanted[question] = true
+		}
+		cards = slices.DeleteFunc(cards, func(card flashcard) bool { return !wanted[card.Question] })
+	}
 	if len(cards) > flashcardChoicesMaxCards {
 		cards = cards[:flashcardChoicesMaxCards]
 	}

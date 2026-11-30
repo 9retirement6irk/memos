@@ -1942,7 +1942,6 @@
     "last-quiz": "Ultimo quiz {{right}} su {{total}} · {{date}}",
     "history": "{{count}} quiz · migliore {{best}}",
     "history-chart": "I tuoi punteggi recenti: {{scores}}",
-    "quiz-trouble": "Ripassa le carte che sbaglio spesso ({{count}})",
     "choose-all": "Scegli tutte le {{count}} risposte giuste",
     "check": "Verifica",
     "editor": {
@@ -1969,6 +1968,16 @@
       "deck-title-label": "Titolo del mazzo",
       "deck-subtitle": "Parte o argomento (facoltativo)",
       "deck-tags": "Tag"
+    },
+    "setup": {
+      "which": "Quali carte",
+      "all": "Tutte le carte ({{count}})",
+      "missed-last": "Sbagliate l'ultima volta ({{count}})",
+      "missed-often": "Sbagliate più di una volta ({{count}})",
+      "how-many": "Quante",
+      "all-count": "Tutte {{count}}",
+      "start": "Inizia il quiz ({{count}})",
+      "saved-hint": "Salva un quiz nel mazzo per ripassare le carte sbagliate."
     }
   }
 }

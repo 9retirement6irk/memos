@@ -1941,7 +1941,6 @@
     "last-quiz": "Siste quiz {{right}} av {{total}} · {{date}}",
     "history": "{{count}} quizer · best {{best}}",
     "history-chart": "Dine siste resultater: {{scores}}",
-    "quiz-trouble": "Quiz i kortene jeg stadig bommer på ({{count}})",
     "choose-all": "Velg alle {{count}} riktige svar",
     "check": "Sjekk",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Kortstokkens tittel",
       "deck-subtitle": "Del eller emne (valgfritt)",
       "deck-tags": "Tagger"
+    },
+    "setup": {
+      "which": "Hvilke kort",
+      "all": "Alle kort ({{count}})",
+      "missed-last": "Feil sist ({{count}})",
+      "missed-often": "Feil mer enn én gang ({{count}})",
+      "how-many": "Hvor mange",
+      "all-count": "Alle {{count}}",
+      "start": "Start quiz ({{count}})",
+      "saved-hint": "Lagre en quiz i bunken for å øve på kortene du bommet på."
     }
   }
 }

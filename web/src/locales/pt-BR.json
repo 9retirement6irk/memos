@@ -1942,7 +1942,6 @@
     "last-quiz": "Último quiz {{right}} de {{total}} · {{date}}",
     "history": "{{count}} quizzes · melhor {{best}}",
     "history-chart": "Suas pontuações recentes: {{scores}}",
-    "quiz-trouble": "Quiz com os cartões que eu sempre erro ({{count}})",
     "choose-all": "Escolha as {{count}} respostas certas",
     "check": "Verificar",
     "editor": {
@@ -1969,6 +1968,16 @@
       "deck-title-label": "Título do baralho",
       "deck-subtitle": "Parte ou tema (opcional)",
       "deck-tags": "Tags"
+    },
+    "setup": {
+      "which": "Quais cartões",
+      "all": "Todos os cartões ({{count}})",
+      "missed-last": "Errados da última vez ({{count}})",
+      "missed-often": "Errados mais de uma vez ({{count}})",
+      "how-many": "Quantos",
+      "all-count": "Todos os {{count}}",
+      "start": "Começar o quiz ({{count}})",
+      "saved-hint": "Salve um quiz no baralho para revisar os cartões que você errou."
     }
   }
 }

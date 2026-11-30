@@ -1941,7 +1941,6 @@
     "last-quiz": "Viimeisin visa {{right}}/{{total}} · {{date}}",
     "history": "{{count}} visaa · paras {{best}}",
     "history-chart": "Viimeisimmät tuloksesi: {{scores}}",
-    "quiz-trouble": "Kysy kortit, joissa erehdyn usein ({{count}})",
     "choose-all": "Valitse kaikki {{count}} oikeaa vastausta",
     "check": "Tarkista",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Pakan nimi",
       "deck-subtitle": "Osa tai aihe (valinnainen)",
       "deck-tags": "Tunnisteet"
+    },
+    "setup": {
+      "which": "Mitkä kortit",
+      "all": "Kaikki kortit ({{count}})",
+      "missed-last": "Väärin viime kerralla ({{count}})",
+      "missed-often": "Väärin useammin kuin kerran ({{count}})",
+      "how-many": "Kuinka monta",
+      "all-count": "Kaikki {{count}}",
+      "start": "Aloita visa ({{count}})",
+      "saved-hint": "Tallenna visa pakkaan, niin voit kerrata väärin menneet kortit."
     }
   }
 }

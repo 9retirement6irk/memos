@@ -1941,7 +1941,6 @@
     "last-quiz": "Last quiz {{right}} of {{total}} · {{date}}",
     "history": "{{count}} quizzes · best {{best}}",
     "history-chart": "Your recent scores: {{scores}}",
-    "quiz-trouble": "Quiz the cards I keep missing ({{count}})",
     "editor": {
       "card": "Flashcard",
       "multiple-choice": "Multiple choice",
@@ -1968,6 +1967,16 @@
       "deck-tags": "Tags"
     },
     "choose-all": "Choose all {{count}} right answers",
-    "check": "Check"
+    "check": "Check",
+    "setup": {
+      "which": "Which cards",
+      "all": "All cards ({{count}})",
+      "missed-last": "Missed last time ({{count}})",
+      "missed-often": "Missed more than once ({{count}})",
+      "how-many": "How many",
+      "all-count": "All {{count}}",
+      "start": "Start quiz ({{count}})",
+      "saved-hint": "Save a quiz to the deck to quiz on the cards you missed."
+    }
   }
 }

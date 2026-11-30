@@ -1941,7 +1941,6 @@
     "last-quiz": "Seneste quiz {{right}} af {{total}} · {{date}}",
     "history": "{{count}} quizzer · bedst {{best}}",
     "history-chart": "Dine seneste resultater: {{scores}}",
-    "quiz-trouble": "Quiz i de kort, jeg bliver ved med at svare forkert på ({{count}})",
     "choose-all": "Vælg alle {{count}} rigtige svar",
     "check": "Tjek",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Bunkens titel",
       "deck-subtitle": "Del eller emne (valgfrit)",
       "deck-tags": "Tags"
+    },
+    "setup": {
+      "which": "Hvilke kort",
+      "all": "Alle kort ({{count}})",
+      "missed-last": "Forkerte sidste gang ({{count}})",
+      "missed-often": "Forkerte mere end én gang ({{count}})",
+      "how-many": "Hvor mange",
+      "all-count": "Alle {{count}}",
+      "start": "Start quiz ({{count}})",
+      "saved-hint": "Gem en quiz i bunken for at blive spurgt i de kort, du svarede forkert på."
     }
   }
 }

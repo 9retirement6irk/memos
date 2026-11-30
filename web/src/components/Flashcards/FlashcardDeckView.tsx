@@ -4,7 +4,7 @@ import { ChevronLeftIcon, ChevronRightIcon, GraduationCapIcon, RefreshCwIcon } f
 import { useMemo, useState } from "react";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useMemoComments } from "@/hooks/useMemoQueries";
-import { type Flashcard, oftenMissed, parseQuizResult, type QuizResult } from "@/lib/flashcards";
+import { type Flashcard, parseQuizResult, type QuizResult } from "@/lib/flashcards";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import FlashcardNote from "./FlashcardNote";
@@ -25,13 +25,13 @@ const MAX_DOTS = 12;
  * (lib/flashcards), which the editor still shows when the memo is edited.
  *
  * Signed in, it also reads your quiz results saved as comments on the deck: the last score, a line
- * of your recent scores, and a quiz on the cards you missed in two of your last five.
+ * of your recent scores. The quiz's setup offers the cards you missed in them.
  */
 const FlashcardDeckView = ({ memoName, cards, className }: Props) => {
   const t = useTranslate();
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [quiz, setQuiz] = useState<{ only?: string[] }>();
+  const [quizOpen, setQuizOpen] = useState(false);
   const currentUser = useCurrentUser();
   const { data: comments } = useMemoComments(memoName, { enabled: Boolean(currentUser), pageSize: 100 });
   // Your saved results on this deck, newest first.
@@ -45,8 +45,6 @@ const FlashcardDeckView = ({ memoName, cards, className }: Props) => {
         }),
     [comments, currentUser?.name],
   );
-  const questions = useMemo(() => new Set(cards.map((card) => card.question)), [cards]);
-  const trouble = useMemo(() => oftenMissed(results.slice(0, 5)).filter((question) => questions.has(question)), [results, questions]);
   // A deck edited to fewer cards keeps a card in view.
   const current = Math.min(index, cards.length - 1);
   const card = cards[current];
@@ -133,41 +131,31 @@ const FlashcardDeckView = ({ memoName, cards, className }: Props) => {
         />
       </div>
 
-      {results.length > 0 && <QuizHistory results={results} />}
+      {results.length > 0 && <QuizHistory results={results} size={cards.length} />}
 
       <div className="flex flex-wrap gap-2">
-        <Button variant="primary" size="sm" icon={<GraduationCapIcon />} onClick={() => setQuiz({})}>
+        <Button variant="primary" size="sm" icon={<GraduationCapIcon />} onClick={() => setQuizOpen(true)}>
           {t("flashcards.quiz")}
         </Button>
-        {trouble.length > 0 && (
-          <Button variant="neutral" size="sm" onClick={() => setQuiz({ only: trouble })}>
-            {t("flashcards.quiz-trouble", { count: String(trouble.length) })}
-          </Button>
-        )}
       </div>
 
-      {quiz && (
-        <FlashcardQuiz
-          memoName={memoName}
-          cards={cards}
-          only={quiz.only}
-          previous={results[0]}
-          open
-          onOpenChange={(open) => !open && setQuiz(undefined)}
-        />
-      )}
+      {quizOpen && <FlashcardQuiz memoName={memoName} cards={cards} results={results} open onOpenChange={setQuizOpen} />}
     </section>
   );
 };
 
-/** The last score, and a line of your recent scores (oldest at the left). */
-const QuizHistory = ({ results }: { results: QuizResult[] }) => {
+/**
+ * The last score, and a line of your recent scores on the whole deck (oldest at the left). A quiz on
+ * some of the cards counts as the last quiz but not toward the line or the best score.
+ */
+const QuizHistory = ({ results, size }: { results: QuizResult[]; size: number }) => {
   const t = useTranslate();
   const last = results[0];
-  const recent = results.slice(0, 8).reverse();
+  const whole = results.filter((result) => result.total === size);
+  const recent = whole.slice(0, 8).reverse();
   const share = (result: QuizResult) => (result.total > 0 ? result.right / result.total : 0);
   const percent = new Intl.NumberFormat(undefined, { style: "percent" });
-  const best = Math.max(...results.map(share));
+  const best = Math.max(...(whole.length > 0 ? whole : results).map(share));
   const date = last.date ? last.date.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
   const step = recent.length > 1 ? 112 / (recent.length - 1) : 0;
   const points = recent.map((result, i) => `${4 + i * step},${28 - share(result) * 24}`).join(" ");

@@ -1941,7 +1941,6 @@
     "last-quiz": "শেষ কুইজ {{total}}টির মধ্যে {{right}}টি · {{date}}",
     "history": "{{count}}টি কুইজ · সেরা {{best}}",
     "history-chart": "আপনার সাম্প্রতিক স্কোর: {{scores}}",
-    "quiz-trouble": "যেগুলো বারবার ভুল করি সেই কার্ডের কুইজ ({{count}})",
     "choose-all": "{{count}}টি সঠিক উত্তরই বেছে নিন",
     "check": "যাচাই করুন",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "ডেকের শিরোনাম",
       "deck-subtitle": "অংশ বা বিষয় (ঐচ্ছিক)",
       "deck-tags": "ট্যাগ"
+    },
+    "setup": {
+      "which": "কোন কার্ড",
+      "all": "সব কার্ড ({{count}})",
+      "missed-last": "গতবার ভুল ({{count}})",
+      "missed-often": "একাধিকবার ভুল ({{count}})",
+      "how-many": "কতগুলো",
+      "all-count": "সব {{count}}টি",
+      "start": "কুইজ শুরু করুন ({{count}})",
+      "saved-hint": "ভুল করা কার্ডগুলোর কুইজ দিতে একটি কুইজ ডেকে সংরক্ষণ করুন।"
     }
   }
 }

@@ -1941,7 +1941,6 @@
     "last-quiz": "마지막 퀴즈 {{total}}개 중 {{right}}개 · {{date}}",
     "history": "퀴즈 {{count}}회 · 최고 {{best}}",
     "history-chart": "최근 점수: {{scores}}",
-    "quiz-trouble": "자주 틀리는 카드 퀴즈 ({{count}})",
     "choose-all": "정답 {{count}}개를 모두 고르세요",
     "check": "확인",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "덱 제목",
       "deck-subtitle": "파트 또는 주제 (선택)",
       "deck-tags": "태그"
+    },
+    "setup": {
+      "which": "어떤 카드",
+      "all": "모든 카드 ({{count}})",
+      "missed-last": "지난번에 틀린 카드 ({{count}})",
+      "missed-often": "두 번 이상 틀린 카드 ({{count}})",
+      "how-many": "문제 수",
+      "all-count": "전체 {{count}}",
+      "start": "퀴즈 시작 ({{count}})",
+      "saved-hint": "틀린 카드로 퀴즈를 보려면 퀴즈 결과를 덱에 저장하세요."
     }
   }
 }

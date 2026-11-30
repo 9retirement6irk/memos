@@ -1942,7 +1942,6 @@
     "last-quiz": "Últim qüestionari {{right}} de {{total}} · {{date}}",
     "history": "{{count}} qüestionaris · el millor {{best}}",
     "history-chart": "Les teves puntuacions recents: {{scores}}",
-    "quiz-trouble": "Repassa les targetes que sempre fallo ({{count}})",
     "choose-all": "Tria les {{count}} respostes correctes",
     "check": "Comprova",
     "editor": {
@@ -1969,6 +1968,16 @@
       "deck-title-label": "Títol del joc",
       "deck-subtitle": "Part o tema (opcional)",
       "deck-tags": "Etiquetes"
+    },
+    "setup": {
+      "which": "Quines targetes",
+      "all": "Totes les targetes ({{count}})",
+      "missed-last": "Errades l'última vegada ({{count}})",
+      "missed-often": "Errades més d'una vegada ({{count}})",
+      "how-many": "Quantes",
+      "all-count": "Totes {{count}}",
+      "start": "Comença el qüestionari ({{count}})",
+      "saved-hint": "Desa un qüestionari al joc per repassar les targetes que has fallat."
     }
   }
 }

@@ -1943,7 +1943,6 @@
     "last-quiz": "Ultimul test {{right}} din {{total}} · {{date}}",
     "history": "{{count}} teste · cel mai bun {{best}}",
     "history-chart": "Scorurile dvs. recente: {{scores}}",
-    "quiz-trouble": "Test din cartonașele la care greșesc des ({{count}})",
     "choose-all": "Alegeți toate cele {{count}} răspunsuri corecte",
     "check": "Verifică",
     "editor": {
@@ -1970,6 +1969,16 @@
       "deck-title-label": "Titlul pachetului",
       "deck-subtitle": "Parte sau temă (opțional)",
       "deck-tags": "Etichete"
+    },
+    "setup": {
+      "which": "Ce cartonașe",
+      "all": "Toate cartonașele ({{count}})",
+      "missed-last": "Greșite data trecută ({{count}})",
+      "missed-often": "Greșite de mai multe ori ({{count}})",
+      "how-many": "Câte",
+      "all-count": "Toate {{count}}",
+      "start": "Începe testul ({{count}})",
+      "saved-hint": "Salvați un test la pachet ca să repetați cartonașele greșite."
     }
   }
 }

@@ -1941,7 +1941,6 @@
     "last-quiz": "Viimane viktoriin {{right}}/{{total}} · {{date}}",
     "history": "Viktoriine: {{count}} · parim {{best}}",
     "history-chart": "Sinu viimased tulemused: {{scores}}",
-    "quiz-trouble": "Küsi kaarte, millega ma tihti eksin ({{count}})",
     "choose-all": "Vali kõik {{count}} õiget vastust",
     "check": "Kontrolli",
     "editor": {
@@ -1968,6 +1967,16 @@
       "deck-title-label": "Paki pealkiri",
       "deck-subtitle": "Osa või teema (valikuline)",
       "deck-tags": "Sildid"
+    },
+    "setup": {
+      "which": "Millised kaardid",
+      "all": "Kõik kaardid ({{count}})",
+      "missed-last": "Eelmisel korral valesti ({{count}})",
+      "missed-often": "Mitu korda valesti ({{count}})",
+      "how-many": "Mitu",
+      "all-count": "Kõik {{count}}",
+      "start": "Alusta viktoriini ({{count}})",
+      "saved-hint": "Salvesta viktoriin pakki, et harjutada valesti vastatud kaarte."
     }
   }
 }
