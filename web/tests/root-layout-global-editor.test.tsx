@@ -44,6 +44,8 @@ vi.mock("@/hooks/useMediaQuery", () => ({
 
 vi.mock("@/utils/i18n", () => ({
   useTranslate: () => (key: string) => key,
+  // The fork's sign-out reaches the offline outbox, which loads i18n, whose loader asks this.
+  findNearestMatchedLanguage: () => "en",
 }));
 
 const SHELL_TEST_IDS = ["desktop-sidebar", "mobile-sidebar", "mobile-header", "quick-find"];

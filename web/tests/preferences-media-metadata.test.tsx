@@ -71,6 +71,8 @@ describe("PreferencesSection", () => {
       hiddenSidebarSpaces: [],
       compactMode: true,
       includeComments: true,
+      // Not toggled here: it stays on, its default.
+      keepOnDevice: true,
     });
     expect(mocks.mutate).not.toHaveBeenCalled();
 
