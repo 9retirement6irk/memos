@@ -16,7 +16,8 @@ vi.mock("@/contexts/InstanceContext", () => ({
   useInstance: () => ({ generalSetting: { customProfile: { title: mocks.title } } }),
 }));
 vi.mock("@/contexts/ViewContext", () => ({ useView: () => ({ maxColumns: 1, fullWidth: mocks.fullWidth }) }));
-vi.mock("@/utils/i18n", () => ({ useTranslate: () => (key: string) => key }));
+// The fork's sign-out reaches the offline outbox, which loads i18n, whose loader asks findNearestMatchedLanguage.
+vi.mock("@/utils/i18n", () => ({ useTranslate: () => (key: string) => key, findNearestMatchedLanguage: () => "en" }));
 
 const setTheme = (appearance: string) => document.documentElement.setAttribute("data-theme", appearance);
 
