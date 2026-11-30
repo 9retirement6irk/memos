@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "{{name}} megnyitása az írásoddal",
-    "download-with-writing": "{{name}} letöltése az írásoddal",
-    "download-original": "Az eredeti {{name}} letöltése",
+    "download-with-writing": "Az írásoddal",
+    "download-original": "Eredeti",
     "with-writing-failed": "Az írásodat tartalmazó PDF-et nem sikerült elkészíteni.",
     "write-on": "Írás rá",
     "write-on-name": "Írás erre: {{name}}",

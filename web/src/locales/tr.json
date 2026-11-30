@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "{{name}} dosyasını yazdıklarınızla aç",
-    "download-with-writing": "{{name}} dosyasını yazdıklarınızla indir",
-    "download-original": "Orijinal {{name}} dosyasını indir",
+    "download-with-writing": "Yazdıklarınızla",
+    "download-original": "Orijinal",
     "with-writing-failed": "Yazdıklarınızla PDF oluşturulamadı.",
     "write-on": "Üzerine yaz",
     "write-on-name": "{{name}} üzerine yaz",

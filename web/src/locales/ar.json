@@ -1604,8 +1604,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "فتح {{name}} مع كتابتك",
-    "download-with-writing": "تنزيل {{name}} مع كتابتك",
-    "download-original": "تنزيل {{name}} الأصلي",
+    "download-with-writing": "مع ما كتبته",
+    "download-original": "الأصل",
     "with-writing-failed": "تعذّر إنشاء ملف PDF مع كتابتك.",
     "write-on": "اكتب عليه",
     "write-on-name": "اكتب على {{name}}",

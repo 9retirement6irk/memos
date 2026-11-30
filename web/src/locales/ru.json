@@ -1600,8 +1600,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Открыть {{name}} с вашими записями",
-    "download-with-writing": "Скачать {{name}} с вашими записями",
-    "download-original": "Скачать исходный {{name}}",
+    "download-with-writing": "С вашими записями",
+    "download-original": "Оригинал",
     "with-writing-failed": "Не удалось создать PDF с вашими записями.",
     "write-on": "Писать поверх",
     "write-on-name": "Писать поверх {{name}}",

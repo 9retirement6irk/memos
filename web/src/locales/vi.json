@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Mở {{name}} kèm nội dung bạn viết",
-    "download-with-writing": "Tải {{name}} kèm nội dung bạn viết",
-    "download-original": "Tải {{name}} gốc",
+    "download-with-writing": "Kèm nét viết của bạn",
+    "download-original": "Bản gốc",
     "with-writing-failed": "Không tạo được PDF kèm nội dung bạn viết.",
     "write-on": "Viết lên",
     "write-on-name": "Viết lên {{name}}",

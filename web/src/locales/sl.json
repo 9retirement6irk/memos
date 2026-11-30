@@ -1600,8 +1600,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Odpri {{name}} z vašim pisanjem",
-    "download-with-writing": "Prenesi {{name}} z vašim pisanjem",
-    "download-original": "Prenesi izvirni {{name}}",
+    "download-with-writing": "Z vašim pisanjem",
+    "download-original": "Izvirnik",
     "with-writing-failed": "PDF-ja z vašim pisanjem ni bilo mogoče ustvariti.",
     "write-on": "Piši nanj",
     "write-on-name": "Piši na {{name}}",

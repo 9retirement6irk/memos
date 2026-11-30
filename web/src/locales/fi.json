@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "Avaa {{name}} kirjoituksinesi",
-    "download-with-writing": "Lataa {{name}} kirjoituksinesi",
-    "download-original": "Lataa alkuperäinen {{name}}",
+    "download-with-writing": "Kirjoituksinesi",
+    "download-original": "Alkuperäinen",
     "with-writing-failed": "PDF:ää kirjoituksinesi ei voitu tehdä.",
     "write-on": "Kirjoita päälle",
     "write-on-name": "Kirjoita tiedostoon {{name}}",

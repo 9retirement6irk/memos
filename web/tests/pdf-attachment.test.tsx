@@ -149,7 +149,7 @@ describe("PdfAttachment", () => {
     expect(screen.getByText('attachment-pdf.page-of {"current":3,"total":3}')).toBeInTheDocument();
   });
 
-  it("opens and downloads the PDF with the writing on it, and keeps the original a click away", async () => {
+  it("opens and downloads the PDF with the writing on it, with the original in the Download menu", async () => {
     URL.createObjectURL = vi.fn(() => "blob:written");
     URL.revokeObjectURL = vi.fn();
     mocks.open.mockReturnValue({ document: Promise.resolve(fakePdf(2)), close: vi.fn() });
@@ -161,17 +161,24 @@ describe("PdfAttachment", () => {
     const page2 = create(AttachmentSchema, { name: "attachments/p2", filename: "quote.pdf.p2.canvas.png", type: "image/png" });
     render(<PdfAttachment attachment={pdf} memoName="memos/1" memo={create(MemoSchema, { name: "memos/1", attachments: [pdf, page2] })} />);
 
-    const original = await screen.findByRole("link", { name: 'attachment-pdf.download-original {"name":"quote.pdf"}' });
-    expect(original).toHaveAttribute("download");
-    expect(original.getAttribute("href")).toMatch(/\/file\/attachments\/a1\/quote\.pdf$/);
-
+    // One Download, asking which.
+    const download = await screen.findByRole("button", { name: 'common.download-name {"name":"quote.pdf"}' });
     const clicked = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
-    fireEvent.click(screen.getByRole("button", { name: 'attachment-pdf.download-with-writing {"name":"quote.pdf"}' }));
-    await waitFor(() => expect(clicked).toHaveBeenCalled());
+    fireEvent.click(download);
+    fireEvent.click(await screen.findByRole("menuitem", { name: "attachment-pdf.download-original" }));
+    await waitFor(() => expect(clicked).toHaveBeenCalledTimes(1));
+    const original = clicked.mock.contexts[0] as HTMLAnchorElement;
+    expect(original.href).toMatch(/\/file\/attachments\/a1\/quote\.pdf$/);
+    expect(original.download).toBe("quote.pdf");
+    expect(mocks.buildWrittenPdf).not.toHaveBeenCalled();
+
+    fireEvent.click(download);
+    fireEvent.click(await screen.findByRole("menuitem", { name: "attachment-pdf.download-with-writing" }));
+    await waitFor(() => expect(clicked).toHaveBeenCalledTimes(2));
     const [url, markups] = mocks.buildWrittenPdf.mock.calls[0];
     expect(url).toMatch(/\/file\/attachments\/a1\/quote\.pdf$/);
     expect([...(markups as Map<number, unknown>).keys()]).toEqual([2]);
-    expect((clicked.mock.contexts[0] as HTMLAnchorElement).download).toBe("quote (with writing).pdf");
+    expect((clicked.mock.contexts[1] as HTMLAnchorElement).download).toBe("quote (with writing).pdf");
 
     const tab = { location: { href: "" }, opener: {}, close: vi.fn() };
     vi.spyOn(window, "open").mockReturnValue(tab as never);

@@ -1596,8 +1596,8 @@
   },
   "attachment-pdf": {
     "open-with-writing": "باز کردن {{name}} با نوشته‌های شما",
-    "download-with-writing": "بارگیری {{name}} با نوشته‌های شما",
-    "download-original": "بارگیری {{name}} اصلی",
+    "download-with-writing": "با نوشته‌های شما",
+    "download-original": "اصلی",
     "with-writing-failed": "ساختن PDF با نوشته‌های شما ممکن نشد.",
     "write-on": "روی آن بنویسید",
     "write-on-name": "روی {{name}} بنویسید",
