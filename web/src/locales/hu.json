@@ -1597,6 +1597,7 @@
   "attachment-pdf": {
     "write-on": "Írás rá",
     "write-on-name": "Írás erre: {{name}}",
+    "view-name": "{{name}} megtekintése",
     "page-of": "{{current}}. oldal, összesen {{total}}",
     "previous-page": "Előző",
     "next-page": "Következő",

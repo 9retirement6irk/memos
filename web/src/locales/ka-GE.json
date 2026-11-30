@@ -1597,6 +1597,7 @@
   "attachment-pdf": {
     "write-on": "ზედ დაწერა",
     "write-on-name": "{{name}}-ზე დაწერა",
+    "view-name": "{{name}}-ის ნახვა",
     "page-of": "გვერდი {{current}} / {{total}}",
     "previous-page": "წინა",
     "next-page": "შემდეგი",

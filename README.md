@@ -130,7 +130,10 @@ Each page is still an ordinary `.canvas.png` attachment, so stock Memos shows ev
 ### Inline PDFs
 
 A PDF attached to a memo shows in the memo, one page at a time, with page turning, open and
-download. PDFs load only when they scroll into view.
+download. PDFs load only when they scroll into view. Clicking a page (away from its links) opens
+it full screen, the way a drawing opens, with your writing on it, its links working, and the
+arrow keys turning pages. **Edit** in the top corner, for whoever may edit the memo, opens that
+page to write on.
 
 Its links work, so a linked planner (like the Kindle Scribe ones, with tabs and an index) is
 used as it is on the Scribe: a link to another page turns to it, a link to a memo on your instance

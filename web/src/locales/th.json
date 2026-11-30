@@ -1597,6 +1597,7 @@
   "attachment-pdf": {
     "write-on": "เขียนลงบนไฟล์",
     "write-on-name": "เขียนลงบน {{name}}",
+    "view-name": "ดู {{name}}",
     "page-of": "หน้า {{current}} จาก {{total}}",
     "previous-page": "ก่อนหน้า",
     "next-page": "ถัดไป",

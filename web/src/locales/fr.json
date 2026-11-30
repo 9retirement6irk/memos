@@ -1598,6 +1598,7 @@
   "attachment-pdf": {
     "write-on": "Écrire dessus",
     "write-on-name": "Écrire sur {{name}}",
+    "view-name": "Afficher {{name}}",
     "page-of": "Page {{current}} sur {{total}}",
     "previous-page": "Précédent",
     "next-page": "Suivant",

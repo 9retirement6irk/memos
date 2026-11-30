@@ -1601,6 +1601,7 @@
   "attachment-pdf": {
     "write-on": "Psát do něj",
     "write-on-name": "Psát do {{name}}",
+    "view-name": "Zobrazit {{name}}",
     "page-of": "Strana {{current}} z {{total}}",
     "previous-page": "Předchozí",
     "next-page": "Další",

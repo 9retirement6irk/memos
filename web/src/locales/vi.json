@@ -1597,6 +1597,7 @@
   "attachment-pdf": {
     "write-on": "Viết lên",
     "write-on-name": "Viết lên {{name}}",
+    "view-name": "Xem {{name}}",
     "page-of": "Trang {{current}} / {{total}}",
     "previous-page": "Trước",
     "next-page": "Tiếp",

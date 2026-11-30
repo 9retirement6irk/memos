@@ -1597,6 +1597,7 @@
   "attachment-pdf": {
     "write-on": "Write on it",
     "write-on-name": "Write on {{name}}",
+    "view-name": "View {{name}}",
     "page-of": "Page {{current}} of {{total}}",
     "previous-page": "Previous page",
     "next-page": "Next page",

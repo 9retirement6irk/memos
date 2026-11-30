@@ -1,4 +1,4 @@
-import { Button, buttonClasses, Skeleton } from "@usememos/ui";
+import { Button, buttonClasses } from "@usememos/ui";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -10,26 +10,20 @@ import {
 } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { fetchDrawingFile, readDrawing } from "@/components/DrawingSheet";
 import { useReadText } from "@/components/TextExtraction";
-import { type PdfLink, readPageLinks } from "@/lib/pdfLinks";
-import { inkLinks, inkSvg, pdfMarkups } from "@/lib/pdfMarkup";
-import { cn } from "@/lib/utils";
+import { pdfMarkups } from "@/lib/pdfMarkup";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { getAttachmentUrl } from "@/utils/attachment";
 import { useTranslate } from "@/utils/i18n";
 import { DocumentRow } from "./AttachmentListView";
 import { openPdf } from "./pdfDocument";
+import { PdfPage } from "./pdfPage";
 
 /** Writing on the PDF loads the drawing sheet and the canvas engine only when it's asked for. */
 const PdfMarkup = lazy(() => import("./PdfMarkup"));
-
-/** A US Letter page, until the real first page says otherwise. */
-const DEFAULT_ASPECT_RATIO = 8.5 / 11;
-/** Re-render only when the width changes by this much, not on every pixel of a resize. */
-const WIDTH_STEP = 32;
+/** The full-screen viewer a page opens in, like a drawing's. */
+const PdfViewer = lazy(() => import("./PdfViewer"));
 
 type PdfState = { status: "idle" | "loading" | "error" } | { status: "ready"; pdf: PDFDocumentProxy };
 
@@ -70,172 +64,6 @@ const usePdf = (url: string, enabled: boolean): PdfState => {
   return state;
 };
 
-/** Draws one page into the canvas at the frame's width and the screen's pixel density. */
-const usePageRender = (
-  pdf: PDFDocumentProxy | undefined,
-  pageNumber: number,
-  frameRef: React.RefObject<HTMLDivElement | null>,
-  canvasRef: React.RefObject<HTMLCanvasElement | null>,
-) => {
-  const [aspectRatio, setAspectRatio] = useState(DEFAULT_ASPECT_RATIO);
-  const [rendered, setRendered] = useState(false);
-  const [width, setWidth] = useState(0);
-
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const measure = () => setWidth(Math.max(WIDTH_STEP, Math.ceil(frame.clientWidth / WIDTH_STEP) * WIDTH_STEP));
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, [frameRef]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!pdf || !canvas || width === 0) return;
-    let cancelled = false;
-    let renderTask: { promise: Promise<void>; cancel: () => void } | undefined;
-    setRendered(false);
-    pdf
-      .getPage(pageNumber)
-      .then((page) => {
-        if (cancelled) return;
-        const base = page.getViewport({ scale: 1 });
-        setAspectRatio(base.width / base.height);
-        const scale = (width * (window.devicePixelRatio || 1)) / base.width;
-        const viewport = page.getViewport({ scale });
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
-        renderTask = page.render({ canvas, viewport });
-        return renderTask.promise;
-      })
-      .then(
-        () => !cancelled && setRendered(true),
-        () => undefined, // A cancelled render rejects; a broken page keeps the placeholder.
-      );
-    return () => {
-      cancelled = true;
-      renderTask?.cancel();
-    };
-  }, [pdf, pageNumber, width, canvasRef]);
-
-  return { aspectRatio, rendered };
-};
-
-/** The links on the page on show, once it has been read; none while it loads or if it can't be. */
-const usePageLinks = (pdf: PDFDocumentProxy | undefined, pageNumber: number): PdfLink[] => {
-  const [links, setLinks] = useState<PdfLink[]>([]);
-  useEffect(() => {
-    setLinks([]);
-    if (!pdf) return;
-    let cancelled = false;
-    pdf
-      .getPage(pageNumber)
-      .then((page) => readPageLinks(pdf, page, window.location.origin))
-      .then(
-        (read) => !cancelled && setLinks(read),
-        () => undefined,
-      );
-    return () => {
-      cancelled = true;
-    };
-  }, [pdf, pageNumber]);
-  return links;
-};
-
-/** A link's area over the page: a page of the PDF, a memo of this instance, or a web page. */
-const PdfLinkArea = ({ link, onPage }: { link: PdfLink; onPage: (page: number) => void }) => {
-  const t = useTranslate();
-  const { box, target } = link;
-  const style = { left: `${box.left * 100}%`, top: `${box.top * 100}%`, width: `${box.width * 100}%`, height: `${box.height * 100}%` };
-  const className = "mu-focus absolute block cursor-pointer rounded-mu-sm hover:bg-mu-accent/15 focus-visible:bg-mu-accent/15";
-  // The memo card handles clicks of its own (opening, editing); a link's click stays the link's.
-  const stop = (event: React.MouseEvent) => event.stopPropagation();
-  if (target.kind === "page") {
-    const label = t("attachment-pdf.go-to-page", { page: target.page });
-    return (
-      <button
-        type="button"
-        data-pdf-link="page"
-        className={className}
-        style={style}
-        aria-label={label}
-        title={label}
-        onClick={(event) => {
-          stop(event);
-          onPage(target.page);
-        }}
-      />
-    );
-  }
-  if (target.kind === "memo") {
-    const label = t("attachment-pdf.open-memo");
-    return (
-      <Link
-        data-pdf-link="memo"
-        to={`/memos/${target.uid}`}
-        className={className}
-        style={style}
-        aria-label={label}
-        title={label}
-        onClick={stop}
-      />
-    );
-  }
-  const label = t("attachment-pdf.open-link", { url: target.url });
-  return (
-    <a
-      data-pdf-link="url"
-      href={target.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-      style={style}
-      aria-label={label}
-      title={target.url}
-      onClick={stop}
-    />
-  );
-};
-
-/**
- * The writing saved on a page, as an image to lay over it (lib/pdfMarkup, `inkSvg`); none while
- * it loads, or for a page not written on.
- */
-const useInk = (markup: Attachment | undefined): { url?: string; links: PdfLink[] } => {
-  const [url, setUrl] = useState<string>();
-  const [links, setLinks] = useState<PdfLink[]>([]);
-  useEffect(() => {
-    setUrl(undefined);
-    setLinks([]);
-    if (!markup) return;
-    const controller = new AbortController();
-    let made: string | undefined;
-    fetchDrawingFile(markup, controller.signal)
-      .then(readDrawing)
-      .then(async (content) => {
-        if (!content.scene || controller.signal.aborted) return null;
-        setLinks(inkLinks(content.scene, window.location.origin));
-        return inkSvg(content.scene);
-      })
-      .then(
-        (svg) => {
-          if (!svg || controller.signal.aborted) return;
-          made = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-          setUrl(made);
-        },
-        () => undefined,
-      );
-    return () => {
-      controller.abort();
-      if (made) URL.revokeObjectURL(made);
-    };
-  }, [markup]);
-  return { url, links };
-};
-
 /**
  * A PDF attachment shown in the memo: its pages, one at a time, on a sheet the width of the
  * memo (up to a readable size), with the page count and controls underneath. It falls back to
@@ -258,18 +86,14 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
   const readText = useReadText(attachment, { memoName, canEdit });
   const url = getAttachmentUrl(attachment);
   const figureRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const near = useNearViewport(figureRef);
   const state = usePdf(url, near);
   const pdf = state.status === "ready" ? state.pdf : undefined;
   const pageCount = pdf?.numPages ?? 0;
   const [pageNumber, setPageNumber] = useState(1);
-  const { aspectRatio, rendered } = usePageRender(pdf, pageNumber, frameRef, canvasRef);
-  const links = usePageLinks(pdf, pageNumber);
   const markups = useMemo(() => (memo ? pdfMarkups(attachment, memo.attachments) : new Map<number, Attachment>()), [attachment, memo]);
-  const ink = useInk(markups.get(pageNumber));
   const [writing, setWriting] = useState(false);
+  const [viewing, setViewing] = useState(false);
 
   useEffect(() => {
     setPageNumber(1);
@@ -283,24 +107,29 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
 
   return (
     <figure ref={figureRef} data-pdf-attachment className="m-0 flex w-full max-w-md flex-col gap-1">
-      <div
-        ref={frameRef}
-        data-pdf-page
-        className="relative w-full overflow-hidden rounded-mu-md border border-mu-line bg-white"
-        style={{ aspectRatio }}
+      <PdfPage
+        pdf={pdf}
+        pageNumber={pageNumber}
+        markup={markups.get(pageNumber)}
+        onPage={setPageNumber}
+        label={pageLabel ? `${attachment.filename}, ${pageLabel}` : attachment.filename}
       >
-        <canvas
-          ref={canvasRef}
-          role="img"
-          aria-label={pageLabel ? `${attachment.filename}, ${pageLabel}` : attachment.filename}
-          className={cn("block size-full", !rendered && "invisible")}
-        />
-        {!rendered && <Skeleton className="absolute inset-0 rounded-none" />}
-        {rendered && ink.url && <img data-pdf-ink src={ink.url} alt="" className="pointer-events-none absolute inset-0 size-full" />}
-        {rendered &&
-          // The PDF's own links, then the links written on the page, over the writing.
-          [...links, ...ink.links].map((link, index) => <PdfLinkArea key={index} link={link} onPage={setPageNumber} />)}
-      </div>
+        {pdf && (
+          // A click on the page, away from its links, opens it full screen, as a drawing opens.
+          // The memo card's own clicks (opening it, editing it) stay off the page.
+          <button
+            type="button"
+            data-pdf-open
+            className="mu-focus absolute inset-0 cursor-zoom-in rounded-mu-md border border-transparent"
+            aria-label={t("attachment-pdf.view-name", { name: attachment.filename })}
+            onClick={(event) => {
+              event.stopPropagation();
+              setViewing(true);
+            }}
+            onDoubleClick={(event) => event.stopPropagation()}
+          />
+        )}
+      </PdfPage>
       <figcaption className="mu-compact flex min-w-0 items-center gap-1">
         <FileTextIcon aria-hidden="true" className="mu-icon-sm shrink-0 text-mu-text-secondary" />
         <span className="min-w-0 flex-1 truncate mu-caption text-mu-text" title={attachment.filename}>
@@ -368,6 +197,22 @@ const PdfAttachment = ({ attachment, memoName, memo, canEdit = false }: PdfAttac
         </a>
       </figcaption>
       {readText.dialog}
+      {viewing && pdf && (
+        <Suspense fallback={null}>
+          <PdfViewer
+            pdf={pdf}
+            attachment={attachment}
+            memo={memo}
+            markups={markups}
+            canEdit={canEdit}
+            initialPage={pageNumber}
+            onClose={(page) => {
+              setViewing(false);
+              setPageNumber(page);
+            }}
+          />
+        </Suspense>
+      )}
       {writing && pdf && memo && (
         <Suspense fallback={null}>
           <PdfMarkup pdf={pdf} attachment={attachment} memo={memo} initialPage={pageNumber} onClose={() => setWriting(false)} />

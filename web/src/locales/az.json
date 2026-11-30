@@ -1597,6 +1597,7 @@
   "attachment-pdf": {
     "write-on": "Üzərində yaz",
     "write-on-name": "{{name}} üzərində yaz",
+    "view-name": "{{name}} faylına bax",
     "page-of": "Səhifə {{current}} / {{total}}",
     "previous-page": "Əvvəlki",
     "next-page": "Növbəti",

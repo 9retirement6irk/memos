@@ -1599,6 +1599,7 @@
   "attachment-pdf": {
     "write-on": "Scrie pe el",
     "write-on-name": "Scrie pe {{name}}",
+    "view-name": "Vezi {{name}}",
     "page-of": "Pagina {{current}} din {{total}}",
     "previous-page": "Anterior",
     "next-page": "Următor",

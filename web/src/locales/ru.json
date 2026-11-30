@@ -1601,6 +1601,7 @@
   "attachment-pdf": {
     "write-on": "Писать поверх",
     "write-on-name": "Писать поверх {{name}}",
+    "view-name": "Открыть {{name}}",
     "page-of": "Страница {{current}} из {{total}}",
     "previous-page": "Назад",
     "next-page": "Далее",

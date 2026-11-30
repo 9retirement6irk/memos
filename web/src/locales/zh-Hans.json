@@ -1597,6 +1597,7 @@
   "attachment-pdf": {
     "write-on": "在上面书写",
     "write-on-name": "在 {{name}} 上书写",
+    "view-name": "查看 {{name}}",
     "page-of": "第 {{current}} 页，共 {{total}} 页",
     "previous-page": "上一个",
     "next-page": "下一个",

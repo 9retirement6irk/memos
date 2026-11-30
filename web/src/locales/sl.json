@@ -1601,6 +1601,7 @@
   "attachment-pdf": {
     "write-on": "Piši nanj",
     "write-on-name": "Piši na {{name}}",
+    "view-name": "Prikaži {{name}}",
     "page-of": "Stran {{current}} od {{total}}",
     "previous-page": "Prejšnje",
     "next-page": "Naslednje",

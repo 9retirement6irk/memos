@@ -1599,6 +1599,7 @@
   "attachment-pdf": {
     "write-on": "Rakstīt uz tā",
     "write-on-name": "Rakstīt uz {{name}}",
+    "view-name": "Skatīt {{name}}",
     "page-of": "{{current}}. lapa no {{total}}",
     "previous-page": "Iepriekšējais",
     "next-page": "Nākamais",

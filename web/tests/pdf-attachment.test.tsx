@@ -1,5 +1,5 @@
 import { create } from "@bufbuild/protobuf";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { isInlinePdf } from "@/components/MemoMetadata/Attachment/attachmentHelpers";
@@ -29,6 +29,7 @@ vi.mock("@/lib/pdfMarkup", async (importOriginal) => ({
   inkLinks: mocks.inkLinks,
 }));
 
+vi.mock("@/hooks/useMediaQuery", () => ({ default: () => true }));
 vi.mock("@/lib/pdfLinks", () => ({ readPageLinks: mocks.links }));
 
 vi.mock("@/components/MemoMetadata/Attachment/pdfDocument", () => ({ openPdf: mocks.open }));
@@ -87,6 +88,61 @@ describe("PdfAttachment", () => {
     // Page 2 has no writing.
     fireEvent.click(screen.getByRole("button", { name: "attachment-pdf.next-page" }));
     await waitFor(() => expect(document.querySelector("[data-pdf-ink]")).toBeNull());
+  });
+
+  it("opens a page full screen on a click, where Edit writes on the page on show", async () => {
+    mocks.open.mockReturnValue({ document: Promise.resolve(fakePdf(3)), close: vi.fn() });
+    const pdf = pdfAttachment();
+    const memo = create(MemoSchema, { name: "memos/1", attachments: [pdf] });
+    const onCard = vi.fn();
+    render(
+      <MemoryRouter>
+        <div onClick={onCard} onDoubleClick={onCard}>
+          <PdfAttachment attachment={pdf} memoName="memos/1" memo={memo} canEdit />
+        </div>
+      </MemoryRouter>,
+    );
+
+    const view = await screen.findByRole("button", { name: 'attachment-pdf.view-name {"name":"quote.pdf"}' });
+    fireEvent.click(screen.getByRole("button", { name: "attachment-pdf.next-page" }));
+    onCard.mockClear();
+    fireEvent.doubleClick(view);
+    fireEvent.click(view);
+    expect(onCard).not.toHaveBeenCalled();
+
+    const viewer = await waitFor(() => {
+      const element = document.querySelector<HTMLElement>("[data-pdf-viewer]");
+      expect(element).not.toBeNull();
+      return element as HTMLElement;
+    });
+    // The viewer opens on the memo's page, from the PDF already open.
+    expect(within(viewer).getByText('attachment-pdf.page-of {"current":2,"total":3}')).toBeInTheDocument();
+    expect(within(viewer).getByText("quote.pdf")).toBeInTheDocument();
+    expect(mocks.open).toHaveBeenCalledTimes(1);
+
+    fireEvent.keyDown(viewer, { key: "ArrowRight" });
+    expect(within(viewer).getByText('attachment-pdf.page-of {"current":3,"total":3}')).toBeInTheDocument();
+    fireEvent.click(within(viewer).getByRole("button", { name: "attachment-pdf.previous-page" }));
+    fireEvent.click(within(viewer).getByRole("button", { name: "common.edit" }));
+    expect(await screen.findByTestId("pdf-markup")).toHaveTextContent("2");
+  });
+
+  it("closes the viewer on the page it was on, and offers Edit only to whoever may change the memo", async () => {
+    mocks.open.mockReturnValue({ document: Promise.resolve(fakePdf(3)), close: vi.fn() });
+    const pdf = pdfAttachment();
+    render(
+      <MemoryRouter>
+        <PdfAttachment attachment={pdf} memoName="memos/1" memo={create(MemoSchema, { name: "memos/1", attachments: [pdf] })} />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(await screen.findByRole("button", { name: 'attachment-pdf.view-name {"name":"quote.pdf"}' }));
+    const viewer = await waitFor(() => document.querySelector<HTMLElement>("[data-pdf-viewer]") ?? Promise.reject(new Error("no viewer")));
+    expect(within(viewer).queryByRole("button", { name: "common.edit" })).toBeNull();
+    fireEvent.keyDown(viewer, { key: "End" });
+    fireEvent.click(within(viewer).getByRole("button", { name: "common.close" }));
+    await waitFor(() => expect(document.querySelector("[data-pdf-viewer]")).toBeNull());
+    expect(screen.getByText('attachment-pdf.page-of {"current":3,"total":3}')).toBeInTheDocument();
   });
 
   it("offers writing only to whoever may change the memo", async () => {
