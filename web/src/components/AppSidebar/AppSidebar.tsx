@@ -48,6 +48,7 @@ import SidebarRow, { SIDEBAR_ROW_CLASSES, SidebarRowIconSlot, sidebarRowStateAtt
 import SidebarSection, { SIDEBAR_SECTION_STACK_CLASSES } from "./SidebarSection";
 import SpaceSwitcher from "./SpaceSwitcher";
 import SpacesSection from "./SpacesSection";
+import { HeaderSyncStatus } from "./SyncStatus";
 import { SIDEBAR_NAV_LEADING_SLOT_CLASSES, SIDEBAR_RAIL_CLASSES, sidebarSurfaceVariants } from "./sidebar-layout";
 import TagsSection from "./TagsSection";
 import ViewsSection from "./ViewsSection";
@@ -451,6 +452,7 @@ export const MobileAppHeader = () => {
         <Tooltip.Popup side="bottom">{t("common.open-navigation")}</Tooltip.Popup>
       </Tooltip.Root>
       <SpaceSwitcher className="max-w-[12rem]" size="md" />
+      <HeaderSyncStatus />
     </header>
   );
 };

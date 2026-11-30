@@ -10,7 +10,7 @@ import {
 describe("device preferences", () => {
   beforeEach(() => localStorage.clear());
 
-  it("defaults to link previews on and everything else off", () => {
+  it("defaults to link previews and the reading copy on, and everything else off", () => {
     const { result } = renderHook(() => useDevicePreferences());
     expect(result.current).toEqual({
       linkPreview: true,
@@ -18,6 +18,7 @@ describe("device preferences", () => {
       hiddenSidebarSpaces: [],
       compactMode: false,
       includeComments: false,
+      keepOnDevice: true,
     });
   });
 
@@ -32,6 +33,7 @@ describe("device preferences", () => {
       hiddenSidebarSpaces: [],
       compactMode: true,
       includeComments: false,
+      keepOnDevice: true,
     });
 
     // The Timeline options are saved again without it; the copied choice stays.
@@ -64,6 +66,7 @@ describe("device preferences", () => {
       hiddenSidebarSpaces: [],
       compactMode: false,
       includeComments: false,
+      keepOnDevice: true,
     });
   });
 
@@ -71,7 +74,14 @@ describe("device preferences", () => {
     const first = renderHook(() => useDevicePreferences());
     const second = renderHook(() => useDevicePreferences());
     act(() => updateDevicePreferences({ doubleClickEdit: true, includeComments: true }));
-    const expected = { linkPreview: true, doubleClickEdit: true, hiddenSidebarSpaces: [], compactMode: false, includeComments: true };
+    const expected = {
+      linkPreview: true,
+      doubleClickEdit: true,
+      hiddenSidebarSpaces: [],
+      compactMode: false,
+      includeComments: true,
+      keepOnDevice: true,
+    };
     expect(first.result.current).toEqual(expected);
     expect(second.result.current).toEqual(expected);
     expect(JSON.parse(localStorage.getItem(DEVICE_PREFERENCES_KEY) ?? "null")).toEqual(expected);

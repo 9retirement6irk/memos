@@ -14,13 +14,16 @@ import { type ReactNode, useState } from "react";
 import { Link, matchPath, useLocation } from "react-router-dom";
 import { ScopePanelRowIcon } from "@/components/AppSidebar/SidebarRow";
 import { SCOPE_PANEL_ICON_CLASSES, SCOPE_PANEL_ROW_CLASSES, SCOPE_PANEL_STACK_CLASSES } from "@/components/AppSidebar/sidebar-layout";
+import ConfirmDialog from "@/components/ConfirmDialog";
 import { useAppSidebar } from "@/contexts/AppSidebarContext";
 import { useAuth } from "@/contexts/AuthContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
+import { useOutboxItems } from "@/hooks/useOutbox";
 import { useSignOut } from "@/hooks/useSignOut";
 import { useUnreadInbox } from "@/hooks/useUnreadInbox";
 import { useUpdateUserGeneralSetting } from "@/hooks/useUserQueries";
 import { locales } from "@/i18n";
+import { getOutboxItems, loadOutbox } from "@/lib/offline/outbox";
 import { cn } from "@/lib/utils";
 import { Routes } from "@/router";
 import { getLocaleDisplayName, getLocaleWithFallback, loadLocale, useTranslate } from "@/utils/i18n";
@@ -167,8 +170,20 @@ const UserMenu = ({ onClose }: { onClose: () => void }) => {
     setMobileOpen(false);
   };
 
-  // The fork's shared sign-out (hooks/useSignOut): keeps this device's look, language and layout.
+  // Memos still in the outbox exist nowhere else. Signing out discards them, so it asks first.
+  const unsentCount = useOutboxItems().length;
+  const [confirmingSignOut, setConfirmingSignOut] = useState(false);
+
+  // The fork's shared sign-out (hooks/useSignOut): discards the outbox and keeps this device's
+  // look, language and layout.
   const handleSignOut = useSignOut();
+
+  // What is unsent is only known once the outbox has been read, which a quick click can beat.
+  const askOrSignOut = async () => {
+    await loadOutbox();
+    if (getOutboxItems().length > 0) setConfirmingSignOut(true);
+    else await handleSignOut();
+  };
 
   return (
     <>
@@ -203,12 +218,22 @@ const UserMenu = ({ onClose }: { onClose: () => void }) => {
         </NavRow>
         {currentUser && (
           // Leaving is secondary to the pages above it, so it reads quieter.
-          <button type="button" className={cn(SCOPE_PANEL_ROW_CLASSES, "text-mu-text-secondary")} onClick={() => void handleSignOut()}>
+          <button type="button" className={cn(SCOPE_PANEL_ROW_CLASSES, "text-mu-text-secondary")} onClick={() => void askOrSignOut()}>
             <ScopePanelRowIcon icon={LogOutIcon} />
             <span className="min-w-0 flex-1 truncate">{t("common.sign-out")}</span>
           </button>
         )}
       </div>
+      <ConfirmDialog
+        open={confirmingSignOut}
+        onOpenChange={setConfirmingSignOut}
+        title={t("offline.sign-out-title")}
+        description={t("offline.sign-out-description", { count: unsentCount })}
+        confirmLabel={t("common.sign-out")}
+        cancelLabel={t("common.cancel")}
+        confirmVariant="danger"
+        onConfirm={handleSignOut}
+      />
     </>
   );
 };
