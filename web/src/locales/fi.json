@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Tilin linkittämisen aloittaminen epäonnistui. Yritä uudelleen."
   },
   "attachment-pdf": {
+    "open-with-writing": "Avaa {{name}} kirjoituksinesi",
+    "download-with-writing": "Lataa {{name}} kirjoituksinesi",
+    "download-original": "Lataa alkuperäinen {{name}}",
+    "with-writing-failed": "PDF:ää kirjoituksinesi ei voitu tehdä.",
     "write-on": "Kirjoita päälle",
     "write-on-name": "Kirjoita tiedostoon {{name}}",
     "page-of": "Sivu {{current}} / {{total}}",

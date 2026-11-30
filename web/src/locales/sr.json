@@ -1597,6 +1597,10 @@
     "link-identity-failed": "Повезивање налога није могло да започне. Покушајте поново."
   },
   "attachment-pdf": {
+    "open-with-writing": "Отвори {{name}} са написаним",
+    "download-with-writing": "Преузми {{name}} са написаним",
+    "download-original": "Преузми изворни {{name}}",
+    "with-writing-failed": "PDF са написаним није било могуће направити.",
     "write-on": "Пиши по њему",
     "write-on-name": "Пиши по {{name}}",
     "page-of": "Страна {{current}} од {{total}}",

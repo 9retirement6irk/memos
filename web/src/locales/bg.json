@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Неуспешно започване на свързването на акаунта. Опитайте отново."
   },
   "attachment-pdf": {
+    "open-with-writing": "Отвори {{name}} с написаното",
+    "download-with-writing": "Изтегли {{name}} с написаното",
+    "download-original": "Изтегли оригиналния {{name}}",
+    "with-writing-failed": "PDF файлът с написаното не можа да се създаде.",
     "write-on": "Пиши върху него",
     "write-on-name": "Пиши върху {{name}}",
     "page-of": "Страница {{current}} от {{total}}",

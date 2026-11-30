@@ -1595,6 +1595,10 @@
     "link-identity-failed": "계정 연결을 시작하지 못했습니다. 다시 시도하세요."
   },
   "attachment-pdf": {
+    "open-with-writing": "쓴 내용과 함께 {{name}} 열기",
+    "download-with-writing": "쓴 내용과 함께 {{name}} 다운로드",
+    "download-original": "원본 {{name}} 다운로드",
+    "with-writing-failed": "쓴 내용이 담긴 PDF를 만들지 못했습니다.",
     "write-on": "위에 쓰기",
     "write-on-name": "{{name}}에 쓰기",
     "page-of": "{{total}}페이지 중 {{current}}페이지",

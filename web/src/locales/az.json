@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Hesabın əlaqələndirilməsinə başlamaq alınmadı. Yenidən cəhd edin."
   },
   "attachment-pdf": {
+    "open-with-writing": "{{name}} yazınızla birlikte aç",
+    "download-with-writing": "{{name}} yazınızla birlikte endir",
+    "download-original": "Orijinal {{name}} endir",
+    "with-writing-failed": "Yazınızla PDF yaratmaq mümkün olmadı.",
     "write-on": "Üzərində yaz",
     "write-on-name": "{{name}} üzərində yaz",
     "page-of": "Səhifə {{current}} / {{total}}",

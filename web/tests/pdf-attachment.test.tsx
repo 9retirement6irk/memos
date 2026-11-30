@@ -14,7 +14,10 @@ const mocks = vi.hoisted(() => ({
   readDrawing: vi.fn(),
   inkSvg: vi.fn(),
   inkLinks: vi.fn(),
+  buildWrittenPdf: vi.fn(),
 }));
+
+vi.mock("@/components/MemoMetadata/Attachment/writtenPdf", () => ({ buildWrittenPdf: mocks.buildWrittenPdf }));
 
 vi.mock("@/components/DrawingSheet", () => ({
   fetchDrawingFile: vi.fn(async () => new Blob(["drawing"])),
@@ -57,6 +60,7 @@ describe("PdfAttachment", () => {
     mocks.readDrawing.mockReset();
     mocks.inkSvg.mockReset();
     mocks.inkLinks.mockReset();
+    mocks.buildWrittenPdf.mockReset();
     mocks.links.mockReset();
     mocks.links.mockResolvedValue([]);
   });
@@ -87,6 +91,38 @@ describe("PdfAttachment", () => {
     // Page 2 has no writing.
     fireEvent.click(screen.getByRole("button", { name: "attachment-pdf.next-page" }));
     await waitFor(() => expect(document.querySelector("[data-pdf-ink]")).toBeNull());
+  });
+
+  it("opens and downloads the PDF with the writing on it, and keeps the original a click away", async () => {
+    URL.createObjectURL = vi.fn(() => "blob:written");
+    URL.revokeObjectURL = vi.fn();
+    mocks.open.mockReturnValue({ document: Promise.resolve(fakePdf(2)), close: vi.fn() });
+    mocks.readDrawing.mockResolvedValue({ scene: { elements: [] } });
+    mocks.inkSvg.mockResolvedValue(null);
+    mocks.inkLinks.mockReturnValue([]);
+    mocks.buildWrittenPdf.mockResolvedValue(new Blob(["%PDF"]));
+    const pdf = pdfAttachment();
+    const page2 = create(AttachmentSchema, { name: "attachments/p2", filename: "quote.pdf.p2.canvas.png", type: "image/png" });
+    render(<PdfAttachment attachment={pdf} memoName="memos/1" memo={create(MemoSchema, { name: "memos/1", attachments: [pdf, page2] })} />);
+
+    const original = await screen.findByRole("link", { name: 'attachment-pdf.download-original {"name":"quote.pdf"}' });
+    expect(original).toHaveAttribute("download");
+    expect(original.getAttribute("href")).toMatch(/\/file\/attachments\/a1\/quote\.pdf$/);
+
+    const clicked = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+    fireEvent.click(screen.getByRole("button", { name: 'attachment-pdf.download-with-writing {"name":"quote.pdf"}' }));
+    await waitFor(() => expect(clicked).toHaveBeenCalled());
+    const [url, markups] = mocks.buildWrittenPdf.mock.calls[0];
+    expect(url).toMatch(/\/file\/attachments\/a1\/quote\.pdf$/);
+    expect([...(markups as Map<number, unknown>).keys()]).toEqual([2]);
+    expect((clicked.mock.contexts[0] as HTMLAnchorElement).download).toBe("quote (with writing).pdf");
+
+    const tab = { location: { href: "" }, opener: {}, close: vi.fn() };
+    vi.spyOn(window, "open").mockReturnValue(tab as never);
+    fireEvent.click(screen.getByRole("button", { name: 'attachment-pdf.open-with-writing {"name":"quote.pdf"}' }));
+    await waitFor(() => expect(tab.location.href).toBe("blob:written"));
+    expect(tab.opener).toBeNull();
+    clicked.mockRestore();
   });
 
   it("offers writing only to whoever may change the memo", async () => {
