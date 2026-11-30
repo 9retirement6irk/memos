@@ -1596,6 +1596,10 @@
     "link-identity-failed": "No se pudo iniciar la vinculación de la cuenta. Inténtalo de nuevo."
   },
   "attachment-pdf": {
+    "write-on": "Escribir encima",
+    "write-on-name": "Escribir en {{name}}",
+    "link-memo": "Abrir nota",
+    "link-url": "Abrir {{url}}",
     "page-of": "Página {{current}} de {{total}}",
     "previous-page": "Anterior",
     "next-page": "Siguiente"

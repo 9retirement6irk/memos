@@ -1595,6 +1595,10 @@
     "link-identity-failed": "ไม่สามารถเริ่มการเชื่อมโยงบัญชีได้ ลองอีกครั้ง"
   },
   "attachment-pdf": {
+    "write-on": "เขียนลงบนไฟล์",
+    "write-on-name": "เขียนลงบน {{name}}",
+    "link-memo": "เปิดบันทึก",
+    "link-url": "เปิด {{url}}",
     "page-of": "หน้า {{current}} จาก {{total}}",
     "previous-page": "ก่อนหน้า",
     "next-page": "ถัดไป"

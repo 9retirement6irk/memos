@@ -1599,6 +1599,10 @@
     "link-identity-failed": "Nepavyko pradėti paskyros susiejimo. Bandykite dar kartą."
   },
   "attachment-pdf": {
+    "write-on": "Rašyti ant jo",
+    "write-on-name": "Rašyti ant {{name}}",
+    "link-memo": "Atidaryti įrašą",
+    "link-url": "Atidaryti {{url}}",
     "page-of": "{{current}} puslapis iš {{total}}",
     "previous-page": "Ankstesnis",
     "next-page": "Kitas"

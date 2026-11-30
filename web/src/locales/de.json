@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Kontoverknüpfung konnte nicht gestartet werden. Bitte versuche es erneut."
   },
   "attachment-pdf": {
+    "write-on": "Darauf schreiben",
+    "write-on-name": "Auf {{name}} schreiben",
+    "link-memo": "Notiz öffnen",
+    "link-url": "{{url}} öffnen",
     "page-of": "Seite {{current}} von {{total}}",
     "previous-page": "Zurück",
     "next-page": "Weiter"

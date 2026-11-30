@@ -1599,6 +1599,10 @@
     "link-identity-failed": "Nie udało się rozpocząć łączenia konta. Spróbuj ponownie."
   },
   "attachment-pdf": {
+    "write-on": "Pisz po nim",
+    "write-on-name": "Pisz po {{name}}",
+    "link-memo": "Otwórz notatkę",
+    "link-url": "Otwórz {{url}}",
     "page-of": "Strona {{current}} z {{total}}",
     "previous-page": "Poprzedni",
     "next-page": "Następny"

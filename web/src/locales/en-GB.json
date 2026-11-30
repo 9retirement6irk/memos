@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Failed to initiate account linking. Please try again."
   },
   "attachment-pdf": {
+    "write-on": "Write on it",
+    "write-on-name": "Write on {{name}}",
+    "link-memo": "Open memo",
+    "link-url": "Open {{url}}",
     "page-of": "Page {{current}} of {{total}}",
     "previous-page": "Previous page",
     "next-page": "Next page"

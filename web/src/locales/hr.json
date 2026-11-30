@@ -1597,6 +1597,10 @@
     "link-identity-failed": "Povezivanje računa nije uspjelo započeti. Pokušajte ponovno."
   },
   "attachment-pdf": {
+    "write-on": "Piši po njemu",
+    "write-on-name": "Piši po {{name}}",
+    "link-memo": "Otvori bilješku",
+    "link-url": "Otvori {{url}}",
     "page-of": "Stranica {{current}} od {{total}}",
     "previous-page": "Prethodno",
     "next-page": "Sljedeće"

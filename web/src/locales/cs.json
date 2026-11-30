@@ -1599,6 +1599,10 @@
     "link-identity-failed": "Propojení účtu se nepodařilo zahájit. Zkuste to znovu."
   },
   "attachment-pdf": {
+    "write-on": "Psát do něj",
+    "write-on-name": "Psát do {{name}}",
+    "link-memo": "Otevřít poznámku",
+    "link-url": "Otevřít {{url}}",
     "page-of": "Strana {{current}} z {{total}}",
     "previous-page": "Předchozí",
     "next-page": "Další"

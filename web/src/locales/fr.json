@@ -1596,6 +1596,10 @@
     "link-identity-failed": "Impossible de lancer l’association du compte. Veuillez réessayer."
   },
   "attachment-pdf": {
+    "write-on": "Écrire dessus",
+    "write-on-name": "Écrire sur {{name}}",
+    "link-memo": "Ouvrir la note",
+    "link-url": "Ouvrir {{url}}",
     "page-of": "Page {{current}} sur {{total}}",
     "previous-page": "Précédent",
     "next-page": "Suivant"

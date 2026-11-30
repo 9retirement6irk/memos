@@ -1595,6 +1595,10 @@
     "link-identity-failed": "অ্যাকাউন্ট লিংক করা শুরু করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
   },
   "attachment-pdf": {
+    "write-on": "এর ওপর লিখুন",
+    "write-on-name": "{{name}}-এর ওপর লিখুন",
+    "link-memo": "মেমো খুলুন",
+    "link-url": "{{url}} খুলুন",
     "page-of": "{{total}}-এর মধ্যে পৃষ্ঠা {{current}}",
     "previous-page": "আগের পৃষ্ঠা",
     "next-page": "পরের পৃষ্ঠা"

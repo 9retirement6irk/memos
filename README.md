@@ -132,6 +132,14 @@ Each page is still an ordinary `.canvas.png` attachment, so stock Memos shows ev
 A PDF attached to a memo shows in the memo, one page at a time, with page turning, open and
 download. PDFs load only when they scroll into view.
 
+**Write on it** (the pencil under the PDF, for whoever may edit the memo) opens the drawing sheet
+with each page of the PDF locked under the pen, as on a Kindle Scribe. Each page written on is
+saved as a drawing named for the PDF and the page (`plan.pdf.p4.canvas.png`), right after the
+PDF, and the memo shows the writing over the page rather than as a separate image. Opening it
+again loads the writing back. Text written as a link on a page (a memo's address on your
+instance, or a web address) can be tapped there. The PDF itself isn't changed; stock Memos
+shows the written pages as images.
+
 ### Text colours and highlights
 
 The formatting toolbar has a colour button (after the link button): nine text colours and five

@@ -1595,6 +1595,10 @@
     "link-identity-failed": "アカウント連携を開始できませんでした。もう一度お試しください。"
   },
   "attachment-pdf": {
+    "write-on": "書き込む",
+    "write-on-name": "{{name}} に書き込む",
+    "link-memo": "メモを開く",
+    "link-url": "{{url}} を開く",
     "page-of": "{{total}} ページ中 {{current}} ページ",
     "previous-page": "前へ",
     "next-page": "次へ"

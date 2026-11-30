@@ -1599,6 +1599,10 @@
     "link-identity-failed": "Prepojenie účtu sa nepodarilo spustiť. Skúste to znova."
   },
   "attachment-pdf": {
+    "write-on": "Písať doň",
+    "write-on-name": "Písať do {{name}}",
+    "link-memo": "Otvoriť poznámku",
+    "link-url": "Otvoriť {{url}}",
     "page-of": "Strana {{current}} z {{total}}",
     "previous-page": "Predchádzajúce",
     "next-page": "Ďalšie"

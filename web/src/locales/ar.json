@@ -1603,6 +1603,10 @@
     "link-identity-failed": "تعذّر بدء ربط الحساب. حاول مرة أخرى."
   },
   "attachment-pdf": {
+    "write-on": "اكتب عليه",
+    "write-on-name": "اكتب على {{name}}",
+    "link-memo": "فتح المذكرة",
+    "link-url": "فتح {{url}}",
     "page-of": "الصفحة {{current}} من {{total}}",
     "previous-page": "السابق",
     "next-page": "التالي"

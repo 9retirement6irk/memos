@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Hesap bağlama işlemi başlatılamadı. Lütfen tekrar dene."
   },
   "attachment-pdf": {
+    "write-on": "Üzerine yaz",
+    "write-on-name": "{{name}} üzerine yaz",
+    "link-memo": "Notu aç",
+    "link-url": "{{url}} aç",
     "page-of": "Sayfa {{current}} / {{total}}",
     "previous-page": "Önceki",
     "next-page": "Sonraki"

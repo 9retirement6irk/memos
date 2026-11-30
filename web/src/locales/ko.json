@@ -1595,6 +1595,10 @@
     "link-identity-failed": "계정 연결을 시작하지 못했습니다. 다시 시도하세요."
   },
   "attachment-pdf": {
+    "write-on": "위에 쓰기",
+    "write-on-name": "{{name}}에 쓰기",
+    "link-memo": "메모 열기",
+    "link-url": "{{url}} 열기",
     "page-of": "{{total}}페이지 중 {{current}}페이지",
     "previous-page": "이전",
     "next-page": "다음"

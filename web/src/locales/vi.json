@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Không thể bắt đầu liên kết tài khoản. Vui lòng thử lại."
   },
   "attachment-pdf": {
+    "write-on": "Viết lên",
+    "write-on-name": "Viết lên {{name}}",
+    "link-memo": "Mở ghi chú",
+    "link-url": "Mở {{url}}",
     "page-of": "Trang {{current}} / {{total}}",
     "previous-page": "Trước",
     "next-page": "Tiếp"

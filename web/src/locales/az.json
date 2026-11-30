@@ -1595,6 +1595,10 @@
     "link-identity-failed": "Hesabın əlaqələndirilməsinə başlamaq alınmadı. Yenidən cəhd edin."
   },
   "attachment-pdf": {
+    "write-on": "Üzərində yaz",
+    "write-on-name": "{{name}} üzərində yaz",
+    "link-memo": "Qeydi aç",
+    "link-url": "{{url}} aç",
     "page-of": "Səhifə {{current}} / {{total}}",
     "previous-page": "Əvvəlki",
     "next-page": "Növbəti"

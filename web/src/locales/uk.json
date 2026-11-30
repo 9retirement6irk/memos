@@ -1599,6 +1599,10 @@
     "link-identity-failed": "Не вдалося почати прив’язування облікового запису. Спробуйте ще раз."
   },
   "attachment-pdf": {
+    "write-on": "Писати поверх",
+    "write-on-name": "Писати поверх {{name}}",
+    "link-memo": "Відкрити нотатку",
+    "link-url": "Відкрити {{url}}",
     "page-of": "Сторінка {{current}} з {{total}}",
     "previous-page": "Назад",
     "next-page": "Далі"

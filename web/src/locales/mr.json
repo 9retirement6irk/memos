@@ -1595,6 +1595,10 @@
     "link-identity-failed": "खाते जोडणे सुरू करता आले नाही. पुन्हा प्रयत्न करा."
   },
   "attachment-pdf": {
+    "write-on": "यावर लिहा",
+    "write-on-name": "{{name}} वर लिहा",
+    "link-memo": "मेमो उघडा",
+    "link-url": "{{url}} उघडा",
     "page-of": "पृष्ठ {{current}} / {{total}}",
     "previous-page": "मागील",
     "next-page": "पुढील"

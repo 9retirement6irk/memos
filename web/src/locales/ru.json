@@ -1599,6 +1599,10 @@
     "link-identity-failed": "Не удалось начать привязку аккаунта. Попробуйте ещё раз."
   },
   "attachment-pdf": {
+    "write-on": "Писать поверх",
+    "write-on-name": "Писать поверх {{name}}",
+    "link-memo": "Открыть заметку",
+    "link-url": "Открыть {{url}}",
     "page-of": "Страница {{current}} из {{total}}",
     "previous-page": "Назад",
     "next-page": "Далее"
