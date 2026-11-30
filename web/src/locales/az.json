@@ -1902,6 +1902,33 @@
     "last-quiz": "Son sınaq {{total}}-dən {{right}} · {{date}}",
     "history": "{{count}} sınaq · ən yaxşı {{best}}",
     "history-chart": "Son nəticələriniz: {{scores}}",
-    "quiz-trouble": "Tez-tez səhv etdiyim kartları sına ({{count}})"
+    "quiz-trouble": "Tez-tez səhv etdiyim kartları sına ({{count}})",
+    "choose-all": "Bütün {{count}} düzgün cavabı seçin",
+    "check": "Yoxla",
+    "editor": {
+      "card": "Fləş kart",
+      "multiple-choice": "Çoxseçimli",
+      "delete": "Kartı sil",
+      "mark-right": "Düzgün cavab",
+      "right-answer": "Düzgün cavab",
+      "wrong-answer": "Səhv cavab",
+      "remove-choice": "Cavabı sil",
+      "add-choice": "Səhv cavab əlavə et",
+      "note-placeholder": "Niyə düzdür (istəyə bağlı)",
+      "add-note": "Qeyd əlavə et",
+      "new-card": "Fləş kart",
+      "new-question": "Çoxseçimli sual",
+      "new-deck": "Kart dəsti",
+      "deck-title": "Adsız dəst",
+      "type": "Kart növü",
+      "tick-right": "Bütün düzgün cavabları işarələyin",
+      "add-card": "Kart əlavə et",
+      "add-question": "Sual əlavə et",
+      "deck": "Kart dəsti",
+      "card-count": "Kartlar: {{count}}",
+      "deck-title-label": "Dəstin adı",
+      "deck-subtitle": "Hissə və ya mövzu (istəyə bağlı)",
+      "deck-tags": "Teqlər"
+    }
   }
 }

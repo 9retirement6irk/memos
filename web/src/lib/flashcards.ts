@@ -19,6 +19,16 @@ export interface Flashcard {
   note: string;
   /** The note's callout kind (note, tip, important, warning, caution); none when the note is plain paragraphs. */
   noteKind?: CalloutKind;
+  /**
+   * Wrong answers written into the card: its answer is a task list with the right answer ticked
+   * (`- [x] 51`) and the wrong ones not (`- [ ] 50`). The quiz offers these instead of asking the AI.
+   */
+  choices?: string[];
+  /**
+   * Every right answer of a question with more than one (several items ticked): the quiz asks for
+   * all of them. `answer` then lists them for reading.
+   */
+  answers?: string[];
 }
 
 export type CalloutKind = "note" | "tip" | "important" | "warning" | "caution";
@@ -81,6 +91,29 @@ export const splitAnswer = (text: string): { answer: string; note: string; noteK
   return { answer: tidy(text), note: "" };
 };
 
+const TASK_ITEM = /^\s*[-*+]\s+\[([ xX])\]\s+(.*\S)\s*$/;
+
+/**
+ * A multiple-choice card's right answers and wrong ones: an answer that is only a task list, with
+ * at least one item ticked (a right answer) and at least one not. Anything else is an ordinary answer.
+ */
+export const readChoices = (answer: string): { answer: string; choices: string[]; answers?: string[] } | null => {
+  const lines = answer.split("\n").filter((line) => line.trim() !== "");
+  const items = lines.map((line) => TASK_ITEM.exec(line));
+  if (lines.length < 2 || items.some((item) => !item)) return null;
+  const right = items.filter((item) => item?.[1] !== " ").map((item) => item?.[2] ?? "");
+  const wrong = items.filter((item) => item?.[1] === " ").map((item) => item?.[2] ?? "");
+  if (right.length === 0 || wrong.length === 0) return null;
+  return right.length === 1 ? { answer: right[0], choices: wrong } : { answer: right.join(", "), choices: wrong, answers: right };
+};
+
+/** A card from its question and the text of its answer, with the note and any written choices taken out. */
+const makeCard = (question: string, text: string): Flashcard => {
+  const split = splitAnswer(text);
+  const choices = readChoices(split.answer);
+  return choices ? { question, ...split, ...choices } : { question, ...split };
+};
+
 const unescapeHtml = (text: string): string =>
   text.replace(
     /&(lt|gt|quot|#39|apos|amp);/g,
@@ -111,7 +144,7 @@ export const parseFlashcards = (content: string): FlashcardDeck => {
         .slice(i + 2, end)
         .join("\n")
         .trim();
-      if (question && answer) cards.push({ question, ...splitAnswer(answer) });
+      if (question && answer) cards.push(makeCard(question, answer));
       else kept.push(...lines.slice(i, end + 1));
       i = end;
       continue;
@@ -123,7 +156,7 @@ export const parseFlashcards = (content: string): FlashcardDeck => {
       let j = i + 2;
       for (; j < lines.length && lines[j].trim() !== "" && !QUESTION.test(lines[j]); j++) parts.push(lines[j]);
       const answer = parts.join("\n").trim();
-      if (question[1].trim() && answer) cards.push({ question: question[1].trim(), ...splitAnswer(answer) });
+      if (question[1].trim() && answer) cards.push(makeCard(question[1].trim(), answer));
       else kept.push(...lines.slice(i, j));
       i = j - 1;
       continue;

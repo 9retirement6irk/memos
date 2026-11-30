@@ -1,9 +1,11 @@
 import type { EditorMode, Editor as MarkdownEditorInstance } from "@usememos/editor";
 import { forwardRef, useImperativeHandle, useLayoutEffect, useMemo, useRef } from "react";
+import { flashcardCards } from "@/components/Flashcards/editor/cardView";
+import { memoSlashMenu } from "@/components/Flashcards/editor/slashMenu";
 import { useIsAero } from "@/hooks/useAppearance";
 import { useTagCounts } from "@/hooks/useUserQueries";
 import { aeroEditorIcons } from "@/lib/aero-editor-icons";
-import { MEMO_FOCUS_EDITOR_THEME } from "@/lib/memo-markdown";
+import { MEMO_FOCUS_EDITOR_THEME, memoEditorLabels } from "@/lib/memo-markdown";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import { useTranslate } from "@/utils/i18n";
@@ -80,8 +82,21 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
   // Created once: the editor keeps its extensions for its lifetime, so the
   // callbacks read the latest props through refs.
   const extensions = useMemo(
-    () =>
-      buildEditorExtensions({
+    () => [
+      // The editor's slash menu, with the flashcard items after its own (it is turned off below).
+      memoSlashMenu({
+        editor: memoEditorLabels(t),
+        flashcards: {
+          section: t("flashcards.deck"),
+          flashcard: t("flashcards.editor.new-card"),
+          question: t("flashcards.editor.new-question"),
+          deck: t("flashcards.editor.new-deck"),
+          deckTitle: t("flashcards.editor.deck-title"),
+        },
+      }),
+      // In a #flashcards memo, each card is edited as a card rather than as a folded section.
+      flashcardCards(),
+      ...buildEditorExtensions({
         getTagAction: () => tagActionRef.current,
         getTags: () => tagsRef.current,
         onFiles: (files, origin) => onFilesRef.current(files, origin),
@@ -96,6 +111,7 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
           names: Object.fromEntries(TEXT_COLOURS.map((name) => [name, t(`editor.text-colour.${name}`)])),
         },
       }),
+    ],
     [],
   );
 
@@ -122,6 +138,7 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
           mode={mode}
           attachments={attachments}
           extensions={extensions}
+          slashMenu={false}
           attributes={EDITOR_ATTRIBUTES}
           theme={isFocusMode ? MEMO_FOCUS_EDITOR_THEME : undefined}
           icons={icons}

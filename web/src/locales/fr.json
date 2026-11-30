@@ -1903,6 +1903,33 @@
     "last-quiz": "Dernier quiz {{right}} sur {{total}} · {{date}}",
     "history": "{{count}} quiz · meilleur {{best}}",
     "history-chart": "Vos derniers scores : {{scores}}",
-    "quiz-trouble": "Réviser les cartes que je rate souvent ({{count}})"
+    "quiz-trouble": "Réviser les cartes que je rate souvent ({{count}})",
+    "choose-all": "Choisissez les {{count}} bonnes réponses",
+    "check": "Vérifier",
+    "editor": {
+      "card": "Carte mémoire",
+      "multiple-choice": "Choix multiple",
+      "delete": "Supprimer la carte",
+      "mark-right": "Bonne réponse",
+      "right-answer": "Bonne réponse",
+      "wrong-answer": "Mauvaise réponse",
+      "remove-choice": "Retirer la réponse",
+      "add-choice": "Ajouter une mauvaise réponse",
+      "note-placeholder": "Pourquoi c'est juste (facultatif)",
+      "add-note": "Ajouter une note",
+      "new-card": "Carte mémoire",
+      "new-question": "Question à choix multiple",
+      "new-deck": "Paquet de cartes",
+      "deck-title": "Paquet sans titre",
+      "type": "Type de carte",
+      "tick-right": "Cochez chaque bonne réponse",
+      "add-card": "Ajouter une carte",
+      "add-question": "Ajouter une question",
+      "deck": "Paquet de cartes",
+      "card-count": "Cartes : {{count}}",
+      "deck-title-label": "Titre du paquet",
+      "deck-subtitle": "Partie ou thème (facultatif)",
+      "deck-tags": "Étiquettes"
+    }
   }
 }

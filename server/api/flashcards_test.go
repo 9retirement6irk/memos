@@ -65,6 +65,23 @@ func TestSplitFlashcardAnswer(t *testing.T) {
 	}
 }
 
+func TestReadFlashcardChoices(t *testing.T) {
+	right, wrong, ok := readFlashcardChoices("- [x] 51\n- [ ] 50\n- [ ] 17")
+	require.True(t, ok)
+	require.Equal(t, "51", right)
+	require.Equal(t, []string{"50", "17"}, wrong)
+	right, wrong, ok = readFlashcardChoices("- [x] AES\n- [x] DES\n- [ ] RSA")
+	require.True(t, ok)
+	require.Equal(t, "AES, DES", right)
+	require.Equal(t, []string{"RSA"}, wrong)
+	for _, answer := range []string{"- [x] 51", "- [x] 51\n- [x] 50", "- [ ] 51\n- [ ] 50", "51\n- [ ] 50", "Just text"} {
+		_, _, ok := readFlashcardChoices(answer)
+		require.False(t, ok, answer)
+	}
+	card := newFlashcard("AH?", "- [x] 51\n- [ ] 50\n\n> [!NOTE]\n> ESP = 50.")
+	require.Equal(t, flashcard{Question: "AH?", Answer: "51", Note: "ESP = 50.", Choices: []string{"50"}}, card)
+}
+
 func TestParseFlashcards(t *testing.T) {
 	cards := parseFlashcards(mobyDickDeck)
 	require.Equal(t, []flashcard{

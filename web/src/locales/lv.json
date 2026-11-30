@@ -1904,6 +1904,33 @@
     "last-quiz": "Pēdējā viktorīna {{right}} no {{total}} · {{date}}",
     "history": "Viktorīnas: {{count}} · labākais {{best}}",
     "history-chart": "Jūsu nesenie rezultāti: {{scores}}",
-    "quiz-trouble": "Viktorīna no kartītēm, kurās bieži kļūdos ({{count}})"
+    "quiz-trouble": "Viktorīna no kartītēm, kurās bieži kļūdos ({{count}})",
+    "choose-all": "Izvēlieties visas {{count}} pareizās atbildes",
+    "check": "Pārbaudīt",
+    "editor": {
+      "card": "Zibkartīte",
+      "multiple-choice": "Atbilžu izvēle",
+      "delete": "Dzēst kartīti",
+      "mark-right": "Pareizā atbilde",
+      "right-answer": "Pareizā atbilde",
+      "wrong-answer": "Nepareiza atbilde",
+      "remove-choice": "Noņemt atbildi",
+      "add-choice": "Pievienot nepareizu atbildi",
+      "note-placeholder": "Kāpēc pareizi (pēc izvēles)",
+      "add-note": "Pievienot piezīmi",
+      "new-card": "Zibkartīte",
+      "new-question": "Jautājums ar atbilžu izvēli",
+      "new-deck": "Kartīšu kava",
+      "deck-title": "Kava bez nosaukuma",
+      "type": "Kartītes veids",
+      "tick-right": "Atzīmējiet katru pareizo atbildi",
+      "add-card": "Pievienot kartīti",
+      "add-question": "Pievienot jautājumu",
+      "deck": "Kartīšu kava",
+      "card-count": "Kartītes: {{count}}",
+      "deck-title-label": "Kavas nosaukums",
+      "deck-subtitle": "Daļa vai tēma (pēc izvēles)",
+      "deck-tags": "Birkas"
+    }
   }
 }

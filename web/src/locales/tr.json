@@ -1902,6 +1902,33 @@
     "last-quiz": "Son test {{total}} karttan {{right}} · {{date}}",
     "history": "{{count}} test · en iyi {{best}}",
     "history-chart": "Son puanlarınız: {{scores}}",
-    "quiz-trouble": "Sık yanlış yaptığım kartlarla test ({{count}})"
+    "quiz-trouble": "Sık yanlış yaptığım kartlarla test ({{count}})",
+    "choose-all": "{{count}} doğru cevabın hepsini seçin",
+    "check": "Kontrol et",
+    "editor": {
+      "card": "Bilgi kartı",
+      "multiple-choice": "Çoktan seçmeli",
+      "delete": "Kartı sil",
+      "mark-right": "Doğru cevap",
+      "right-answer": "Doğru cevap",
+      "wrong-answer": "Yanlış cevap",
+      "remove-choice": "Cevabı kaldır",
+      "add-choice": "Yanlış cevap ekle",
+      "note-placeholder": "Neden doğru (isteğe bağlı)",
+      "add-note": "Not ekle",
+      "new-card": "Bilgi kartı",
+      "new-question": "Çoktan seçmeli soru",
+      "new-deck": "Kart destesi",
+      "deck-title": "Adsız deste",
+      "type": "Kart türü",
+      "tick-right": "Tüm doğru cevapları işaretleyin",
+      "add-card": "Kart ekle",
+      "add-question": "Soru ekle",
+      "deck": "Kart destesi",
+      "card-count": "Kartlar: {{count}}",
+      "deck-title-label": "Deste adı",
+      "deck-subtitle": "Bölüm veya konu (isteğe bağlı)",
+      "deck-tags": "Etiketler"
+    }
   }
 }

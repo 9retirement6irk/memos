@@ -1904,6 +1904,33 @@
     "last-quiz": "Zadnji kviz {{right}} od {{total}} · {{date}}",
     "history": "Kvizova: {{count}} · najbolje {{best}}",
     "history-chart": "Vaši nedavni rezultati: {{scores}}",
-    "quiz-trouble": "Kviz od kartica koje stalno promašujem ({{count}})"
+    "quiz-trouble": "Kviz od kartica koje stalno promašujem ({{count}})",
+    "choose-all": "Odaberite sva {{count}} točna odgovora",
+    "check": "Provjeri",
+    "editor": {
+      "card": "Kartica",
+      "multiple-choice": "Višestruki izbor",
+      "delete": "Izbriši karticu",
+      "mark-right": "Točan odgovor",
+      "right-answer": "Točan odgovor",
+      "wrong-answer": "Netočan odgovor",
+      "remove-choice": "Ukloni odgovor",
+      "add-choice": "Dodaj netočan odgovor",
+      "note-placeholder": "Zašto je točan (neobavezno)",
+      "add-note": "Dodaj napomenu",
+      "new-card": "Kartica",
+      "new-question": "Pitanje s višestrukim izborom",
+      "new-deck": "Špil kartica",
+      "deck-title": "Špil bez naziva",
+      "type": "Vrsta kartice",
+      "tick-right": "Označite svaki točan odgovor",
+      "add-card": "Dodaj karticu",
+      "add-question": "Dodaj pitanje",
+      "deck": "Špil kartica",
+      "card-count": "Kartice: {{count}}",
+      "deck-title-label": "Naziv špila",
+      "deck-subtitle": "Dio ili tema (neobavezno)",
+      "deck-tags": "Oznake"
+    }
   }
 }

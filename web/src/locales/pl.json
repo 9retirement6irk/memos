@@ -1906,6 +1906,33 @@
     "last-quiz": "Ostatni quiz {{right}} z {{total}} · {{date}}",
     "history": "Quizy: {{count}} · najlepszy {{best}}",
     "history-chart": "Twoje ostatnie wyniki: {{scores}}",
-    "quiz-trouble": "Quiz z fiszek, które często mylę ({{count}})"
+    "quiz-trouble": "Quiz z fiszek, które często mylę ({{count}})",
+    "choose-all": "Wybierz wszystkie {{count}} poprawne odpowiedzi",
+    "check": "Sprawdź",
+    "editor": {
+      "card": "Fiszka",
+      "multiple-choice": "Wielokrotny wybór",
+      "delete": "Usuń fiszkę",
+      "mark-right": "Poprawna odpowiedź",
+      "right-answer": "Poprawna odpowiedź",
+      "wrong-answer": "Błędna odpowiedź",
+      "remove-choice": "Usuń odpowiedź",
+      "add-choice": "Dodaj błędną odpowiedź",
+      "note-placeholder": "Dlaczego jest poprawna (opcjonalnie)",
+      "add-note": "Dodaj notatkę",
+      "new-card": "Fiszka",
+      "new-question": "Pytanie wielokrotnego wyboru",
+      "new-deck": "Talia fiszek",
+      "deck-title": "Talia bez nazwy",
+      "type": "Rodzaj fiszki",
+      "tick-right": "Zaznacz każdą poprawną odpowiedź",
+      "add-card": "Dodaj fiszkę",
+      "add-question": "Dodaj pytanie",
+      "deck": "Talia fiszek",
+      "card-count": "Fiszki: {{count}}",
+      "deck-title-label": "Tytuł talii",
+      "deck-subtitle": "Część lub temat (opcjonalnie)",
+      "deck-tags": "Tagi"
+    }
   }
 }

@@ -1903,6 +1903,33 @@
     "last-quiz": "Último questionário {{right}} de {{total}} · {{date}}",
     "history": "{{count}} questionários · melhor {{best}}",
     "history-chart": "As suas pontuações recentes: {{scores}}",
-    "quiz-trouble": "Questionário com os cartões que erro sempre ({{count}})"
+    "quiz-trouble": "Questionário com os cartões que erro sempre ({{count}})",
+    "choose-all": "Escolha as {{count}} respostas certas",
+    "check": "Verificar",
+    "editor": {
+      "card": "Cartão de estudo",
+      "multiple-choice": "Escolha múltipla",
+      "delete": "Eliminar cartão",
+      "mark-right": "Resposta certa",
+      "right-answer": "Resposta certa",
+      "wrong-answer": "Resposta errada",
+      "remove-choice": "Remover resposta",
+      "add-choice": "Adicionar uma resposta errada",
+      "note-placeholder": "Porque está certa (opcional)",
+      "add-note": "Adicionar uma nota",
+      "new-card": "Cartão de estudo",
+      "new-question": "Pergunta de escolha múltipla",
+      "new-deck": "Baralho de cartões",
+      "deck-title": "Baralho sem título",
+      "type": "Tipo de cartão",
+      "tick-right": "Assinale todas as respostas certas",
+      "add-card": "Adicionar cartão",
+      "add-question": "Adicionar pergunta",
+      "deck": "Baralho de cartões",
+      "card-count": "Cartões: {{count}}",
+      "deck-title-label": "Título do baralho",
+      "deck-subtitle": "Parte ou tema (opcional)",
+      "deck-tags": "Etiquetas"
+    }
   }
 }

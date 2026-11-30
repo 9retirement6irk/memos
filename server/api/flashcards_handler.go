@@ -40,7 +40,7 @@ type flashcardChoice struct {
 	Question string `json:"question"`
 	Answer   string `json:"answer"`
 	Note     string `json:"note"`
-	// Wrong holds the AI's wrong answers; empty for a card it wasn't asked about.
+	// Wrong holds the card's own wrong answers, else the AI's; empty for a card it wasn't asked about.
 	Wrong []string `json:"wrong"`
 }
 
@@ -103,6 +103,11 @@ func (s *APIService) handleFlashcardChoices(w http.ResponseWriter, r *http.Reque
 	askedIndex := []int{}
 	for i, card := range cards {
 		response.Cards[i] = flashcardChoice{Question: card.Question, Answer: card.Answer, Note: card.Note, Wrong: []string{}}
+		// A card with its own wrong answers keeps them, and the AI isn't asked about it.
+		if len(card.Choices) > 0 {
+			response.Cards[i].Wrong = card.Choices
+			continue
+		}
 		if utf8.RuneCountInString(card.Question) <= flashcardChoiceMaxRunes && utf8.RuneCountInString(card.Answer) <= flashcardChoiceMaxRunes {
 			asked = append(asked, ai.Flashcard{Question: card.Question, Answer: card.Answer})
 			askedIndex = append(askedIndex, i)

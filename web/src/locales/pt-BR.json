@@ -1903,6 +1903,33 @@
     "last-quiz": "Último quiz {{right}} de {{total}} · {{date}}",
     "history": "{{count}} quizzes · melhor {{best}}",
     "history-chart": "Suas pontuações recentes: {{scores}}",
-    "quiz-trouble": "Quiz com os cartões que eu sempre erro ({{count}})"
+    "quiz-trouble": "Quiz com os cartões que eu sempre erro ({{count}})",
+    "choose-all": "Escolha as {{count}} respostas certas",
+    "check": "Verificar",
+    "editor": {
+      "card": "Flashcard",
+      "multiple-choice": "Múltipla escolha",
+      "delete": "Excluir cartão",
+      "mark-right": "Resposta certa",
+      "right-answer": "Resposta certa",
+      "wrong-answer": "Resposta errada",
+      "remove-choice": "Remover resposta",
+      "add-choice": "Adicionar uma resposta errada",
+      "note-placeholder": "Por que está certa (opcional)",
+      "add-note": "Adicionar uma nota",
+      "new-card": "Flashcard",
+      "new-question": "Pergunta de múltipla escolha",
+      "new-deck": "Baralho de flashcards",
+      "deck-title": "Baralho sem título",
+      "type": "Tipo de cartão",
+      "tick-right": "Marque todas as respostas certas",
+      "add-card": "Adicionar cartão",
+      "add-question": "Adicionar pergunta",
+      "deck": "Baralho de flashcards",
+      "card-count": "Cartões: {{count}}",
+      "deck-title-label": "Título do baralho",
+      "deck-subtitle": "Parte ou tema (opcional)",
+      "deck-tags": "Tags"
+    }
   }
 }

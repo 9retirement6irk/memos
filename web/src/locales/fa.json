@@ -1902,6 +1902,33 @@
     "last-quiz": "آخرین آزمونک {{right}} از {{total}} · {{date}}",
     "history": "{{count}} آزمونک · بهترین {{best}}",
     "history-chart": "امتیازهای اخیر شما: {{scores}}",
-    "quiz-trouble": "آزمونک کارت‌هایی که مدام اشتباه می‌کنم ({{count}})"
+    "quiz-trouble": "آزمونک کارت‌هایی که مدام اشتباه می‌کنم ({{count}})",
+    "choose-all": "هر {{count}} پاسخ درست را انتخاب کنید",
+    "check": "بررسی",
+    "editor": {
+      "card": "فلش‌کارت",
+      "multiple-choice": "چندگزینه‌ای",
+      "delete": "حذف کارت",
+      "mark-right": "پاسخ درست",
+      "right-answer": "پاسخ درست",
+      "wrong-answer": "پاسخ نادرست",
+      "remove-choice": "حذف پاسخ",
+      "add-choice": "افزودن پاسخ نادرست",
+      "note-placeholder": "چرا درست است (اختیاری)",
+      "add-note": "افزودن یادداشت",
+      "new-card": "فلش‌کارت",
+      "new-question": "پرسش چندگزینه‌ای",
+      "new-deck": "دسته فلش‌کارت",
+      "deck-title": "دستهٔ بی‌عنوان",
+      "type": "نوع کارت",
+      "tick-right": "همهٔ پاسخ‌های درست را علامت بزنید",
+      "add-card": "افزودن کارت",
+      "add-question": "افزودن پرسش",
+      "deck": "دسته فلش‌کارت",
+      "card-count": "کارت‌ها: {{count}}",
+      "deck-title-label": "عنوان دسته",
+      "deck-subtitle": "بخش یا موضوع (اختیاری)",
+      "deck-tags": "برچسب‌ها"
+    }
   }
 }

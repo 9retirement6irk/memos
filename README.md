@@ -186,6 +186,13 @@ over, with arrows to step through. Cards are written the way GZreader writes the
 section per card with the question as its title and the answer inside, or as `Q:` and `A:` lines.
 The rest of the memo, such as its heading, shows above the deck.
 
+- **Making cards:** type `/` in the editor for **Flashcard**, **Multiple-choice question** or
+  **Flashcard deck**. In a `#flashcards` memo each card is edited as a card, not as Markdown:
+  the question, then the answer or the answers to choose from (tick every right one; a question
+  can have more than one), then an optional note. **Add flashcard** and **Add question** under a
+  card or the deck's heading add another, and the heading's title, part and tags are fields too.
+  Everything is saved as the collapsed sections GZreader writes, with a multiple-choice answer as
+  a task list (`- [x] right`, `- [ ] wrong`), so stock Memos shows a folded checklist.
 - **Notes:** a callout in a card's answer (`> [!NOTE]`, or TIP, IMPORTANT, WARNING, CAUTION) is
   its note, such as why the answer is right. Without one, whatever follows the answer's first
   paragraph is the note. The note shows under the answer on the back of the card, and in the
@@ -193,9 +200,10 @@ The rest of the memo, such as its heading, shows above the deck.
 - **Quiz:** asks each card in a random order. A card you miss comes round once more. The end
   shows how many you got right the first time, how long it took, and each card you missed with
   your answer, the right one and its note, with a button to quiz just those.
-- **Multiple choice:** when an admin has set up **Text generation** in Settings → AI, the AI writes
-  three plausible wrong answers for each card, shown with the right one. Without it, or if that
-  fails, you turn each card over and say whether you knew it.
+- **Multiple choice:** a multiple-choice question offers the answers written into it, and asks
+  for all of them when more than one is right. For other cards, when an admin has set up **Text
+  generation** in Settings → AI, the AI writes three plausible wrong answers, shown with the right
+  one. Without it, or if that fails, you turn each card over and say whether you knew it.
 - **Saved results:** **Save to the deck** adds the result as a private comment on the deck: the
   score and a collapsed list of the cards you missed, which stock Memos shows as an ordinary
   comment. The deck then shows your last score, a line of your recent scores, and a quiz on the

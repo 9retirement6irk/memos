@@ -1902,6 +1902,33 @@
     "last-quiz": "Siste quiz {{right}} av {{total}} · {{date}}",
     "history": "{{count}} quizer · best {{best}}",
     "history-chart": "Dine siste resultater: {{scores}}",
-    "quiz-trouble": "Quiz i kortene jeg stadig bommer på ({{count}})"
+    "quiz-trouble": "Quiz i kortene jeg stadig bommer på ({{count}})",
+    "choose-all": "Velg alle {{count}} riktige svar",
+    "check": "Sjekk",
+    "editor": {
+      "card": "Studiekort",
+      "multiple-choice": "Flervalg",
+      "delete": "Slett kort",
+      "mark-right": "Riktig svar",
+      "right-answer": "Riktig svar",
+      "wrong-answer": "Feil svar",
+      "remove-choice": "Fjern svar",
+      "add-choice": "Legg til et feil svar",
+      "note-placeholder": "Hvorfor det er riktig (valgfritt)",
+      "add-note": "Legg til en merknad",
+      "new-card": "Studiekort",
+      "new-question": "Flervalgsspørsmål",
+      "new-deck": "Kortstokk",
+      "deck-title": "Kortstokk uten navn",
+      "type": "Korttype",
+      "tick-right": "Kryss av for alle riktige svar",
+      "add-card": "Legg til kort",
+      "add-question": "Legg til spørsmål",
+      "deck": "Kortstokk",
+      "card-count": "Kort: {{count}}",
+      "deck-title-label": "Kortstokkens tittel",
+      "deck-subtitle": "Del eller emne (valgfritt)",
+      "deck-tags": "Tagger"
+    }
   }
 }

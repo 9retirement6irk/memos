@@ -1902,6 +1902,33 @@
     "last-quiz": "Utolsó kvíz {{total}}-ből {{right}} · {{date}}",
     "history": "{{count}} kvíz · legjobb {{best}}",
     "history-chart": "Legutóbbi eredményeid: {{scores}}",
-    "quiz-trouble": "Kvíz a gyakran elrontott kártyákból ({{count}})"
+    "quiz-trouble": "Kvíz a gyakran elrontott kártyákból ({{count}})",
+    "choose-all": "Válaszd ki mind a(z) {{count}} helyes választ",
+    "check": "Ellenőrzés",
+    "editor": {
+      "card": "Tanulókártya",
+      "multiple-choice": "Feleletválasztós",
+      "delete": "Kártya törlése",
+      "mark-right": "Helyes válasz",
+      "right-answer": "Helyes válasz",
+      "wrong-answer": "Hibás válasz",
+      "remove-choice": "Válasz eltávolítása",
+      "add-choice": "Hibás válasz hozzáadása",
+      "note-placeholder": "Miért helyes (nem kötelező)",
+      "add-note": "Megjegyzés hozzáadása",
+      "new-card": "Tanulókártya",
+      "new-question": "Feleletválasztós kérdés",
+      "new-deck": "Kártyapakli",
+      "deck-title": "Névtelen pakli",
+      "type": "Kártya típusa",
+      "tick-right": "Jelölj be minden helyes választ",
+      "add-card": "Kártya hozzáadása",
+      "add-question": "Kérdés hozzáadása",
+      "deck": "Kártyapakli",
+      "card-count": "Kártyák: {{count}}",
+      "deck-title-label": "Pakli címe",
+      "deck-subtitle": "Rész vagy téma (nem kötelező)",
+      "deck-tags": "Címkék"
+    }
   }
 }

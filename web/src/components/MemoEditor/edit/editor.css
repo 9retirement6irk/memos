@@ -202,3 +202,9 @@
 .memo-tag-picker:has(.memo-suggest-tags-mark) {
   scroll-padding-block-end: 2.25rem;
 }
+
+/* A flashcard drawn as its card editor (components/Flashcards/editor) spans the column. */
+.mbe-block-view:has(> [data-flashcard-host]) {
+  display: block;
+  width: 100%;
+}

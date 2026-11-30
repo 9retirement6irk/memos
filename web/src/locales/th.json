@@ -1902,6 +1902,33 @@
     "last-quiz": "แบบทดสอบล่าสุด {{right}} จาก {{total}} · {{date}}",
     "history": "{{count}} ครั้ง · ดีที่สุด {{best}}",
     "history-chart": "คะแนนล่าสุดของคุณ: {{scores}}",
-    "quiz-trouble": "ทำแบบทดสอบการ์ดที่ตอบผิดบ่อย ({{count}})"
+    "quiz-trouble": "ทำแบบทดสอบการ์ดที่ตอบผิดบ่อย ({{count}})",
+    "choose-all": "เลือกคำตอบที่ถูกทั้ง {{count}} ข้อ",
+    "check": "ตรวจคำตอบ",
+    "editor": {
+      "card": "แฟลชการ์ด",
+      "multiple-choice": "ปรนัย",
+      "delete": "ลบการ์ด",
+      "mark-right": "คำตอบที่ถูก",
+      "right-answer": "คำตอบที่ถูก",
+      "wrong-answer": "คำตอบที่ผิด",
+      "remove-choice": "เอาคำตอบออก",
+      "add-choice": "เพิ่มคำตอบที่ผิด",
+      "note-placeholder": "ทำไมจึงถูก (ไม่บังคับ)",
+      "add-note": "เพิ่มหมายเหตุ",
+      "new-card": "แฟลชการ์ด",
+      "new-question": "คำถามปรนัย",
+      "new-deck": "สำรับแฟลชการ์ด",
+      "deck-title": "สำรับไม่มีชื่อ",
+      "type": "ประเภทการ์ด",
+      "tick-right": "ทำเครื่องหมายทุกคำตอบที่ถูก",
+      "add-card": "เพิ่มการ์ด",
+      "add-question": "เพิ่มคำถาม",
+      "deck": "สำรับแฟลชการ์ด",
+      "card-count": "การ์ด: {{count}}",
+      "deck-title-label": "ชื่อสำรับ",
+      "deck-subtitle": "ส่วนหรือหัวข้อ (ไม่บังคับ)",
+      "deck-tags": "แท็ก"
+    }
   }
 }

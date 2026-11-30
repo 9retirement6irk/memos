@@ -1906,6 +1906,33 @@
     "last-quiz": "Paskutinė viktorina {{right}} iš {{total}} · {{date}}",
     "history": "Viktorinų: {{count}} · geriausias {{best}}",
     "history-chart": "Jūsų naujausi rezultatai: {{scores}}",
-    "quiz-trouble": "Viktorina iš kortelių, kuriose dažnai klystu ({{count}})"
+    "quiz-trouble": "Viktorina iš kortelių, kuriose dažnai klystu ({{count}})",
+    "choose-all": "Pasirinkite visus {{count}} teisingus atsakymus",
+    "check": "Tikrinti",
+    "editor": {
+      "card": "Kortelė",
+      "multiple-choice": "Kelių pasirinkimų",
+      "delete": "Ištrinti kortelę",
+      "mark-right": "Teisingas atsakymas",
+      "right-answer": "Teisingas atsakymas",
+      "wrong-answer": "Neteisingas atsakymas",
+      "remove-choice": "Pašalinti atsakymą",
+      "add-choice": "Pridėti neteisingą atsakymą",
+      "note-placeholder": "Kodėl teisinga (neprivaloma)",
+      "add-note": "Pridėti pastabą",
+      "new-card": "Kortelė",
+      "new-question": "Klausimas su pasirinkimais",
+      "new-deck": "Kortelių kaladė",
+      "deck-title": "Kaladė be pavadinimo",
+      "type": "Kortelės tipas",
+      "tick-right": "Pažymėkite kiekvieną teisingą atsakymą",
+      "add-card": "Pridėti kortelę",
+      "add-question": "Pridėti klausimą",
+      "deck": "Kortelių kaladė",
+      "card-count": "Kortelės: {{count}}",
+      "deck-title-label": "Kaladės pavadinimas",
+      "deck-subtitle": "Dalis ar tema (neprivaloma)",
+      "deck-tags": "Žymės"
+    }
   }
 }

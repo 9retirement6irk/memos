@@ -1902,6 +1902,33 @@
     "last-quiz": "Viimane viktoriin {{right}}/{{total}} · {{date}}",
     "history": "Viktoriine: {{count}} · parim {{best}}",
     "history-chart": "Sinu viimased tulemused: {{scores}}",
-    "quiz-trouble": "Küsi kaarte, millega ma tihti eksin ({{count}})"
+    "quiz-trouble": "Küsi kaarte, millega ma tihti eksin ({{count}})",
+    "choose-all": "Vali kõik {{count}} õiget vastust",
+    "check": "Kontrolli",
+    "editor": {
+      "card": "Õppekaart",
+      "multiple-choice": "Valikvastustega",
+      "delete": "Kustuta kaart",
+      "mark-right": "Õige vastus",
+      "right-answer": "Õige vastus",
+      "wrong-answer": "Vale vastus",
+      "remove-choice": "Eemalda vastus",
+      "add-choice": "Lisa vale vastus",
+      "note-placeholder": "Miks see on õige (valikuline)",
+      "add-note": "Lisa märkus",
+      "new-card": "Õppekaart",
+      "new-question": "Valikvastustega küsimus",
+      "new-deck": "Kaardipakk",
+      "deck-title": "Nimeta pakk",
+      "type": "Kaardi tüüp",
+      "tick-right": "Märgi kõik õiged vastused",
+      "add-card": "Lisa kaart",
+      "add-question": "Lisa küsimus",
+      "deck": "Kaardipakk",
+      "card-count": "Kaarte: {{count}}",
+      "deck-title-label": "Paki pealkiri",
+      "deck-subtitle": "Osa või teema (valikuline)",
+      "deck-tags": "Sildid"
+    }
   }
 }

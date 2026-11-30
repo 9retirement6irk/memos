@@ -1902,6 +1902,33 @@
     "last-quiz": "শেষ কুইজ {{total}}টির মধ্যে {{right}}টি · {{date}}",
     "history": "{{count}}টি কুইজ · সেরা {{best}}",
     "history-chart": "আপনার সাম্প্রতিক স্কোর: {{scores}}",
-    "quiz-trouble": "যেগুলো বারবার ভুল করি সেই কার্ডের কুইজ ({{count}})"
+    "quiz-trouble": "যেগুলো বারবার ভুল করি সেই কার্ডের কুইজ ({{count}})",
+    "choose-all": "{{count}}টি সঠিক উত্তরই বেছে নিন",
+    "check": "যাচাই করুন",
+    "editor": {
+      "card": "ফ্ল্যাশকার্ড",
+      "multiple-choice": "বহুনির্বাচনী",
+      "delete": "কার্ড মুছুন",
+      "mark-right": "সঠিক উত্তর",
+      "right-answer": "সঠিক উত্তর",
+      "wrong-answer": "ভুল উত্তর",
+      "remove-choice": "উত্তর সরান",
+      "add-choice": "একটি ভুল উত্তর যোগ করুন",
+      "note-placeholder": "কেন সঠিক (ঐচ্ছিক)",
+      "add-note": "একটি টীকা যোগ করুন",
+      "new-card": "ফ্ল্যাশকার্ড",
+      "new-question": "বহুনির্বাচনী প্রশ্ন",
+      "new-deck": "ফ্ল্যাশকার্ড ডেক",
+      "deck-title": "শিরোনামহীন ডেক",
+      "type": "কার্ডের ধরন",
+      "tick-right": "প্রতিটি সঠিক উত্তরে টিক দিন",
+      "add-card": "ফ্ল্যাশকার্ড যোগ করুন",
+      "add-question": "প্রশ্ন যোগ করুন",
+      "deck": "ফ্ল্যাশকার্ড ডেক",
+      "card-count": "কার্ড: {{count}}",
+      "deck-title-label": "ডেকের শিরোনাম",
+      "deck-subtitle": "অংশ বা বিষয় (ঐচ্ছিক)",
+      "deck-tags": "ট্যাগ"
+    }
   }
 }

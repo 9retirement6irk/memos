@@ -1902,6 +1902,33 @@
     "last-quiz": "Last quiz {{right}} of {{total}} · {{date}}",
     "history": "{{count}} quizzes · best {{best}}",
     "history-chart": "Your recent scores: {{scores}}",
-    "quiz-trouble": "Quiz the cards I keep missing ({{count}})"
+    "quiz-trouble": "Quiz the cards I keep missing ({{count}})",
+    "editor": {
+      "card": "Flashcard",
+      "multiple-choice": "Multiple choice",
+      "delete": "Delete card",
+      "mark-right": "Right answer",
+      "right-answer": "Right answer",
+      "wrong-answer": "Wrong answer",
+      "remove-choice": "Remove answer",
+      "add-choice": "Add a wrong answer",
+      "note-placeholder": "Why it's right (optional)",
+      "add-note": "Add a note",
+      "new-card": "Flashcard",
+      "new-question": "Multiple-choice question",
+      "new-deck": "Flashcard deck",
+      "deck-title": "Untitled deck",
+      "type": "Card type",
+      "tick-right": "Tick every right answer",
+      "add-card": "Add flashcard",
+      "add-question": "Add question",
+      "deck": "Flashcard deck",
+      "card-count": "Cards: {{count}}",
+      "deck-title-label": "Deck title",
+      "deck-subtitle": "Part or topic (optional)",
+      "deck-tags": "Tags"
+    },
+    "choose-all": "Choose all {{count}} right answers",
+    "check": "Check"
   }
 }

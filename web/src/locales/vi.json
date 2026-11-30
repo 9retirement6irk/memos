@@ -1902,6 +1902,33 @@
     "last-quiz": "Câu đố gần nhất {{right}}/{{total}} · {{date}}",
     "history": "{{count}} lần · cao nhất {{best}}",
     "history-chart": "Điểm gần đây của bạn: {{scores}}",
-    "quiz-trouble": "Ôn các thẻ hay sai ({{count}})"
+    "quiz-trouble": "Ôn các thẻ hay sai ({{count}})",
+    "choose-all": "Chọn cả {{count}} đáp án đúng",
+    "check": "Kiểm tra",
+    "editor": {
+      "card": "Thẻ ghi nhớ",
+      "multiple-choice": "Trắc nghiệm",
+      "delete": "Xóa thẻ",
+      "mark-right": "Đáp án đúng",
+      "right-answer": "Đáp án đúng",
+      "wrong-answer": "Đáp án sai",
+      "remove-choice": "Bỏ đáp án",
+      "add-choice": "Thêm một đáp án sai",
+      "note-placeholder": "Vì sao đúng (không bắt buộc)",
+      "add-note": "Thêm ghi chú",
+      "new-card": "Thẻ ghi nhớ",
+      "new-question": "Câu hỏi trắc nghiệm",
+      "new-deck": "Bộ thẻ ghi nhớ",
+      "deck-title": "Bộ thẻ chưa đặt tên",
+      "type": "Loại thẻ",
+      "tick-right": "Đánh dấu mọi đáp án đúng",
+      "add-card": "Thêm thẻ",
+      "add-question": "Thêm câu hỏi",
+      "deck": "Bộ thẻ ghi nhớ",
+      "card-count": "Số thẻ: {{count}}",
+      "deck-title-label": "Tên bộ thẻ",
+      "deck-subtitle": "Phần hoặc chủ đề (không bắt buộc)",
+      "deck-tags": "Thẻ tag"
+    }
   }
 }

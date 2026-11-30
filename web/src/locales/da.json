@@ -1902,6 +1902,33 @@
     "last-quiz": "Seneste quiz {{right}} af {{total}} · {{date}}",
     "history": "{{count}} quizzer · bedst {{best}}",
     "history-chart": "Dine seneste resultater: {{scores}}",
-    "quiz-trouble": "Quiz i de kort, jeg bliver ved med at svare forkert på ({{count}})"
+    "quiz-trouble": "Quiz i de kort, jeg bliver ved med at svare forkert på ({{count}})",
+    "choose-all": "Vælg alle {{count}} rigtige svar",
+    "check": "Tjek",
+    "editor": {
+      "card": "Flashcard",
+      "multiple-choice": "Multiple choice",
+      "delete": "Slet kort",
+      "mark-right": "Rigtigt svar",
+      "right-answer": "Rigtigt svar",
+      "wrong-answer": "Forkert svar",
+      "remove-choice": "Fjern svar",
+      "add-choice": "Tilføj et forkert svar",
+      "note-placeholder": "Hvorfor det er rigtigt (valgfrit)",
+      "add-note": "Tilføj en note",
+      "new-card": "Flashcard",
+      "new-question": "Multiple choice-spørgsmål",
+      "new-deck": "Kortbunke",
+      "deck-title": "Unavngivet bunke",
+      "type": "Korttype",
+      "tick-right": "Sæt flueben ved alle rigtige svar",
+      "add-card": "Tilføj kort",
+      "add-question": "Tilføj spørgsmål",
+      "deck": "Kortbunke",
+      "card-count": "Kort: {{count}}",
+      "deck-title-label": "Bunkens titel",
+      "deck-subtitle": "Del eller emne (valgfrit)",
+      "deck-tags": "Tags"
+    }
   }
 }

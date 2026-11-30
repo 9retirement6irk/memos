@@ -1906,6 +1906,33 @@
     "last-quiz": "Posledný kvíz {{right}} z {{total}} · {{date}}",
     "history": "Kvízov: {{count}} · najlepšie {{best}}",
     "history-chart": "Vaše nedávne skóre: {{scores}}",
-    "quiz-trouble": "Kvíz z kartičiek, v ktorých často chybujem ({{count}})"
+    "quiz-trouble": "Kvíz z kartičiek, v ktorých často chybujem ({{count}})",
+    "choose-all": "Vyberte všetky správne odpovede ({{count}})",
+    "check": "Skontrolovať",
+    "editor": {
+      "card": "Kartička",
+      "multiple-choice": "Výber z možností",
+      "delete": "Odstrániť kartičku",
+      "mark-right": "Správna odpoveď",
+      "right-answer": "Správna odpoveď",
+      "wrong-answer": "Nesprávna odpoveď",
+      "remove-choice": "Odobrať odpoveď",
+      "add-choice": "Pridať nesprávnu odpoveď",
+      "note-placeholder": "Prečo je správna (voliteľné)",
+      "add-note": "Pridať poznámku",
+      "new-card": "Kartička",
+      "new-question": "Otázka s výberom",
+      "new-deck": "Balíček kartičiek",
+      "deck-title": "Balíček bez názvu",
+      "type": "Typ kartičky",
+      "tick-right": "Označte každú správnu odpoveď",
+      "add-card": "Pridať kartičku",
+      "add-question": "Pridať otázku",
+      "deck": "Balíček kartičiek",
+      "card-count": "Kartičky: {{count}}",
+      "deck-title-label": "Názov balíčka",
+      "deck-subtitle": "Časť alebo téma (voliteľné)",
+      "deck-tags": "Štítky"
+    }
   }
 }
