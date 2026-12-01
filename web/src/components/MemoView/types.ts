@@ -13,6 +13,8 @@ export interface MemoViewProps {
   showPinned?: boolean;
   showSpace?: boolean;
   className?: string;
+  /** The memo is shown on its own page rather than in a list; themes can lay it flat. */
+  standalone?: boolean;
   parentPage?: string;
   shareImageDialogOpen?: boolean;
   onShareImageDialogOpenChange?: (open: boolean) => void;

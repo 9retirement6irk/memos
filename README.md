@@ -22,7 +22,8 @@ Four extra themes in **Settings → Preferences → Theme**: **Aero · Light**, 
 - **Windows:** a glass sidebar with a spiral binding, and each page in a Vista window. The red
   close button signs out, and with two or more memo columns the window narrows to fit them.
 - **Memos:** sticky notes in seven colours, with tape, a curled corner and a gold star when
-  pinned. Tags are glossy pills.
+  pinned. On the board they sit at slight angles; a memo opened on its own page lies straight.
+  Tags are glossy pills.
 - **Controls:** Vista buttons, fields, menus, checkboxes, switches, dialogs, toast balloons and an
   orange calendar pad.
 - **Icons:** Vista icons in place of the usual ones, on the editor's formatting toolbar too.

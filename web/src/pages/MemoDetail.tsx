@@ -295,6 +295,7 @@ const MemoDetail = () => {
           key={displayMemo.name}
           memo={displayMemo}
           compact={false}
+          standalone
           parentPage={parentPage}
           shareImageDialogOpen={shareImageDialogOpen}
           showBlurredContent={showBlurredContent}

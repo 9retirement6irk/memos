@@ -32,6 +32,7 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
     showVisibility,
     showPinned,
     showSpace,
+    standalone,
   } = props;
   const cardRef = useRef<HTMLElement>(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -200,9 +201,11 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
       )}
       ref={cardRef}
       tabIndex={readonly ? -1 : 0}
-      // Styling hooks for app themes (themes/aero): every memo card, and whether it shows as pinned.
+      // Styling hooks for app themes (themes/aero): every memo card, whether it shows as pinned, and
+      // whether it's open on its own page.
       data-memo-card
       data-pinned={showPinned && memoData.pinned ? "" : undefined}
+      data-memo-standalone={standalone ? "" : undefined}
     >
       {/* The pinned mark steps aside while the memo is edited in place. */}
       {showPinned && memoData.pinned && !isEditing && <MemoPinnedMark />}

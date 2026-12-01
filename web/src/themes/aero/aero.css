@@ -590,6 +590,13 @@
       0 18px 22px -10px rgba(0, 0, 0, 0.5),
       inset 0 -20px 30px -24px rgba(120, 80, 0, 0.35);
   }
+  /* A memo open on its own page lies straight and stays put: the tilt is for the board, and a
+     whole page lifting under the pointer is distracting. Its tape lies straight with it. */
+  & [data-memo-card][data-memo-standalone],
+  & [data-memo-card][data-memo-standalone]:hover {
+    --tilt: 0deg;
+    transform: none;
+  }
   /* A strip of tape across the top. */
   & [data-memo-card]::before {
     content: "";
