@@ -72,6 +72,17 @@ describe("the draft of an edit", () => {
       expect(initialEditorState({ memo, draftKey: KEY }).content).toBe("");
     });
 
+    it("drops an empty draft of an older version, as saving an edit used to leave behind", () => {
+      cacheService.saveNow(KEY, { content: "", attachments: [], location: null, baseUpdateTime: memoUpdateTimeKey(memoOf()) });
+      const savedSince = memoOf({ content: "saved from this editor", updateTime: timestampFromDate(new Date("2026-11-29T09:00:00Z")) });
+
+      const state = initialEditorState({ memo: savedSince, draftKey: KEY });
+
+      expect(state.content).toBe("saved from this editor");
+      expect(state.restoredEditDraft).toBeUndefined();
+      expect(cacheService.has(KEY)).toBe(false);
+    });
+
     it("drops anything under the key that is not the draft of an edit", () => {
       cacheService.saveNow(KEY, { content: "left by an older version", attachments: [] });
 
@@ -138,6 +149,19 @@ describe("the draft of an edit", () => {
       view.unmount();
 
       expect(cacheService.has(KEY)).toBe(false);
+    });
+
+    it("leaves nothing behind once saved, though the editor is cleared after the save, so the next edit asks nothing", () => {
+      const view = open(memoOf());
+      act(() => api.dispatch(api.actions.updateContent("about to be saved")));
+      // useMemoSave: the draft is discarded, then the editor's state is reset.
+      act(() => api.discardDraft());
+      act(() => api.dispatch(api.actions.reset()));
+      view.unmount();
+
+      expect(cacheService.has(KEY)).toBe(false);
+      const savedNow = memoOf({ content: "about to be saved", updateTime: timestampFromDate(new Date("2026-11-29T09:00:00Z")) });
+      expect(initialEditorState({ memo: savedNow, draftKey: KEY }).restoredEditDraft).toBeUndefined();
     });
   });
 });
