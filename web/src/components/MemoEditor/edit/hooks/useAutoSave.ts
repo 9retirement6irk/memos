@@ -65,6 +65,10 @@ export const useAutoSave = (key: string, enabled = true, edit?: EditDraftBase) =
   const store = useEditorStore();
   const latestDraftRef = useRef<EditorDraft>(draftFromState(store.getState()));
   const discardedDraftRef = useRef<EditorDraft | undefined>(undefined);
+  // An edit's draft is done once the edit is saved or cancelled. What the editor shows after
+  // that (it is cleared after a save) is not part of the edit, and stored under its key it
+  // would come back in the next edit of the memo as an empty draft of an older version.
+  const editFinishedRef = useRef(false);
   // Read through a ref: the base is fixed for the life of an edit, and is not a reason to re-subscribe.
   const editRef = useRef(edit);
   editRef.current = edit;
@@ -74,6 +78,7 @@ export const useAutoSave = (key: string, enabled = true, edit?: EditDraftBase) =
 
     const persist = (draft: EditorDraft) => {
       latestDraftRef.current = draft;
+      if (editFinishedRef.current) return;
       if (discardedDraftRef.current !== undefined && !sameDraft(discardedDraftRef.current, draft)) {
         discardedDraftRef.current = undefined;
       }
@@ -98,13 +103,14 @@ export const useAutoSave = (key: string, enabled = true, edit?: EditDraftBase) =
   useEffect(() => {
     if (!enabled || baseTime === writtenBaseRef.current) return;
     writtenBaseRef.current = baseTime;
-    writeDraft(key, latestDraftRef.current, editRef.current, cacheService.saveNow);
+    if (!editFinishedRef.current) writeDraft(key, latestDraftRef.current, editRef.current, cacheService.saveNow);
   }, [key, enabled, baseTime]);
 
   useEffect(() => {
     if (!enabled) return;
 
     const flushDraft = () => {
+      if (editFinishedRef.current) return;
       if (discardedDraftRef.current && sameDraft(discardedDraftRef.current, latestDraftRef.current)) {
         return;
       }
@@ -131,6 +137,7 @@ export const useAutoSave = (key: string, enabled = true, edit?: EditDraftBase) =
 
   const discardDraft = useCallback(() => {
     discardedDraftRef.current = latestDraftRef.current;
+    if (editRef.current) editFinishedRef.current = true;
     cacheService.clear(key);
   }, [key]);
 

@@ -85,7 +85,12 @@ export function initialEditorState({
     // its draft behind. It is restored over the memo; a draft with no base time is not one
     // of these and is dropped.
     const draft = cacheService.has(draftKey) ? cacheService.loadDraft(draftKey) : undefined;
-    if (draft?.baseUpdateTime === undefined) {
+    const memoChanged = draft?.baseUpdateTime !== undefined && draft.baseUpdateTime !== memoUpdateTimeKey(memo);
+    // An empty draft over an older version holds nothing to keep. Saving an edit used to leave
+    // one behind (the editor is cleared after a save), and it would ask about a change the
+    // user made themselves; it is dropped like a draft that isn't one.
+    const leftEmptyBySave = memoChanged && draft.content.trim() === "" && draft.attachments.length === 0;
+    if (draft?.baseUpdateTime === undefined || leftEmptyBySave) {
       cacheService.clear(draftKey);
       return { ...base, ...fromMemo };
     }
@@ -100,7 +105,7 @@ export function initialEditorState({
         visibility: draft.visibility ?? fromMemo.metadata.visibility,
         space: draft.space,
       },
-      restoredEditDraft: { memoChanged: draft.baseUpdateTime !== memoUpdateTimeKey(memo), baseUpdateTime: draft.baseUpdateTime },
+      restoredEditDraft: { memoChanged, baseUpdateTime: draft.baseUpdateTime },
     };
   }
   const draft = cacheService.loadDraft(draftKey);
