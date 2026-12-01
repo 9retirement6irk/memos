@@ -103,6 +103,8 @@ Mealie profile.
 
 - **Pages:** a memo's drawings work as pages of one drawing, with tabs in the drawing sheet and the
   viewer. **Add page** puts a new page after the current one.
+- **Download:** the button at the top of the drawing viewer saves the page on screen as a PNG
+  (`Drawing.png`, without the `.canvas`), for anyone who can see the memo.
 - **Markup on images:** upstream's Markup, on this sheet. **Markup** on an image in the composer or
   in a saved memo's image preview draws over it in red; the original stays and the markup is added
   right after it.

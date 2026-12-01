@@ -1,7 +1,7 @@
 import type { CanvasHandle } from "@usememos/canvas";
 import { Canvas } from "@usememos/canvas/react";
 import { Button, Dialog, Spinner, Tooltip } from "@usememos/ui";
-import { PaletteIcon, ScanTextIcon, XIcon } from "lucide-react";
+import { DownloadIcon, PaletteIcon, ScanTextIcon, XIcon } from "lucide-react";
 import { type ReactElement, useEffect, useEffectEvent, useRef, useState } from "react";
 import { uploadService } from "@/components/MemoEditor/edit/services/uploadService";
 import { useReadText } from "@/components/TextExtraction";
@@ -18,7 +18,15 @@ import { useTranslate } from "@/utils/i18n";
 import { canManageAttachment, canManageMemo } from "@/utils/user";
 import { DrawingDialogPopup, FloatingAction, FloatingBar, FloatingRow } from "./DrawingFrame";
 import DrawingSheet from "./DrawingSheet";
-import { DrawingActionError, type DrawingContent, fetchDrawingFile, isDrawingFilename, readDrawing, sceneContent } from "./drawing";
+import {
+  DRAWING_FILENAME_SUFFIX,
+  DrawingActionError,
+  type DrawingContent,
+  fetchDrawingFile,
+  isDrawingFilename,
+  readDrawing,
+  sceneContent,
+} from "./drawing";
 import { PageTabs } from "./PageTabs";
 import { type DrawingPage, type DrawingPagesResult, isNewPageKey, placeNewPages } from "./pages";
 import { useCanvasTheme } from "./useCanvasTheme";
@@ -332,20 +340,20 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
               <IconAction size={size} label={t("common.close")} icon={<XIcon />} onClick={onClose} />
               <span className={cn("truncate text-mu-text", isWide ? "mu-label-sm" : "mu-label")}>{title}</span>
             </FloatingBar>
-            {(canEdit || readText.available) && (
-              <FloatingBar>
-                {/* The page on screen, as the picture it is saved as. */}
-                {readText.available && (
-                  <IconAction size={size} label={t("text-extraction.read-text")} icon={<ScanTextIcon />} onClick={readText.open} />
-                )}
-                {/* Flat inside the bar: the bar is the one bordered surface. */}
-                {canEdit && (
-                  <Button variant="ghost" size={size} icon={<PaletteIcon />} disabled={!scene} onClick={() => setIsEditing(true)}>
-                    {t("common.edit")}
-                  </Button>
-                )}
-              </FloatingBar>
-            )}
+            <FloatingBar>
+              {/* The page on screen, as the picture it is saved as: for anyone who can see it. */}
+              <IconAction size={size} label={t("common.download")} icon={<DownloadIcon />} onClick={() => downloadPage(active)} />
+              {/* The text written on the page on screen. */}
+              {readText.available && (
+                <IconAction size={size} label={t("text-extraction.read-text")} icon={<ScanTextIcon />} onClick={readText.open} />
+              )}
+              {/* Flat inside the bar: the bar is the one bordered surface. */}
+              {canEdit && (
+                <Button variant="ghost" size={size} icon={<PaletteIcon />} disabled={!scene} onClick={() => setIsEditing(true)}>
+                  {t("common.edit")}
+                </Button>
+              )}
+            </FloatingBar>
           </FloatingRow>
           {/* The zoom keeps the place it has in the sheet: bottom left, clear of where a phone's tools go. */}
           <FloatingRow edge="bottom" className="justify-start max-sm:bottom-[calc(72px+env(safe-area-inset-bottom))]">
@@ -377,6 +385,24 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
       {readText.dialog}
     </Dialog.Root>
   );
+};
+
+/**
+ * The name a drawing downloads as: its file's name without the ".canvas" that marks a drawing,
+ * so "Drawing.canvas.png" saves as "Drawing.png". Any other picture keeps its name.
+ */
+export const downloadName = (filename: string): string =>
+  filename.toLowerCase().endsWith(DRAWING_FILENAME_SUFFIX) ? `${filename.slice(0, -DRAWING_FILENAME_SUFFIX.length)}.png` : filename;
+
+/**
+ * Saves a page as the PNG it is stored as: the drawing as it looks, which any image viewer opens.
+ */
+const downloadPage = (attachment: Attachment) => {
+  const link = document.createElement("a");
+  link.href = getAttachmentUrl(attachment);
+  link.download = downloadName(attachment.filename);
+  link.rel = "noopener";
+  link.click();
 };
 
 /** An icon-only ghost Button named by its Tooltip. */

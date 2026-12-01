@@ -5,7 +5,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { insertSceneChunk, type Scene } from "@usememos/canvas";
 import { forwardRef, useImperativeHandle } from "react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import DrawingViewer from "@/components/DrawingSheet/DrawingViewer";
+import DrawingViewer, { downloadName } from "@/components/DrawingSheet/DrawingViewer";
 import { AttachmentGallery } from "@/components/MemoMetadata/Attachment/AttachmentListView";
 import { AttachmentSchema } from "@/types/proto/api/attachment_service_pb";
 import { MemoSchema } from "@/types/proto/api/memo_service_pb";
@@ -242,6 +242,30 @@ describe("DrawingViewer pages", () => {
     await waitFor(() => expect(tabs[0]).toHaveAttribute("aria-pressed", "true"));
     // The tab turns pressed before the new page's canvas has rendered, so wait for the canvas too.
     await waitFor(() => expect(mocks.canvasProps.at(-1)?.readOnly).toBe(true));
+  });
+
+  it("downloads the page on screen as the PNG it is saved as, for anyone who can see it", async () => {
+    mocks.getMemo.mockResolvedValue(twoPages);
+    const clicked = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+    render(<DrawingViewer attachment={second} memo={twoPages} canEdit={false} onClose={vi.fn()} onNoScene={vi.fn()} />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "common.download" }));
+    expect(clicked).toHaveBeenCalledTimes(1);
+    const link = clicked.mock.contexts[0] as HTMLAnchorElement;
+    expect(link.href).toContain(second.name.split("/")[1]);
+    expect(link.download).toBe(downloadName(second.filename));
+    expect(link.download.endsWith(".canvas.png")).toBe(false);
+
+    fireEvent.click(screen.getAllByRole("button", { name: "editor.drawing.page" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "common.download" }));
+    expect((clicked.mock.contexts[1] as HTMLAnchorElement).href).toContain(drawing.name.split("/")[1]);
+    clicked.mockRestore();
+  });
+
+  it("names a downloaded drawing without the .canvas that marks it", () => {
+    expect(downloadName("Drawing.canvas.png")).toBe("Drawing.png");
+    expect(downloadName("quote.pdf.p2.CANVAS.PNG")).toBe("quote.pdf.p2.png");
+    expect(downloadName("photo.jpg")).toBe("photo.jpg");
   });
 
   it("adds a page from Edit as a new drawing right after the page before it", async () => {
