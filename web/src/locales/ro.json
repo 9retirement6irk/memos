@@ -1417,6 +1417,13 @@
       "token": "Token API",
       "token-keep": "Lasă gol pentru a păstra tokenul salvat",
       "token-help": "Creează unul în Mealie, în profilul tău › Tokenuri API."
+    },
+    "connections": {
+      "label": "Conexiuni"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Trimite mementoul de serie al jurnalului tău pe telefon prin propriul tău Home Assistant. Tokenul tău de acces rămâne pe acest server."
     }
   },
   "tooltip": {
@@ -1839,7 +1846,9 @@
       "view-title": "Afișarea spațiului jurnalului",
       "view-description": "Cum își listează intrările spațiul jurnalului. Dacă schimbi afișarea în spațiul jurnalului, se schimbă și aici.",
       "own-view": "Păstrează o afișare proprie",
-      "own-view-description": "Pagina principală și celelalte spații păstrează afișarea aleasă acolo."
+      "own-view-description": "Pagina principală și celelalte spații păstrează afișarea aleasă acolo.",
+      "reminder-moved": "Mementourile se configurează în conexiunea cu Home Assistant.",
+      "reminder-open": "Deschide Conexiuni › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Foarte neplăcut",

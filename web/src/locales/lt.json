@@ -1420,6 +1420,13 @@
       "token": "API raktas",
       "token-keep": "Palikite tuščią, kad būtų išsaugotas įrašytas raktas",
       "token-help": "Susikurkite jį Mealie savo profilyje › API raktai."
+    },
+    "connections": {
+      "label": "Jungtys"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Siunčia jūsų dienoraščio serijos priminimą į telefoną per jūsų pačių Home Assistant. Prieigos raktas lieka šiame serveryje."
     }
   },
   "tooltip": {
@@ -1843,7 +1850,9 @@
       "view-title": "Dienoraščio erdvės rodinys",
       "view-description": "Kaip dienoraščio erdvė rodo įrašus. Pakeitus rodinį dienoraščio erdvėje, jis pasikeičia ir čia.",
       "own-view": "Išlaikyti savo rodinį",
-      "own-view-description": "Pradžia ir kitos erdvės išlaiko jose nustatytą rodinį."
+      "own-view-description": "Pradžia ir kitos erdvės išlaiko jose nustatytą rodinį.",
+      "reminder-moved": "Priminimai nustatomi Home Assistant jungtyje.",
+      "reminder-open": "Atidaryti Jungtys › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Labai nemalonu",

@@ -1376,6 +1376,13 @@
       "token": "API-Token",
       "token-keep": "Leer lassen, um das gespeicherte Token zu behalten",
       "token-help": "Erstelle eins in Mealie unter deinem Profil › API-Tokens."
+    },
+    "connections": {
+      "label": "Verbindungen"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Sendet die Serien-Erinnerung deines Tagebuchs über dein eigenes Home Assistant an dein Telefon. Dein Zugriffstoken bleibt auf diesem Server."
     }
   },
   "tooltip": {
@@ -1835,7 +1842,9 @@
       "view-title": "Ansicht des Tagebuch-Space",
       "view-description": "Wie der Tagebuch-Space seine Einträge auflistet. Änderst du die Ansicht im Tagebuch-Space, ändert sie sich auch hier.",
       "own-view": "Eigene Ansicht behalten",
-      "own-view-description": "Startseite und andere Spaces behalten die Ansicht, die du dort eingestellt hast."
+      "own-view-description": "Startseite und andere Spaces behalten die Ansicht, die du dort eingestellt hast.",
+      "reminder-moved": "Erinnerungen werden in deiner Home-Assistant-Verbindung eingerichtet.",
+      "reminder-open": "Verbindungen › Home Assistant öffnen"
     },
     "valence": {
       "very-unpleasant": "Sehr unangenehm",

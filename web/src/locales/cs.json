@@ -1382,6 +1382,13 @@
       "token": "Token API",
       "token-keep": "Ponechte prázdné, chcete-li zachovat uložený token",
       "token-help": "Vytvořte ho v Mealie ve svém profilu › Tokeny API."
+    },
+    "connections": {
+      "label": "Propojení"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Posílá připomenutí série vašeho deníku do telefonu přes váš vlastní Home Assistant. Přístupový token zůstává na tomto serveru."
     }
   },
   "tooltip": {
@@ -1843,7 +1850,9 @@
       "view-title": "Zobrazení prostoru deníku",
       "view-description": "Jak prostor deníku zobrazuje záznamy. Když změníš zobrazení v prostoru deníku, změní se i zde.",
       "own-view": "Ponechat vlastní zobrazení",
-      "own-view-description": "Domů a ostatní prostory si ponechají zobrazení, které jsi tam nastavil."
+      "own-view-description": "Domů a ostatní prostory si ponechají zobrazení, které jsi tam nastavil.",
+      "reminder-moved": "Připomenutí se nastavují v propojení s Home Assistant.",
+      "reminder-open": "Otevřít Propojení › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Velmi nepříjemně",

@@ -1345,6 +1345,13 @@
       "token": "رمز API",
       "token-keep": "اتركه فارغًا للاحتفاظ بالرمز المحفوظ",
       "token-help": "أنشئ واحدًا في Mealie من ملفك الشخصي › رموز API."
+    },
+    "connections": {
+      "label": "الاتصالات"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "يرسل تذكير سلسلة يومياتك إلى هاتفك عبر Home Assistant الخاص بك. يبقى رمز الوصول على هذا الخادم."
     }
   },
   "tooltip": {
@@ -1851,7 +1858,9 @@
       "view-title": "عرض مساحة اليوميات",
       "view-description": "طريقة عرض مساحة اليوميات لإدخالاتها. تغيير العرض داخل مساحة اليوميات يغيّره هنا أيضًا.",
       "own-view": "الاحتفاظ بعرض خاص",
-      "own-view-description": "تحتفظ الصفحة الرئيسية والمساحات الأخرى بالعرض الذي اخترته فيها."
+      "own-view-description": "تحتفظ الصفحة الرئيسية والمساحات الأخرى بالعرض الذي اخترته فيها.",
+      "reminder-moved": "تُضبط التذكيرات من اتصال Home Assistant الخاص بك.",
+      "reminder-open": "فتح الاتصالات › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "مزعج جدًا",

@@ -1509,6 +1509,13 @@
       "token": "API token",
       "token-keep": "Leave empty to keep the saved token",
       "token-help": "Make one in Mealie under your profile › API Tokens."
+    },
+    "connections": {
+      "label": "Connections"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Sends your journal's streak reminder to your phone through your own Home Assistant. Your access token stays on this server."
     }
   },
   "space": {
@@ -1835,7 +1842,9 @@
       "view-title": "Journal Space view",
       "view-description": "How the journal Space lists its entries. Changing the view while in the journal Space changes it here too.",
       "own-view": "Keep its own view",
-      "own-view-description": "Home and other Spaces keep the view you set there."
+      "own-view-description": "Home and other Spaces keep the view you set there.",
+      "reminder-moved": "Reminders are set up with your Home Assistant connection.",
+      "reminder-open": "Open Connections › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Very unpleasant",

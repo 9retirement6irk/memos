@@ -1333,6 +1333,13 @@
       "token": "API 토큰",
       "token-keep": "저장된 토큰을 유지하려면 비워 두세요",
       "token-help": "Mealie의 프로필 › API 토큰에서 만드세요."
+    },
+    "connections": {
+      "label": "연결"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "내 Home Assistant를 통해 저널 연속 기록 알림을 휴대폰으로 보냅니다. 액세스 토큰은 이 서버에 보관됩니다."
     }
   },
   "tooltip": {
@@ -1835,7 +1842,9 @@
       "view-title": "일기 스페이스 보기",
       "view-description": "일기 스페이스에서 항목을 보여 주는 방식. 일기 스페이스에서 보기를 바꾸면 여기도 바뀝니다.",
       "own-view": "별도 보기 유지",
-      "own-view-description": "홈과 다른 스페이스는 각각 설정한 보기를 그대로 유지합니다."
+      "own-view-description": "홈과 다른 스페이스는 각각 설정한 보기를 그대로 유지합니다.",
+      "reminder-moved": "알림은 Home Assistant 연결에서 설정합니다.",
+      "reminder-open": "연결 › Home Assistant 열기"
     },
     "valence": {
       "very-unpleasant": "매우 불쾌함",

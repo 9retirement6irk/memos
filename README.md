@@ -64,13 +64,14 @@ chooses which Spaces are listed.
   without changing Home's.
 - **Streak reminders:** reminders through Home Assistant at the times and on the days you choose.
   They can be sent only on days you haven't written, and warn you when a streak is at risk.
+  Set them up in **Settings → Connections → Home Assistant**.
 
 Entries are ordinary Markdown memos with tags such as `#mood/pleasant`, `#felt/grateful` and
 `#did/family`, so they read and search the same in stock Memos.
 
 ### Immich
 
-Connect your own [Immich](https://immich.app) server in **Settings → Immich**. Each user connects
+Connect your own [Immich](https://immich.app) server in **Settings → Connections → Immich**. Each user connects
 separately. Then:
 
 - **Insert image → Photos from Immich** in the editor's ＋ menu adds full-size copies to a memo. They keep
@@ -82,7 +83,7 @@ Your API key stays on the Memos server and is never sent back to the browser.
 
 ### Dawarich
 
-Connect [Dawarich](https://dawarich.app) in **Settings → Dawarich**, again per user.
+Connect [Dawarich](https://dawarich.app) in **Settings → Connections → Dawarich**, again per user.
 
 - **Add route** in the ＋ menu, under **Add location**, attaches a map of a day's travel, or of
   one journey. It shows the times and distance, over OpenStreetMap tiles that you can turn off.
@@ -90,7 +91,7 @@ Connect [Dawarich](https://dawarich.app) in **Settings → Dawarich**, again per
 
 ### Mealie
 
-Connect [Mealie](https://mealie.io) in **Settings → Mealie**, per user, with an API token from your
+Connect [Mealie](https://mealie.io) in **Settings → Connections → Mealie**, per user, with an API token from your
 Mealie profile.
 
 - **Add recipe** in the ＋ menu, under **Add route**, finds one of your recipes by name and attaches
@@ -323,7 +324,7 @@ The fork's extras reach outside your server only when you use them:
 
 | Service | When | What it sends |
 | --- | --- | --- |
-| Immich, Dawarich, Mealie, Home Assistant | After you connect them in Settings | Requests from the Memos server, with the key you gave it. Keys never go back to the browser. |
+| Immich, Dawarich, Mealie, Home Assistant | After you connect them in Settings → Connections, which has a tab for each | Requests from the Memos server, with the key you gave it. Keys never go back to the browser. |
 | [Open-Meteo](https://open-meteo.com) | Weather in a journal entry | The entry's place and hour, from your browser |
 | [Nominatim](https://nominatim.openstreetmap.org) (OpenStreetMap) | Searching for, or naming, a place | The search text or coordinates, from your browser |
 | OpenStreetMap tiles | Route maps with the map turned on | The map area shown, from your browser |

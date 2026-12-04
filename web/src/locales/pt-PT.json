@@ -1378,6 +1378,13 @@
       "token": "Token de API",
       "token-keep": "Deixe vazio para manter o token guardado",
       "token-help": "Crie um no Mealie, no seu perfil › Tokens de API."
+    },
+    "connections": {
+      "label": "Ligações"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Envia o lembrete de sequência do seu diário para o seu telemóvel através do seu próprio Home Assistant. O seu token de acesso fica neste servidor."
     }
   },
   "tooltip": {
@@ -1838,7 +1845,9 @@
       "view-title": "Vista do espaço do diário",
       "view-description": "Como o espaço do diário lista as entradas. Alterar a vista dentro do espaço do diário também a altera aqui.",
       "own-view": "Manter vista própria",
-      "own-view-description": "O início e os outros espaços mantêm a vista que definiu neles."
+      "own-view-description": "O início e os outros espaços mantêm a vista que definiu neles.",
+      "reminder-moved": "Os lembretes são configurados na sua ligação ao Home Assistant.",
+      "reminder-open": "Abrir Ligações › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Muito desagradável",

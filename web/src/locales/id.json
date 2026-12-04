@@ -1333,6 +1333,13 @@
       "token": "Token API",
       "token-keep": "Biarkan kosong untuk mempertahankan token yang tersimpan",
       "token-help": "Buat di Mealie pada profil Anda › Token API."
+    },
+    "connections": {
+      "label": "Koneksi"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Mengirim pengingat rangkaian jurnal Anda ke ponsel melalui Home Assistant milik Anda. Token akses Anda tetap di server ini."
     }
   },
   "tooltip": {
@@ -1835,7 +1842,9 @@
       "view-title": "Tampilan Space jurnal",
       "view-description": "Cara Space jurnal menampilkan entrinya. Mengubah tampilan di dalam Space jurnal juga mengubahnya di sini.",
       "own-view": "Pertahankan tampilan sendiri",
-      "own-view-description": "Beranda dan Space lain tetap memakai tampilan yang kamu atur di sana."
+      "own-view-description": "Beranda dan Space lain tetap memakai tampilan yang kamu atur di sana.",
+      "reminder-moved": "Pengingat diatur di koneksi Home Assistant Anda.",
+      "reminder-open": "Buka Koneksi › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Sangat tidak menyenangkan",

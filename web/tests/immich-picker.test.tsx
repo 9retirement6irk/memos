@@ -113,7 +113,7 @@ describe("Immich photo picker", () => {
     mocks.getConnection.mockResolvedValue({ configured: false, url: "" });
     renderWithQueries(<ImmichPickerDialog open onOpenChange={vi.fn()} onPick={vi.fn()} />);
     expect(await screen.findByText("immich.not-connected")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "common.settings" })).toHaveAttribute("href", "/setting#immich");
+    expect(screen.getByRole("link", { name: "common.settings" })).toHaveAttribute("href", "/setting#connections/immich");
     expect(mocks.listPhotos).not.toHaveBeenCalled();
   });
 });

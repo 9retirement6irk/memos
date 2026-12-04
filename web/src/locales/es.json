@@ -1377,6 +1377,13 @@
       "token": "Token de API",
       "token-keep": "Déjalo vacío para conservar el token guardado",
       "token-help": "Crea uno en Mealie, en tu perfil › Tokens de API."
+    },
+    "connections": {
+      "label": "Conexiones"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Envía el recordatorio de la racha de tu diario a tu teléfono a través de tu propio Home Assistant. Tu token de acceso se queda en este servidor."
     }
   },
   "tooltip": {
@@ -1836,7 +1843,9 @@
       "view-title": "Vista del espacio del diario",
       "view-description": "Cómo muestra sus entradas el espacio del diario. Si cambias la vista dentro del espacio del diario, también cambia aquí.",
       "own-view": "Mantener su propia vista",
-      "own-view-description": "El inicio y los demás espacios mantienen la vista que elegiste allí."
+      "own-view-description": "El inicio y los demás espacios mantienen la vista que elegiste allí.",
+      "reminder-moved": "Los recordatorios se configuran en tu conexión con Home Assistant.",
+      "reminder-open": "Abrir Conexiones › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Muy desagradable",

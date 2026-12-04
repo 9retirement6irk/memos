@@ -1455,6 +1455,13 @@
       "token": "API 權杖",
       "token-keep": "留空以保留已儲存的權杖",
       "token-help": "在 Mealie 的個人檔案 › API 權杖中建立一個。"
+    },
+    "connections": {
+      "label": "連線"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "透過你自己的 Home Assistant 把日記的連續紀錄提醒傳送到你的手機。存取權杖保存在此伺服器上。"
     }
   },
   "space": {
@@ -1835,7 +1842,9 @@
       "view-title": "日記空間檢視",
       "view-description": "日記空間列出項目的方式。在日記空間中變更檢視，這裡也會隨之變更。",
       "own-view": "保留獨立檢視",
-      "own-view-description": "首頁和其他空間保留你在那裡設定的檢視。"
+      "own-view-description": "首頁和其他空間保留你在那裡設定的檢視。",
+      "reminder-moved": "提醒在 Home Assistant 連線中設定。",
+      "reminder-open": "開啟 連線 › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "非常不愉快",

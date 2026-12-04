@@ -1414,6 +1414,13 @@
       "token": "API-tunnus",
       "token-keep": "Jätä tyhjäksi, niin tallennettu tunnus säilyy",
       "token-help": "Luo sellainen Mealiessa profiilisi kohdasta › API-tunnukset."
+    },
+    "connections": {
+      "label": "Yhteydet"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Lähettää päiväkirjasi putkimuistutuksen puhelimeesi oman Home Assistantisi kautta. Käyttöoikeustunnuksesi pysyy tällä palvelimella."
     }
   },
   "tooltip": {
@@ -1835,7 +1842,9 @@
       "view-title": "Päiväkirjan tilan näkymä",
       "view-description": "Miten päiväkirjan tila näyttää merkinnät. Kun muutat näkymää päiväkirjan tilassa, se muuttuu myös täällä.",
       "own-view": "Pidä oma näkymä",
-      "own-view-description": "Etusivu ja muut tilat pitävät niissä valitsemasi näkymän."
+      "own-view-description": "Etusivu ja muut tilat pitävät niissä valitsemasi näkymän.",
+      "reminder-moved": "Muistutukset määritetään Home Assistant -yhteydessä.",
+      "reminder-open": "Avaa Yhteydet › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Hyvin epämiellyttävä",

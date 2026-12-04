@@ -1333,6 +1333,13 @@
       "token": "API टोकन",
       "token-keep": "जतन केलेला टोकन ठेवण्यासाठी रिकामे सोडा",
       "token-help": "Mealie मध्ये तुमच्या प्रोफाइल › API टोकन येथे एक तयार करा."
+    },
+    "connections": {
+      "label": "जोडण्या"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "तुमच्या स्वतःच्या Home Assistant द्वारे तुमच्या जर्नलची सलगतेची आठवण तुमच्या फोनवर पाठवते. तुमचा अ‍ॅक्सेस टोकन याच सर्व्हरवर राहतो."
     }
   },
   "tooltip": {
@@ -1835,7 +1842,9 @@
       "view-title": "जर्नल स्पेसचे दृश्य",
       "view-description": "जर्नल स्पेस नोंदी कशा दाखवतो. जर्नल स्पेसमध्ये दृश्य बदलल्यास ते इथेही बदलते.",
       "own-view": "स्वतःचे दृश्य ठेवा",
-      "own-view-description": "होम आणि इतर स्पेस तिथे निवडलेले दृश्य ठेवतात."
+      "own-view-description": "होम आणि इतर स्पेस तिथे निवडलेले दृश्य ठेवतात.",
+      "reminder-moved": "आठवणी तुमच्या Home Assistant जोडणीमध्ये सेट केल्या जातात.",
+      "reminder-open": "जोडण्या › Home Assistant उघडा"
     },
     "valence": {
       "very-unpleasant": "खूप अप्रिय",
