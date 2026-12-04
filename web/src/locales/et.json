@@ -1396,7 +1396,9 @@
       "model-help": "Jäta tühjaks, et kasutada mudelit {{model}}.",
       "off": "Väljas",
       "provider-help": "Anthropicu (Claude) või Gemini teenusepakkuja ülaltoodud loendist.",
-      "title": "Teksti eraldamine"
+      "title": "Teksti eraldamine",
+      "read-drawings": "Loe joonistusi salvestamisel",
+      "read-drawings-help": "Iga uue või muudetud joonistuse käekiri loetakse ja lisatakse märkme teksti alla, kust otsing selle leiab. Iga joonistus saadetakse siin valitud teenusepakkujale."
     },
     "share-links": {
       "label": "Jagamislingid",
@@ -1963,7 +1965,14 @@
     "failed": "Teksti ei õnnestunud lugeda.",
     "add-to-memo": "Lisa memosse",
     "added": "Tekst lisati memosse.",
-    "add-failed": "Teksti ei õnnestunud memosse lisada."
+    "add-failed": "Teksti ei õnnestunud memosse lisada.",
+    "read-my-drawings": "Loe minu vanemaid joonistusi",
+    "read-my-drawings-description": "Loeb käekirja teie märkmete joonistustest, mida pole veel loetud, ja lisab selle igale märkmele.",
+    "read-drawings-action": "Loe",
+    "drawings-reading": "Joonistuste lugemine: märge {{done}} / {{total}}",
+    "drawings-read": "Valmis. Lisatud tekstiga joonistusi: {{count}}",
+    "drawings-limit": "Tunnilimiit on täis. Lisatud tekstiga joonistusi: {{count}}. Ülejäänute jaoks lugege hiljem uuesti.",
+    "drawings-failed": "Valmis. Lisatud tekstiga joonistusi: {{count}}. Lugemine ebaõnnestus: {{failed}}"
   },
   "flashcards": {
     "deck": "Õppekaardid",

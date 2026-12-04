@@ -93,9 +93,10 @@ func (x *index) reset() {
 }
 
 // rank returns the candidates whose vector is at least minScore close to
-// query, closest first; equal scores put the newer memo, the higher ID, first.
-// A candidate without a vector of the query's length is left out, and so is
-// everything when the vectors of identity are not loaded.
+// query and stands out from how close the query is to memos in general (see
+// standOutScore), closest first; equal scores put the newer memo, the higher
+// ID, first. A candidate without a vector of the query's length is left out,
+// and so is everything when the vectors of identity are not loaded.
 func (x *index) rank(identity string, query []float32, candidates []int32, minScore float32) []int32 {
 	type scored struct {
 		memoID int32
@@ -106,6 +107,14 @@ func (x *index) rank(identity string, query []float32, candidates []int32, minSc
 	if x.identity != identity {
 		return []int32{}
 	}
+	// Every memo's score, not only the candidates', shows what an unrelated memo scores for this query.
+	all := make([]float32, 0, len(x.vectors))
+	for _, vector := range x.vectors {
+		if len(vector) == len(query) {
+			all = append(all, dot(vector, query))
+		}
+	}
+	minScore = max(minScore, standOutScore(all))
 	matches := []scored{}
 	for _, memoID := range candidates {
 		vector, ok := x.vectors[memoID]

@@ -1,6 +1,7 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { useEffect } from "react";
 import { Outlet, ScrollRestoration } from "react-router-dom";
+import DrawingTextReader from "./components/TextExtraction/DrawingTextReader";
 import { useInstance } from "./contexts/InstanceContext";
 import { TimelineViewProvider } from "./contexts/ViewContext";
 import { useAeroAppIcons } from "./hooks/useAeroAppIcons";
@@ -83,6 +84,8 @@ const App = () => {
         <Outlet />
       </TimelineViewProvider>
       <ScrollRestoration />
+      {/* Reads the handwriting in saved drawings into their memos, when an admin turned that on. */}
+      <DrawingTextReader />
     </DirectionProvider>
   );
 };

@@ -1358,7 +1358,9 @@
       "model-help": "La feltet stå tomt for å bruke {{model}}.",
       "off": "Av",
       "provider-help": "En Anthropic- (Claude) eller Gemini-leverandør fra listen ovenfor.",
-      "title": "Tekstuttrekk"
+      "title": "Tekstuttrekk",
+      "read-drawings": "Les tegninger når de lagres",
+      "read-drawings-help": "Håndskriften i hver ny eller endret tegning leses og legges til under notatets tekst, der søket finner den. Hver tegning sendes til leverandøren som er valgt her."
     },
     "share-links": {
       "label": "Delingslenker",
@@ -1963,7 +1965,14 @@
     "failed": "Teksten kunne ikke leses.",
     "add-to-memo": "Legg til i memoet",
     "added": "Teksten ble lagt til i memoet.",
-    "add-failed": "Teksten kunne ikke legges til i memoet."
+    "add-failed": "Teksten kunne ikke legges til i memoet.",
+    "read-my-drawings": "Les de eldre tegningene mine",
+    "read-my-drawings-description": "Leser håndskriften i tegningene i notatene dine som ikke er lest ennå, og legger den til i hvert notat.",
+    "read-drawings-action": "Les",
+    "drawings-reading": "Leser tegninger: notat {{done}} av {{total}}",
+    "drawings-read": "Ferdig. Tegninger med tekst lagt til: {{count}}",
+    "drawings-limit": "Timegrensen er nådd. Tegninger med tekst lagt til: {{count}}. Les igjen senere for resten.",
+    "drawings-failed": "Ferdig. Tegninger med tekst lagt til: {{count}}. Kunne ikke leses: {{failed}}"
   },
   "flashcards": {
     "deck": "Studiekort",

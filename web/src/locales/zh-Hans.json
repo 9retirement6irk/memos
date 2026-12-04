@@ -1351,7 +1351,9 @@
       "model-help": "留空则使用 {{model}}。",
       "off": "关闭",
       "provider-help": "上方列表中的 Anthropic（Claude）或 Gemini 提供商。",
-      "title": "文本提取"
+      "title": "文本提取",
+      "read-drawings": "保存时读取绘图",
+      "read-drawings-help": "每张新建或修改的绘图中的手写文字都会被读取，并添加到备忘录正文下方，以便搜索找到。每张绘图都会发送给此处选择的提供商。"
     },
     "share-links": {
       "label": "分享链接",
@@ -1963,7 +1965,14 @@
     "failed": "无法读取文字。",
     "add-to-memo": "添加到备忘录",
     "added": "文字已添加到备忘录。",
-    "add-failed": "无法将文字添加到备忘录。"
+    "add-failed": "无法将文字添加到备忘录。",
+    "read-my-drawings": "读取我以前的绘图",
+    "read-my-drawings-description": "读取你的备忘录中尚未读取的绘图里的手写文字，并添加到各备忘录。",
+    "read-drawings-action": "读取",
+    "drawings-reading": "正在读取绘图：第 {{done}} 条备忘录，共 {{total}} 条",
+    "drawings-read": "已完成。已添加文字的绘图：{{count}}",
+    "drawings-limit": "已达到每小时上限。已添加文字的绘图：{{count}}。其余的请稍后再读取。",
+    "drawings-failed": "已完成。已添加文字的绘图：{{count}}。无法读取：{{failed}}"
   },
   "flashcards": {
     "deck": "抽认卡",

@@ -469,7 +469,10 @@ Recorded on 2026-12-01 while building the first version.
 - **Shared query code.** Each driver's memo `WHERE` builder moved out of `ListMemos` into `memoWhere`, which `ListMemos` and
   `ListMemoIDs` both use, and the batch memo conversion moved out of the `ListMemos` handler into `convertMemosFromStore`, which
   semantic search reuses.
-- **Minimum closeness.** `MinScore` is 0.3 as a cosine similarity. It is provisional: no real model was available to check it.
+- **Minimum closeness.** `MinScore` is 0.3 as a cosine similarity. It is a floor only: closeness scales differ per model, so a
+  memo must also stand out from the query's scores for every indexed memo (`standOutScore`): above their median by about
+  `sqrt(2 ln n)` robust standard deviations, the height the closest of `n` unrelated memos is expected to reach. With fewer than
+  20 indexed memos only the floor applies.
 - **Embedding size.** The suggested Gemini model returns 3,072 numbers by default, four times the memory and scan time of a
   768-number model.
 - **Rate limit.** `semantic_search_user` allows 120 searches per user per hour.

@@ -34,8 +34,8 @@ const maxTextRunes = 2000
 // MinScore is the least closeness, as a cosine similarity, at which a memo
 // counts as related to a query.
 //
-// It is provisional: closeness scales differ per model, and the value needs
-// checking against real memos for each suggested model.
+// It is a floor only: closeness scales differ per model, so a memo must also
+// stand out from the query's other scores (see standOutScore).
 const MinScore = 0.3
 
 // Config is the embedding capability as the instance has it set.

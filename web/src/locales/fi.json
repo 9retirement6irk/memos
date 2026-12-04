@@ -1396,7 +1396,9 @@
       "model-help": "Jätä tyhjäksi käyttääksesi mallia {{model}}.",
       "off": "Pois",
       "provider-help": "Anthropic- (Claude) tai Gemini-palveluntarjoaja yllä olevasta luettelosta.",
-      "title": "Tekstin poiminta"
+      "title": "Tekstin poiminta",
+      "read-drawings": "Lue piirrokset tallennettaessa",
+      "read-drawings-help": "Jokaisen uuden tai muutetun piirroksen käsiala luetaan ja lisätään muistion tekstin alle, mistä haku löytää sen. Jokainen piirros lähetetään tässä valitulle palveluntarjoajalle."
     },
     "share-links": {
       "label": "Jakolinkit",
@@ -1963,7 +1965,14 @@
     "failed": "Tekstiä ei voitu lukea.",
     "add-to-memo": "Lisää muistiinpanoon",
     "added": "Teksti lisättiin muistiinpanoon.",
-    "add-failed": "Tekstiä ei voitu lisätä muistiinpanoon."
+    "add-failed": "Tekstiä ei voitu lisätä muistiinpanoon.",
+    "read-my-drawings": "Lue vanhemmat piirrokseni",
+    "read-my-drawings-description": "Lukee käsialan muistioidesi piirroksista, joita ei ole vielä luettu, ja lisää sen kuhunkin muistioon.",
+    "read-drawings-action": "Lue",
+    "drawings-reading": "Luetaan piirroksia: muistio {{done}} / {{total}}",
+    "drawings-read": "Valmis. Piirroksia, joiden teksti lisättiin: {{count}}",
+    "drawings-limit": "Tuntiraja saavutettiin. Piirroksia, joiden teksti lisättiin: {{count}}. Lue loput myöhemmin uudelleen.",
+    "drawings-failed": "Valmis. Piirroksia, joiden teksti lisättiin: {{count}}. Lukeminen epäonnistui: {{failed}}"
   },
   "flashcards": {
     "deck": "Muistikortit",
