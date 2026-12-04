@@ -7,6 +7,7 @@ import { useInstance } from "@/contexts/InstanceContext";
 import { useView } from "@/contexts/ViewContext";
 import { useIsAero } from "@/hooks/useAppearance";
 import useCurrentUser from "@/hooks/useCurrentUser";
+import { useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { useSignOut } from "@/hooks/useSignOut";
 import { useTranslate } from "@/utils/i18n";
 
@@ -81,7 +82,8 @@ const AeroWindowFrame = ({ children, page }: FrameProps) => {
   const currentUser = useCurrentUser();
   const signOut = useSignOut();
   const { generalSetting } = useInstance();
-  const { maxColumns, fullWidth } = useView();
+  const { maxColumns } = useView();
+  const { fullWidth } = useDevicePreferences();
   const windowRef = useRef<HTMLDivElement>(null);
   useHugGrid(windowRef, maxColumns, fullWidth);
   const title = generalSetting.customProfile?.title || "Memos";

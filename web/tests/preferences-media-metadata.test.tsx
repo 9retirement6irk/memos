@@ -63,6 +63,7 @@ describe("PreferencesSection", () => {
     fireEvent.click(screen.getByRole("switch", { name: "memo.link-preview" }));
     fireEvent.click(screen.getByRole("switch", { name: "setting.preference.double-click-edit" }));
     fireEvent.click(screen.getByRole("switch", { name: "memo.compact-mode" }));
+    fireEvent.click(screen.getByRole("switch", { name: "memo.full-width" }));
     fireEvent.click(screen.getByRole("switch", { name: "memo.include-comments" }));
 
     expect(JSON.parse(localStorage.getItem(DEVICE_PREFERENCES_KEY) ?? "null")).toEqual({
@@ -70,6 +71,7 @@ describe("PreferencesSection", () => {
       doubleClickEdit: true,
       hiddenSidebarSpaces: [],
       compactMode: true,
+      fullWidth: true,
       includeComments: true,
       // Not toggled here: it stays on, its default.
       keepOnDevice: true,

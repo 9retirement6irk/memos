@@ -15,7 +15,9 @@ vi.mock("@/hooks/useSignOut", () => ({ useSignOut: () => mocks.signOut }));
 vi.mock("@/contexts/InstanceContext", () => ({
   useInstance: () => ({ generalSetting: { customProfile: { title: mocks.title } } }),
 }));
-vi.mock("@/contexts/ViewContext", () => ({ useView: () => ({ maxColumns: 1, fullWidth: mocks.fullWidth }) }));
+vi.mock("@/contexts/ViewContext", () => ({ useView: () => ({ maxColumns: 1 }) }));
+// Full width is a choice for this device (Settings → Preferences), since upstream moved it there.
+vi.mock("@/hooks/useDevicePreferences", () => ({ useDevicePreferences: () => ({ fullWidth: mocks.fullWidth }) }));
 // The fork's sign-out reaches the offline outbox, which loads i18n, whose loader asks findNearestMatchedLanguage.
 vi.mock("@/utils/i18n", () => ({ useTranslate: () => (key: string) => key, findNearestMatchedLanguage: () => "en" }));
 
@@ -71,7 +73,7 @@ describe("AppWindow", () => {
     expect(screen.queryByRole("button", { name: "common.sign-out" })).toBeNull();
   });
 
-  it("fills the page when the view's Full width is on", () => {
+  it("fills the page when Full width is on for this device", () => {
     mocks.fullWidth = true;
     const { container } = renderAt("/");
     expect(container.querySelector<HTMLElement>("[data-app-window]")?.style.maxWidth).toBe("none");

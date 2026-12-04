@@ -100,7 +100,7 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
 
   const toPage = useCallback(({ key, target }: DraftDrawing, content?: DrawingContent): DrawingPage => {
     const read = async (signal: AbortSignal) => {
-      const file = target.kind === "local" ? target.localFile.file : await fetchDrawingFile(target.attachment, signal);
+      const file = target.kind === "local" ? target.localFile.file : await fetchDrawingFile(target.attachment, { signal });
       const result = await readDrawing(file);
       if (!result.scene) pictures.current.add(key);
       return result;
@@ -140,7 +140,8 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
       const sourceId = source.kind === "local" ? source.localFile.previewUrl : source.attachment.name;
       setOpening(sourceId);
       try {
-        const file = source.kind === "local" ? source.localFile.file : await fetchDrawingFile(source.attachment, controller.signal);
+        const file =
+          source.kind === "local" ? source.localFile.file : await fetchDrawingFile(source.attachment, { signal: controller.signal });
         const content = await readDrawing(file);
         if (controller.signal.aborted) return;
         const drawings = draftDrawings(getState(), currentUser);

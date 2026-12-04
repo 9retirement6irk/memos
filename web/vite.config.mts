@@ -5,7 +5,7 @@ import { resolve } from "path";
 import { defineConfig, type Plugin, type ProxyOptions } from "vite";
 import { hookCanvasSource } from "./src/components/DrawingSheet/gzreader/canvasHook";
 import tailwindcss from "@tailwindcss/vite";
-import { serviceWorker } from "./vite/service-worker";
+import { serviceWorker } from "./vite/service-worker.mts";
 
 let devProxyServer = "http://localhost:8081";
 if (process.env.DEV_PROXY_SERVER && process.env.DEV_PROXY_SERVER.length > 0) {
@@ -47,15 +47,10 @@ export default defineConfig({
     // Production builds only: the dev server runs without a service worker.
     serviceWorker({
       entry: "src/sw/sw.ts",
-      publicDir: resolve(__dirname, "public"),
-      locales: readdirSync(resolve(__dirname, "src/locales")).map((file) => file.replace(/\.json$/, "")),
+      publicDir: resolve(import.meta.dirname, "public"),
+      locales: readdirSync(resolve(import.meta.dirname, "src/locales")).map((file) => file.replace(/\.json$/, "")),
     }),
   ],
-  define: {
-    // Changes with every build. Data the app kept in the browser is stamped with it, so a
-    // new version never reads what another version wrote.
-    __MEMOS_BUILD_ID__: JSON.stringify(Date.now().toString(36)),
-  },
   // The dev server's bundled copy of a dependency skips plugins, so the engine is served as it is.
   optimizeDeps: { exclude: ["@usememos/canvas"] },
   server: {
@@ -94,7 +89,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@/": `${resolve(__dirname, "src")}/`,
+      "@/": `${resolve(import.meta.dirname, "src")}/`,
     },
   },
   build: {

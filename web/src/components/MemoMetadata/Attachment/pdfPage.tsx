@@ -172,7 +172,7 @@ const useInk = (markup: Attachment | undefined): InkUrls & { links: PdfLink[] } 
       made.push(url);
       return url;
     };
-    fetchDrawingFile(markup, controller.signal)
+    fetchDrawingFile(markup, { signal: controller.signal })
       .then(readDrawing)
       .then(async (content) => {
         if (!content.scene || controller.signal.aborted) return null;

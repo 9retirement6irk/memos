@@ -120,7 +120,7 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
     const controller = new AbortController();
     loads.current.set(attachment.name, controller);
     setViews((current) => ({ ...current, [attachment.name]: { status: "loading" } }));
-    fetchDrawingFile(attachment, controller.signal)
+    fetchDrawingFile(attachment, { signal: controller.signal })
       .then(readDrawing)
       .then((content) => {
         if (controller.signal.aborted) return;
@@ -163,7 +163,7 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
   const uploadPage = async (key: string, file: File, over?: Attachment): Promise<{ saved: Attachment; isNew: boolean }> => {
     if (over && canManageAttachment(over, currentUser) && !copies.current.has(key)) {
       // Never over a drawing that changed since it was read here: another tab or person saved it.
-      const original = await readDrawing(await fetchDrawingFile(over));
+      const original = await readDrawing(await fetchDrawingFile(over, { cache: "no-store" }));
       if (!original.scene || sceneContent(original.scene) !== baselines.current.get(key)) {
         copies.current.add(key);
         setSavesCopy(true);
@@ -263,7 +263,7 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
         : {
             key: item.name,
             load: async (signal) => {
-              const content = await readDrawing(await fetchDrawingFile(item, signal));
+              const content = await readDrawing(await fetchDrawingFile(item, { signal }));
               if (!content.scene) pictures.current.add(item.name);
               remember(item.name, content);
               return content;
