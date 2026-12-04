@@ -3,7 +3,7 @@ import { BinaryWriter } from "@bufbuild/protobuf/wire";
 import { Code, ConnectError } from "@connectrpc/connect";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
-import AISection from "@/components/Settings/AISection";
+import AISection, { changesModelText } from "@/components/Settings/AISection";
 import { aiServiceClient } from "@/connect";
 import {
   AICapabilityKind,
@@ -124,6 +124,18 @@ it("uses the saved provider and its masked key when selecting it for transcripti
   });
   // The setting is replaced whole, so a capability that is off is sent as unset.
   expect(saved.textGeneration).toBeUndefined();
+});
+
+it("keeps a typed model ID that is not listed when the combobox closes", () => {
+  // What a browser reports, read from Chromium: typing, then closing the popup with Enter,
+  // Escape or Tab reports "input-clear" with the combobox's own event, while clearing the
+  // text by hand reports it with an input event.
+  expect(changesModelText({ reason: "input-change", event: { type: "input" } })).toBe(true);
+  expect(changesModelText({ reason: "item-press", event: { type: "click" } })).toBe(true);
+  expect(changesModelText({ reason: "input-clear", event: { type: "input" } })).toBe(true);
+  expect(changesModelText({ reason: "input-clear", event: { type: "base-ui" } })).toBe(false);
+  expect(changesModelText({ reason: "input-clear" })).toBe(false);
+  expect(changesModelText({ reason: "none", event: { type: "focusout" } })).toBe(false);
 });
 
 it("saves text generation with an existing key, keeps the transcription draft separate, and can disable the feature", async () => {

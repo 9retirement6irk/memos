@@ -656,6 +656,17 @@ function ProviderField({
 }
 
 /**
+ * Whether a change the model combobox reports is the user's: typing, picking a listed model, or
+ * clearing the text by editing it. Closing the popup (Enter, Escape, leaving the field) also
+ * reports "input-clear", with the combobox's own event rather than an input event; taken as a
+ * change, it would wipe a model ID the server doesn't list.
+ */
+export const changesModelText = (details: { reason: string; event?: { type: string } }): boolean =>
+  details.reason === "input-change" ||
+  details.reason === "item-press" ||
+  (details.reason === "input-clear" && details.event?.type === "input");
+
+/**
  * A model ID, typed or picked from what the saved provider lists. The type's suggested model comes
  * first. Any ID can be typed: some services do not list their models, and some list hundreds.
  */
@@ -694,8 +705,11 @@ function ModelField({
         inputValue={value}
         // The text is the value. A combobox resets its text to the picked item when it closes;
         // here nothing is picked by design, so only typing, picking and clearing change it.
+        // Closing the popup on Enter, Escape or leaving the field also reports "input-clear",
+        // from the combobox itself rather than an edit: that would wipe a model ID the server
+        // doesn't list, so only a clear the user made by editing the text counts.
         onInputValueChange={(next, details) => {
-          if (details.reason === "input-change" || details.reason === "item-press" || details.reason === "input-clear") onChange(next);
+          if (changesModelText(details)) onChange(next);
         }}
         disabled={disabled}
         readOnly={readOnly}
