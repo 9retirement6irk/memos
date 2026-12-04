@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -110,6 +111,73 @@ func TestHomeScents(t *testing.T) {
 
 	// With nothing recorded, a room counts as it is now.
 	require.Equal(t, []HomeScent{{Entity: "input_select.bedroom_bar", Name: "Desert Twilight"}}, homeScents(rooms, nil, states))
+}
+
+func TestRoomLabel(t *testing.T) {
+	t.Parallel()
+	for name, want := range map[string]string{
+		"Bedroom Scentsy Bar":                 "Bedroom",
+		"Main Room Diffuser Active fragrance": "Main Room",
+		"Bathroom Active fragrance":           "Bathroom",
+		"Kitchen Candle":                      "Kitchen",
+		"  Office   Wax Warmer ":              "Office",
+		// A name that is nothing but those words stays as it is.
+		"Scentsy Bar": "Scentsy Bar",
+		"":            "",
+	} {
+		require.Equal(t, want, roomLabel(name), name)
+	}
+}
+
+func TestFindScents(t *testing.T) {
+	t.Parallel()
+	state := func(id, name string) homeassistant.State {
+		return homeassistant.State{EntityID: id, FriendlyName: name}
+	}
+	states := []homeassistant.State{
+		state("todo.shopping", "Shopping"),
+		state("todo.fragrances", "Fragrances"),
+		state("input_text.wear_suggestion_day", "Wear Suggestion Day"),
+		state("input_text.wearing_now", "Wearing Now"),
+		state("input_text.scent_scores_office", "Scent Scores Office"),
+		state("input_select.bedroom_scentsy_bar", "Bedroom Scentsy Bar"),
+		state("input_select.main_room_scentsy_bar", "Main Room Scentsy Bar"),
+		state("input_select.tv_source", "TV Source"),
+		state("sensor.office_diffuser_active_fragrance", "Office Diffuser Active fragrance"),
+		state("sensor.bedroom_diffuser_active_fragrance", "Bedroom Active fragrance"),
+		// A diffuser's slots, levels and its slot chooser aren't what the room smells of.
+		state("sensor.office_diffuser_slot_2_fragrance", "Office Diffuser Slot 2 fragrance"),
+		state("sensor.office_diffuser_slot_2_fragrance_remaining", "Office Diffuser Slot 2 fragrance remaining"),
+		state("select.office_diffuser_fragrance", "Office Diffuser Fragrance"),
+		state("binary_sensor.office_slot_1_low_fragrance", "Office Slot 1 low fragrance"),
+		state("light.desk", "Desk"),
+		state("not an entity", "Scent"),
+	}
+	require.Equal(t, ScentsFound{
+		Wearing:    "input_text.wearing_now",
+		Fragrances: "todo.fragrances",
+		Rooms: []ScentRoom{
+			{Entity: "input_select.bedroom_scentsy_bar", Label: "Bedroom"},
+			{Entity: "sensor.bedroom_diffuser_active_fragrance", Label: "Bedroom"},
+			{Entity: "input_select.main_room_scentsy_bar", Label: "Main Room"},
+			{Entity: "sensor.office_diffuser_active_fragrance", Label: "Office"},
+		},
+	}, findScents(states))
+
+	// The same whatever order Home Assistant lists them in.
+	slices.Reverse(states)
+	require.Equal(t, "input_text.wearing_now", findScents(states).Wearing)
+	require.Len(t, findScents(states).Rooms, 4)
+
+	// Nothing that looks like a scent: nothing found, and an empty list, not null.
+	none := findScents([]homeassistant.State{state("light.desk", "Desk"), state("todo.shopping", "Shopping")})
+	require.Equal(t, ScentsFound{Rooms: []ScentRoom{}}, none)
+
+	many := []homeassistant.State{}
+	for i := range maxHomeScentEntities + 5 {
+		many = append(many, state("input_select.scent_"+strings.Repeat("a", i+1), "Room Scent"))
+	}
+	require.Len(t, findScents(many).Rooms, maxHomeScentEntities)
 }
 
 // askedLog counts the requests a fake Home Assistant was sent.
@@ -305,4 +373,10 @@ func TestScentEntitiesToChooseFrom(t *testing.T) {
 		{"id":"todo.fragrances","name":"Fragrances"}
 	]}`, recorder.Body.String())
 	require.Equal(t, http.StatusUnauthorized, env.request(http.MethodGet, "/api/journal/scents/entities", "", false).Code)
+
+	// And what looks like the user's scents among them.
+	recorder = env.request(http.MethodGet, "/api/journal/scents/detect", "", true)
+	require.Equal(t, http.StatusOK, recorder.Code, recorder.Body.String())
+	require.JSONEq(t, `{"wearing":"input_text.wearing_now","fragrances":"todo.fragrances","rooms":[]}`, recorder.Body.String())
+	require.Equal(t, http.StatusUnauthorized, env.request(http.MethodGet, "/api/journal/scents/detect", "", false).Code)
 }

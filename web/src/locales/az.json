@@ -2102,7 +2102,10 @@
       "rooms-help": "Dəyəri otağın ətri olan obyekt və otağın adı.",
       "room": "Otağın adı",
       "add-room": "Otaq əlavə et",
-      "needs-connection": "Əvvəlcə Home Assistant-ı qoşun: kart ardıcıllıq xatırlatmasının istifadə etdiyindən oxuyur."
+      "needs-connection": "Əvvəlcə Home Assistant-ı qoşun: kart ardıcıllıq xatırlatmasının istifadə etdiyindən oxuyur.",
+      "detect": "Ətirlərimi tap",
+      "detected": "Home Assistant-dan dolduruldu. Yoxlayın, sonra saxlayın.",
+      "detected-none": "Home Assistant-da ətirə bənzər heç nə yoxdur. Obyektləri özünüz yazın."
     }
   }
 }

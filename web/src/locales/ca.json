@@ -2103,7 +2103,10 @@
       "rooms-help": "Una entitat el valor de la qual és l'olor d'una habitació, i el nom de l'habitació.",
       "room": "Nom de l'habitació",
       "add-room": "Afegeix una habitació",
-      "needs-connection": "Connecta primer Home Assistant: la targeta llegeix del que fa servir el recordatori de ratxa."
+      "needs-connection": "Connecta primer Home Assistant: la targeta llegeix del que fa servir el recordatori de ratxa.",
+      "detect": "Troba les meves olors",
+      "detected": "Emplenat des del teu Home Assistant. Revisa-ho i desa.",
+      "detected-none": "Res del teu Home Assistant sembla una olor. Escriu les entitats tu mateix."
     }
   }
 }

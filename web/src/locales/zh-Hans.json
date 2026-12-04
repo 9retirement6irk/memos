@@ -2102,7 +2102,10 @@
       "rooms-help": "一个实体，其值是某个房间的香味，以及房间的名称。",
       "room": "房间名称",
       "add-room": "添加房间",
-      "needs-connection": "请先连接 Home Assistant：卡片读取的是连续记录提醒所用的那个。"
+      "needs-connection": "请先连接 Home Assistant：卡片读取的是连续记录提醒所用的那个。",
+      "detect": "查找我的香味",
+      "detected": "已从你的 Home Assistant 填入。请检查后保存。",
+      "detected-none": "你的 Home Assistant 中没有看起来像香味的内容。请手动输入实体。"
     }
   }
 }

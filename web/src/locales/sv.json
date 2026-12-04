@@ -2102,7 +2102,10 @@
       "rooms-help": "En entitet vars värde är doften i ett rum, och rummets namn.",
       "room": "Rummets namn",
       "add-room": "Lägg till ett rum",
-      "needs-connection": "Anslut Home Assistant först: kortet läser från den som din svitpåminnelse använder."
+      "needs-connection": "Anslut Home Assistant först: kortet läser från den som din svitpåminnelse använder.",
+      "detect": "Hitta mina dofter",
+      "detected": "Ifyllt från din Home Assistant. Kontrollera och spara.",
+      "detected-none": "Inget i din Home Assistant ser ut som en doft. Skriv in entiteterna själv."
     }
   }
 }

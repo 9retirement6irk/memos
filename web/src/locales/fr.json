@@ -2105,7 +2105,10 @@
       "rooms-help": "Une entité dont la valeur est le parfum d'une pièce, et le nom de la pièce.",
       "room": "Nom de la pièce",
       "add-room": "Ajouter une pièce",
-      "needs-connection": "Connectez d'abord Home Assistant : la carte lit celui qu'utilise votre rappel de série."
+      "needs-connection": "Connectez d'abord Home Assistant : la carte lit celui qu'utilise votre rappel de série.",
+      "detect": "Trouver mes parfums",
+      "detected": "Rempli depuis votre Home Assistant. Vérifiez, puis enregistrez.",
+      "detected-none": "Rien dans votre Home Assistant ne ressemble à un parfum. Saisissez les entités vous-même."
     }
   }
 }

@@ -2118,7 +2118,10 @@
       "rooms-help": "كيان قيمته رائحة غرفة، واسم الغرفة.",
       "room": "اسم الغرفة",
       "add-room": "إضافة غرفة",
-      "needs-connection": "صِل Home Assistant أولًا: تقرأ البطاقة من الذي يستخدمه تذكير السلسلة."
+      "needs-connection": "صِل Home Assistant أولًا: تقرأ البطاقة من الذي يستخدمه تذكير السلسلة.",
+      "detect": "اعثر على روائحي",
+      "detected": "تمت التعبئة من Home Assistant. راجعها ثم احفظ.",
+      "detected-none": "لا شيء في Home Assistant يبدو رائحة. اكتب الكيانات بنفسك."
     }
   }
 }

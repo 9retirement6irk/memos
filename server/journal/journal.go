@@ -72,6 +72,7 @@ func (s *Service) RegisterRoutes(mux *http.ServeMux) {
 	mux.Handle("POST /api/journal/scents", httphandler.Func(s.listScents))
 	mux.Handle("GET /api/journal/scents/picture", httphandler.Func(s.scentPicture))
 	mux.Handle("GET /api/journal/scents/entities", httphandler.Func(s.listScentEntities))
+	mux.Handle("GET /api/journal/scents/detect", httphandler.Func(s.detectScents))
 }
 
 var errNotSignedIn = &httphandler.Error{Code: http.StatusUnauthorized, Message: "sign in to use the journal"}

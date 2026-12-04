@@ -2102,7 +2102,10 @@
       "rooms-help": "Unha entidade cuxo valor é o aroma dun cuarto, e o nome do cuarto.",
       "room": "Nome do cuarto",
       "add-room": "Engadir un cuarto",
-      "needs-connection": "Conecta primeiro Home Assistant: a tarxeta le do que usa o teu recordatorio de racha."
+      "needs-connection": "Conecta primeiro Home Assistant: a tarxeta le do que usa o teu recordatorio de racha.",
+      "detect": "Buscar os meus aromas",
+      "detected": "Enchido desde o teu Home Assistant. Revísaos e garda.",
+      "detected-none": "Nada no teu Home Assistant semella un aroma. Escribe as entidades ti mesmo."
     }
   }
 }

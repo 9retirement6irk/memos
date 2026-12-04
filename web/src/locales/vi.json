@@ -2102,7 +2102,10 @@
       "rooms-help": "Một thực thể có giá trị là mùi hương của một phòng, và tên phòng.",
       "room": "Tên phòng",
       "add-room": "Thêm phòng",
-      "needs-connection": "Hãy kết nối Home Assistant trước: thẻ đọc từ Home Assistant mà lời nhắc chuỗi của bạn dùng."
+      "needs-connection": "Hãy kết nối Home Assistant trước: thẻ đọc từ Home Assistant mà lời nhắc chuỗi của bạn dùng.",
+      "detect": "Tìm mùi hương của tôi",
+      "detected": "Đã điền từ Home Assistant của bạn. Hãy kiểm tra rồi lưu.",
+      "detected-none": "Không có gì trong Home Assistant của bạn trông giống mùi hương. Hãy tự nhập các thực thể."
     }
   }
 }

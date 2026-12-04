@@ -2102,7 +2102,10 @@
       "rooms-help": "Değeri bir odanın kokusu olan bir varlık ve odanın adı.",
       "room": "Oda adı",
       "add-room": "Oda ekle",
-      "needs-connection": "Önce Home Assistant'ı bağlayın: kart, seri hatırlatmanızın kullandığından okur."
+      "needs-connection": "Önce Home Assistant'ı bağlayın: kart, seri hatırlatmanızın kullandığından okur.",
+      "detect": "Kokularımı bul",
+      "detected": "Home Assistant'ınızdan dolduruldu. Kontrol edip kaydedin.",
+      "detected-none": "Home Assistant'ınızda kokuya benzeyen bir şey yok. Varlıkları kendiniz yazın."
     }
   }
 }

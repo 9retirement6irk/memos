@@ -2102,7 +2102,10 @@
       "rooms-help": "An entity whose value is a room's scent, and the room's name.",
       "room": "Room name",
       "add-room": "Add a room",
-      "needs-connection": "Connect Home Assistant first: the card reads from the one your streak reminder uses."
+      "needs-connection": "Connect Home Assistant first: the card reads from the one your streak reminder uses.",
+      "detect": "Find my scents",
+      "detected": "Filled in from your Home Assistant. Check them, then save.",
+      "detected-none": "Nothing in your Home Assistant looks like a scent. Type the entities instead."
     }
   }
 }

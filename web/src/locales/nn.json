@@ -2102,7 +2102,10 @@
       "rooms-help": "Ein entitet der verdien er dufta i eit rom, og namnet på rommet.",
       "room": "Namn på rommet",
       "add-room": "Legg til eit rom",
-      "needs-connection": "Kopla til Home Assistant først: kortet les frå den rekkje-påminninga di bruker."
+      "needs-connection": "Kopla til Home Assistant først: kortet les frå den rekkje-påminninga di bruker.",
+      "detect": "Finn duftene mine",
+      "detected": "Fylt ut frå Home Assistant. Sjekk dei, og lagre.",
+      "detected-none": "Ingenting i Home Assistant ser ut som ei duft. Skriv inn entitetane sjølv."
     }
   }
 }

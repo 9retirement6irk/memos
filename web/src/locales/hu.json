@@ -2102,7 +2102,10 @@
       "rooms-help": "Egy entitás, amelynek értéke egy szoba illata, és a szoba neve.",
       "room": "Szoba neve",
       "add-room": "Szoba hozzáadása",
-      "needs-connection": "Előbb csatlakoztasd a Home Assistantot: a kártya abból olvas, amelyet a sorozat-emlékeztetőd használ."
+      "needs-connection": "Előbb csatlakoztasd a Home Assistantot: a kártya abból olvas, amelyet a sorozat-emlékeztetőd használ.",
+      "detect": "Illataim megkeresése",
+      "detected": "Kitöltve a Home Assistantodból. Ellenőrizd, majd mentsd.",
+      "detected-none": "A Home Assistantodban semmi sem tűnik illatnak. Írd be az entitásokat kézzel."
     }
   }
 }

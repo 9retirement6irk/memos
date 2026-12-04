@@ -2102,7 +2102,10 @@
       "rooms-help": "Een entiteit waarvan de waarde de geur van een kamer is, en de naam van de kamer.",
       "room": "Naam van de kamer",
       "add-room": "Kamer toevoegen",
-      "needs-connection": "Verbind eerst Home Assistant: de kaart leest uit degene die je reeksherinnering gebruikt."
+      "needs-connection": "Verbind eerst Home Assistant: de kaart leest uit degene die je reeksherinnering gebruikt.",
+      "detect": "Mijn geuren zoeken",
+      "detected": "Ingevuld vanuit je Home Assistant. Controleer ze en sla op.",
+      "detected-none": "Niets in je Home Assistant lijkt op een geur. Typ de entiteiten zelf."
     }
   }
 }

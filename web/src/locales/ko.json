@@ -2102,7 +2102,10 @@
       "rooms-help": "값이 방의 향인 엔티티와 방 이름입니다.",
       "room": "방 이름",
       "add-room": "방 추가",
-      "needs-connection": "먼저 Home Assistant를 연결하세요. 카드는 연속 기록 알림이 쓰는 Home Assistant에서 읽습니다."
+      "needs-connection": "먼저 Home Assistant를 연결하세요. 카드는 연속 기록 알림이 쓰는 Home Assistant에서 읽습니다.",
+      "detect": "내 향 찾기",
+      "detected": "Home Assistant에서 채웠습니다. 확인한 뒤 저장하세요.",
+      "detected-none": "Home Assistant에 향으로 보이는 것이 없습니다. 엔티티를 직접 입력하세요."
     }
   }
 }

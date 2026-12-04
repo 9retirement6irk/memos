@@ -2102,7 +2102,10 @@
       "rooms-help": "Entitas yang nilainya adalah wewangian sebuah ruangan, dan nama ruangannya.",
       "room": "Nama ruangan",
       "add-room": "Tambah ruangan",
-      "needs-connection": "Hubungkan Home Assistant dulu: kartu membaca dari yang dipakai pengingat rangkaian Anda."
+      "needs-connection": "Hubungkan Home Assistant dulu: kartu membaca dari yang dipakai pengingat rangkaian Anda.",
+      "detect": "Temukan wewangian saya",
+      "detected": "Diisi dari Home Assistant Anda. Periksa, lalu simpan.",
+      "detected-none": "Tidak ada di Home Assistant Anda yang tampak seperti wewangian. Ketik entitasnya sendiri."
     }
   }
 }
