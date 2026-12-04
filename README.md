@@ -184,13 +184,6 @@ location and camera details removed like any other photo. The original HEIC isn'
 Safari converts them itself; other browsers load a HEIC decoder (about 800 KB) the first time
 you add one. HEIC photos uploaded before this aren't changed, but **Read text** can read them.
 
-### Voice notes for any speech-to-text server
-
-Before a recording goes to be transcribed, the browser turns it into 16 kHz mono WAV, the audio
-Whisper works at (about 1.9 MB a minute). Browsers record WebM, Ogg or MP4, and some servers read
-only WAV and MP3: OpenVINO Model Server is one. WAV and MP3 files are sent as they are, and so is
-a recording the browser can't decode or one too long to fit the 25 MB limit as WAV.
-
 ### All your share links
 
 Stock Memos lists share links one memo at a time. **Settings → Share links** lists every link
