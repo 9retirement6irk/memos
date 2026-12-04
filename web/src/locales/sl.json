@@ -1364,7 +1364,9 @@
       "model-help": "Pustite prazno za uporabo {{model}}.",
       "off": "Izklopljeno",
       "provider-help": "Ponudnik Anthropic (Claude) ali Gemini s seznama zgoraj.",
-      "title": "Izločanje besedila"
+      "title": "Izločanje besedila",
+      "read-drawings": "Beri risbe ob shranjevanju",
+      "read-drawings-help": "Rokopis v vsaki novi ali spremenjeni risbi se prebere in doda pod besedilo zapiska, kjer ga najde iskanje. Vsaka risba se pošlje tukaj izbranemu ponudniku."
     },
     "share-links": {
       "label": "Povezave za deljenje",
@@ -1980,7 +1982,14 @@
     "failed": "Besedila ni bilo mogoče prebrati.",
     "add-to-memo": "Dodaj v beležko",
     "added": "Besedilo je bilo dodano v beležko.",
-    "add-failed": "Besedila ni bilo mogoče dodati v beležko."
+    "add-failed": "Besedila ni bilo mogoče dodati v beležko.",
+    "read-my-drawings": "Preberi moje starejše risbe",
+    "read-my-drawings-description": "Prebere rokopis v risbah vaših zapiskov, ki še niso bile prebrane, in ga doda vsakemu zapisku.",
+    "read-drawings-action": "Preberi",
+    "drawings-reading": "Branje risb: zapisek {{done}} od {{total}}",
+    "drawings-read": "Končano. Risbe z dodanim besedilom: {{count}}",
+    "drawings-limit": "Dosežena je urna omejitev. Risbe z dodanim besedilom: {{count}}. Preostale preberite pozneje.",
+    "drawings-failed": "Končano. Risbe z dodanim besedilom: {{count}}. Ni bilo mogoče prebrati: {{failed}}"
   },
   "flashcards": {
     "deck": "Kartice",

@@ -1396,7 +1396,9 @@
       "model-help": "Lad feltet være tomt for at bruge {{model}}.",
       "off": "Fra",
       "provider-help": "En Anthropic- (Claude) eller Gemini-udbyder fra listen ovenfor.",
-      "title": "Tekstudtræk"
+      "title": "Tekstudtræk",
+      "read-drawings": "Læs tegninger, når de gemmes",
+      "read-drawings-help": "Håndskriften i hver ny eller ændret tegning læses og tilføjes under notatets tekst, hvor søgningen finder den. Hver tegning sendes til den udbyder, der er valgt her."
     },
     "share-links": {
       "label": "Delingslinks",
@@ -1972,7 +1974,14 @@
     "failed": "Teksten kunne ikke læses.",
     "add-to-memo": "Føj til memo",
     "added": "Teksten blev føjet til memoet.",
-    "add-failed": "Teksten kunne ikke føjes til memoet."
+    "add-failed": "Teksten kunne ikke føjes til memoet.",
+    "read-my-drawings": "Læs mine ældre tegninger",
+    "read-my-drawings-description": "Læser håndskriften i tegningerne i dine notater, som endnu ikke er læst, og tilføjer den til hvert notat.",
+    "read-drawings-action": "Læs",
+    "drawings-reading": "Læser tegninger: notat {{done}} af {{total}}",
+    "drawings-read": "Færdig. Tegninger med tilføjet tekst: {{count}}",
+    "drawings-limit": "Timegrænsen er nået. Tegninger med tilføjet tekst: {{count}}. Læs igen senere for resten.",
+    "drawings-failed": "Færdig. Tegninger med tilføjet tekst: {{count}}. Kunne ikke læses: {{failed}}"
   },
   "flashcards": {
     "deck": "Flashcards",

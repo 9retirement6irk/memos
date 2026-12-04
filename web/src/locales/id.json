@@ -1315,7 +1315,9 @@
       "model-help": "Biarkan kosong untuk memakai {{model}}.",
       "off": "Mati",
       "provider-help": "Penyedia Anthropic (Claude) atau Gemini dari daftar di atas.",
-      "title": "Ekstraksi teks"
+      "title": "Ekstraksi teks",
+      "read-drawings": "Baca gambar saat disimpan",
+      "read-drawings-help": "Tulisan tangan di setiap gambar baru atau yang diubah dibaca dan ditambahkan di bawah teks memo, tempat pencarian menemukannya. Setiap gambar dikirim ke penyedia yang dipilih di sini."
     },
     "share-links": {
       "label": "Tautan berbagi",
@@ -1972,7 +1974,14 @@
     "failed": "Teks tidak dapat dibaca.",
     "add-to-memo": "Tambahkan ke memo",
     "added": "Teks ditambahkan ke memo.",
-    "add-failed": "Teks tidak dapat ditambahkan ke memo."
+    "add-failed": "Teks tidak dapat ditambahkan ke memo.",
+    "read-my-drawings": "Baca gambar lama saya",
+    "read-my-drawings-description": "Membaca tulisan tangan pada gambar di memo Anda yang belum dibaca, lalu menambahkannya ke setiap memo.",
+    "read-drawings-action": "Baca",
+    "drawings-reading": "Membaca gambar: memo {{done}} dari {{total}}",
+    "drawings-read": "Selesai. Gambar dengan teks ditambahkan: {{count}}",
+    "drawings-limit": "Batas per jam tercapai. Gambar dengan teks ditambahkan: {{count}}. Baca lagi nanti untuk sisanya.",
+    "drawings-failed": "Selesai. Gambar dengan teks ditambahkan: {{count}}. Tidak dapat dibaca: {{failed}}"
   },
   "flashcards": {
     "deck": "Kartu belajar",

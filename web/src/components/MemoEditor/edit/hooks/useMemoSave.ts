@@ -1,10 +1,13 @@
 import { Code, ConnectError } from "@connectrpc/connect";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
+import { isDrawingFilename } from "@/components/DrawingSheet/drawing";
 import { useNewMemo } from "@/contexts/NewMemoContext";
 import { attachmentKeys } from "@/hooks/useAttachmentQueries";
 import { memoDetailQueryOptions, useCreateMemo, useUpdateMemo } from "@/hooks/useMemoQueries";
+import { readsDrawings } from "@/hooks/useTextExtractionQueries";
 import { userKeys, userUsageQueryOptions } from "@/hooks/useUserQueries";
+import { queueDrawingRead } from "@/lib/drawingText";
 import { describeQuota, handleError } from "@/lib/error";
 import { findSizeLimitRefusal } from "@/lib/offline/limits";
 import { canQueueMemo, getOutboxUser, getPendingMemo, updateQueuedMemo } from "@/lib/offline/outbox";
@@ -172,6 +175,14 @@ export function useMemoSave({
 
       // Prevent the autosave unmount flush from restoring the saved draft.
       discardDraft();
+      // A new or edited drawing has its handwriting read into the memo, when an admin turned that on.
+      const drawings = state.localFiles.filter((file) => isDrawingFilename(file.file.name));
+      if (drawings.length > 0 && readsDrawings(queryClient)) {
+        queueDrawingRead(
+          result.memoName,
+          drawings.flatMap((file) => (file.replaces ? [file.replaces] : [])),
+        );
+      }
       // A moved memo may leave the feed it was edited in; say where it went.
       if (result.moved) {
         toast.add({ title: t("memo.moved"), type: "success" });

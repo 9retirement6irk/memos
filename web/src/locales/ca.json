@@ -1359,7 +1359,9 @@
       "model-help": "Deixeu-ho en blanc per fer servir {{model}}.",
       "off": "Desactivat",
       "provider-help": "Un proveïdor d'Anthropic (Claude) o de Gemini de la llista de més amunt.",
-      "title": "Extracció de text"
+      "title": "Extracció de text",
+      "read-drawings": "Llegeix els dibuixos en desar-los",
+      "read-drawings-help": "L'escriptura a mà de cada dibuix nou o modificat es llegeix i s'afegeix sota el text de la nota, on la cerca la troba. Cada dibuix s'envia al proveïdor triat aquí."
     },
     "share-links": {
       "label": "Enllaços per compartir",
@@ -1973,7 +1975,14 @@
     "failed": "No s'ha pogut llegir el text.",
     "add-to-memo": "Afegeix al memo",
     "added": "El text s'ha afegit al memo.",
-    "add-failed": "No s'ha pogut afegir el text al memo."
+    "add-failed": "No s'ha pogut afegir el text al memo.",
+    "read-my-drawings": "Llegeix els meus dibuixos antics",
+    "read-my-drawings-description": "Llegeix l'escriptura a mà dels dibuixos de les teves notes que encara no s'han llegit i l'afegeix a cada nota.",
+    "read-drawings-action": "Llegeix",
+    "drawings-reading": "S'estan llegint els dibuixos: nota {{done}} de {{total}}",
+    "drawings-read": "Fet. Dibuixos amb text afegit: {{count}}",
+    "drawings-limit": "S'ha arribat al límit per hora. Dibuixos amb text afegit: {{count}}. Torna a llegir més tard per a la resta.",
+    "drawings-failed": "Fet. Dibuixos amb text afegit: {{count}}. No s'han pogut llegir: {{failed}}"
   },
   "flashcards": {
     "deck": "Targetes de memòria",

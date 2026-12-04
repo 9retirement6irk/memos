@@ -1358,7 +1358,9 @@
       "model-help": "Leave empty to use {{model}}.",
       "off": "Off",
       "provider-help": "An Anthropic (Claude) or Gemini provider from the list above.",
-      "title": "Text extraction"
+      "title": "Text extraction",
+      "read-drawings": "Read drawings as they're saved",
+      "read-drawings-help": "The handwriting in each new or changed drawing is read and added under the memo's text, where search finds it. Every drawing is sent to the provider chosen here."
     },
     "share-links": {
       "label": "Share links",
@@ -1972,7 +1974,14 @@
     "failed": "The text couldn't be read.",
     "add-to-memo": "Add to memo",
     "added": "The text was added to the memo.",
-    "add-failed": "The text couldn't be added to the memo."
+    "add-failed": "The text couldn't be added to the memo.",
+    "read-my-drawings": "Read my older drawings",
+    "read-my-drawings-description": "Reads the handwriting in the drawings of your memos that haven't been read yet, and adds it to each memo.",
+    "read-drawings-action": "Read",
+    "drawings-reading": "Reading drawings: memo {{done}} of {{total}}",
+    "drawings-read": "Done. Drawings with text added: {{count}}",
+    "drawings-limit": "The hourly limit was reached. Drawings with text added: {{count}}. Read again later for the rest.",
+    "drawings-failed": "Done. Drawings with text added: {{count}}. Couldn't be read: {{failed}}"
   },
   "flashcards": {
     "deck": "Flashcards",

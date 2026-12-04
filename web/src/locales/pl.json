@@ -1364,7 +1364,9 @@
       "model-help": "Zostaw puste, aby użyć {{model}}.",
       "off": "Wyłączone",
       "provider-help": "Dostawca Anthropic (Claude) lub Gemini z listy powyżej.",
-      "title": "Wyodrębnianie tekstu"
+      "title": "Wyodrębnianie tekstu",
+      "read-drawings": "Odczytuj rysunki przy zapisie",
+      "read-drawings-help": "Pismo odręczne z każdego nowego lub zmienionego rysunku jest odczytywane i dodawane pod tekstem notatki, gdzie znajdzie je wyszukiwanie. Każdy rysunek jest wysyłany do wybranego tutaj dostawcy."
     },
     "share-links": {
       "label": "Linki udostępniania",
@@ -1980,7 +1982,14 @@
     "failed": "Nie udało się odczytać tekstu.",
     "add-to-memo": "Dodaj do notatki",
     "added": "Tekst został dodany do notatki.",
-    "add-failed": "Nie udało się dodać tekstu do notatki."
+    "add-failed": "Nie udało się dodać tekstu do notatki.",
+    "read-my-drawings": "Odczytaj moje starsze rysunki",
+    "read-my-drawings-description": "Odczytuje pismo odręczne z rysunków w Twoich notatkach, które nie zostały jeszcze odczytane, i dodaje je do każdej notatki.",
+    "read-drawings-action": "Odczytaj",
+    "drawings-reading": "Odczytywanie rysunków: notatka {{done}} z {{total}}",
+    "drawings-read": "Gotowe. Rysunki z dodanym tekstem: {{count}}",
+    "drawings-limit": "Osiągnięto limit godzinowy. Rysunki z dodanym tekstem: {{count}}. Resztę odczytaj później.",
+    "drawings-failed": "Gotowe. Rysunki z dodanym tekstem: {{count}}. Nie udało się odczytać: {{failed}}"
   },
   "flashcards": {
     "deck": "Fiszki",

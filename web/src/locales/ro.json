@@ -1399,7 +1399,9 @@
       "model-help": "Lasă gol pentru a folosi {{model}}.",
       "off": "Dezactivat",
       "provider-help": "Un furnizor Anthropic (Claude) sau Gemini din lista de mai sus.",
-      "title": "Extragerea textului"
+      "title": "Extragerea textului",
+      "read-drawings": "Citește desenele la salvare",
+      "read-drawings-help": "Scrisul de mână din fiecare desen nou sau modificat este citit și adăugat sub textul notiței, unde îl găsește căutarea. Fiecare desen este trimis furnizorului ales aici."
     },
     "share-links": {
       "label": "Linkuri de partajare",
@@ -1976,7 +1978,14 @@
     "failed": "Textul nu a putut fi citit.",
     "add-to-memo": "Adaugă la notă",
     "added": "Textul a fost adăugat la notă.",
-    "add-failed": "Textul nu a putut fi adăugat la notă."
+    "add-failed": "Textul nu a putut fi adăugat la notă.",
+    "read-my-drawings": "Citește desenele mele mai vechi",
+    "read-my-drawings-description": "Citește scrisul de mână din desenele notițelor tale care nu au fost încă citite și îl adaugă la fiecare notiță.",
+    "read-drawings-action": "Citește",
+    "drawings-reading": "Se citesc desenele: notița {{done}} din {{total}}",
+    "drawings-read": "Gata. Desene cu text adăugat: {{count}}",
+    "drawings-limit": "S-a atins limita pe oră. Desene cu text adăugat: {{count}}. Citește din nou mai târziu pentru rest.",
+    "drawings-failed": "Gata. Desene cu text adăugat: {{count}}. Nu s-au putut citi: {{failed}}"
   },
   "flashcards": {
     "deck": "Cartonașe",

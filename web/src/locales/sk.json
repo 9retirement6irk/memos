@@ -1402,7 +1402,9 @@
       "model-help": "Ponechajte prázdne pre použitie {{model}}.",
       "off": "Vypnuté",
       "provider-help": "Poskytovateľ Anthropic (Claude) alebo Gemini zo zoznamu vyššie.",
-      "title": "Extrakcia textu"
+      "title": "Extrakcia textu",
+      "read-drawings": "Čítať kresby pri uložení",
+      "read-drawings-help": "Rukopis v každej novej alebo zmenenej kresbe sa prečíta a pridá pod text poznámky, kde ho nájde vyhľadávanie. Každá kresba sa odošle tu zvolenému poskytovateľovi."
     },
     "share-links": {
       "label": "Odkazy na zdieľanie",
@@ -1980,7 +1982,14 @@
     "failed": "Text sa nepodarilo prečítať.",
     "add-to-memo": "Pridať do mema",
     "added": "Text bol pridaný do mema.",
-    "add-failed": "Text sa nepodarilo pridať do mema."
+    "add-failed": "Text sa nepodarilo pridať do mema.",
+    "read-my-drawings": "Prečítať moje staršie kresby",
+    "read-my-drawings-description": "Prečíta rukopis v kresbách vašich poznámok, ktoré ešte neboli prečítané, a pridá ho do každej poznámky.",
+    "read-drawings-action": "Prečítať",
+    "drawings-reading": "Čítanie kresieb: poznámka {{done}} z {{total}}",
+    "drawings-read": "Hotovo. Kresby s pridaným textom: {{count}}",
+    "drawings-limit": "Dosiahol sa hodinový limit. Kresby s pridaným textom: {{count}}. Zvyšok prečítajte neskôr.",
+    "drawings-failed": "Hotovo. Kresby s pridaným textom: {{count}}. Nepodarilo sa prečítať: {{failed}}"
   },
   "flashcards": {
     "deck": "Kartičky",

@@ -206,6 +206,32 @@ collapsed "Text from …" section that stock Memos shows too.
 - **Limits:** 20 scanned pages at a time, and 30 reads an hour for each user, since each one is
   paid for with the instance's key.
 
+**Drawings read as they're saved.** Search only sees a memo's typed text, so a memo that is all
+handwriting can't be found by what it says. An admin can turn on **Read drawings as they're
+saved** under Text extraction: each new or edited drawing is then read in the background and its
+text added under the memo's own, in the same collapsed section **Add to memo** makes. Ordinary
+search and AI search both find it, and you can correct a misread word like any other text.
+Editing the drawing replaces its section. **Read my older drawings**, in Settings → Preferences,
+does the same for drawings saved before this was on; it stops at the hourly limit and carries on
+from there the next time. Every drawing read this way is sent to the chosen provider.
+
+### AI search with your own model server
+
+Stock Memos' AI search ("find memos about…") scores every memo against the question and keeps
+those above one fixed score. That score suits the hosted models; a model you run yourself, such
+as Qwen3-Embedding through Ollama, llama.cpp or another OpenAI-compatible server, scores even
+unrelated memos above it, so a search for nonsense still returned memos. The fork changes two
+things:
+
+- **Results have to stand out.** A memo is kept only when it scores clearly above what unrelated
+  memos score for that same question, judged from the scores of all your memos. Weak matches at
+  the end of the list and searches about nothing in your memos drop away, whatever the model's
+  scale. With fewer than 20 memos indexed there is too little to judge by, and only the fixed
+  score applies.
+- **The model is told which text is the question.** Qwen3-Embedding, the English bge models and
+  mxbai-embed are trained to see a short instruction in front of a search query. The fork adds
+  it for those models; memos are indexed as before, so nothing is re-indexed.
+
 ### Share links
 
 Stock Memos' share links show one memo to someone who isn't signed in, even with public browsing
@@ -302,7 +328,7 @@ The fork's extras reach outside your server only when you use them:
 | [Open-Meteo](https://open-meteo.com) | Weather in a journal entry | The entry's place and hour, from your browser |
 | [Nominatim](https://nominatim.openstreetmap.org) (OpenStreetMap) | Searching for, or naming, a place | The search text or coordinates, from your browser |
 | OpenStreetMap tiles | Route maps with the map turned on | The map area shown, from your browser |
-| Anthropic (Claude) or Google (Gemini), whichever an admin chose | Read text | The picture of an image, drawing or scanned PDF page, from the Memos server with the instance's key |
+| Anthropic (Claude) or Google (Gemini), whichever an admin chose | Read text; saving a drawing, when an admin has drawings read as they're saved | The picture of an image, drawing or scanned PDF page, from the Memos server with the instance's key |
 
 Addresses you enter for Immich, Dawarich, Mealie and Home Assistant are checked before the server
 connects, and so is the address of the provider that **Read text** calls. Loopback, link-local and

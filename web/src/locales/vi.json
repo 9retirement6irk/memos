@@ -1315,7 +1315,9 @@
       "model-help": "Để trống để dùng {{model}}.",
       "off": "Tắt",
       "provider-help": "Một nhà cung cấp Anthropic (Claude) hoặc Gemini trong danh sách ở trên.",
-      "title": "Trích xuất văn bản"
+      "title": "Trích xuất văn bản",
+      "read-drawings": "Đọc bản vẽ khi lưu",
+      "read-drawings-help": "Chữ viết tay trong mỗi bản vẽ mới hoặc đã thay đổi được đọc và thêm vào bên dưới nội dung ghi chú, nơi tìm kiếm có thể thấy. Mỗi bản vẽ được gửi đến nhà cung cấp đã chọn ở đây."
     },
     "share-links": {
       "label": "Liên kết chia sẻ",
@@ -1972,7 +1974,14 @@
     "failed": "Không thể đọc văn bản.",
     "add-to-memo": "Thêm vào ghi chú",
     "added": "Đã thêm văn bản vào ghi chú.",
-    "add-failed": "Không thể thêm văn bản vào ghi chú."
+    "add-failed": "Không thể thêm văn bản vào ghi chú.",
+    "read-my-drawings": "Đọc các bản vẽ cũ của tôi",
+    "read-my-drawings-description": "Đọc chữ viết tay trong các bản vẽ thuộc ghi chú của bạn chưa được đọc và thêm vào từng ghi chú.",
+    "read-drawings-action": "Đọc",
+    "drawings-reading": "Đang đọc bản vẽ: ghi chú {{done}} / {{total}}",
+    "drawings-read": "Xong. Bản vẽ đã thêm văn bản: {{count}}",
+    "drawings-limit": "Đã đạt giới hạn mỗi giờ. Bản vẽ đã thêm văn bản: {{count}}. Hãy đọc lại sau cho phần còn lại.",
+    "drawings-failed": "Xong. Bản vẽ đã thêm văn bản: {{count}}. Không đọc được: {{failed}}"
   },
   "flashcards": {
     "deck": "Thẻ ghi nhớ",

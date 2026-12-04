@@ -1491,7 +1491,9 @@
       "model-help": "{{model}} istifadə etmək üçün boş saxlayın.",
       "off": "Söndürülüb",
       "provider-help": "Yuxarıdakı siyahıdan Anthropic (Claude) və ya Gemini provayderi.",
-      "title": "Mətnin çıxarılması"
+      "title": "Mətnin çıxarılması",
+      "read-drawings": "Rəsmləri saxlanılan kimi oxu",
+      "read-drawings-help": "Hər yeni və ya dəyişdirilmiş rəsmdəki əl yazısı oxunur və qeydin mətninin altına əlavə olunur ki, axtarış onu tapsın. Hər rəsm burada seçilmiş provayderə göndərilir."
     },
     "share-links": {
       "label": "Paylaşım keçidləri",
@@ -1972,7 +1974,14 @@
     "failed": "Mətni oxumaq mümkün olmadı.",
     "add-to-memo": "Qeydə əlavə et",
     "added": "Mətn qeydə əlavə edildi.",
-    "add-failed": "Mətni qeydə əlavə etmək mümkün olmadı."
+    "add-failed": "Mətni qeydə əlavə etmək mümkün olmadı.",
+    "read-my-drawings": "Köhnə rəsmlərimi oxu",
+    "read-my-drawings-description": "Qeydlərinizdəki hələ oxunmamış rəsmlərin əl yazısını oxuyur və hər qeydə əlavə edir.",
+    "read-drawings-action": "Oxu",
+    "drawings-reading": "Rəsmlər oxunur: qeyd {{done}} / {{total}}",
+    "drawings-read": "Hazırdır. Mətni əlavə olunan rəsmlər: {{count}}",
+    "drawings-limit": "Saatlıq limitə çatıldı. Mətni əlavə olunan rəsmlər: {{count}}. Qalanları üçün sonra yenidən oxuyun.",
+    "drawings-failed": "Hazırdır. Mətni əlavə olunan rəsmlər: {{count}}. Oxunmadı: {{failed}}"
   },
   "flashcards": {
     "deck": "Fləş kartlar",

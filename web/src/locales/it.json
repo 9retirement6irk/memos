@@ -1360,7 +1360,9 @@
       "model-help": "Lascia vuoto per usare {{model}}.",
       "off": "Disattivata",
       "provider-help": "Un fornitore Anthropic (Claude) o Gemini dall'elenco qui sopra.",
-      "title": "Estrazione del testo"
+      "title": "Estrazione del testo",
+      "read-drawings": "Leggi i disegni al salvataggio",
+      "read-drawings-help": "La scrittura a mano di ogni disegno nuovo o modificato viene letta e aggiunta sotto il testo della nota, dove la ricerca la trova. Ogni disegno viene inviato al fornitore scelto qui."
     },
     "share-links": {
       "label": "Link di condivisione",
@@ -1975,7 +1977,14 @@
     "failed": "Impossibile leggere il testo.",
     "add-to-memo": "Aggiungi al memo",
     "added": "Il testo è stato aggiunto al memo.",
-    "add-failed": "Impossibile aggiungere il testo al memo."
+    "add-failed": "Impossibile aggiungere il testo al memo.",
+    "read-my-drawings": "Leggi i miei disegni precedenti",
+    "read-my-drawings-description": "Legge la scrittura a mano dei disegni delle tue note non ancora letti e la aggiunge a ciascuna nota.",
+    "read-drawings-action": "Leggi",
+    "drawings-reading": "Lettura dei disegni: nota {{done}} di {{total}}",
+    "drawings-read": "Fatto. Disegni con testo aggiunto: {{count}}",
+    "drawings-limit": "È stato raggiunto il limite orario. Disegni con testo aggiunto: {{count}}. Rileggi più tardi per il resto.",
+    "drawings-failed": "Fatto. Disegni con testo aggiunto: {{count}}. Non letti: {{failed}}"
   },
   "flashcards": {
     "deck": "Flashcard",

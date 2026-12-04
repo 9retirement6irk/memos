@@ -1361,7 +1361,9 @@
       "model-help": "Ostavite prazno za {{model}}.",
       "off": "Isključeno",
       "provider-help": "Pružatelj Anthropic (Claude) ili Gemini s popisa iznad.",
-      "title": "Izdvajanje teksta"
+      "title": "Izdvajanje teksta",
+      "read-drawings": "Čitaj crteže pri spremanju",
+      "read-drawings-help": "Rukopis u svakom novom ili izmijenjenom crtežu čita se i dodaje ispod teksta bilješke, gdje ga pretraga pronalazi. Svaki crtež šalje se ovdje odabranom pružatelju."
     },
     "share-links": {
       "label": "Poveznice za dijeljenje",
@@ -1976,7 +1978,14 @@
     "failed": "Tekst nije bilo moguće pročitati.",
     "add-to-memo": "Dodaj u memo",
     "added": "Tekst je dodan u memo.",
-    "add-failed": "Tekst nije bilo moguće dodati u memo."
+    "add-failed": "Tekst nije bilo moguće dodati u memo.",
+    "read-my-drawings": "Pročitaj moje starije crteže",
+    "read-my-drawings-description": "Čita rukopis u crtežima vaših bilješki koji još nisu pročitani i dodaje ga svakoj bilješci.",
+    "read-drawings-action": "Pročitaj",
+    "drawings-reading": "Čitanje crteža: bilješka {{done}} od {{total}}",
+    "drawings-read": "Gotovo. Crteži s dodanim tekstom: {{count}}",
+    "drawings-limit": "Dosegnuto je satno ograničenje. Crteži s dodanim tekstom: {{count}}. Za ostale pročitajte ponovno kasnije.",
+    "drawings-failed": "Gotovo. Crteži s dodanim tekstom: {{count}}. Nije pročitano: {{failed}}"
   },
   "flashcards": {
     "deck": "Kartice za učenje",

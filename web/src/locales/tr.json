@@ -1420,7 +1420,9 @@
       "model-help": "{{model}} kullanmak için boş bırakın.",
       "off": "Kapalı",
       "provider-help": "Yukarıdaki listeden bir Anthropic (Claude) veya Gemini sağlayıcısı.",
-      "title": "Metin çıkarma"
+      "title": "Metin çıkarma",
+      "read-drawings": "Çizimleri kaydedilirken oku",
+      "read-drawings-help": "Her yeni veya değiştirilmiş çizimdeki el yazısı okunur ve notun metninin altına eklenir; böylece arama onu bulur. Her çizim burada seçilen sağlayıcıya gönderilir."
     },
     "share-links": {
       "label": "Paylaşım bağlantıları",
@@ -1972,7 +1974,14 @@
     "failed": "Metin okunamadı.",
     "add-to-memo": "Nota ekle",
     "added": "Metin nota eklendi.",
-    "add-failed": "Metin nota eklenemedi."
+    "add-failed": "Metin nota eklenemedi.",
+    "read-my-drawings": "Eski çizimlerimi oku",
+    "read-my-drawings-description": "Notlarınızdaki henüz okunmamış çizimlerin el yazısını okur ve her nota ekler.",
+    "read-drawings-action": "Oku",
+    "drawings-reading": "Çizimler okunuyor: not {{done}} / {{total}}",
+    "drawings-read": "Tamamlandı. Metni eklenen çizimler: {{count}}",
+    "drawings-limit": "Saatlik sınıra ulaşıldı. Metni eklenen çizimler: {{count}}. Kalanlar için daha sonra yeniden okuyun.",
+    "drawings-failed": "Tamamlandı. Metni eklenen çizimler: {{count}}. Okunamadı: {{failed}}"
   },
   "flashcards": {
     "deck": "Bilgi kartları",

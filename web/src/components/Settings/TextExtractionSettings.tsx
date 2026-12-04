@@ -1,4 +1,4 @@
-import { Button, Field, Input, Select } from "@usememos/ui";
+import { Button, Field, Input, Select, Switch } from "@usememos/ui";
 import { useEffect, useMemo, useState } from "react";
 import { useTextExtractionSettings, useUpdateTextExtraction } from "@/hooks/useTextExtractionQueries";
 import { DEFAULT_CLAUDE_MODEL } from "@/lib/textExtraction";
@@ -29,14 +29,18 @@ const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[]
 
   const [providerId, setProviderId] = useState("");
   const [model, setModel] = useState("");
+  const [readDrawings, setReadDrawings] = useState(false);
 
   useEffect(() => {
     if (!settings) return;
     setProviderId(settings.providerId);
     setModel(settings.model);
+    setReadDrawings(Boolean(settings.readDrawings));
   }, [settings]);
 
-  const choiceChanged = Boolean(settings) && (providerId !== settings?.providerId || model.trim() !== settings?.model);
+  const choiceChanged =
+    Boolean(settings) &&
+    (providerId !== settings?.providerId || model.trim() !== settings?.model || readDrawings !== Boolean(settings?.readDrawings));
 
   const providerOptions = useMemo(() => {
     const options = [
@@ -54,7 +58,7 @@ const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[]
   const defaultModel = kind === "anthropic" ? DEFAULT_CLAUDE_MODEL : kind === "gemini" ? DEFAULT_GEMINI_MODEL : "";
 
   const handleSaveChoice = () => {
-    saveChoice.mutate({ providerId, model: model.trim() }, { onError: (failure) => showErrorToast(failure.message) });
+    saveChoice.mutate({ providerId, model: model.trim(), readDrawings }, { onError: (failure) => showErrorToast(failure.message) });
   };
 
   if (!settings) return null;
@@ -93,6 +97,18 @@ const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[]
               maxLength={256}
             />
             {defaultModel && <Field.Description>{t("setting.text-extraction.model-help", { model: defaultModel })}</Field.Description>}
+          </Field.Root>
+          <Field.Root>
+            <div className="flex items-center justify-between gap-3">
+              <Field.Label>{t("setting.text-extraction.read-drawings")}</Field.Label>
+              <Switch
+                aria-label={t("setting.text-extraction.read-drawings")}
+                checked={readDrawings}
+                disabled={!providerId}
+                onCheckedChange={setReadDrawings}
+              />
+            </div>
+            <Field.Description>{t("setting.text-extraction.read-drawings-help")}</Field.Description>
           </Field.Root>
         </div>
         {/* Save closes the form at its end, in line with the fields, as in the transcription and text generation forms above. */}

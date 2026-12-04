@@ -1358,7 +1358,9 @@
       "model-help": "Hagyd üresen a(z) {{model}} használatához.",
       "off": "Ki",
       "provider-help": "Egy Anthropic (Claude) vagy Gemini szolgáltató a fenti listáról.",
-      "title": "Szövegkinyerés"
+      "title": "Szövegkinyerés",
+      "read-drawings": "Rajzok olvasása mentéskor",
+      "read-drawings-help": "Minden új vagy módosított rajz kézírását beolvassuk, és a jegyzet szövege alá kerül, ahol a keresés megtalálja. Minden rajzot elküldünk az itt kiválasztott szolgáltatónak."
     },
     "share-links": {
       "label": "Megosztási linkek",
@@ -1972,7 +1974,14 @@
     "failed": "A szöveget nem sikerült kiolvasni.",
     "add-to-memo": "Hozzáadás a jegyzethez",
     "added": "A szöveg bekerült a jegyzetbe.",
-    "add-failed": "A szöveget nem sikerült a jegyzethez adni."
+    "add-failed": "A szöveget nem sikerült a jegyzethez adni.",
+    "read-my-drawings": "Régebbi rajzaim olvasása",
+    "read-my-drawings-description": "Beolvassa a jegyzeteid még be nem olvasott rajzainak kézírását, és hozzáadja az egyes jegyzetekhez.",
+    "read-drawings-action": "Olvasás",
+    "drawings-reading": "Rajzok olvasása: {{done}}. jegyzet, összesen {{total}}",
+    "drawings-read": "Kész. Rajzok hozzáadott szöveggel: {{count}}",
+    "drawings-limit": "Elérted az óránkénti korlátot. Rajzok hozzáadott szöveggel: {{count}}. A többihez olvass újra később.",
+    "drawings-failed": "Kész. Rajzok hozzáadott szöveggel: {{count}}. Nem sikerült beolvasni: {{failed}}"
   },
   "flashcards": {
     "deck": "Tanulókártyák",
