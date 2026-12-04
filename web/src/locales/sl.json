@@ -1380,6 +1380,13 @@
       "token": "Žeton API",
       "token-keep": "Pustite prazno, da ohranite shranjeni žeton",
       "token-help": "Ustvarite ga v Mealie v svojem profilu › Žetoni API."
+    },
+    "connections": {
+      "label": "Povezave"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Pošlje opomnik za niz vašega dnevnika na telefon prek vašega lastnega Home Assistanta. Vaš dostopni žeton ostane na tem strežniku."
     }
   },
   "tooltip": {
@@ -1841,7 +1848,9 @@
       "view-title": "Pogled prostora dnevnika",
       "view-description": "Kako prostor dnevnika prikazuje vnose. Če spremeniš pogled v prostoru dnevnika, se spremeni tudi tukaj.",
       "own-view": "Obdrži lasten pogled",
-      "own-view-description": "Domov in drugi prostori obdržijo pogled, ki si ga nastavil tam."
+      "own-view-description": "Domov in drugi prostori obdržijo pogled, ki si ga nastavil tam.",
+      "reminder-moved": "Opomniki se nastavijo v povezavi s Home Assistantom.",
+      "reminder-open": "Odpri Povezave › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Zelo neprijetno",

@@ -1412,6 +1412,13 @@
       "token": "API-token",
       "token-keep": "Lad være tom for at beholde det gemte token",
       "token-help": "Opret et i Mealie under din profil › API-tokens."
+    },
+    "connections": {
+      "label": "Forbindelser"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Sender din dagbogs stime-påmindelse til din telefon via din egen Home Assistant. Dit adgangstoken bliver på denne server."
     }
   },
   "tooltip": {
@@ -1833,7 +1840,9 @@
       "view-title": "Visning af dagbogsområdet",
       "view-description": "Hvordan dagbogsområdet viser sine indlæg. Ændrer du visningen i dagbogsområdet, ændres den også her.",
       "own-view": "Behold sin egen visning",
-      "own-view-description": "Forsiden og andre områder beholder den visning, du har valgt der."
+      "own-view-description": "Forsiden og andre områder beholder den visning, du har valgt der.",
+      "reminder-moved": "Påmindelser sættes op under din Home Assistant-forbindelse.",
+      "reminder-open": "Åbn Forbindelser › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Meget ubehageligt",

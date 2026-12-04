@@ -1377,6 +1377,13 @@
       "token": "API token",
       "token-keep": "Ostavite prazno da zadržite spremljeni token",
       "token-help": "Izradite ga u Mealieju pod svojim profilom › API tokeni."
+    },
+    "connections": {
+      "label": "Veze"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Šalje podsjetnik za niz vašeg dnevnika na vaš telefon putem vašeg Home Assistanta. Vaš pristupni token ostaje na ovom poslužitelju."
     }
   },
   "tooltip": {
@@ -1837,7 +1844,9 @@
       "view-title": "Prikaz prostora dnevnika",
       "view-description": "Kako prostor dnevnika prikazuje unose. Promijeniš li prikaz u prostoru dnevnika, mijenja se i ovdje.",
       "own-view": "Zadrži vlastiti prikaz",
-      "own-view-description": "Početna i ostali prostori zadržavaju prikaz koji si tamo postavio."
+      "own-view-description": "Početna i ostali prostori zadržavaju prikaz koji si tamo postavio.",
+      "reminder-moved": "Podsjetnici se postavljaju u vezi s Home Assistantom.",
+      "reminder-open": "Otvori Veze › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Vrlo neugodno",

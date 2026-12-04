@@ -1374,6 +1374,13 @@
       "token": "API-token",
       "token-keep": "Hagyd üresen a mentett token megtartásához",
       "token-help": "Hozz létre egyet a Mealie-ben a profilodnál › API-tokenek."
+    },
+    "connections": {
+      "label": "Kapcsolatok"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "A naplód sorozat-emlékeztetőjét a saját Home Assistantodon keresztül küldi a telefonodra. A hozzáférési tokened ezen a szerveren marad."
     }
   },
   "tooltip": {
@@ -1833,7 +1840,9 @@
       "view-title": "A napló terének nézete",
       "view-description": "Hogyan sorolja fel a napló tere a bejegyzéseket. Ha a napló terében módosítod a nézetet, itt is módosul.",
       "own-view": "Saját nézet megtartása",
-      "own-view-description": "A kezdőlap és a többi tér megtartja az ott beállított nézetet."
+      "own-view-description": "A kezdőlap és a többi tér megtartja az ott beállított nézetet.",
+      "reminder-moved": "Az emlékeztetők a Home Assistant-kapcsolatnál állíthatók be.",
+      "reminder-open": "Kapcsolatok › Home Assistant megnyitása"
     },
     "valence": {
       "very-unpleasant": "Nagyon kellemetlen",

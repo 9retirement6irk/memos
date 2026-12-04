@@ -1448,6 +1448,13 @@
       "token": "אסימון API",
       "token-keep": "יש להשאיר ריק כדי לשמור על האסימון השמור",
       "token-help": "אפשר ליצור אחד ב-Mealie בפרופיל › אסימוני API."
+    },
+    "connections": {
+      "label": "חיבורים"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "שולח את תזכורת הרצף של היומן שלך לטלפון דרך ה-Home Assistant שלך. אסימון הגישה שלך נשאר בשרת הזה."
     }
   },
   "tooltip": {
@@ -1837,7 +1844,9 @@
       "view-title": "תצוגת מרחב היומן",
       "view-description": "איך מרחב היומן מציג את הרשומות. שינוי התצוגה בתוך מרחב היומן משנה אותה גם כאן.",
       "own-view": "שמירת תצוגה משלו",
-      "own-view-description": "דף הבית ומרחבים אחרים שומרים על התצוגה שהגדרתם בהם."
+      "own-view-description": "דף הבית ומרחבים אחרים שומרים על התצוגה שהגדרתם בהם.",
+      "reminder-moved": "התזכורות מוגדרות בחיבור ל-Home Assistant שלך.",
+      "reminder-open": "פתיחת חיבורים › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "לא נעים מאוד",

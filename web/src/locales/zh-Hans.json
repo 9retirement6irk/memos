@@ -1367,6 +1367,13 @@
       "token": "API 令牌",
       "token-keep": "留空以保留已保存的令牌",
       "token-help": "在 Mealie 的个人资料 › API 令牌中创建一个。"
+    },
+    "connections": {
+      "label": "连接"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "通过你自己的 Home Assistant 把日记的连续记录提醒发送到你的手机。访问令牌保存在此服务器上。"
     }
   },
   "tooltip": {
@@ -1833,7 +1840,9 @@
       "view-title": "日记空间视图",
       "view-description": "日记空间列出条目的方式。在日记空间中更改视图，这里也会随之更改。",
       "own-view": "保留独立视图",
-      "own-view-description": "首页和其他空间保留你在那里设置的视图。"
+      "own-view-description": "首页和其他空间保留你在那里设置的视图。",
+      "reminder-moved": "提醒在 Home Assistant 连接中设置。",
+      "reminder-open": "打开 连接 › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "非常不愉快",

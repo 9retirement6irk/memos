@@ -1376,6 +1376,13 @@
       "token": "Token API",
       "token-keep": "Lascia vuoto per mantenere il token salvato",
       "token-help": "Creane uno in Mealie dal tuo profilo › Token API."
+    },
+    "connections": {
+      "label": "Connessioni"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Invia il promemoria della serie del tuo diario al telefono tramite il tuo Home Assistant. Il tuo token di accesso resta su questo server."
     }
   },
   "tooltip": {
@@ -1836,7 +1843,9 @@
       "view-title": "Vista dello spazio del diario",
       "view-description": "Come lo spazio del diario elenca le voci. Se cambi la vista nello spazio del diario, cambia anche qui.",
       "own-view": "Mantieni una vista propria",
-      "own-view-description": "La home e gli altri spazi mantengono la vista che hai scelto lì."
+      "own-view-description": "La home e gli altri spazi mantengono la vista che hai scelto lì.",
+      "reminder-moved": "I promemoria si impostano nella connessione a Home Assistant.",
+      "reminder-open": "Apri Connessioni › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Molto spiacevole",

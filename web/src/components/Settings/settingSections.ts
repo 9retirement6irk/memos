@@ -2,18 +2,16 @@ import {
   ArrowLeftRightIcon,
   AstroidIcon,
   BarChart3Icon,
-  ChefHatIcon,
+  CableIcon,
   CogIcon,
   DatabaseIcon,
   FileCogIcon,
   GaugeIcon,
-  ImagesIcon,
   KeyIcon,
   KeyRoundIcon,
   type LucideIcon,
   MailIcon,
   NotebookPenIcon,
-  RouteIcon,
   Settings2Icon,
   Share2Icon,
   SparklesIcon,
@@ -27,12 +25,10 @@ import { type ComponentType } from "react";
 import AccessTokenSection from "@/components/Settings/AccessTokenSection";
 import AISection from "@/components/Settings/AISection";
 import ConfigurationSection from "@/components/Settings/ConfigurationSection";
-import DawarichSection from "@/components/Settings/DawarichSection";
+import ConnectionsSection from "@/components/Settings/ConnectionsSection";
 import EditorSection from "@/components/Settings/EditorSection";
-import ImmichSection from "@/components/Settings/ImmichSection";
 import InstanceSection from "@/components/Settings/InstanceSection";
 import JournalSection from "@/components/Settings/JournalSection";
-import MealieSection from "@/components/Settings/MealieSection";
 import MemberSection from "@/components/Settings/MemberSection";
 import MemoExportSection from "@/components/Settings/MemoExportSection";
 import MyAccountSection from "@/components/Settings/MyAccountSection";
@@ -57,9 +53,7 @@ export type SettingSectionKey =
   | "preference"
   | "editor"
   | "webhook"
-  | "immich"
-  | "dawarich"
-  | "mealie"
+  | "connections"
   | "journal"
   | "member"
   | "system"
@@ -134,25 +128,12 @@ export const SETTINGS_SECTIONS: SettingSectionDefinition[] = [
     component: WebhookSection,
   },
   {
-    key: "immich",
+    // Immich, Dawarich, Mealie and Home Assistant, a tab each.
+    key: "connections",
     scope: "basic",
-    labelKey: "setting.immich.label",
-    icon: ImagesIcon,
-    component: ImmichSection,
-  },
-  {
-    key: "dawarich",
-    scope: "basic",
-    labelKey: "setting.dawarich.label",
-    icon: RouteIcon,
-    component: DawarichSection,
-  },
-  {
-    key: "mealie",
-    scope: "basic",
-    labelKey: "setting.mealie.label",
-    icon: ChefHatIcon,
-    component: MealieSection,
+    labelKey: "setting.connections.label",
+    icon: CableIcon,
+    component: ConnectionsSection,
   },
   {
     key: "journal",

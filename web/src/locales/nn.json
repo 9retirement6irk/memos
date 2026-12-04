@@ -1507,6 +1507,13 @@
       "token": "API-token",
       "token-keep": "La stå tomt for å halde på det lagra tokenet",
       "token-help": "Lag eitt i Mealie under profilen din › API-tokens."
+    },
+    "connections": {
+      "label": "Tilkoplingar"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Sender rekkje-påminninga for dagboka di til telefonen din via din eigen Home Assistant. Tilgangstokenet ditt blir verande på denne tenaren."
     }
   },
   "space": {
@@ -1833,7 +1840,9 @@
       "view-title": "Vising av dagbokområdet",
       "view-description": "Korleis dagbokområdet viser innlegga sine. Endrar du visinga i dagbokområdet, blir ho endra her òg.",
       "own-view": "Behald eiga vising",
-      "own-view-description": "Heim og andre område beheld visinga du valde der."
+      "own-view-description": "Heim og andre område beheld visinga du valde der.",
+      "reminder-moved": "Påminningar blir sette opp under Home Assistant-tilkoplinga di.",
+      "reminder-open": "Opne Tilkoplingar › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Svært ubehageleg",

@@ -1380,6 +1380,13 @@
       "token": "Token API",
       "token-keep": "Zostaw puste, aby zachować zapisany token",
       "token-help": "Utwórz go w Mealie w swoim profilu › Tokeny API."
+    },
+    "connections": {
+      "label": "Połączenia"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Wysyła przypomnienie o serii Twojego dziennika na telefon przez Twój własny Home Assistant. Twój token dostępu zostaje na tym serwerze."
     }
   },
   "tooltip": {
@@ -1841,7 +1848,9 @@
       "view-title": "Widok przestrzeni dziennika",
       "view-description": "Jak przestrzeń dziennika wyświetla wpisy. Zmiana widoku w przestrzeni dziennika zmienia go także tutaj.",
       "own-view": "Zachowaj własny widok",
-      "own-view-description": "Strona główna i inne przestrzenie zachowują widok ustawiony w nich."
+      "own-view-description": "Strona główna i inne przestrzenie zachowują widok ustawiony w nich.",
+      "reminder-moved": "Przypomnienia ustawia się w połączeniu z Home Assistant.",
+      "reminder-open": "Otwórz Połączenia › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Bardzo nieprzyjemnie",

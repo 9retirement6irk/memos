@@ -1375,6 +1375,13 @@
       "token": "Testimoni d'API",
       "token-keep": "Deixa-ho buit per mantenir el testimoni desat",
       "token-help": "Crea'n un a Mealie, al teu perfil › Testimonis d'API."
+    },
+    "connections": {
+      "label": "Connexions"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Envia el recordatori de la ratxa del teu diari al telèfon a través del teu Home Assistant. El teu testimoni d'accés es queda en aquest servidor."
     }
   },
   "tooltip": {
@@ -1834,7 +1841,9 @@
       "view-title": "Vista de l’espai del diari",
       "view-description": "Com mostra les entrades l’espai del diari. Si canvies la vista dins l’espai del diari, també canvia aquí.",
       "own-view": "Mantén una vista pròpia",
-      "own-view-description": "L’inici i els altres espais mantenen la vista que hi has triat."
+      "own-view-description": "L’inici i els altres espais mantenen la vista que hi has triat.",
+      "reminder-moved": "Els recordatoris es configuren a la connexió amb Home Assistant.",
+      "reminder-open": "Obre Connexions › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Molt desagradable",

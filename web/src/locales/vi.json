@@ -1331,6 +1331,13 @@
       "token": "Mã API",
       "token-keep": "Để trống để giữ mã đã lưu",
       "token-help": "Tạo một mã trong Mealie tại hồ sơ của bạn › Mã API."
+    },
+    "connections": {
+      "label": "Kết nối"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Gửi lời nhắc chuỗi ngày viết nhật ký đến điện thoại của bạn qua Home Assistant của riêng bạn. Mã truy cập của bạn được giữ trên máy chủ này."
     }
   },
   "tooltip": {
@@ -1833,7 +1840,9 @@
       "view-title": "Chế độ xem không gian nhật ký",
       "view-description": "Cách không gian nhật ký liệt kê các mục. Đổi chế độ xem trong không gian nhật ký cũng đổi ở đây.",
       "own-view": "Giữ chế độ xem riêng",
-      "own-view-description": "Trang chủ và các không gian khác giữ chế độ xem bạn đã chọn ở đó."
+      "own-view-description": "Trang chủ và các không gian khác giữ chế độ xem bạn đã chọn ở đó.",
+      "reminder-moved": "Lời nhắc được thiết lập trong kết nối Home Assistant của bạn.",
+      "reminder-open": "Mở Kết nối › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Rất khó chịu",

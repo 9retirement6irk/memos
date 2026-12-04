@@ -83,7 +83,7 @@ const ImmichPickerDialog = ({ open, onOpenChange, onPick, size = "original" }: P
         {!connectionLoading && !connected ? (
           <div className="flex flex-col items-start gap-3">
             <p className="mu-body text-mu-text-secondary">{t("immich.not-connected")}</p>
-            <Link to="/setting#immich" onClick={() => onOpenChange(false)} className="mu-link mu-body">
+            <Link to="/setting#connections/immich" onClick={() => onOpenChange(false)} className="mu-link mu-body">
               {t("common.settings")}
             </Link>
           </div>

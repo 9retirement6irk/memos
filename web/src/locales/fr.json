@@ -1376,6 +1376,13 @@
       "token": "Jeton d’API",
       "token-keep": "Laisser vide pour garder le jeton enregistré",
       "token-help": "Créez-en un dans Mealie, dans votre profil › Jetons d’API."
+    },
+    "connections": {
+      "label": "Connexions"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Envoie le rappel de série de votre journal sur votre téléphone via votre propre Home Assistant. Votre jeton d'accès reste sur ce serveur."
     }
   },
   "tooltip": {
@@ -1836,7 +1843,9 @@
       "view-title": "Affichage de l’espace journal",
       "view-description": "Comment l’espace journal liste ses entrées. Changer l’affichage dans l’espace journal le change aussi ici.",
       "own-view": "Garder son propre affichage",
-      "own-view-description": "L’accueil et les autres espaces gardent l’affichage que vous y avez choisi."
+      "own-view-description": "L’accueil et les autres espaces gardent l’affichage que vous y avez choisi.",
+      "reminder-moved": "Les rappels se règlent dans votre connexion Home Assistant.",
+      "reminder-open": "Ouvrir Connexions › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Très désagréable",

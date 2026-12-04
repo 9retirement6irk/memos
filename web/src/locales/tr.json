@@ -1436,6 +1436,13 @@
       "token": "API belirteci",
       "token-keep": "Kayıtlı belirteci korumak için boş bırak",
       "token-help": "Mealie'de profilin › API Belirteçleri bölümünden bir tane oluştur."
+    },
+    "connections": {
+      "label": "Bağlantılar"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Günlüğünüzün seri hatırlatmasını kendi Home Assistant'ınız üzerinden telefonunuza gönderir. Erişim belirteciniz bu sunucuda kalır."
     }
   },
   "space": {
@@ -1833,7 +1840,9 @@
       "view-title": "Günlük alanı görünümü",
       "view-description": "Günlük alanının kayıtlarını nasıl listelediği. Görünümü günlük alanındayken değiştirirsen burada da değişir.",
       "own-view": "Kendi görünümünü koru",
-      "own-view-description": "Ana sayfa ve diğer alanlar orada seçtiğin görünümü korur."
+      "own-view-description": "Ana sayfa ve diğer alanlar orada seçtiğin görünümü korur.",
+      "reminder-moved": "Hatırlatmalar Home Assistant bağlantınızda ayarlanır.",
+      "reminder-open": "Bağlantılar › Home Assistant'ı aç"
     },
     "valence": {
       "very-unpleasant": "Çok nahoş",

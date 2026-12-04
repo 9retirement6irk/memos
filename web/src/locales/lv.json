@@ -1415,6 +1415,13 @@
       "token": "API marķieris",
       "token-keep": "Atstājiet tukšu, lai paturētu saglabāto marķieri",
       "token-help": "Izveidojiet to Mealie sava profila sadaļā › API marķieri."
+    },
+    "connections": {
+      "label": "Savienojumi"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Nosūta jūsu dienasgrāmatas sērijas atgādinājumu uz tālruni caur jūsu pašu Home Assistant. Piekļuves pilnvara paliek šajā serverī."
     }
   },
   "tooltip": {
@@ -1837,7 +1844,9 @@
       "view-title": "Dienasgrāmatas telpas skats",
       "view-description": "Kā dienasgrāmatas telpa rāda ierakstus. Ja maini skatu dienasgrāmatas telpā, tas mainās arī šeit.",
       "own-view": "Saglabāt savu skatu",
-      "own-view-description": "Sākums un citas telpas saglabā tur iestatīto skatu."
+      "own-view-description": "Sākums un citas telpas saglabā tur iestatīto skatu.",
+      "reminder-moved": "Atgādinājumi tiek iestatīti Home Assistant savienojumā.",
+      "reminder-open": "Atvērt Savienojumi › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Ļoti nepatīkami",

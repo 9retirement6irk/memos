@@ -1374,6 +1374,13 @@
       "token": "API トークン",
       "token-keep": "保存済みのトークンを使う場合は空欄のままにします",
       "token-help": "Mealie のプロフィール › API トークンで作成してください。"
+    },
+    "connections": {
+      "label": "連携"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "自分の Home Assistant を通じて、ジャーナルの連続記録リマインダーをスマートフォンに送ります。アクセストークンはこのサーバーに保存されます。"
     }
   },
   "tooltip": {
@@ -1833,7 +1840,9 @@
       "view-title": "ジャーナルのスペースの表示",
       "view-description": "ジャーナルのスペースでのエントリーの並べ方。ジャーナルのスペースで表示を変えると、ここも変わります。",
       "own-view": "独自の表示を使う",
-      "own-view-description": "ホームとほかのスペースは、それぞれで設定した表示のままです。"
+      "own-view-description": "ホームとほかのスペースは、それぞれで設定した表示のままです。",
+      "reminder-moved": "リマインダーは Home Assistant の連携で設定します。",
+      "reminder-open": "連携 › Home Assistant を開く"
     },
     "valence": {
       "very-unpleasant": "とても不快",

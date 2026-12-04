@@ -1374,6 +1374,13 @@
       "token": "API-token",
       "token-keep": "Laat leeg om het opgeslagen token te houden",
       "token-help": "Maak er een in Mealie onder je profiel › API-tokens."
+    },
+    "connections": {
+      "label": "Verbindingen"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Stuurt de reeksherinnering van je dagboek naar je telefoon via je eigen Home Assistant. Je toegangstoken blijft op deze server."
     }
   },
   "tooltip": {
@@ -1833,7 +1840,9 @@
       "view-title": "Weergave van de dagboek-Space",
       "view-description": "Hoe de dagboek-Space zijn items toont. Pas je de weergave aan in de dagboek-Space, dan verandert die hier ook.",
       "own-view": "Eigen weergave behouden",
-      "own-view-description": "Start en andere Spaces houden de weergave die je daar hebt ingesteld."
+      "own-view-description": "Start en andere Spaces houden de weergave die je daar hebt ingesteld.",
+      "reminder-moved": "Herinneringen stel je in bij je Home Assistant-verbinding.",
+      "reminder-open": "Verbindingen › Home Assistant openen"
     },
     "valence": {
       "very-unpleasant": "Heel onaangenaam",

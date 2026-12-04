@@ -1317,7 +1317,7 @@
     --vi-hide: 0;
     opacity: 1;
   }
-  & svg.lucide:is(.lucide-webhook) {
+  & svg.lucide:is(.lucide-webhook, .lucide-cable) {
     --vi: url("./icons/networkmap_222.png");
     --vi-hide: 0;
     opacity: 1;
