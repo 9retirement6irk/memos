@@ -103,6 +103,8 @@ func parseFragrance(item homeassistant.TodoItem) fragrance {
 			parsed.image = value
 		case "last used":
 			parsed.lastUsed = value
+		default:
+			// The other lines (notes, votes, sizes) aren't on the card.
 		}
 	}
 	return parsed

@@ -62,9 +62,10 @@ type stateJSON struct {
 var hexColorPattern = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
 
 func (s stateJSON) toState() State {
-	color, _ := s.Attributes.Color.(string)
-	if !hexColorPattern.MatchString(color) {
-		color = ""
+	// Lights give their colour as numbers; only "#rrggbb" text is kept.
+	color := ""
+	if text, ok := s.Attributes.Color.(string); ok && hexColorPattern.MatchString(text) {
+		color = text
 	}
 	return State{EntityID: s.EntityID, State: s.State, FriendlyName: s.Attributes.FriendlyName, Picture: s.Attributes.EntityPicture, Color: color}
 }
