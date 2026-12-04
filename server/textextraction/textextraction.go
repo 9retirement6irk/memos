@@ -3,7 +3,9 @@
 //
 // The setting is which of the instance's AI providers (Settings > AI) reads
 // the text, and with which model: an Anthropic or a Gemini one, the kinds that
-// read images. Only admins can see or change it. The provider and its API key
+// read images, and whether browsers read a drawing on their own when it is
+// saved (the text goes into its memo, where search finds it). Only admins can
+// see or change it. The provider and its API key
 // are stock Memos' own; this package only names the provider by its ID.
 //
 // Any signed-in user can ask for the text in an attachment they can read
@@ -69,6 +71,9 @@ type Settings struct {
 	ProviderID string `json:"providerId"`
 	// Model is the provider's model; empty uses the default for its kind.
 	Model string `json:"model"`
+	// ReadDrawings has browsers read a drawing's handwriting when it is saved
+	// and add the text to its memo, without being asked each time.
+	ReadDrawings bool `json:"readDrawings,omitempty"`
 	// Claude and TagSuggestionModel are from before stock Memos had Anthropic
 	// providers. They are only read by MoveClaudeConnection, which clears them.
 	Claude             *LegacyClaudeConnection `json:"claude,omitempty"`
@@ -77,14 +82,17 @@ type Settings struct {
 
 // SettingsResponse is what an admin sees of the settings.
 type SettingsResponse struct {
-	ProviderID string `json:"providerId"`
-	Model      string `json:"model"`
+	ProviderID   string `json:"providerId"`
+	Model        string `json:"model"`
+	ReadDrawings bool   `json:"readDrawings"`
 }
 
 // ChoiceRequest chooses the provider and model for text extraction.
 type ChoiceRequest struct {
 	ProviderID string `json:"providerId"`
 	Model      string `json:"model"`
+	// ReadDrawings is left as it is when the request doesn't name it.
+	ReadDrawings *bool `json:"readDrawings"`
 }
 
 // Service handles the /api/text-extraction routes.
@@ -152,7 +160,7 @@ func (s *Service) save(ctx context.Context, settings *Settings) error {
 }
 
 func respond(w http.ResponseWriter, settings *Settings) error {
-	return httphandler.JSON(w, http.StatusOK, SettingsResponse{ProviderID: settings.ProviderID, Model: settings.Model})
+	return httphandler.JSON(w, http.StatusOK, SettingsResponse{ProviderID: settings.ProviderID, Model: settings.Model, ReadDrawings: settings.ReadDrawings})
 }
 
 func (s *Service) getSettings(w http.ResponseWriter, r *http.Request) error {
@@ -188,6 +196,9 @@ func (s *Service) putChoice(w http.ResponseWriter, r *http.Request) error {
 	}
 	settings.ProviderID = providerID
 	settings.Model = model
+	if request.ReadDrawings != nil {
+		settings.ReadDrawings = *request.ReadDrawings
+	}
 	if err := s.save(r.Context(), settings); err != nil {
 		return err
 	}

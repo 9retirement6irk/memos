@@ -3,6 +3,7 @@ import { act, renderHook } from "@testing-library/react";
 import type { PropsWithChildren } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useMemoSave } from "@/components/MemoEditor/edit/hooks/useMemoSave";
+import { getDrawingReads, resetDrawingReads } from "@/lib/drawingText";
 
 const mocks = vi.hoisted(() => ({
   dispatch: vi.fn(),
@@ -12,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   newMemoName: null as string | null,
   timestamps: {} as { createTime?: Date; updateTime?: Date },
   saving: false,
+  localFiles: [] as { file: { name: string }; replaces?: string }[],
 }));
 
 vi.mock("@/connect", () => ({
@@ -33,7 +35,7 @@ vi.mock("@/components/MemoEditor/edit/state", () => ({
       setTimestamps: () => ({ type: "set-timestamps" }),
     },
     dispatch: mocks.dispatch,
-    getState: () => ({ ui: { isLoading: { saving: mocks.saving } }, timestamps: mocks.timestamps }),
+    getState: () => ({ ui: { isLoading: { saving: mocks.saving } }, timestamps: mocks.timestamps, localFiles: mocks.localFiles }),
   }),
 }));
 
@@ -53,6 +55,8 @@ describe("useMemoSave", () => {
     mocks.newMemoName = null;
     mocks.timestamps = {};
     mocks.saving = false;
+    mocks.localFiles = [];
+    resetDrawingReads();
     mocks.dispatch.mockImplementation((action) => {
       if (action.type === "set-loading" && action.key === "saving") mocks.saving = action.value;
       if (action.type === "reset") mocks.saving = false;
@@ -263,5 +267,27 @@ describe("useMemoSave", () => {
 
     expect(mocks.dispatch).toHaveBeenCalledWith({ type: "reset" });
     expect(onConfirm).toHaveBeenCalledWith("memos/new");
+  });
+
+  it("has a saved memo's new and edited drawings read, when an admin turned that on", async () => {
+    mocks.memoSave.mockResolvedValue({ hasChanges: true, memoName: "memos/drawn" });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const wrapper = ({ children }: PropsWithChildren) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+    const { result } = renderHook(() => useMemoSave({ memoName: "memos/drawn", discardDraft: vi.fn() }), { wrapper });
+
+    // Off, or a save without a drawing: nothing waits to be read.
+    mocks.localFiles = [{ file: { name: "drawing-20261204-101500.canvas.png" } }];
+    await act(async () => result.current());
+    queryClient.setQueryData(["text-extraction", "status"], { enabled: true, readDrawings: true });
+    mocks.localFiles = [{ file: { name: "photo.png" } }];
+    await act(async () => result.current());
+    expect(getDrawingReads()).toEqual([]);
+
+    mocks.localFiles = [
+      { file: { name: "drawing-20261204-101500.canvas.png" } },
+      { file: { name: "drawing-20261204-101700.canvas.png" }, replaces: "attachments/edited" },
+    ];
+    await act(async () => result.current());
+    expect(getDrawingReads()).toMatchObject([{ memo: "memos/drawn", again: ["attachments/edited"] }]);
   });
 });

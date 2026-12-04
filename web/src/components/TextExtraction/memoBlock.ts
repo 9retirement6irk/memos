@@ -16,3 +16,24 @@ export const appendBlock = (content: string, block: string): string => {
   const kept = content.trimEnd();
   return kept ? `${kept}\n\n${block}\n` : `${block}\n`;
 };
+
+/** A block made by `textBlock`: its opening, summary, fenced text and closing. */
+const BLOCK = /<details>\n<summary>([^<\n]*)<\/summary>\n\n(`{3,})text\n[\s\S]*?\n\2\n\n<\/details>/g;
+
+/** Where the block of the file named `filename` is in the content: its summary names the file, in any language. */
+const blockOf = (content: string, filename: string): { start: number; end: number } | undefined => {
+  const name = escapeHtml(filename);
+  for (const match of content.matchAll(BLOCK)) {
+    if (match[1].includes(name)) return { start: match.index, end: match.index + match[0].length };
+  }
+  return undefined;
+};
+
+/** Whether the memo already holds the text read from the file named `filename`. */
+export const hasBlockFor = (content: string, filename: string): boolean => blockOf(content, filename) !== undefined;
+
+/** The memo's content with the file's block put in place of its older one, or added at the end when it has none. */
+export const upsertBlock = (content: string, filename: string, block: string): string => {
+  const found = blockOf(content, filename);
+  return found ? `${content.slice(0, found.start)}${block}${content.slice(found.end)}` : appendBlock(content, block);
+};

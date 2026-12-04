@@ -18,6 +18,7 @@ vi.mock("@/hooks/useJournalQueries", () => ({ useJournalSpaceView: () => undefin
 vi.mock("@/hooks/useUserLocale", () => ({ useUserLocale: vi.fn() }));
 vi.mock("@/hooks/useUserTheme", () => ({ useUserTheme: vi.fn() }));
 vi.mock("@/utils/oauth", () => ({ cleanupExpiredOAuthState: vi.fn() }));
+vi.mock("@/components/TextExtraction/DrawingTextReader", () => ({ default: () => null }));
 
 describe("scroll restoration", () => {
   let scrollY = 0;

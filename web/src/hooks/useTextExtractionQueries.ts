@@ -7,6 +7,7 @@ import {
   getTextExtractionStatus,
   saveTextExtractionChoice,
   type TextExtractionSettings,
+  type TextExtractionStatus,
 } from "@/lib/textExtraction";
 import { User_Role } from "@/types/proto/api/user_service_pb";
 
@@ -16,7 +17,7 @@ export const textExtractionKeys = {
 };
 
 /** Whether text extraction is on; false for a visitor who isn't signed in, without asking the server. */
-const fetchStatus = async () => ((await getRequestToken()) ? getTextExtractionStatus() : { enabled: false });
+const fetchStatus = async (): Promise<TextExtractionStatus> => ((await getRequestToken()) ? getTextExtractionStatus() : { enabled: false });
 
 /** Stands in for the app's client where a viewer is rendered on its own, as in a component test; it never fetches. */
 const idleClient = new QueryClient();
@@ -25,13 +26,22 @@ const idleClient = new QueryClient();
  * Whether text extraction is on, so "Read text" shows only when it can work. The viewers that offer it are also
  * rendered outside the app's providers; there it is simply off.
  */
-export const useTextExtractionEnabled = (): boolean => {
+export const useTextExtractionEnabled = (): boolean => useTextExtractionStatus().enabled;
+
+/** Whether text extraction is on, and whether drawings are read as they are saved. Both are off outside the app's providers. */
+export const useTextExtractionStatus = (): Required<TextExtractionStatus> => {
   const client = useContext(QueryClientContext);
   const { data } = useQuery(
     { queryKey: textExtractionKeys.status, queryFn: fetchStatus, enabled: Boolean(client), staleTime: 5 * 60 * 1000, retry: false },
     client ?? idleClient,
   );
-  return Boolean(data?.enabled);
+  return { enabled: Boolean(data?.enabled), readDrawings: Boolean(data?.enabled && data?.readDrawings) };
+};
+
+/** Whether drawings are read as they are saved, as last heard from the server; for code outside a component. */
+export const readsDrawings = (client: QueryClient): boolean => {
+  const status = client.getQueryData<TextExtractionStatus>(textExtractionKeys.status);
+  return Boolean(status?.enabled && status.readDrawings);
 };
 
 /** The instance's text extraction settings, for admins. */
@@ -53,7 +63,8 @@ export const useUpdateTextExtraction = () => {
   };
   return {
     saveChoice: useMutation({
-      mutationFn: ({ providerId, model }: { providerId: string; model: string }) => saveTextExtractionChoice(providerId, model),
+      mutationFn: ({ providerId, model, readDrawings }: { providerId: string; model: string; readDrawings: boolean }) =>
+        saveTextExtractionChoice(providerId, model, readDrawings),
       onSuccess,
     }),
   };

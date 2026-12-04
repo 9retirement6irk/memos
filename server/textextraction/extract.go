@@ -88,9 +88,11 @@ type ExtractResponse struct {
 	Truncated bool `json:"truncated"`
 }
 
-// StatusResponse tells any signed-in user whether text extraction is on.
+// StatusResponse tells any signed-in user whether text extraction is on, and
+// whether their browser should read drawings as they are saved.
 type StatusResponse struct {
-	Enabled bool `json:"enabled"`
+	Enabled      bool `json:"enabled"`
+	ReadDrawings bool `json:"readDrawings"`
 }
 
 // reader reads the text in pictures with one provider.
@@ -116,7 +118,7 @@ func (s *Service) getStatus(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	return httphandler.JSON(w, http.StatusOK, StatusResponse{Enabled: read != nil})
+	return httphandler.JSON(w, http.StatusOK, StatusResponse{Enabled: read != nil, ReadDrawings: read != nil && settings.ReadDrawings})
 }
 
 func (s *Service) extract(w http.ResponseWriter, r *http.Request) error {

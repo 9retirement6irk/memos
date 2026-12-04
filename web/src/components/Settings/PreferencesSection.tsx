@@ -12,6 +12,7 @@ import { loadLocale, useTranslate } from "@/utils/i18n";
 import { convertVisibilityFromString, DEFAULT_VISIBILITY_OPTIONS } from "@/utils/memo";
 import { loadTheme } from "@/utils/theme";
 import LocaleSelect from "../LocaleSelect";
+import ReadMyDrawings from "../TextExtraction/ReadMyDrawings";
 import ThemeSelect from "../ThemeSelect";
 import VisibilityIcon from "../VisibilityIcon";
 import SettingGroup from "./SettingGroup";
@@ -167,6 +168,8 @@ const PreferencesSection = () => {
               onCheckedChange={handleSaveMediaMetadataChange}
             />
           </SettingListItem>
+          {/* Shown while an admin has drawings read as they're saved (Settings → AI). */}
+          <ReadMyDrawings />
         </SettingList>
       </SettingGroup>
 

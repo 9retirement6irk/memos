@@ -1360,7 +1360,9 @@
       "model-help": "Laissez vide pour utiliser {{model}}.",
       "off": "Désactivé",
       "provider-help": "Un fournisseur Anthropic (Claude) ou Gemini de la liste ci-dessus.",
-      "title": "Extraction de texte"
+      "title": "Extraction de texte",
+      "read-drawings": "Lire les dessins à l'enregistrement",
+      "read-drawings-help": "L'écriture manuscrite de chaque dessin nouveau ou modifié est lue et ajoutée sous le texte du mémo, où la recherche la trouve. Chaque dessin est envoyé au fournisseur choisi ici."
     },
     "share-links": {
       "label": "Liens de partage",
@@ -1966,7 +1968,14 @@
     "failed": "Le texte n'a pas pu être lu.",
     "add-to-memo": "Ajouter au mémo",
     "added": "Le texte a été ajouté au mémo.",
-    "add-failed": "Le texte n'a pas pu être ajouté au mémo."
+    "add-failed": "Le texte n'a pas pu être ajouté au mémo.",
+    "read-my-drawings": "Lire mes anciens dessins",
+    "read-my-drawings-description": "Lit l'écriture manuscrite des dessins de vos mémos qui n'ont pas encore été lus et l'ajoute à chaque mémo.",
+    "read-drawings-action": "Lire",
+    "drawings-reading": "Lecture des dessins : mémo {{done}} sur {{total}}",
+    "drawings-read": "Terminé. Dessins dont le texte a été ajouté : {{count}}",
+    "drawings-limit": "La limite horaire est atteinte. Dessins dont le texte a été ajouté : {{count}}. Relancez la lecture plus tard pour le reste.",
+    "drawings-failed": "Terminé. Dessins dont le texte a été ajouté : {{count}}. Illisibles : {{failed}}"
   },
   "flashcards": {
     "deck": "Cartes mémoire",

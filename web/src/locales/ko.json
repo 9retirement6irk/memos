@@ -1315,7 +1315,9 @@
       "model-help": "비워 두면 {{model}}을(를) 사용합니다.",
       "off": "끔",
       "provider-help": "위 목록의 Anthropic(Claude) 또는 Gemini 제공자.",
-      "title": "텍스트 추출"
+      "title": "텍스트 추출",
+      "read-drawings": "저장할 때 그림 읽기",
+      "read-drawings-help": "새로 만들거나 바꾼 그림의 손글씨를 읽어 메모 본문 아래에 추가하므로 검색으로 찾을 수 있습니다. 모든 그림은 여기에서 선택한 제공자에게 전송됩니다."
     },
     "share-links": {
       "label": "공유 링크",
@@ -1963,7 +1965,14 @@
     "failed": "텍스트를 읽지 못했습니다.",
     "add-to-memo": "메모에 추가",
     "added": "텍스트를 메모에 추가했습니다.",
-    "add-failed": "텍스트를 메모에 추가하지 못했습니다."
+    "add-failed": "텍스트를 메모에 추가하지 못했습니다.",
+    "read-my-drawings": "이전 그림 읽기",
+    "read-my-drawings-description": "아직 읽지 않은 내 메모 속 그림의 손글씨를 읽어 각 메모에 추가합니다.",
+    "read-drawings-action": "읽기",
+    "drawings-reading": "그림 읽는 중: 메모 {{done}} / {{total}}",
+    "drawings-read": "완료했습니다. 텍스트를 추가한 그림: {{count}}",
+    "drawings-limit": "시간당 한도에 도달했습니다. 텍스트를 추가한 그림: {{count}}. 나머지는 나중에 다시 읽어 주세요.",
+    "drawings-failed": "완료했습니다. 텍스트를 추가한 그림: {{count}}. 읽지 못함: {{failed}}"
   },
   "flashcards": {
     "deck": "플래시카드",
