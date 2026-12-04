@@ -2064,5 +2064,31 @@
       "more": "Restul e în Mealie.",
       "footer": "Din Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Adaugă arome",
+    "title": "Adaugă aromele zilei",
+    "show": "Arată",
+    "show-both": "Ambele",
+    "empty": "Home Assistant nu are arome pentru această zi.",
+    "preview": "Previzualizarea cardului de arome",
+    "card": {
+      "heading": "Arome",
+      "wearing": "Port",
+      "home": "Acasă"
+    },
+    "settings": {
+      "title": "Card de arome",
+      "description": "O imagine cu ce ai purtat și a ce mirosea casa, adăugată din meniul ＋ al unei notițe. Alege unde le păstrează Home Assistant-ul tău.",
+      "wearing": "Ce port",
+      "wearing-help": "O entitate a cărei valoare este parfumul pe care îl porți.",
+      "fragrances": "Lista de parfumuri",
+      "fragrances-help": "O listă de sarcini cu un element pentru fiecare parfum. Liniile „Brand:” și „Image:” din descrierea unui element dau cardului marca și imaginea.",
+      "rooms": "Aromele casei",
+      "rooms-help": "O entitate a cărei valoare este aroma unei camere, și numele camerei.",
+      "room": "Numele camerei",
+      "add-room": "Adaugă o cameră",
+      "needs-connection": "Conectează mai întâi Home Assistant: cardul citește din cel folosit de mementoul de serie."
+    }
   }
 }

@@ -2060,5 +2060,31 @@
       "more": "Sisanya ada di Mealie.",
       "footer": "Dari Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Tambah wewangian",
+    "title": "Tambah wewangian hari ini",
+    "show": "Tampilkan",
+    "show-both": "Keduanya",
+    "empty": "Home Assistant tidak punya wewangian untuk hari ini.",
+    "preview": "Pratinjau kartu wewangian",
+    "card": {
+      "heading": "Wewangian",
+      "wearing": "Dipakai",
+      "home": "Di rumah"
+    },
+    "settings": {
+      "title": "Kartu wewangian",
+      "description": "Gambar tentang apa yang Anda pakai dan aroma rumah, ditambahkan dari menu ＋ pada memo. Pilih tempat Home Assistant Anda menyimpannya.",
+      "wearing": "Yang saya pakai",
+      "wearing-help": "Entitas yang nilainya adalah parfum yang Anda pakai.",
+      "fragrances": "Daftar parfum",
+      "fragrances-help": "Daftar tugas dengan satu item untuk tiap parfum. Baris “Brand:” dan “Image:” di deskripsi item memberi kartu merek dan gambarnya.",
+      "rooms": "Wewangian rumah",
+      "rooms-help": "Entitas yang nilainya adalah wewangian sebuah ruangan, dan nama ruangannya.",
+      "room": "Nama ruangan",
+      "add-room": "Tambah ruangan",
+      "needs-connection": "Hubungkan Home Assistant dulu: kartu membaca dari yang dipakai pengingat rangkaian Anda."
+    }
   }
 }

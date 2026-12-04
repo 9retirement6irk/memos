@@ -2063,5 +2063,31 @@
       "more": "La suite est dans Mealie.",
       "footer": "Depuis Mealie : {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Ajouter les parfums",
+    "title": "Ajouter les parfums du jour",
+    "show": "Afficher",
+    "show-both": "Les deux",
+    "empty": "Home Assistant n'a aucun parfum pour ce jour.",
+    "preview": "Aperçu de la carte des parfums",
+    "card": {
+      "heading": "Parfums",
+      "wearing": "Porté",
+      "home": "À la maison"
+    },
+    "settings": {
+      "title": "Carte des parfums",
+      "description": "Une image de ce que vous portiez et de ce que sentait la maison, ajoutée depuis le menu ＋ d'un mémo. Choisissez où votre Home Assistant les conserve.",
+      "wearing": "Ce que je porte",
+      "wearing-help": "Une entité dont la valeur est le parfum que vous portez.",
+      "fragrances": "Liste des parfums",
+      "fragrances-help": "Une liste de tâches avec un élément par parfum. Les lignes « Brand: » et « Image: » de la description d'un élément donnent à la carte sa marque et son image.",
+      "rooms": "Parfums de la maison",
+      "rooms-help": "Une entité dont la valeur est le parfum d'une pièce, et le nom de la pièce.",
+      "room": "Nom de la pièce",
+      "add-room": "Ajouter une pièce",
+      "needs-connection": "Connectez d'abord Home Assistant : la carte lit celui qu'utilise votre rappel de série."
+    }
   }
 }

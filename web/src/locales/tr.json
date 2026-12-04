@@ -2060,5 +2060,31 @@
       "more": "Gerisi Mealie'de.",
       "footer": "Mealie'den: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Koku ekle",
+    "title": "Günün kokularını ekle",
+    "show": "Göster",
+    "show-both": "İkisi de",
+    "empty": "Home Assistant'ta bu gün için koku yok.",
+    "preview": "Koku kartının önizlemesi",
+    "card": {
+      "heading": "Kokular",
+      "wearing": "Sıktığım",
+      "home": "Evde"
+    },
+    "settings": {
+      "title": "Koku kartı",
+      "description": "Ne sıktığınızın ve evin nasıl koktuğunun bir resmi; notun ＋ menüsünden eklenir. Home Assistant'ınızın bunları nerede tuttuğunu seçin.",
+      "wearing": "Şu an sıktığım",
+      "wearing-help": "Değeri, üzerinizdeki parfüm olan bir varlık.",
+      "fragrances": "Parfüm listesi",
+      "fragrances-help": "Her parfüm için bir öğesi olan yapılacaklar listesi. Öğe açıklamasındaki “Brand:” ve “Image:” satırları karta marka ve resim verir.",
+      "rooms": "Ev kokuları",
+      "rooms-help": "Değeri bir odanın kokusu olan bir varlık ve odanın adı.",
+      "room": "Oda adı",
+      "add-room": "Oda ekle",
+      "needs-connection": "Önce Home Assistant'ı bağlayın: kart, seri hatırlatmanızın kullandığından okur."
+    }
   }
 }

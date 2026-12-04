@@ -14,6 +14,7 @@ import type { JournalSettings } from "@/lib/journal/settings";
 import { showErrorToast, toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
+import ScentSettings from "./ScentSettings";
 import SettingGroup from "./SettingGroup";
 import { SettingList, SettingListItem } from "./SettingList";
 import SettingSection from "./SettingSection";
@@ -569,6 +570,8 @@ const JournalSection = () => {
       </SettingGroup>
 
       <ReminderForm space={settings.space} />
+      {/* The scent card reads from the Home Assistant the reminder is sent through. */}
+      <ScentSettings />
     </SettingSection>
   );
 };

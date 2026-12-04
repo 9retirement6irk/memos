@@ -1,6 +1,7 @@
 // Package journal serves /api/journal: each signed-in user's journal
-// settings, and their streak reminder, which a background job sends through
-// their own Home Assistant.
+// settings, their streak reminder, which a background job sends through their
+// own Home Assistant, and what that Home Assistant says they wore and the
+// house smelled of on a day, for the scent card the browser draws (scents.go).
 //
 // Journal entries themselves are ordinary memos in the user's journal Space,
 // with their mood and activities written as tags. Nothing here is needed to
@@ -68,6 +69,9 @@ func (s *Service) RegisterRoutes(mux *http.ServeMux) {
 	mux.Handle("DELETE /api/journal/reminder", httphandler.Func(s.deleteReminder))
 	mux.Handle("POST /api/journal/reminder/notifiers", httphandler.Func(s.listNotifiers))
 	mux.Handle("POST /api/journal/reminder/test", httphandler.Func(s.sendTest))
+	mux.Handle("POST /api/journal/scents", httphandler.Func(s.listScents))
+	mux.Handle("GET /api/journal/scents/picture", httphandler.Func(s.scentPicture))
+	mux.Handle("GET /api/journal/scents/entities", httphandler.Func(s.listScentEntities))
 }
 
 var errNotSignedIn = &httphandler.Error{Code: http.StatusUnauthorized, Message: "sign in to use the journal"}

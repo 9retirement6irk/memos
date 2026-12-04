@@ -2068,5 +2068,31 @@
       "more": "Reszta jest w Mealie.",
       "footer": "Z Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Dodaj zapachy",
+    "title": "Dodaj zapachy dnia",
+    "show": "Pokaż",
+    "show-both": "Oba",
+    "empty": "Home Assistant nie ma zapachów dla tego dnia.",
+    "preview": "Podgląd karty zapachów",
+    "card": {
+      "heading": "Zapachy",
+      "wearing": "Na sobie",
+      "home": "W domu"
+    },
+    "settings": {
+      "title": "Karta zapachów",
+      "description": "Obrazek z tym, czym pachniałeś i czym pachniał dom, dodawany z menu ＋ notatki. Wybierz, gdzie Twój Home Assistant to przechowuje.",
+      "wearing": "Co mam na sobie",
+      "wearing-help": "Encja, której wartością jest zapach, który masz na sobie.",
+      "fragrances": "Lista zapachów",
+      "fragrances-help": "Lista zadań z pozycją dla każdego zapachu. Wiersze „Brand:” i „Image:” w opisie pozycji dają karcie markę i zdjęcie.",
+      "rooms": "Zapachy w domu",
+      "rooms-help": "Encja, której wartością jest zapach pokoju, oraz nazwa pokoju.",
+      "room": "Nazwa pokoju",
+      "add-room": "Dodaj pokój",
+      "needs-connection": "Najpierw połącz Home Assistant: karta czyta z tego, którego używa przypomnienie o serii."
+    }
   }
 }

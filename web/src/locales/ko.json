@@ -2060,5 +2060,31 @@
       "more": "나머지는 Mealie에 있습니다.",
       "footer": "Mealie에서: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "향 추가",
+    "title": "그날의 향 추가",
+    "show": "표시",
+    "show-both": "둘 다",
+    "empty": "Home Assistant에 이 날의 향이 없습니다.",
+    "preview": "향 카드 미리보기",
+    "card": {
+      "heading": "향",
+      "wearing": "뿌린 향",
+      "home": "집 안"
+    },
+    "settings": {
+      "title": "향 카드",
+      "description": "무엇을 뿌렸고 집에서 어떤 향이 났는지를 그림으로 만들어 메모의 ＋ 메뉴에서 추가합니다. Home Assistant가 어디에 기록하는지 선택하세요.",
+      "wearing": "지금 뿌린 향",
+      "wearing-help": "값이 지금 뿌린 향수인 엔티티입니다.",
+      "fragrances": "향수 목록",
+      "fragrances-help": "향수마다 항목이 있는 할 일 목록입니다. 항목 설명의 “Brand:” 및 “Image:” 줄이 카드의 브랜드와 사진이 됩니다.",
+      "rooms": "집 안의 향",
+      "rooms-help": "값이 방의 향인 엔티티와 방 이름입니다.",
+      "room": "방 이름",
+      "add-room": "방 추가",
+      "needs-connection": "먼저 Home Assistant를 연결하세요. 카드는 연속 기록 알림이 쓰는 Home Assistant에서 읽습니다."
+    }
   }
 }

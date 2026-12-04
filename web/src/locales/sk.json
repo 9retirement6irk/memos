@@ -2068,5 +2068,31 @@
       "more": "Zvyšok je v Mealie.",
       "footer": "Z Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Pridať vône",
+    "title": "Pridať vône dňa",
+    "show": "Zobraziť",
+    "show-both": "Oboje",
+    "empty": "Home Assistant nemá pre tento deň žiadne vône.",
+    "preview": "Náhľad karty vôní",
+    "card": {
+      "heading": "Vône",
+      "wearing": "Na sebe",
+      "home": "Doma"
+    },
+    "settings": {
+      "title": "Karta vôní",
+      "description": "Obrázok toho, čo ste mali na sebe a čím voňal domov, pridaný z ponuky ＋ pri poznámke. Zvoľte, kde ich váš Home Assistant uchováva.",
+      "wearing": "Čo mám na sebe",
+      "wearing-help": "Entita, ktorej hodnotou je vôňa, ktorú máte na sebe.",
+      "fragrances": "Zoznam vôní",
+      "fragrances-help": "Zoznam úloh s položkou pre každú vôňu. Riadky „Brand:“ a „Image:“ v popise položky dajú karte značku a obrázok.",
+      "rooms": "Vône doma",
+      "rooms-help": "Entita, ktorej hodnotou je vôňa miestnosti, a názov miestnosti.",
+      "room": "Názov miestnosti",
+      "add-room": "Pridať miestnosť",
+      "needs-connection": "Najprv pripojte Home Assistant: karta číta z toho, ktorý používa pripomienka série."
+    }
   }
 }

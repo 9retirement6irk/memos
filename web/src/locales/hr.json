@@ -2064,5 +2064,31 @@
       "more": "Ostatak je u Mealieju.",
       "footer": "Iz Mealieja: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Dodaj mirise",
+    "title": "Dodaj mirise dana",
+    "show": "Prikaži",
+    "show-both": "Oboje",
+    "empty": "Home Assistant nema mirisa za ovaj dan.",
+    "preview": "Pregled kartice mirisa",
+    "card": {
+      "heading": "Mirisi",
+      "wearing": "Nosim",
+      "home": "Kod kuće"
+    },
+    "settings": {
+      "title": "Kartica mirisa",
+      "description": "Slika onoga što ste nosili i kako je mirisao dom, dodana iz izbornika ＋ bilješke. Odaberite gdje ih vaš Home Assistant čuva.",
+      "wearing": "Što nosim",
+      "wearing-help": "Entitet čija je vrijednost miris koji nosite.",
+      "fragrances": "Popis mirisa",
+      "fragrances-help": "Popis zadataka sa stavkom za svaki miris. Retci „Brand:” i „Image:” u opisu stavke daju kartici marku i sliku.",
+      "rooms": "Mirisi doma",
+      "rooms-help": "Entitet čija je vrijednost miris prostorije, i naziv prostorije.",
+      "room": "Naziv prostorije",
+      "add-room": "Dodaj prostoriju",
+      "needs-connection": "Najprije povežite Home Assistant: kartica čita iz onoga koji koristi podsjetnik za niz."
+    }
   }
 }

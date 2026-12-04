@@ -2060,5 +2060,31 @@
       "more": "其餘內容在 Mealie 中。",
       "footer": "來自 Mealie：{{link}}"
     }
+  },
+  "scents": {
+    "insert": "加入香味",
+    "title": "加入當天的香味",
+    "show": "顯示",
+    "show-both": "兩者",
+    "empty": "Home Assistant 沒有這一天的香味。",
+    "preview": "香味卡片預覽",
+    "card": {
+      "heading": "香味",
+      "wearing": "身上",
+      "home": "家裡"
+    },
+    "settings": {
+      "title": "香味卡片",
+      "description": "一張記錄你用了什麼香水、家裡是什麼味道的圖片，從備忘錄的 ＋ 選單加入。請選擇你的 Home Assistant 把它們存在哪裡。",
+      "wearing": "我用的香水",
+      "wearing-help": "一個實體，其值是你身上的香水。",
+      "fragrances": "香水清單",
+      "fragrances-help": "一個待辦清單，每款香水一個項目。項目描述中的「Brand:」和「Image:」行為卡片提供品牌和圖片。",
+      "rooms": "家裡的香味",
+      "rooms-help": "一個實體，其值是某個房間的香味，以及房間的名稱。",
+      "room": "房間名稱",
+      "add-room": "加入房間",
+      "needs-connection": "請先連線 Home Assistant：卡片讀取的是連續紀錄提醒所用的那個。"
+    }
   }
 }

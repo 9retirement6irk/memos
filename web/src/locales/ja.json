@@ -2060,5 +2060,31 @@
       "more": "続きは Mealie にあります。",
       "footer": "Mealie より: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "香りを追加",
+    "title": "その日の香りを追加",
+    "show": "表示",
+    "show-both": "両方",
+    "empty": "Home Assistant にこの日の香りはありません。",
+    "preview": "香りカードのプレビュー",
+    "card": {
+      "heading": "香り",
+      "wearing": "つけた香り",
+      "home": "家の香り"
+    },
+    "settings": {
+      "title": "香りカード",
+      "description": "身につけた香りと家の香りを画像にして、メモの ＋ メニューから追加します。Home Assistant のどこに記録されているかを選んでください。",
+      "wearing": "つけている香り",
+      "wearing-help": "値が、いまつけているフレグランスになっているエンティティ。",
+      "fragrances": "フレグランスの一覧",
+      "fragrances-help": "フレグランスごとに項目がある To-do リスト。項目の説明にある「Brand:」と「Image:」の行が、カードのブランドと画像になります。",
+      "rooms": "家の香り",
+      "rooms-help": "値が部屋の香りになっているエンティティと、部屋の名前。",
+      "room": "部屋の名前",
+      "add-room": "部屋を追加",
+      "needs-connection": "先に Home Assistant を連携してください。カードは連続記録リマインダーと同じ Home Assistant から読み取ります。"
+    }
   }
 }

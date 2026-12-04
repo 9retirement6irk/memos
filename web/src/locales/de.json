@@ -2060,5 +2060,31 @@
       "more": "Der Rest steht in Mealie.",
       "footer": "Aus Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Düfte hinzufügen",
+    "title": "Düfte des Tages hinzufügen",
+    "show": "Anzeigen",
+    "show-both": "Beides",
+    "empty": "Home Assistant hat für diesen Tag keine Düfte.",
+    "preview": "Vorschau der Duftkarte",
+    "card": {
+      "heading": "Düfte",
+      "wearing": "Getragen",
+      "home": "Zuhause"
+    },
+    "settings": {
+      "title": "Duftkarte",
+      "description": "Ein Bild davon, was du getragen hast und wonach es zu Hause roch, hinzugefügt über das ＋-Menü einer Notiz. Wähle, wo dein Home Assistant das speichert.",
+      "wearing": "Was ich trage",
+      "wearing-help": "Eine Entität, deren Wert der Duft ist, den du trägst.",
+      "fragrances": "Duftliste",
+      "fragrances-help": "Eine To-do-Liste mit einem Eintrag pro Duft. Die Zeilen „Brand:“ und „Image:“ in der Beschreibung eines Eintrags geben der Karte Marke und Bild.",
+      "rooms": "Düfte zu Hause",
+      "rooms-help": "Eine Entität, deren Wert der Duft eines Raums ist, und der Name des Raums.",
+      "room": "Raumname",
+      "add-room": "Raum hinzufügen",
+      "needs-connection": "Verbinde zuerst Home Assistant: Die Karte liest aus dem, das deine Serien-Erinnerung nutzt."
+    }
   }
 }

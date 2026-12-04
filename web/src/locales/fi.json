@@ -2060,5 +2060,31 @@
       "more": "Loput ovat Mealiessa.",
       "footer": "Mealiesta: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Lisää tuoksut",
+    "title": "Lisää päivän tuoksut",
+    "show": "Näytä",
+    "show-both": "Molemmat",
+    "empty": "Home Assistantilla ei ole tuoksuja tälle päivälle.",
+    "preview": "Tuoksukortin esikatselu",
+    "card": {
+      "heading": "Tuoksut",
+      "wearing": "Ylläni",
+      "home": "Kotona"
+    },
+    "settings": {
+      "title": "Tuoksukortti",
+      "description": "Kuva siitä, mitä tuoksua käytit ja miltä kotona tuoksui, lisättynä muistion ＋-valikosta. Valitse, missä Home Assistantisi säilyttää ne.",
+      "wearing": "Mitä käytän",
+      "wearing-help": "Entiteetti, jonka arvo on käyttämäsi tuoksu.",
+      "fragrances": "Tuoksuluettelo",
+      "fragrances-help": "Tehtäväluettelo, jossa on kohta jokaiselle tuoksulle. Kohdan kuvauksen rivit ”Brand:” ja ”Image:” antavat kortille merkin ja kuvan.",
+      "rooms": "Kodin tuoksut",
+      "rooms-help": "Entiteetti, jonka arvo on huoneen tuoksu, sekä huoneen nimi.",
+      "room": "Huoneen nimi",
+      "add-room": "Lisää huone",
+      "needs-connection": "Yhdistä ensin Home Assistant: kortti lukee siitä, jota putkimuistutuksesi käyttää."
+    }
   }
 }

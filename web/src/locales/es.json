@@ -2061,5 +2061,31 @@
       "more": "El resto está en Mealie.",
       "footer": "De Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Añadir aromas",
+    "title": "Añadir los aromas del día",
+    "show": "Mostrar",
+    "show-both": "Ambos",
+    "empty": "Home Assistant no tiene aromas para este día.",
+    "preview": "Vista previa de la tarjeta de aromas",
+    "card": {
+      "heading": "Aromas",
+      "wearing": "Llevo puesto",
+      "home": "En casa"
+    },
+    "settings": {
+      "title": "Tarjeta de aromas",
+      "description": "Una imagen de lo que llevabas y de a qué olía la casa, añadida desde el menú ＋ de una nota. Elige dónde lo guarda tu Home Assistant.",
+      "wearing": "Lo que llevo puesto",
+      "wearing-help": "Una entidad cuyo valor es la fragancia que llevas.",
+      "fragrances": "Lista de fragancias",
+      "fragrances-help": "Una lista de tareas con un elemento por fragancia. Las líneas «Brand:» e «Image:» de la descripción de un elemento dan a la tarjeta su marca y su imagen.",
+      "rooms": "Aromas de casa",
+      "rooms-help": "Una entidad cuyo valor es el aroma de una habitación, y el nombre de la habitación.",
+      "room": "Nombre de la habitación",
+      "add-room": "Añadir una habitación",
+      "needs-connection": "Conecta primero Home Assistant: la tarjeta lee del que usa tu recordatorio de racha."
+    }
   }
 }

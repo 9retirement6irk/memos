@@ -2064,5 +2064,31 @@
       "more": "Pārējais ir Mealie.",
       "footer": "No Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Pievienot smaržas",
+    "title": "Pievienot dienas smaržas",
+    "show": "Rādīt",
+    "show-both": "Abas",
+    "empty": "Home Assistant nav smaržu šai dienai.",
+    "preview": "Smaržu kartītes priekšskatījums",
+    "card": {
+      "heading": "Smaržas",
+      "wearing": "Lietoju",
+      "home": "Mājās"
+    },
+    "settings": {
+      "title": "Smaržu kartīte",
+      "description": "Attēls ar to, ko lietojāt un kā smaržoja mājās, pievienots no piezīmes ＋ izvēlnes. Izvēlieties, kur jūsu Home Assistant to glabā.",
+      "wearing": "Ko es lietoju",
+      "wearing-help": "Entītija, kuras vērtība ir smaržas, ko lietojat.",
+      "fragrances": "Smaržu saraksts",
+      "fragrances-help": "Uzdevumu saraksts ar vienumu katrām smaržām. Vienuma apraksta rindas “Brand:” un “Image:” piešķir kartītei zīmolu un attēlu.",
+      "rooms": "Mājas smaržas",
+      "rooms-help": "Entītija, kuras vērtība ir telpas smarža, un telpas nosaukums.",
+      "room": "Telpas nosaukums",
+      "add-room": "Pievienot telpu",
+      "needs-connection": "Vispirms pievienojiet Home Assistant: kartīte lasa no tā, ko izmanto sērijas atgādinājums."
+    }
   }
 }

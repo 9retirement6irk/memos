@@ -2060,5 +2060,31 @@
       "more": "De rest staat in Mealie.",
       "footer": "Uit Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Geuren toevoegen",
+    "title": "Geuren van de dag toevoegen",
+    "show": "Tonen",
+    "show-both": "Beide",
+    "empty": "Home Assistant heeft geen geuren voor deze dag.",
+    "preview": "Voorbeeld van de geurkaart",
+    "card": {
+      "heading": "Geuren",
+      "wearing": "Gedragen",
+      "home": "Thuis"
+    },
+    "settings": {
+      "title": "Geurkaart",
+      "description": "Een afbeelding van wat je droeg en hoe het huis rook, toegevoegd via het ＋-menu van een memo. Kies waar je Home Assistant dat bijhoudt.",
+      "wearing": "Wat ik draag",
+      "wearing-help": "Een entiteit waarvan de waarde de geur is die je draagt.",
+      "fragrances": "Geurenlijst",
+      "fragrances-help": "Een takenlijst met een item per geur. De regels ‘Brand:’ en ‘Image:’ in de beschrijving van een item geven de kaart het merk en de afbeelding.",
+      "rooms": "Geuren in huis",
+      "rooms-help": "Een entiteit waarvan de waarde de geur van een kamer is, en de naam van de kamer.",
+      "room": "Naam van de kamer",
+      "add-room": "Kamer toevoegen",
+      "needs-connection": "Verbind eerst Home Assistant: de kaart leest uit degene die je reeksherinnering gebruikt."
+    }
   }
 }

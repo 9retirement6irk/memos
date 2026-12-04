@@ -2060,5 +2060,31 @@
       "more": "Resten står i Mealie.",
       "footer": "Fra Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Tilføj dufte",
+    "title": "Tilføj dagens dufte",
+    "show": "Vis",
+    "show-both": "Begge",
+    "empty": "Home Assistant har ingen dufte for denne dag.",
+    "preview": "Forhåndsvisning af duftkortet",
+    "card": {
+      "heading": "Dufte",
+      "wearing": "Har på",
+      "home": "Derhjemme"
+    },
+    "settings": {
+      "title": "Duftkort",
+      "description": "Et billede af, hvad du havde på, og hvad huset duftede af, tilføjet fra et notats ＋-menu. Vælg, hvor din Home Assistant gemmer det.",
+      "wearing": "Det, jeg har på",
+      "wearing-help": "En entitet, hvis værdi er den duft, du har på.",
+      "fragrances": "Duftliste",
+      "fragrances-help": "En opgaveliste med et punkt for hver duft. Linjerne “Brand:” og “Image:” i et punkts beskrivelse giver kortet mærke og billede.",
+      "rooms": "Dufte i hjemmet",
+      "rooms-help": "En entitet, hvis værdi er et rums duft, og rummets navn.",
+      "room": "Rummets navn",
+      "add-room": "Tilføj et rum",
+      "needs-connection": "Forbind Home Assistant først: kortet læser fra den, din stime-påmindelse bruger."
+    }
   }
 }

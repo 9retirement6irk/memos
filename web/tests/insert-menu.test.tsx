@@ -24,6 +24,11 @@ vi.mock("@/hooks/useMealieQueries", () => ({ useMealieConnection: () => ({ data:
 vi.mock("@/components/MealieRecipe/RecipePickerDialog", () => ({
   default: ({ open }: { open: boolean }) => (open ? <div data-testid="recipe-picker" /> : null),
 }));
+const journal = vi.hoisted(() => ({ scents: { wearing: "", fragrances: "", rooms: [] as { entity: string; label: string }[] } }));
+vi.mock("@/hooks/useJournalQueries", () => ({ useJournalSettings: () => ({ settings: { scents: journal.scents }, isLoaded: true }) }));
+vi.mock("@/components/ScentCard/ScentCardDialog", () => ({
+  default: ({ open }: { open: boolean }) => (open ? <div data-testid="scent-card" /> : null),
+}));
 
 beforeAll(() => {
   Element.prototype.scrollIntoView = vi.fn();
@@ -107,6 +112,23 @@ describe("InsertMenu", () => {
     renderMenu(vi.fn(), false, false, richMode, vi.fn());
     fireEvent.click(screen.getByRole("button", { name: "common.add" }));
     expect(screen.queryByRole("menuitem", { name: "mealie.insert" })).not.toBeInTheDocument();
+  });
+
+  test("offers Add scents, after the recipes, once the settings say where the scents are", () => {
+    const { unmount } = renderMenu(vi.fn(), false, false, richMode, vi.fn());
+    fireEvent.click(screen.getByRole("button", { name: "common.add" }));
+    expect(screen.queryByRole("menuitem", { name: "scents.insert" })).not.toBeInTheDocument();
+    unmount();
+
+    journal.scents = { wearing: "input_text.wearing_now", fragrances: "", rooms: [] };
+    try {
+      renderMenu(vi.fn(), false, false, richMode, vi.fn());
+      fireEvent.click(screen.getByRole("button", { name: "common.add" }));
+      fireEvent.click(screen.getByRole("menuitem", { name: "scents.insert" }));
+      expect(screen.getByTestId("scent-card")).toBeInTheDocument();
+    } finally {
+      journal.scents = { wearing: "", fragrances: "", rooms: [] };
+    }
   });
 
   test("shows attachment and inline-image actions in the intended order", () => {

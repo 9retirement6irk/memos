@@ -2060,5 +2060,31 @@
       "more": "The rest is in Mealie.",
       "footer": "From Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Add scents",
+    "title": "Add the day's scents",
+    "show": "Show",
+    "show-both": "Both",
+    "empty": "Home Assistant has no scents for this day.",
+    "preview": "Preview of the scent card",
+    "card": {
+      "heading": "Scents",
+      "wearing": "Wearing",
+      "home": "At home"
+    },
+    "settings": {
+      "title": "Scent card",
+      "description": "A picture of what you wore and what the house smelled of, added from a memo's ＋ menu. Choose where your Home Assistant keeps them.",
+      "wearing": "What I'm wearing",
+      "wearing-help": "An entity whose value is the fragrance you have on.",
+      "fragrances": "Fragrance list",
+      "fragrances-help": "A to-do list with an item for each fragrance. “Brand:” and “Image:” lines in an item's description give the card its brand and picture.",
+      "rooms": "Home scents",
+      "rooms-help": "An entity whose value is a room's scent, and the room's name.",
+      "room": "Room name",
+      "add-room": "Add a room",
+      "needs-connection": "Connect Home Assistant first: the card reads from the one your streak reminder uses."
+    }
   }
 }

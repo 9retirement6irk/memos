@@ -2063,5 +2063,31 @@
       "more": "O resto está no Mealie.",
       "footer": "Do Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Adicionar aromas",
+    "title": "Adicionar os aromas do dia",
+    "show": "Mostrar",
+    "show-both": "Ambos",
+    "empty": "O Home Assistant não tem aromas para este dia.",
+    "preview": "Pré-visualização do cartão de aromas",
+    "card": {
+      "heading": "Aromas",
+      "wearing": "A usar",
+      "home": "Em casa"
+    },
+    "settings": {
+      "title": "Cartão de aromas",
+      "description": "Uma imagem do que usou e do cheiro da casa, adicionada a partir do menu ＋ de um memo. Escolha onde o seu Home Assistant guarda isso.",
+      "wearing": "O que estou a usar",
+      "wearing-help": "Uma entidade cujo valor é a fragrância que está a usar.",
+      "fragrances": "Lista de fragrâncias",
+      "fragrances-help": "Uma lista de tarefas com um item para cada fragrância. As linhas «Brand:» e «Image:» na descrição de um item dão ao cartão a marca e a imagem.",
+      "rooms": "Aromas da casa",
+      "rooms-help": "Uma entidade cujo valor é o aroma de uma divisão, e o nome da divisão.",
+      "room": "Nome da divisão",
+      "add-room": "Adicionar uma divisão",
+      "needs-connection": "Ligue primeiro o Home Assistant: o cartão lê daquele que o seu lembrete de sequência usa."
+    }
   }
 }

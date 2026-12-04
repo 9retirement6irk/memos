@@ -4,6 +4,7 @@ import {
   BookHeartIcon,
   ChefHatIcon,
   CodeXmlIcon,
+  Flower2Icon,
   ImageIcon,
   ImagesIcon,
   LinkIcon,
@@ -23,10 +24,13 @@ import RecipePickerDialog from "@/components/MealieRecipe/RecipePickerDialog";
 import { LinkMemoDialog, LocationDialog } from "@/components/MemoMetadata";
 import type { MapPoint } from "@/components/map/types";
 import { useReverseGeocoding } from "@/components/map/useReverseGeocoding";
+import ScentCardDialog from "@/components/ScentCard/ScentCardDialog";
 import { useDebouncedEffect } from "@/hooks";
 import { useDawarichConnection } from "@/hooks/useDawarichQueries";
 import { useImmichConnection } from "@/hooks/useImmichQueries";
+import { useJournalSettings } from "@/hooks/useJournalQueries";
 import { useMealieConnection } from "@/hooks/useMealieQueries";
+import { hasScents } from "@/lib/journal/settings";
 import type { MemoRelation } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
 import { useFileUpload, useHeicConversion, useLinkMemo, useLocation } from "../hooks";
@@ -54,6 +58,10 @@ const InsertMenu = (props: InsertMenuProps) => {
   // And for Mealie, whose recipes become cards.
   const { data: mealieConnection } = useMealieConnection();
   const recipeAvailable = Boolean(mealieConnection?.configured && props.onAttachFiles);
+  const [scentsDialogOpen, setScentsDialogOpen] = useState(false);
+  // And for the day's scents from Home Assistant, once the settings say where they are.
+  const { settings: journalSettings } = useJournalSettings();
+  const scentsAvailable = Boolean(hasScents(journalSettings.scents) && props.onAttachFiles);
   const createTime = useEditorSelector((s) => s.timestamps.createTime);
   const inlineImageInputRef = useRef<HTMLInputElement>(null);
 
@@ -175,6 +183,7 @@ const InsertMenu = (props: InsertMenuProps) => {
       ? [{ key: "route", label: t("dawarich.route.insert"), icon: RouteIcon, onClick: () => setRouteDialogOpen(true) }]
       : []),
     ...(recipeAvailable ? [{ key: "recipe", label: t("mealie.insert"), icon: ChefHatIcon, onClick: () => setRecipeDialogOpen(true) }] : []),
+    ...(scentsAvailable ? [{ key: "scents", label: t("scents.insert"), icon: Flower2Icon, onClick: () => setScentsDialogOpen(true) }] : []),
   ];
 
   return (
@@ -300,6 +309,9 @@ const InsertMenu = (props: InsertMenuProps) => {
       )}
       {routeAvailable && props.onAttachFiles && (
         <RoutePickerDialog open={routeDialogOpen} onOpenChange={setRouteDialogOpen} day={createTime} onPick={props.onAttachFiles} />
+      )}
+      {scentsAvailable && props.onAttachFiles && (
+        <ScentCardDialog open={scentsDialogOpen} onOpenChange={setScentsDialogOpen} day={createTime} onPick={props.onAttachFiles} />
       )}
       {recipeAvailable && props.onAttachFiles && (
         <RecipePickerDialog open={recipeDialogOpen} onOpenChange={setRecipeDialogOpen} onPick={props.onAttachFiles} />

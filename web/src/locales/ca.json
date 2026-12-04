@@ -2061,5 +2061,31 @@
       "more": "La resta és a Mealie.",
       "footer": "De Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Afegeix olors",
+    "title": "Afegeix les olors del dia",
+    "show": "Mostra",
+    "show-both": "Totes dues",
+    "empty": "Home Assistant no té olors per a aquest dia.",
+    "preview": "Previsualització de la targeta d'olors",
+    "card": {
+      "heading": "Olors",
+      "wearing": "Porto",
+      "home": "A casa"
+    },
+    "settings": {
+      "title": "Targeta d'olors",
+      "description": "Una imatge del que portaves i de l'olor de casa, afegida des del menú ＋ d'una nota. Tria on ho desa el teu Home Assistant.",
+      "wearing": "El que porto",
+      "wearing-help": "Una entitat el valor de la qual és la fragància que portes.",
+      "fragrances": "Llista de fragàncies",
+      "fragrances-help": "Una llista de tasques amb un element per fragància. Les línies «Brand:» i «Image:» de la descripció d'un element donen a la targeta la marca i la imatge.",
+      "rooms": "Olors de casa",
+      "rooms-help": "Una entitat el valor de la qual és l'olor d'una habitació, i el nom de l'habitació.",
+      "room": "Nom de l'habitació",
+      "add-room": "Afegeix una habitació",
+      "needs-connection": "Connecta primer Home Assistant: la targeta llegeix del que fa servir el recordatori de ratxa."
+    }
   }
 }
