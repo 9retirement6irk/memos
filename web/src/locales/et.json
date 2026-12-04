@@ -2078,5 +2078,31 @@
       "more": "Ülejäänu on Mealies.",
       "footer": "Mealiest: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Lisa lõhnad",
+    "title": "Lisa päeva lõhnad",
+    "show": "Näita",
+    "show-both": "Mõlemad",
+    "empty": "Home Assistantil pole selle päeva kohta lõhnu.",
+    "preview": "Lõhnakaardi eelvaade",
+    "card": {
+      "heading": "Lõhnad",
+      "wearing": "Kannan",
+      "home": "Kodus"
+    },
+    "settings": {
+      "title": "Lõhnakaart",
+      "description": "Pilt sellest, mida kandsite ja kuidas kodu lõhnas, lisatuna märkme ＋-menüüst. Valige, kus teie Home Assistant neid hoiab.",
+      "wearing": "Mida ma kannan",
+      "wearing-help": "Olem, mille väärtus on lõhn, mida kannate.",
+      "fragrances": "Lõhnade loend",
+      "fragrances-help": "Ülesandeloend, kus iga lõhna kohta on üks kirje. Kirje kirjelduse read „Brand:“ ja „Image:“ annavad kaardile brändi ja pildi.",
+      "rooms": "Kodu lõhnad",
+      "rooms-help": "Olem, mille väärtus on ruumi lõhn, ja ruumi nimi.",
+      "room": "Ruumi nimi",
+      "add-room": "Lisa ruum",
+      "needs-connection": "Ühendage esmalt Home Assistant: kaart loeb sellest, mida kasutab teie seeria meeldetuletus."
+    }
   }
 }

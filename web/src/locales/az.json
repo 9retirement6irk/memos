@@ -2078,5 +2078,31 @@
       "more": "Qalanı Mealie-dədir.",
       "footer": "Mealie-dən: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Ətirləri əlavə et",
+    "title": "Günün ətirlərini əlavə et",
+    "show": "Göstər",
+    "show-both": "Hər ikisi",
+    "empty": "Home Assistant-da bu gün üçün ətir yoxdur.",
+    "preview": "Ətir kartının önizləməsi",
+    "card": {
+      "heading": "Ətirlər",
+      "wearing": "Vurduğum",
+      "home": "Evdə"
+    },
+    "settings": {
+      "title": "Ətir kartı",
+      "description": "Nə vurduğunuzun və evin necə qoxuduğunun şəkli, qeydin ＋ menyusundan əlavə olunur. Home Assistant-ın bunları harada saxladığını seçin.",
+      "wearing": "Hazırda vurduğum",
+      "wearing-help": "Dəyəri vurduğunuz ətir olan obyekt.",
+      "fragrances": "Ətir siyahısı",
+      "fragrances-help": "Hər ətir üçün bir bəndi olan tapşırıq siyahısı. Bəndin təsvirindəki “Brand:” və “Image:” sətirləri karta marka və şəkil verir.",
+      "rooms": "Ev ətirləri",
+      "rooms-help": "Dəyəri otağın ətri olan obyekt və otağın adı.",
+      "room": "Otağın adı",
+      "add-room": "Otaq əlavə et",
+      "needs-connection": "Əvvəlcə Home Assistant-ı qoşun: kart ardıcıllıq xatırlatmasının istifadə etdiyindən oxuyur."
+    }
   }
 }

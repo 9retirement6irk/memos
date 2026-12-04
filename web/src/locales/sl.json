@@ -2086,5 +2086,31 @@
       "more": "Preostalo je v Mealie.",
       "footer": "Iz Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Dodaj vonje",
+    "title": "Dodaj vonje dneva",
+    "show": "Pokaži",
+    "show-both": "Oboje",
+    "empty": "Home Assistant nima vonjev za ta dan.",
+    "preview": "Predogled kartice vonjev",
+    "card": {
+      "heading": "Vonji",
+      "wearing": "Nosim",
+      "home": "Doma"
+    },
+    "settings": {
+      "title": "Kartica vonjev",
+      "description": "Slika tega, kaj ste nosili in po čem je dišal dom, dodana iz menija ＋ pri zapisku. Izberite, kje jih vaš Home Assistant hrani.",
+      "wearing": "Kaj nosim",
+      "wearing-help": "Entiteta, katere vrednost je dišava, ki jo nosite.",
+      "fragrances": "Seznam dišav",
+      "fragrances-help": "Seznam opravil z elementom za vsako dišavo. Vrstici »Brand:« in »Image:« v opisu elementa dasta kartici znamko in sliko.",
+      "rooms": "Vonji doma",
+      "rooms-help": "Entiteta, katere vrednost je vonj prostora, in ime prostora.",
+      "room": "Ime prostora",
+      "add-room": "Dodaj prostor",
+      "needs-connection": "Najprej povežite Home Assistant: kartica bere iz tistega, ki ga uporablja opomnik za niz."
+    }
   }
 }

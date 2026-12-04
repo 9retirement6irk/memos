@@ -100,6 +100,27 @@ Mealie profile.
   print. A very long recipe is cut short at a whole line and says the rest is in Mealie.
 - Memos only reads from Mealie. The card is an ordinary image, so stock Memos shows it too.
 
+### Scent cards from Home Assistant
+
+If your Home Assistant keeps track of the fragrance you're wearing or the scents in your rooms,
+**Add scents** in the ＋ menu attaches the day's scents to a memo as a picture.
+
+- **What it shows:** what you wore, oldest first so the most recent is at the bottom, each with
+  its brand, the time you put it on and its picture; then each room's scent. Choose both, only
+  what you wore, or only the house; the choice is remembered on that device.
+- **Setup:** in **Settings → Connections → Home Assistant**, under **Scent card**, name the entity whose value is what
+  you're wearing, the to-do list of your fragrances, and an entity for each room with the room's
+  name. Your Home Assistant's entities are offered as you type. It uses the Home Assistant
+  connection saved for streak reminders.
+- **Where it reads:** the fragrances worn come from that entity's history for the day, plus any
+  fragrance whose list item says `Last used:` that day. `Brand:` and `Image:` lines in an item's
+  description give the brand and the picture. A room's scent is every value its entity had that
+  day; a scent's picture and colour come from whichever entity is named for it, as a Pura
+  diffuser's slot is.
+- Memos only reads from Home Assistant, and the pictures are fetched by the Memos server, so
+  your access token never reaches the browser. The card is an ordinary image, so stock Memos
+  shows it too.
+
 ### Drawings
 
 - **Pages:** a memo's drawings work as pages of one drawing, with tabs in the drawing sheet and the
@@ -325,6 +346,7 @@ The fork's extras reach outside your server only when you use them:
 | Service | When | What it sends |
 | --- | --- | --- |
 | Immich, Dawarich, Mealie, Home Assistant | After you connect them in Settings → Connections, which has a tab for each | Requests from the Memos server, with the key you gave it. Keys never go back to the browser. |
+| The sites your scents' pictures are on | Adding a scent card whose scents have pictures elsewhere, such as a diffuser maker's shop | A request for the picture, from the Memos server, without any key |
 | [Open-Meteo](https://open-meteo.com) | Weather in a journal entry | The entry's place and hour, from your browser |
 | [Nominatim](https://nominatim.openstreetmap.org) (OpenStreetMap) | Searching for, or naming, a place | The search text or coordinates, from your browser |
 | OpenStreetMap tiles | Route maps with the map turned on | The map area shown, from your browser |

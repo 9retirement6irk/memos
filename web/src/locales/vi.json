@@ -2078,5 +2078,31 @@
       "more": "Phần còn lại ở trong Mealie.",
       "footer": "Từ Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Thêm mùi hương",
+    "title": "Thêm mùi hương trong ngày",
+    "show": "Hiển thị",
+    "show-both": "Cả hai",
+    "empty": "Home Assistant không có mùi hương nào cho ngày này.",
+    "preview": "Xem trước thẻ mùi hương",
+    "card": {
+      "heading": "Mùi hương",
+      "wearing": "Đang dùng",
+      "home": "Ở nhà"
+    },
+    "settings": {
+      "title": "Thẻ mùi hương",
+      "description": "Hình ảnh về mùi hương bạn đã dùng và mùi trong nhà, thêm từ menu ＋ của ghi chú. Chọn nơi Home Assistant của bạn lưu chúng.",
+      "wearing": "Mùi tôi đang dùng",
+      "wearing-help": "Một thực thể có giá trị là nước hoa bạn đang dùng.",
+      "fragrances": "Danh sách nước hoa",
+      "fragrances-help": "Danh sách việc cần làm với một mục cho mỗi loại nước hoa. Các dòng “Brand:” và “Image:” trong mô tả của mục cho thẻ biết thương hiệu và hình ảnh.",
+      "rooms": "Mùi hương trong nhà",
+      "rooms-help": "Một thực thể có giá trị là mùi hương của một phòng, và tên phòng.",
+      "room": "Tên phòng",
+      "add-room": "Thêm phòng",
+      "needs-connection": "Hãy kết nối Home Assistant trước: thẻ đọc từ Home Assistant mà lời nhắc chuỗi của bạn dùng."
+    }
   }
 }

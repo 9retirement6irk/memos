@@ -2078,5 +2078,31 @@
       "more": "Resten finns i Mealie.",
       "footer": "Från Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Lägg till dofter",
+    "title": "Lägg till dagens dofter",
+    "show": "Visa",
+    "show-both": "Båda",
+    "empty": "Home Assistant har inga dofter för den här dagen.",
+    "preview": "Förhandsvisning av doftkortet",
+    "card": {
+      "heading": "Dofter",
+      "wearing": "Bär",
+      "home": "Hemma"
+    },
+    "settings": {
+      "title": "Doftkort",
+      "description": "En bild av vad du bar och hur det doftade hemma, tillagd från ＋-menyn i en anteckning. Välj var din Home Assistant sparar det.",
+      "wearing": "Det jag bär",
+      "wearing-help": "En entitet vars värde är doften du bär.",
+      "fragrances": "Doftlista",
+      "fragrances-help": "En att-göra-lista med en post för varje doft. Raderna ”Brand:” och ”Image:” i en posts beskrivning ger kortet märke och bild.",
+      "rooms": "Dofter hemma",
+      "rooms-help": "En entitet vars värde är doften i ett rum, och rummets namn.",
+      "room": "Rummets namn",
+      "add-room": "Lägg till ett rum",
+      "needs-connection": "Anslut Home Assistant först: kortet läser från den som din svitpåminnelse använder."
+    }
   }
 }

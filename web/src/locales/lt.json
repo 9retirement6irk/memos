@@ -2086,5 +2086,31 @@
       "more": "Likusi dalis – Mealie.",
       "footer": "Iš Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Pridėti kvapus",
+    "title": "Pridėti dienos kvapus",
+    "show": "Rodyti",
+    "show-both": "Abu",
+    "empty": "Home Assistant neturi šios dienos kvapų.",
+    "preview": "Kvapų kortelės peržiūra",
+    "card": {
+      "heading": "Kvapai",
+      "wearing": "Kvepinuosi",
+      "home": "Namuose"
+    },
+    "settings": {
+      "title": "Kvapų kortelė",
+      "description": "Paveikslėlis, kuo kvepinotės ir kuo kvepėjo namai, pridedamas iš užrašo ＋ meniu. Pasirinkite, kur jūsų Home Assistant tai saugo.",
+      "wearing": "Kuo kvepinuosi",
+      "wearing-help": "Esybė, kurios reikšmė yra jūsų naudojami kvepalai.",
+      "fragrances": "Kvepalų sąrašas",
+      "fragrances-help": "Užduočių sąrašas su elementu kiekvieniems kvepalams. Elemento aprašo eilutės „Brand:“ ir „Image:“ suteikia kortelei prekės ženklą ir paveikslėlį.",
+      "rooms": "Namų kvapai",
+      "rooms-help": "Esybė, kurios reikšmė yra kambario kvapas, ir kambario pavadinimas.",
+      "room": "Kambario pavadinimas",
+      "add-room": "Pridėti kambarį",
+      "needs-connection": "Pirmiausia prijunkite Home Assistant: kortelė skaito iš to, kurį naudoja serijos priminimas."
+    }
   }
 }

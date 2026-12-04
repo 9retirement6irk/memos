@@ -2078,5 +2078,31 @@
       "more": "A többi a Mealie-ben van.",
       "footer": "A Mealie-ből: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Illatok hozzáadása",
+    "title": "A nap illatainak hozzáadása",
+    "show": "Megjelenítés",
+    "show-both": "Mindkettő",
+    "empty": "A Home Assistantban nincs illat erre a napra.",
+    "preview": "Az illatkártya előnézete",
+    "card": {
+      "heading": "Illatok",
+      "wearing": "Viseltem",
+      "home": "Otthon"
+    },
+    "settings": {
+      "title": "Illatkártya",
+      "description": "Kép arról, mit viseltél és milyen illat volt otthon, a jegyzet ＋ menüjéből hozzáadva. Válaszd ki, hol tárolja ezeket a Home Assistantod.",
+      "wearing": "Amit viselek",
+      "wearing-help": "Egy entitás, amelynek értéke a viselt illat.",
+      "fragrances": "Illatlista",
+      "fragrances-help": "Teendőlista, amelyben minden illathoz tartozik egy elem. Az elem leírásának „Brand:” és „Image:” sorai adják a kártya márkáját és képét.",
+      "rooms": "Otthoni illatok",
+      "rooms-help": "Egy entitás, amelynek értéke egy szoba illata, és a szoba neve.",
+      "room": "Szoba neve",
+      "add-room": "Szoba hozzáadása",
+      "needs-connection": "Előbb csatlakoztasd a Home Assistantot: a kártya abból olvas, amelyet a sorozat-emlékeztetőd használ."
+    }
   }
 }

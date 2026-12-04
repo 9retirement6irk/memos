@@ -1,6 +1,7 @@
 // Package homeassistant is a small client for a user's own Home Assistant: it
 // checks a long-lived access token, lists the notify services and sends a
-// notification that opens a link when tapped.
+// notification that opens a link when tapped. It also reads what entities are
+// and were, a to-do list's items, and a picture (states.go).
 package homeassistant
 
 import (
@@ -85,6 +86,11 @@ func (c *Client) BaseURL() string {
 }
 
 func (c *Client) do(ctx context.Context, method, path string, body any, out any) error {
+	return c.doLimited(ctx, method, path, body, out, maxBodyBytes)
+}
+
+// doLimited is do for an answer that may be larger than most: limit bounds it.
+func (c *Client) doLimited(ctx context.Context, method, path string, body any, out any, limit int64) error {
 	var reader io.Reader
 	if body != nil {
 		encoded, err := json.Marshal(body)
@@ -118,7 +124,7 @@ func (c *Client) do(ctx context.Context, method, path string, body any, out any)
 		_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, maxBodyBytes))
 		return nil
 	}
-	if err := json.NewDecoder(io.LimitReader(response.Body, maxBodyBytes)).Decode(out); err != nil {
+	if err := json.NewDecoder(io.LimitReader(response.Body, limit)).Decode(out); err != nil {
 		return errors.Wrap(safehttp.ErrUnexpectedAnswer, err.Error())
 	}
 	return nil

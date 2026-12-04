@@ -2078,5 +2078,31 @@
       "more": "O resto está en Mealie.",
       "footer": "De Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Engadir aromas",
+    "title": "Engadir os aromas do día",
+    "show": "Amosar",
+    "show-both": "Ambos",
+    "empty": "Home Assistant non ten aromas para este día.",
+    "preview": "Vista previa da tarxeta de aromas",
+    "card": {
+      "heading": "Aromas",
+      "wearing": "Levo posto",
+      "home": "Na casa"
+    },
+    "settings": {
+      "title": "Tarxeta de aromas",
+      "description": "Unha imaxe do que levabas e de a que ulía a casa, engadida desde o menú ＋ dunha nota. Escolle onde o garda o teu Home Assistant.",
+      "wearing": "O que levo posto",
+      "wearing-help": "Unha entidade cuxo valor é a fragrancia que levas.",
+      "fragrances": "Lista de fragrancias",
+      "fragrances-help": "Unha lista de tarefas cun elemento por fragrancia. As liñas «Brand:» e «Image:» da descrición dun elemento danlle á tarxeta a marca e a imaxe.",
+      "rooms": "Aromas da casa",
+      "rooms-help": "Unha entidade cuxo valor é o aroma dun cuarto, e o nome do cuarto.",
+      "room": "Nome do cuarto",
+      "add-room": "Engadir un cuarto",
+      "needs-connection": "Conecta primeiro Home Assistant: a tarxeta le do que usa o teu recordatorio de racha."
+    }
   }
 }

@@ -5,6 +5,7 @@ import { useJournalReminder, useJournalSettings, useUpdateJournalReminder } from
 import { listNotifiers, sendTestReminder } from "@/lib/journal/reminder";
 import { showErrorToast, toast } from "@/lib/toast";
 import { useTranslate } from "@/utils/i18n";
+import ScentSettings from "./ScentSettings";
 import SettingGroup from "./SettingGroup";
 import SettingSection from "./SettingSection";
 
@@ -234,8 +235,8 @@ const ReminderForm = ({ space }: { space: string }) => {
 };
 
 /**
- * The user's own Home Assistant: its address and access token, and the journal's streak reminder
- * it sends. The token stays on the server.
+ * The user's own Home Assistant: its address and access token, the journal's streak reminder it
+ * sends, and where the scent card reads from. The token stays on the server.
  */
 const HomeAssistantSection = () => {
   const t = useTranslate();
@@ -243,6 +244,8 @@ const HomeAssistantSection = () => {
   return (
     <SettingSection title={t("setting.home-assistant.label")} description={t("setting.home-assistant.description")}>
       <ReminderForm space={settings.space} />
+      {/* The scent card reads from the Home Assistant the reminder is sent through. */}
+      <ScentSettings />
     </SettingSection>
   );
 };

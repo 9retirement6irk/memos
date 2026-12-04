@@ -2081,5 +2081,31 @@
       "more": "Il resto è su Mealie.",
       "footer": "Da Mealie: {{link}}"
     }
+  },
+  "scents": {
+    "insert": "Aggiungi profumi",
+    "title": "Aggiungi i profumi del giorno",
+    "show": "Mostra",
+    "show-both": "Entrambi",
+    "empty": "Home Assistant non ha profumi per questo giorno.",
+    "preview": "Anteprima della scheda dei profumi",
+    "card": {
+      "heading": "Profumi",
+      "wearing": "Indosso",
+      "home": "In casa"
+    },
+    "settings": {
+      "title": "Scheda dei profumi",
+      "description": "Un'immagine di cosa indossavi e di cosa profumava la casa, aggiunta dal menu ＋ di una nota. Scegli dove li conserva il tuo Home Assistant.",
+      "wearing": "Cosa indosso",
+      "wearing-help": "Un'entità il cui valore è la fragranza che indossi.",
+      "fragrances": "Elenco delle fragranze",
+      "fragrances-help": "Un elenco di cose da fare con una voce per ogni fragranza. Le righe «Brand:» e «Image:» nella descrizione di una voce danno alla scheda marca e immagine.",
+      "rooms": "Profumi di casa",
+      "rooms-help": "Un'entità il cui valore è il profumo di una stanza, e il nome della stanza.",
+      "room": "Nome della stanza",
+      "add-room": "Aggiungi una stanza",
+      "needs-connection": "Collega prima Home Assistant: la scheda legge da quello usato dal promemoria della serie."
+    }
   }
 }

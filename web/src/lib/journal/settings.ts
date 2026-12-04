@@ -51,6 +51,28 @@ export const DEFAULT_JOURNAL_VIEW: JournalView = {
   timeBasis: "create_time",
 };
 
+/** A Home Assistant entity whose value is the scent in one room, and what the card calls the room. */
+export interface ScentRoom {
+  /** Like "sensor.office_diffuser_active_fragrance". */
+  entity: string;
+  label: string;
+}
+
+/** Where the scent card reads from in the user's Home Assistant. Entity IDs; empty for none. */
+export interface ScentSettings {
+  /** The entity whose value is the fragrance worn now, like "input_text.wearing_now". */
+  wearing: string;
+  /** The to-do list with an item for each fragrance, like "todo.fragrances". */
+  fragrances: string;
+  rooms: ScentRoom[];
+}
+
+export const NO_SCENTS: ScentSettings = { wearing: "", fragrances: "", rooms: [] };
+
+/** Whether anything is chosen for the scent card to show. */
+export const hasScents = (scents: ScentSettings): boolean =>
+  Boolean(scents.wearing.trim()) || scents.rooms.some((room) => room.entity.trim());
+
 /**
  * How the user's journal works. The server keeps it as one document per user and
  * reads only `space`; everything else is the web app's. Entries never depend on it:
@@ -81,6 +103,7 @@ export interface JournalSettings {
   showSuggestions: boolean;
   dateHeading: boolean;
   view: JournalView;
+  scents: ScentSettings;
 }
 
 /** Fahrenheit where people use it, Celsius elsewhere. */
@@ -122,6 +145,7 @@ export const defaultJournalSettings = (label: (id: string) => string): JournalSe
   showSuggestions: true,
   dateHeading: false,
   view: DEFAULT_JOURNAL_VIEW,
+  scents: NO_SCENTS,
 });
 
 /** Fills what a stored document lacks (an older one, or none) from the defaults. */
@@ -130,8 +154,19 @@ export const withDefaults = (stored: Partial<JournalSettings>, defaults: Journal
     ...defaults,
     ...Object.fromEntries(Object.entries(stored).filter(([, value]) => value !== undefined && value !== null)),
   };
-  // A view saved by an older version may lack fields added since.
-  return { ...merged, view: { ...defaults.view, ...(typeof stored.view === "object" ? stored.view : {}) } };
+  const scents = typeof stored.scents === "object" && stored.scents ? stored.scents : NO_SCENTS;
+  return {
+    ...merged,
+    // A view saved by an older version may lack fields added since.
+    view: { ...defaults.view, ...(typeof stored.view === "object" ? stored.view : {}) },
+    scents: {
+      wearing: typeof scents.wearing === "string" ? scents.wearing : "",
+      fragrances: typeof scents.fragrances === "string" ? scents.fragrances : "",
+      rooms: Array.isArray(scents.rooms)
+        ? scents.rooms.filter((room) => typeof room?.entity === "string" && typeof room?.label === "string")
+        : [],
+    },
+  };
 };
 
 export const getJournalSettings = () => apiJSON<Partial<JournalSettings>>("/api/journal/settings");
