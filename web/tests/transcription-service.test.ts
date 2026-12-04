@@ -6,6 +6,7 @@ const { transcribe } = vi.hoisted(() => ({ transcribe: vi.fn() }));
 vi.mock("@/connect", () => ({ aiServiceClient: { transcribe } }));
 
 import { transcriptionService } from "@/components/MemoEditor/edit/services/transcriptionService";
+import { wavSize } from "@/lib/transcriptionWav";
 
 const audio = create(AttachmentSchema, { name: "attachments/voice", filename: "voice.wav", type: "audio/wav", size: 3n });
 
@@ -76,5 +77,28 @@ describe("existing audio transcription", () => {
     controller.abort();
     await expect(transcriptionService.transcribeFile(new File(["abc"], "voice.wav"), controller.signal)).rejects.toThrow();
     expect(transcribe).not.toHaveBeenCalled();
+  });
+
+  it("sends a browser recording as 16 kHz mono WAV, which every speech-to-text server reads", async () => {
+    vi.stubGlobal(
+      "OfflineAudioContext",
+      class {
+        decodeAudioData = async () =>
+          ({
+            numberOfChannels: 1,
+            length: 3,
+            sampleRate: 16_000,
+            getChannelData: () => Float32Array.from([0, 0.5, -0.5]),
+          }) as unknown as AudioBuffer;
+      },
+    );
+    transcribe.mockResolvedValue({ text: "Spoken memo" });
+    const recording = new File([new Uint8Array([1, 2, 3, 4])], "voice-note.webm", { type: "audio/webm;codecs=opus" });
+
+    await expect(transcriptionService.transcribeFile(recording)).resolves.toBe("Spoken memo");
+
+    const sent = transcribe.mock.calls[0][0].audio;
+    expect(sent).toMatchObject({ filename: "voice-note.wav", contentType: "audio/wav" });
+    expect(sent.source.value).toHaveLength(wavSize(3));
   });
 });
