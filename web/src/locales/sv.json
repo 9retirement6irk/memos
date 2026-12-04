@@ -1358,7 +1358,9 @@
       "model-help": "Lämna tomt för att använda {{model}}.",
       "off": "Av",
       "provider-help": "En Anthropic- (Claude) eller Gemini-leverantör från listan ovan.",
-      "title": "Textextrahering"
+      "title": "Textextrahering",
+      "read-drawings": "Läs teckningar när de sparas",
+      "read-drawings-help": "Handskriften i varje ny eller ändrad teckning läses och läggs till under anteckningens text, där sökningen hittar den. Varje teckning skickas till leverantören som valts här."
     },
     "share-links": {
       "label": "Delningslänkar",
@@ -1374,6 +1376,13 @@
       "token": "API-token",
       "token-keep": "Lämna tomt för att behålla den sparade token",
       "token-help": "Skapa en i Mealie under din profil › API-tokens."
+    },
+    "connections": {
+      "label": "Anslutningar"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Skickar din dagboks svitpåminnelse till din telefon via din egen Home Assistant. Din åtkomsttoken stannar på den här servern."
     }
   },
   "tooltip": {
@@ -1833,7 +1842,9 @@
       "view-title": "Vy för dagboksutrymmet",
       "view-description": "Hur dagboksutrymmet listar sina inlägg. Ändrar du vyn i dagboksutrymmet ändras den här också.",
       "own-view": "Behåll en egen vy",
-      "own-view-description": "Startsidan och andra utrymmen behåller vyn du valt där."
+      "own-view-description": "Startsidan och andra utrymmen behåller vyn du valt där.",
+      "reminder-moved": "Påminnelser ställs in under din Home Assistant-anslutning.",
+      "reminder-open": "Öppna Anslutningar › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Mycket obehagligt",
@@ -1963,7 +1974,14 @@
     "failed": "Texten kunde inte läsas.",
     "add-to-memo": "Lägg till i anteckningen",
     "added": "Texten lades till i anteckningen.",
-    "add-failed": "Texten kunde inte läggas till i anteckningen."
+    "add-failed": "Texten kunde inte läggas till i anteckningen.",
+    "read-my-drawings": "Läs mina äldre teckningar",
+    "read-my-drawings-description": "Läser handskriften i teckningarna i dina anteckningar som ännu inte har lästs och lägger till den i varje anteckning.",
+    "read-drawings-action": "Läs",
+    "drawings-reading": "Läser teckningar: anteckning {{done}} av {{total}}",
+    "drawings-read": "Klart. Teckningar med tillagd text: {{count}}",
+    "drawings-limit": "Timgränsen har nåtts. Teckningar med tillagd text: {{count}}. Läs igen senare för resten.",
+    "drawings-failed": "Klart. Teckningar med tillagd text: {{count}}. Kunde inte läsas: {{failed}}"
   },
   "flashcards": {
     "deck": "Studiekort",

@@ -1358,7 +1358,9 @@
       "model-help": "空欄にすると {{model}} を使います。",
       "off": "オフ",
       "provider-help": "上の一覧にある Anthropic（Claude）または Gemini のプロバイダー。",
-      "title": "テキスト抽出"
+      "title": "テキスト抽出",
+      "read-drawings": "保存時に手書きを読み取る",
+      "read-drawings-help": "新しい手書きや変更した手書きの文字を読み取り、メモの本文の下に追加して検索で見つかるようにします。手書きはすべて、ここで選んだプロバイダーに送信されます。"
     },
     "share-links": {
       "label": "共有リンク",
@@ -1374,6 +1376,13 @@
       "token": "API トークン",
       "token-keep": "保存済みのトークンを使う場合は空欄のままにします",
       "token-help": "Mealie のプロフィール › API トークンで作成してください。"
+    },
+    "connections": {
+      "label": "連携"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "自分の Home Assistant を通じて、ジャーナルの連続記録リマインダーをスマートフォンに送ります。アクセストークンはこのサーバーに保存されます。"
     }
   },
   "tooltip": {
@@ -1833,7 +1842,9 @@
       "view-title": "ジャーナルのスペースの表示",
       "view-description": "ジャーナルのスペースでのエントリーの並べ方。ジャーナルのスペースで表示を変えると、ここも変わります。",
       "own-view": "独自の表示を使う",
-      "own-view-description": "ホームとほかのスペースは、それぞれで設定した表示のままです。"
+      "own-view-description": "ホームとほかのスペースは、それぞれで設定した表示のままです。",
+      "reminder-moved": "リマインダーは Home Assistant の連携で設定します。",
+      "reminder-open": "連携 › Home Assistant を開く"
     },
     "valence": {
       "very-unpleasant": "とても不快",
@@ -1963,7 +1974,14 @@
     "failed": "テキストを読み取れませんでした。",
     "add-to-memo": "メモに追加",
     "added": "テキストをメモに追加しました。",
-    "add-failed": "テキストをメモに追加できませんでした。"
+    "add-failed": "テキストをメモに追加できませんでした。",
+    "read-my-drawings": "以前の手書きを読み取る",
+    "read-my-drawings-description": "まだ読み取っていない自分のメモの手書きの文字を読み取り、各メモに追加します。",
+    "read-drawings-action": "読み取る",
+    "drawings-reading": "手書きを読み取り中: メモ {{done}} / {{total}}",
+    "drawings-read": "完了しました。テキストを追加した手書き: {{count}}",
+    "drawings-limit": "1時間あたりの上限に達しました。テキストを追加した手書き: {{count}}。残りは後でもう一度読み取ってください。",
+    "drawings-failed": "完了しました。テキストを追加した手書き: {{count}}。読み取れなかった数: {{failed}}"
   },
   "flashcards": {
     "deck": "フラッシュカード",

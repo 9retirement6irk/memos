@@ -1396,7 +1396,9 @@
       "model-help": "Jätä tyhjäksi käyttääksesi mallia {{model}}.",
       "off": "Pois",
       "provider-help": "Anthropic- (Claude) tai Gemini-palveluntarjoaja yllä olevasta luettelosta.",
-      "title": "Tekstin poiminta"
+      "title": "Tekstin poiminta",
+      "read-drawings": "Lue piirrokset tallennettaessa",
+      "read-drawings-help": "Jokaisen uuden tai muutetun piirroksen käsiala luetaan ja lisätään muistion tekstin alle, mistä haku löytää sen. Jokainen piirros lähetetään tässä valitulle palveluntarjoajalle."
     },
     "share-links": {
       "label": "Jakolinkit",
@@ -1412,6 +1414,13 @@
       "token": "API-tunnus",
       "token-keep": "Jätä tyhjäksi, niin tallennettu tunnus säilyy",
       "token-help": "Luo sellainen Mealiessa profiilisi kohdasta › API-tunnukset."
+    },
+    "connections": {
+      "label": "Yhteydet"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Lähettää päiväkirjasi putkimuistutuksen puhelimeesi oman Home Assistantisi kautta. Käyttöoikeustunnuksesi pysyy tällä palvelimella."
     }
   },
   "tooltip": {
@@ -1833,7 +1842,9 @@
       "view-title": "Päiväkirjan tilan näkymä",
       "view-description": "Miten päiväkirjan tila näyttää merkinnät. Kun muutat näkymää päiväkirjan tilassa, se muuttuu myös täällä.",
       "own-view": "Pidä oma näkymä",
-      "own-view-description": "Etusivu ja muut tilat pitävät niissä valitsemasi näkymän."
+      "own-view-description": "Etusivu ja muut tilat pitävät niissä valitsemasi näkymän.",
+      "reminder-moved": "Muistutukset määritetään Home Assistant -yhteydessä.",
+      "reminder-open": "Avaa Yhteydet › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Hyvin epämiellyttävä",
@@ -1963,7 +1974,14 @@
     "failed": "Tekstiä ei voitu lukea.",
     "add-to-memo": "Lisää muistiinpanoon",
     "added": "Teksti lisättiin muistiinpanoon.",
-    "add-failed": "Tekstiä ei voitu lisätä muistiinpanoon."
+    "add-failed": "Tekstiä ei voitu lisätä muistiinpanoon.",
+    "read-my-drawings": "Lue vanhemmat piirrokseni",
+    "read-my-drawings-description": "Lukee käsialan muistioidesi piirroksista, joita ei ole vielä luettu, ja lisää sen kuhunkin muistioon.",
+    "read-drawings-action": "Lue",
+    "drawings-reading": "Luetaan piirroksia: muistio {{done}} / {{total}}",
+    "drawings-read": "Valmis. Piirroksia, joiden teksti lisättiin: {{count}}",
+    "drawings-limit": "Tuntiraja saavutettiin. Piirroksia, joiden teksti lisättiin: {{count}}. Lue loput myöhemmin uudelleen.",
+    "drawings-failed": "Valmis. Piirroksia, joiden teksti lisättiin: {{count}}. Lukeminen epäonnistui: {{failed}}"
   },
   "flashcards": {
     "deck": "Muistikortit",

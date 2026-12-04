@@ -211,6 +211,37 @@ func TestStatus(t *testing.T) {
 	require.Zero(t, fake.count(), "the status makes no request")
 }
 
+func TestStatusSaysWhetherDrawingsAreReadAsTheyAreSaved(t *testing.T) {
+	ctx := context.Background()
+	fake := newFakeAI(t)
+	env := newTestEnv(ctx, t, fake.server)
+	readDrawings := func() bool {
+		recorder := env.do(http.MethodGet, "/api/text-extraction/status", "", env.user)
+		require.Equal(t, http.StatusOK, recorder.Code, recorder.Body.String())
+		response := StatusResponse{}
+		require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &response))
+		return response.ReadDrawings
+	}
+	choose := func(body string) SettingsResponse {
+		return decode(t, env.do(http.MethodPut, "/api/text-extraction/settings", body, env.admin))
+	}
+	useClaude(ctx, t, env, fake)
+	require.False(t, readDrawings(), "off until an admin turns it on")
+
+	require.True(t, choose(`{"providerId":"claude-1","readDrawings":true}`).ReadDrawings)
+	require.True(t, readDrawings())
+	// A request that doesn't name it, as an older browser tab sends, leaves it on.
+	require.True(t, choose(`{"providerId":"claude-1","model":"claude-haiku-5-5"}`).ReadDrawings)
+	require.True(t, readDrawings())
+
+	// With no provider nothing can be read, whatever was chosen.
+	require.True(t, choose(`{"providerId":""}`).ReadDrawings)
+	require.False(t, readDrawings())
+	require.False(t, choose(`{"providerId":"claude-1","readDrawings":false}`).ReadDrawings)
+	require.False(t, readDrawings())
+	require.Zero(t, fake.count())
+}
+
 func TestExtractWithClaude(t *testing.T) {
 	ctx := context.Background()
 	fake := newFakeAI(t)

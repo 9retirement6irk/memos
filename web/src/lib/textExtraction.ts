@@ -7,14 +7,16 @@ export const DEFAULT_CLAUDE_MODEL = "claude-haiku-5-5";
 export interface TextExtractionSettings {
   providerId: string;
   model: string;
+  /** Whether a drawing's handwriting is read when it is saved, and added to its memo. */
+  readDrawings: boolean;
 }
 
 const BASE = "/api/text-extraction";
 
 export const getTextExtractionSettings = () => apiJSON<TextExtractionSettings>(`${BASE}/settings`);
 
-export const saveTextExtractionChoice = (providerId: string, model: string) =>
-  apiJSON<TextExtractionSettings>(`${BASE}/settings`, { method: "PUT", body: JSON.stringify({ providerId, model }) });
+export const saveTextExtractionChoice = (providerId: string, model: string, readDrawings: boolean) =>
+  apiJSON<TextExtractionSettings>(`${BASE}/settings`, { method: "PUT", body: JSON.stringify({ providerId, model, readDrawings }) });
 
 /** The most pictures one request may carry, and the largest picture, as the server allows. */
 export const MAX_EXTRACT_IMAGES = 20;
@@ -33,8 +35,13 @@ export interface ExtractResult {
   truncated: boolean;
 }
 
-/** Whether text extraction is on, for any signed-in user. */
-export const getTextExtractionStatus = () => apiJSON<{ enabled: boolean }>(`${BASE}/status`);
+/** What any signed-in user may know: whether text extraction is on, and whether drawings are read as they are saved. */
+export interface TextExtractionStatus {
+  enabled: boolean;
+  readDrawings?: boolean;
+}
+
+export const getTextExtractionStatus = () => apiJSON<TextExtractionStatus>(`${BASE}/status`);
 
 /** Asks the chosen AI for the text in the pictures of one attachment, which the user must be able to read. */
 export const extractText = (attachment: string, images: ExtractImage[], signal?: AbortSignal) =>

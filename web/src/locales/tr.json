@@ -1420,7 +1420,9 @@
       "model-help": "{{model}} kullanmak için boş bırakın.",
       "off": "Kapalı",
       "provider-help": "Yukarıdaki listeden bir Anthropic (Claude) veya Gemini sağlayıcısı.",
-      "title": "Metin çıkarma"
+      "title": "Metin çıkarma",
+      "read-drawings": "Çizimleri kaydedilirken oku",
+      "read-drawings-help": "Her yeni veya değiştirilmiş çizimdeki el yazısı okunur ve notun metninin altına eklenir; böylece arama onu bulur. Her çizim burada seçilen sağlayıcıya gönderilir."
     },
     "share-links": {
       "label": "Paylaşım bağlantıları",
@@ -1436,6 +1438,13 @@
       "token": "API belirteci",
       "token-keep": "Kayıtlı belirteci korumak için boş bırak",
       "token-help": "Mealie'de profilin › API Belirteçleri bölümünden bir tane oluştur."
+    },
+    "connections": {
+      "label": "Bağlantılar"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Günlüğünüzün seri hatırlatmasını kendi Home Assistant'ınız üzerinden telefonunuza gönderir. Erişim belirteciniz bu sunucuda kalır."
     }
   },
   "space": {
@@ -1833,7 +1842,9 @@
       "view-title": "Günlük alanı görünümü",
       "view-description": "Günlük alanının kayıtlarını nasıl listelediği. Görünümü günlük alanındayken değiştirirsen burada da değişir.",
       "own-view": "Kendi görünümünü koru",
-      "own-view-description": "Ana sayfa ve diğer alanlar orada seçtiğin görünümü korur."
+      "own-view-description": "Ana sayfa ve diğer alanlar orada seçtiğin görünümü korur.",
+      "reminder-moved": "Hatırlatmalar Home Assistant bağlantınızda ayarlanır.",
+      "reminder-open": "Bağlantılar › Home Assistant'ı aç"
     },
     "valence": {
       "very-unpleasant": "Çok nahoş",
@@ -1963,7 +1974,14 @@
     "failed": "Metin okunamadı.",
     "add-to-memo": "Nota ekle",
     "added": "Metin nota eklendi.",
-    "add-failed": "Metin nota eklenemedi."
+    "add-failed": "Metin nota eklenemedi.",
+    "read-my-drawings": "Eski çizimlerimi oku",
+    "read-my-drawings-description": "Notlarınızdaki henüz okunmamış çizimlerin el yazısını okur ve her nota ekler.",
+    "read-drawings-action": "Oku",
+    "drawings-reading": "Çizimler okunuyor: not {{done}} / {{total}}",
+    "drawings-read": "Tamamlandı. Metni eklenen çizimler: {{count}}",
+    "drawings-limit": "Saatlik sınıra ulaşıldı. Metni eklenen çizimler: {{count}}. Kalanlar için daha sonra yeniden okuyun.",
+    "drawings-failed": "Tamamlandı. Metni eklenen çizimler: {{count}}. Okunamadı: {{failed}}"
   },
   "flashcards": {
     "deck": "Bilgi kartları",

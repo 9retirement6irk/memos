@@ -1358,7 +1358,9 @@
       "model-help": "Leer lassen, um {{model}} zu verwenden.",
       "off": "Aus",
       "provider-help": "Ein Anthropic- (Claude) oder Gemini-Anbieter aus der Liste oben.",
-      "title": "Texterkennung"
+      "title": "Texterkennung",
+      "read-drawings": "Zeichnungen beim Speichern lesen",
+      "read-drawings-help": "Die Handschrift in jeder neuen oder geänderten Zeichnung wird gelesen und unter dem Text der Notiz eingefügt, wo die Suche sie findet. Jede Zeichnung wird an den hier gewählten Anbieter gesendet."
     },
     "share-links": {
       "label": "Freigabelinks",
@@ -1374,6 +1376,13 @@
       "token": "API-Token",
       "token-keep": "Leer lassen, um das gespeicherte Token zu behalten",
       "token-help": "Erstelle eins in Mealie unter deinem Profil › API-Tokens."
+    },
+    "connections": {
+      "label": "Verbindungen"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Sendet die Serien-Erinnerung deines Tagebuchs über dein eigenes Home Assistant an dein Telefon. Dein Zugriffstoken bleibt auf diesem Server."
     }
   },
   "tooltip": {
@@ -1833,7 +1842,9 @@
       "view-title": "Ansicht des Tagebuch-Space",
       "view-description": "Wie der Tagebuch-Space seine Einträge auflistet. Änderst du die Ansicht im Tagebuch-Space, ändert sie sich auch hier.",
       "own-view": "Eigene Ansicht behalten",
-      "own-view-description": "Startseite und andere Spaces behalten die Ansicht, die du dort eingestellt hast."
+      "own-view-description": "Startseite und andere Spaces behalten die Ansicht, die du dort eingestellt hast.",
+      "reminder-moved": "Erinnerungen werden in deiner Home-Assistant-Verbindung eingerichtet.",
+      "reminder-open": "Verbindungen › Home Assistant öffnen"
     },
     "valence": {
       "very-unpleasant": "Sehr unangenehm",
@@ -1963,7 +1974,14 @@
     "failed": "Der Text konnte nicht gelesen werden.",
     "add-to-memo": "Zur Notiz hinzufügen",
     "added": "Der Text wurde der Notiz hinzugefügt.",
-    "add-failed": "Der Text konnte der Notiz nicht hinzugefügt werden."
+    "add-failed": "Der Text konnte der Notiz nicht hinzugefügt werden.",
+    "read-my-drawings": "Meine älteren Zeichnungen lesen",
+    "read-my-drawings-description": "Liest die Handschrift in den Zeichnungen deiner Notizen, die noch nicht gelesen wurden, und fügt sie der jeweiligen Notiz hinzu.",
+    "read-drawings-action": "Lesen",
+    "drawings-reading": "Zeichnungen werden gelesen: Notiz {{done}} von {{total}}",
+    "drawings-read": "Fertig. Zeichnungen mit hinzugefügtem Text: {{count}}",
+    "drawings-limit": "Das Stundenlimit wurde erreicht. Zeichnungen mit hinzugefügtem Text: {{count}}. Lies später erneut für den Rest.",
+    "drawings-failed": "Fertig. Zeichnungen mit hinzugefügtem Text: {{count}}. Nicht lesbar: {{failed}}"
   },
   "flashcards": {
     "deck": "Lernkarten",

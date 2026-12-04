@@ -22,6 +22,7 @@ import { JournalPanel } from "@/components/Journal/JournalPanel";
 import { MAP_MEMO_FILTER } from "@/components/MapView/useMapMemos";
 import { MemoDetailSidebar } from "@/components/MemoDetailSidebar";
 import MemoDisplaySettingMenu from "@/components/MemoDisplaySettingMenu";
+import { parseSettingHash } from "@/components/Settings/connections";
 import { DEFAULT_SETTING_SECTION, SETTINGS_SECTIONS } from "@/components/Settings/settingSections";
 import StatisticsView from "@/components/StatisticsView";
 import { type AttachmentSection, type InboxFilter, useAppSidebar } from "@/contexts/AppSidebarContext";
@@ -210,7 +211,7 @@ const SettingsSidebarContent = () => {
   const user = useCurrentUser();
   const { setMobileOpen } = useAppSidebar();
   const isHost = user?.role === User_Role.ADMIN;
-  const currentSection = location.hash.slice(1) || DEFAULT_SETTING_SECTION;
+  const currentSection = parseSettingHash(location.hash.slice(1)).section || DEFAULT_SETTING_SECTION;
   const basic = SETTINGS_SECTIONS.filter((section) => section.scope === "basic");
   const admin = SETTINGS_SECTIONS.filter((section) => section.scope === "admin");
   const renderSections = (sections: typeof SETTINGS_SECTIONS) =>

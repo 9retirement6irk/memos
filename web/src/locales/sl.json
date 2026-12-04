@@ -1364,7 +1364,9 @@
       "model-help": "Pustite prazno za uporabo {{model}}.",
       "off": "Izklopljeno",
       "provider-help": "Ponudnik Anthropic (Claude) ali Gemini s seznama zgoraj.",
-      "title": "Izločanje besedila"
+      "title": "Izločanje besedila",
+      "read-drawings": "Beri risbe ob shranjevanju",
+      "read-drawings-help": "Rokopis v vsaki novi ali spremenjeni risbi se prebere in doda pod besedilo zapiska, kjer ga najde iskanje. Vsaka risba se pošlje tukaj izbranemu ponudniku."
     },
     "share-links": {
       "label": "Povezave za deljenje",
@@ -1380,6 +1382,13 @@
       "token": "Žeton API",
       "token-keep": "Pustite prazno, da ohranite shranjeni žeton",
       "token-help": "Ustvarite ga v Mealie v svojem profilu › Žetoni API."
+    },
+    "connections": {
+      "label": "Povezave"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Pošlje opomnik za niz vašega dnevnika na telefon prek vašega lastnega Home Assistanta. Vaš dostopni žeton ostane na tem strežniku."
     }
   },
   "tooltip": {
@@ -1841,7 +1850,9 @@
       "view-title": "Pogled prostora dnevnika",
       "view-description": "Kako prostor dnevnika prikazuje vnose. Če spremeniš pogled v prostoru dnevnika, se spremeni tudi tukaj.",
       "own-view": "Obdrži lasten pogled",
-      "own-view-description": "Domov in drugi prostori obdržijo pogled, ki si ga nastavil tam."
+      "own-view-description": "Domov in drugi prostori obdržijo pogled, ki si ga nastavil tam.",
+      "reminder-moved": "Opomniki se nastavijo v povezavi s Home Assistantom.",
+      "reminder-open": "Odpri Povezave › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Zelo neprijetno",
@@ -1971,7 +1982,14 @@
     "failed": "Besedila ni bilo mogoče prebrati.",
     "add-to-memo": "Dodaj v beležko",
     "added": "Besedilo je bilo dodano v beležko.",
-    "add-failed": "Besedila ni bilo mogoče dodati v beležko."
+    "add-failed": "Besedila ni bilo mogoče dodati v beležko.",
+    "read-my-drawings": "Preberi moje starejše risbe",
+    "read-my-drawings-description": "Prebere rokopis v risbah vaših zapiskov, ki še niso bile prebrane, in ga doda vsakemu zapisku.",
+    "read-drawings-action": "Preberi",
+    "drawings-reading": "Branje risb: zapisek {{done}} od {{total}}",
+    "drawings-read": "Končano. Risbe z dodanim besedilom: {{count}}",
+    "drawings-limit": "Dosežena je urna omejitev. Risbe z dodanim besedilom: {{count}}. Preostale preberite pozneje.",
+    "drawings-failed": "Končano. Risbe z dodanim besedilom: {{count}}. Ni bilo mogoče prebrati: {{failed}}"
   },
   "flashcards": {
     "deck": "Kartice",

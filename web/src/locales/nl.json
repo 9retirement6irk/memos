@@ -1358,7 +1358,9 @@
       "model-help": "Laat leeg om {{model}} te gebruiken.",
       "off": "Uit",
       "provider-help": "Een Anthropic- (Claude) of Gemini-aanbieder uit de lijst hierboven.",
-      "title": "Tekstherkenning"
+      "title": "Tekstherkenning",
+      "read-drawings": "Tekeningen lezen bij het opslaan",
+      "read-drawings-help": "Het handschrift in elke nieuwe of gewijzigde tekening wordt gelezen en onder de tekst van de memo gezet, waar de zoekfunctie het vindt. Elke tekening wordt naar de hier gekozen provider gestuurd."
     },
     "share-links": {
       "label": "Deellinks",
@@ -1374,6 +1376,13 @@
       "token": "API-token",
       "token-keep": "Laat leeg om het opgeslagen token te houden",
       "token-help": "Maak er een in Mealie onder je profiel › API-tokens."
+    },
+    "connections": {
+      "label": "Verbindingen"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Stuurt de reeksherinnering van je dagboek naar je telefoon via je eigen Home Assistant. Je toegangstoken blijft op deze server."
     }
   },
   "tooltip": {
@@ -1833,7 +1842,9 @@
       "view-title": "Weergave van de dagboek-Space",
       "view-description": "Hoe de dagboek-Space zijn items toont. Pas je de weergave aan in de dagboek-Space, dan verandert die hier ook.",
       "own-view": "Eigen weergave behouden",
-      "own-view-description": "Start en andere Spaces houden de weergave die je daar hebt ingesteld."
+      "own-view-description": "Start en andere Spaces houden de weergave die je daar hebt ingesteld.",
+      "reminder-moved": "Herinneringen stel je in bij je Home Assistant-verbinding.",
+      "reminder-open": "Verbindingen › Home Assistant openen"
     },
     "valence": {
       "very-unpleasant": "Heel onaangenaam",
@@ -1963,7 +1974,14 @@
     "failed": "De tekst kon niet worden gelezen.",
     "add-to-memo": "Toevoegen aan memo",
     "added": "De tekst is aan de memo toegevoegd.",
-    "add-failed": "De tekst kon niet aan de memo worden toegevoegd."
+    "add-failed": "De tekst kon niet aan de memo worden toegevoegd.",
+    "read-my-drawings": "Mijn oudere tekeningen lezen",
+    "read-my-drawings-description": "Leest het handschrift in de tekeningen van je memo's die nog niet gelezen zijn en voegt het aan elke memo toe.",
+    "read-drawings-action": "Lezen",
+    "drawings-reading": "Tekeningen lezen: memo {{done}} van {{total}}",
+    "drawings-read": "Klaar. Tekeningen met toegevoegde tekst: {{count}}",
+    "drawings-limit": "De uurlimiet is bereikt. Tekeningen met toegevoegde tekst: {{count}}. Lees later opnieuw voor de rest.",
+    "drawings-failed": "Klaar. Tekeningen met toegevoegde tekst: {{count}}. Niet gelezen: {{failed}}"
   },
   "flashcards": {
     "deck": "Flashcards",

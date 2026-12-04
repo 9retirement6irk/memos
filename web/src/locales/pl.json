@@ -1364,7 +1364,9 @@
       "model-help": "Zostaw puste, aby użyć {{model}}.",
       "off": "Wyłączone",
       "provider-help": "Dostawca Anthropic (Claude) lub Gemini z listy powyżej.",
-      "title": "Wyodrębnianie tekstu"
+      "title": "Wyodrębnianie tekstu",
+      "read-drawings": "Odczytuj rysunki przy zapisie",
+      "read-drawings-help": "Pismo odręczne z każdego nowego lub zmienionego rysunku jest odczytywane i dodawane pod tekstem notatki, gdzie znajdzie je wyszukiwanie. Każdy rysunek jest wysyłany do wybranego tutaj dostawcy."
     },
     "share-links": {
       "label": "Linki udostępniania",
@@ -1380,6 +1382,13 @@
       "token": "Token API",
       "token-keep": "Zostaw puste, aby zachować zapisany token",
       "token-help": "Utwórz go w Mealie w swoim profilu › Tokeny API."
+    },
+    "connections": {
+      "label": "Połączenia"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Wysyła przypomnienie o serii Twojego dziennika na telefon przez Twój własny Home Assistant. Twój token dostępu zostaje na tym serwerze."
     }
   },
   "tooltip": {
@@ -1841,7 +1850,9 @@
       "view-title": "Widok przestrzeni dziennika",
       "view-description": "Jak przestrzeń dziennika wyświetla wpisy. Zmiana widoku w przestrzeni dziennika zmienia go także tutaj.",
       "own-view": "Zachowaj własny widok",
-      "own-view-description": "Strona główna i inne przestrzenie zachowują widok ustawiony w nich."
+      "own-view-description": "Strona główna i inne przestrzenie zachowują widok ustawiony w nich.",
+      "reminder-moved": "Przypomnienia ustawia się w połączeniu z Home Assistant.",
+      "reminder-open": "Otwórz Połączenia › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Bardzo nieprzyjemnie",
@@ -1971,7 +1982,14 @@
     "failed": "Nie udało się odczytać tekstu.",
     "add-to-memo": "Dodaj do notatki",
     "added": "Tekst został dodany do notatki.",
-    "add-failed": "Nie udało się dodać tekstu do notatki."
+    "add-failed": "Nie udało się dodać tekstu do notatki.",
+    "read-my-drawings": "Odczytaj moje starsze rysunki",
+    "read-my-drawings-description": "Odczytuje pismo odręczne z rysunków w Twoich notatkach, które nie zostały jeszcze odczytane, i dodaje je do każdej notatki.",
+    "read-drawings-action": "Odczytaj",
+    "drawings-reading": "Odczytywanie rysunków: notatka {{done}} z {{total}}",
+    "drawings-read": "Gotowe. Rysunki z dodanym tekstem: {{count}}",
+    "drawings-limit": "Osiągnięto limit godzinowy. Rysunki z dodanym tekstem: {{count}}. Resztę odczytaj później.",
+    "drawings-failed": "Gotowe. Rysunki z dodanym tekstem: {{count}}. Nie udało się odczytać: {{failed}}"
   },
   "flashcards": {
     "deck": "Fiszki",

@@ -1399,7 +1399,9 @@
       "model-help": "Atstājiet tukšu, lai izmantotu {{model}}.",
       "off": "Izslēgts",
       "provider-help": "Anthropic (Claude) vai Gemini pakalpojumu sniedzējs no augstāk esošā saraksta.",
-      "title": "Teksta izvilkšana"
+      "title": "Teksta izvilkšana",
+      "read-drawings": "Lasīt zīmējumus saglabājot",
+      "read-drawings-help": "Rokraksts katrā jaunā vai mainītā zīmējumā tiek nolasīts un pievienots zem piezīmes teksta, kur to atrod meklēšana. Katrs zīmējums tiek nosūtīts šeit izvēlētajam pakalpojumu sniedzējam."
     },
     "share-links": {
       "label": "Kopīgošanas saites",
@@ -1415,6 +1417,13 @@
       "token": "API marķieris",
       "token-keep": "Atstājiet tukšu, lai paturētu saglabāto marķieri",
       "token-help": "Izveidojiet to Mealie sava profila sadaļā › API marķieri."
+    },
+    "connections": {
+      "label": "Savienojumi"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Nosūta jūsu dienasgrāmatas sērijas atgādinājumu uz tālruni caur jūsu pašu Home Assistant. Piekļuves pilnvara paliek šajā serverī."
     }
   },
   "tooltip": {
@@ -1837,7 +1846,9 @@
       "view-title": "Dienasgrāmatas telpas skats",
       "view-description": "Kā dienasgrāmatas telpa rāda ierakstus. Ja maini skatu dienasgrāmatas telpā, tas mainās arī šeit.",
       "own-view": "Saglabāt savu skatu",
-      "own-view-description": "Sākums un citas telpas saglabā tur iestatīto skatu."
+      "own-view-description": "Sākums un citas telpas saglabā tur iestatīto skatu.",
+      "reminder-moved": "Atgādinājumi tiek iestatīti Home Assistant savienojumā.",
+      "reminder-open": "Atvērt Savienojumi › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Ļoti nepatīkami",
@@ -1967,7 +1978,14 @@
     "failed": "Tekstu neizdevās nolasīt.",
     "add-to-memo": "Pievienot piezīmei",
     "added": "Teksts tika pievienots piezīmei.",
-    "add-failed": "Tekstu neizdevās pievienot piezīmei."
+    "add-failed": "Tekstu neizdevās pievienot piezīmei.",
+    "read-my-drawings": "Nolasīt manus vecākos zīmējumus",
+    "read-my-drawings-description": "Nolasa rokrakstu jūsu piezīmju zīmējumos, kas vēl nav nolasīti, un pievieno to katrai piezīmei.",
+    "read-drawings-action": "Nolasīt",
+    "drawings-reading": "Notiek zīmējumu lasīšana: piezīme {{done}} no {{total}}",
+    "drawings-read": "Gatavs. Zīmējumi ar pievienotu tekstu: {{count}}",
+    "drawings-limit": "Sasniegts stundas limits. Zīmējumi ar pievienotu tekstu: {{count}}. Pārējiem nolasiet vēlāk vēlreiz.",
+    "drawings-failed": "Gatavs. Zīmējumi ar pievienotu tekstu: {{count}}. Neizdevās nolasīt: {{failed}}"
   },
   "flashcards": {
     "deck": "Zibkartītes",

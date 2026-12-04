@@ -32,7 +32,7 @@ const choose = async (name: string) => {
 
 describe("TextExtractionSettings", () => {
   beforeEach(() => {
-    mocks.settings = { providerId: "", model: "" };
+    mocks.settings = { providerId: "", model: "", readDrawings: false };
     for (const mock of [mocks.saveChoice, mocks.toast]) mock.mockReset();
   });
 
@@ -58,11 +58,11 @@ describe("TextExtractionSettings", () => {
     fireEvent.change(model, { target: { value: " gemini-test " } });
     await waitFor(() => expect(save).toBeEnabled());
     fireEvent.click(save);
-    expect(mocks.saveChoice).toHaveBeenCalledWith({ providerId: "gemini-1", model: "gemini-test" }, expect.anything());
+    expect(mocks.saveChoice).toHaveBeenCalledWith({ providerId: "gemini-1", model: "gemini-test", readDrawings: false }, expect.anything());
   });
 
   it("saves only once the choice changes, and can turn extraction off", async () => {
-    mocks.settings = { providerId: "claude-1", model: "" };
+    mocks.settings = { providerId: "claude-1", model: "", readDrawings: false };
     render(<TextExtractionSettings providers={providers} />);
     const save = screen.getByRole("button", { name: "common.save" });
     expect(screen.getByRole("combobox")).toHaveTextContent("Claude");
@@ -71,11 +71,29 @@ describe("TextExtractionSettings", () => {
     await choose("setting.text-extraction.off");
     await waitFor(() => expect(save).toBeEnabled());
     fireEvent.click(save);
-    expect(mocks.saveChoice).toHaveBeenCalledWith({ providerId: "", model: "" }, expect.anything());
+    expect(mocks.saveChoice).toHaveBeenCalledWith({ providerId: "", model: "", readDrawings: false }, expect.anything());
+  });
+
+  it("turns reading drawings as they're saved on and off, once a provider is chosen", async () => {
+    const { unmount } = render(<TextExtractionSettings providers={providers} />);
+    expect(screen.getByRole("switch", { name: "setting.text-extraction.read-drawings" })).toHaveAttribute("aria-disabled", "true");
+    unmount();
+
+    mocks.settings = { providerId: "claude-1", model: "", readDrawings: false };
+    render(<TextExtractionSettings providers={providers} />);
+    const toggle = screen.getByRole("switch", { name: "setting.text-extraction.read-drawings" });
+    const save = screen.getByRole("button", { name: "common.save" });
+    expect(toggle).not.toBeChecked();
+    expect(save).toBeDisabled();
+
+    fireEvent.click(toggle);
+    await waitFor(() => expect(save).toBeEnabled());
+    fireEvent.click(save);
+    expect(mocks.saveChoice).toHaveBeenCalledWith({ providerId: "claude-1", model: "", readDrawings: true }, expect.anything());
   });
 
   it("still shows a chosen provider that was deleted, so the choice can be changed", async () => {
-    mocks.settings = { providerId: "gone-1", model: "" };
+    mocks.settings = { providerId: "gone-1", model: "", readDrawings: false };
     render(<TextExtractionSettings providers={providers} />);
     expect(screen.getByRole("combobox")).toHaveTextContent("gone-1");
     fireEvent.click(screen.getByRole("combobox"));

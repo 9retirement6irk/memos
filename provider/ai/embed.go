@@ -39,6 +39,10 @@ func Embed(ctx context.Context, cfg ProviderConfig, model string, texts []string
 	)
 	switch spec.Protocol {
 	case ProtocolOpenAI:
+		// The OpenAI API has no field for what a text is for; models that need to know read it in the text.
+		if purpose == EmbeddingQuery {
+			texts = withQueryInstruction(model, texts)
+		}
 		embeddings, err = embedOpenAI(ctx, cfg, client, model, texts)
 	case ProtocolGemini:
 		embeddings, err = embedGemini(ctx, cfg, client, model, texts, purpose)

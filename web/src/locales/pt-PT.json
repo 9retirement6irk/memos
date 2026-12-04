@@ -1360,7 +1360,9 @@
       "model-help": "Deixe vazio para usar {{model}}.",
       "off": "Desativado",
       "provider-help": "Um fornecedor Anthropic (Claude) ou Gemini da lista acima.",
-      "title": "Extração de texto"
+      "title": "Extração de texto",
+      "read-drawings": "Ler desenhos ao guardar",
+      "read-drawings-help": "A escrita à mão de cada desenho novo ou alterado é lida e adicionada por baixo do texto do memo, onde a pesquisa a encontra. Cada desenho é enviado ao fornecedor escolhido aqui."
     },
     "share-links": {
       "label": "Ligações de partilha",
@@ -1376,6 +1378,13 @@
       "token": "Token de API",
       "token-keep": "Deixe vazio para manter o token guardado",
       "token-help": "Crie um no Mealie, no seu perfil › Tokens de API."
+    },
+    "connections": {
+      "label": "Ligações"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Envia o lembrete de sequência do seu diário para o seu telemóvel através do seu próprio Home Assistant. O seu token de acesso fica neste servidor."
     }
   },
   "tooltip": {
@@ -1836,7 +1845,9 @@
       "view-title": "Vista do espaço do diário",
       "view-description": "Como o espaço do diário lista as entradas. Alterar a vista dentro do espaço do diário também a altera aqui.",
       "own-view": "Manter vista própria",
-      "own-view-description": "O início e os outros espaços mantêm a vista que definiu neles."
+      "own-view-description": "O início e os outros espaços mantêm a vista que definiu neles.",
+      "reminder-moved": "Os lembretes são configurados na sua ligação ao Home Assistant.",
+      "reminder-open": "Abrir Ligações › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Muito desagradável",
@@ -1966,7 +1977,14 @@
     "failed": "Não foi possível ler o texto.",
     "add-to-memo": "Adicionar ao memo",
     "added": "O texto foi adicionado ao memo.",
-    "add-failed": "Não foi possível adicionar o texto ao memo."
+    "add-failed": "Não foi possível adicionar o texto ao memo.",
+    "read-my-drawings": "Ler os meus desenhos antigos",
+    "read-my-drawings-description": "Lê a escrita à mão dos desenhos dos seus memos que ainda não foram lidos e adiciona-a a cada memo.",
+    "read-drawings-action": "Ler",
+    "drawings-reading": "A ler desenhos: memo {{done}} de {{total}}",
+    "drawings-read": "Concluído. Desenhos com texto adicionado: {{count}}",
+    "drawings-limit": "O limite por hora foi atingido. Desenhos com texto adicionado: {{count}}. Volte a ler mais tarde para os restantes.",
+    "drawings-failed": "Concluído. Desenhos com texto adicionado: {{count}}. Não foi possível ler: {{failed}}"
   },
   "flashcards": {
     "deck": "Cartões de estudo",

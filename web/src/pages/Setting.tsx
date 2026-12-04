@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { parseSettingHash } from "@/components/Settings/connections";
 import {
   DEFAULT_SETTING_SECTION,
   isSettingSectionKey,
@@ -28,7 +29,8 @@ const Setting = () => {
   const visibleSectionKeys = useMemo(() => new Set(sectionGroups.all.map((section) => section.key)), [sectionGroups.all]);
 
   useEffect(() => {
-    const hash = location.hash.slice(1);
+    // A connection's tab is part of the hash (`connections/immich`); the section is what comes before.
+    const hash = parseSettingHash(location.hash.slice(1)).section;
     const nextSection = isSettingSectionKey(hash) && visibleSectionKeys.has(hash) ? hash : DEFAULT_SETTING_SECTION;
     setSelectedSection(nextSection);
   }, [location.hash, visibleSectionKeys]);

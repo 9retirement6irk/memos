@@ -1364,7 +1364,9 @@
       "model-help": "Ponechte prázdné pro použití {{model}}.",
       "off": "Vypnuto",
       "provider-help": "Poskytovatel Anthropic (Claude) nebo Gemini ze seznamu výše.",
-      "title": "Extrakce textu"
+      "title": "Extrakce textu",
+      "read-drawings": "Číst kresby při uložení",
+      "read-drawings-help": "Rukopis v každé nové nebo změněné kresbě se přečte a přidá pod text poznámky, kde ho najde vyhledávání. Každá kresba se odešle zde zvolenému poskytovateli."
     },
     "share-links": {
       "label": "Odkazy ke sdílení",
@@ -1380,6 +1382,13 @@
       "token": "Token API",
       "token-keep": "Ponechte prázdné, chcete-li zachovat uložený token",
       "token-help": "Vytvořte ho v Mealie ve svém profilu › Tokeny API."
+    },
+    "connections": {
+      "label": "Propojení"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Posílá připomenutí série vašeho deníku do telefonu přes váš vlastní Home Assistant. Přístupový token zůstává na tomto serveru."
     }
   },
   "tooltip": {
@@ -1841,7 +1850,9 @@
       "view-title": "Zobrazení prostoru deníku",
       "view-description": "Jak prostor deníku zobrazuje záznamy. Když změníš zobrazení v prostoru deníku, změní se i zde.",
       "own-view": "Ponechat vlastní zobrazení",
-      "own-view-description": "Domů a ostatní prostory si ponechají zobrazení, které jsi tam nastavil."
+      "own-view-description": "Domů a ostatní prostory si ponechají zobrazení, které jsi tam nastavil.",
+      "reminder-moved": "Připomenutí se nastavují v propojení s Home Assistant.",
+      "reminder-open": "Otevřít Propojení › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Velmi nepříjemně",
@@ -1971,7 +1982,14 @@
     "failed": "Text se nepodařilo přečíst.",
     "add-to-memo": "Přidat do poznámky",
     "added": "Text byl přidán do poznámky.",
-    "add-failed": "Text se nepodařilo přidat do poznámky."
+    "add-failed": "Text se nepodařilo přidat do poznámky.",
+    "read-my-drawings": "Přečíst mé starší kresby",
+    "read-my-drawings-description": "Přečte rukopis v kresbách vašich poznámek, které ještě nebyly přečteny, a přidá ho do každé poznámky.",
+    "read-drawings-action": "Přečíst",
+    "drawings-reading": "Čtení kreseb: poznámka {{done}} z {{total}}",
+    "drawings-read": "Hotovo. Kresby s přidaným textem: {{count}}",
+    "drawings-limit": "Byl dosažen hodinový limit. Kresby s přidaným textem: {{count}}. Zbytek přečtěte později.",
+    "drawings-failed": "Hotovo. Kresby s přidaným textem: {{count}}. Nepodařilo se přečíst: {{failed}}"
   },
   "flashcards": {
     "deck": "Kartičky",

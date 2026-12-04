@@ -1402,7 +1402,9 @@
       "model-help": "Palikite tuščią, kad būtų naudojamas {{model}}.",
       "off": "Išjungta",
       "provider-help": "„Anthropic“ („Claude“) arba „Gemini“ teikėjas iš aukščiau esančio sąrašo.",
-      "title": "Teksto išgavimas"
+      "title": "Teksto išgavimas",
+      "read-drawings": "Skaityti piešinius išsaugant",
+      "read-drawings-help": "Kiekvieno naujo ar pakeisto piešinio rašysena perskaitoma ir pridedama po užrašo tekstu, kur ją randa paieška. Kiekvienas piešinys siunčiamas čia pasirinktam teikėjui."
     },
     "share-links": {
       "label": "Bendrinimo nuorodos",
@@ -1418,6 +1420,13 @@
       "token": "API raktas",
       "token-keep": "Palikite tuščią, kad būtų išsaugotas įrašytas raktas",
       "token-help": "Susikurkite jį Mealie savo profilyje › API raktai."
+    },
+    "connections": {
+      "label": "Jungtys"
+    },
+    "home-assistant": {
+      "label": "Home Assistant",
+      "description": "Siunčia jūsų dienoraščio serijos priminimą į telefoną per jūsų pačių Home Assistant. Prieigos raktas lieka šiame serveryje."
     }
   },
   "tooltip": {
@@ -1841,7 +1850,9 @@
       "view-title": "Dienoraščio erdvės rodinys",
       "view-description": "Kaip dienoraščio erdvė rodo įrašus. Pakeitus rodinį dienoraščio erdvėje, jis pasikeičia ir čia.",
       "own-view": "Išlaikyti savo rodinį",
-      "own-view-description": "Pradžia ir kitos erdvės išlaiko jose nustatytą rodinį."
+      "own-view-description": "Pradžia ir kitos erdvės išlaiko jose nustatytą rodinį.",
+      "reminder-moved": "Priminimai nustatomi Home Assistant jungtyje.",
+      "reminder-open": "Atidaryti Jungtys › Home Assistant"
     },
     "valence": {
       "very-unpleasant": "Labai nemalonu",
@@ -1971,7 +1982,14 @@
     "failed": "Teksto perskaityti nepavyko.",
     "add-to-memo": "Pridėti prie atmintinės",
     "added": "Tekstas pridėtas prie atmintinės.",
-    "add-failed": "Teksto pridėti prie atmintinės nepavyko."
+    "add-failed": "Teksto pridėti prie atmintinės nepavyko.",
+    "read-my-drawings": "Perskaityti mano senesnius piešinius",
+    "read-my-drawings-description": "Perskaito rašyseną jūsų užrašų piešiniuose, kurie dar neperskaityti, ir prideda ją prie kiekvieno užrašo.",
+    "read-drawings-action": "Skaityti",
+    "drawings-reading": "Skaitomi piešiniai: užrašas {{done}} iš {{total}}",
+    "drawings-read": "Atlikta. Piešiniai su pridėtu tekstu: {{count}}",
+    "drawings-limit": "Pasiektas valandos limitas. Piešiniai su pridėtu tekstu: {{count}}. Likusius perskaitykite vėliau.",
+    "drawings-failed": "Atlikta. Piešiniai su pridėtu tekstu: {{count}}. Nepavyko perskaityti: {{failed}}"
   },
   "flashcards": {
     "deck": "Kortelės",
