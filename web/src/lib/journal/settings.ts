@@ -37,7 +37,7 @@ export interface JournalView {
   orderByTimeAsc: boolean;
   /** No longer read: compact mode is a choice for every memo list (Settings → Preferences → This device). Kept so saved settings read back unchanged. */
   compactMode: boolean;
-  /** The memo list uses the whole width of the page instead of a reading column. */
+  /** No longer read: full width is a choice for every memo list on this device (upstream moved it to Settings → Preferences → This device). Kept so saved settings read back unchanged. */
   fullWidth: boolean;
   timeBasis: "create_time" | "update_time";
 }

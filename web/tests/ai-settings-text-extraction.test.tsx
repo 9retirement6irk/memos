@@ -23,8 +23,14 @@ vi.mock("@/contexts/InstanceContext", () => ({ useInstance: () => ({ aiSetting, 
 vi.mock("@/hooks/useConfigurationQueries", () => ({ useManagedResource: () => undefined, isFieldManaged: () => false }));
 vi.mock("@/hooks/useUserQueries", () => ({ useTagCounts: () => ({ data: {} }) }));
 vi.mock("@/hooks/useAIQueries", () => ({
+  aiKeys: { embeddingIndexStatus: ["aiEmbeddingIndexStatus"] },
   useAIProviderTypes: () => [],
   useAIProviderModels: () => ({ isPending: false, error: null, data: [] }),
+  useEmbeddingIndexStatus: () => ({ data: undefined }),
+}));
+vi.mock("@tanstack/react-query", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@tanstack/react-query")>()),
+  useQueryClient: () => ({ invalidateQueries: vi.fn() }),
 }));
 vi.mock("@/components/Settings/TextExtractionSettings", () => ({
   default: ({ providers }: { providers: ExtractionProvider[] }) => (

@@ -12,18 +12,15 @@ interface ViewState {
   orderByTimeAsc: boolean;
   timeBasis?: MemoTimeBasis;
   sortTimeField?: MemoTimeBasis;
-  fullWidth: boolean;
   maxColumns: MemoMaxColumns;
 }
 
 interface ViewContextValue {
   orderByTimeAsc: boolean;
   timeBasis: MemoTimeBasis;
-  fullWidth: boolean;
   maxColumns: MemoMaxColumns;
   setOrderByTimeAsc: (value: boolean) => void;
   setTimeBasis: (field: MemoTimeBasis) => void;
-  setFullWidth: (value: boolean) => void;
   setMaxColumns: (value: MemoMaxColumns) => void;
 }
 
@@ -31,7 +28,7 @@ interface ViewContextValue {
 export interface SpaceViewOverride {
   /** Like "spaces/abc". */
   space: string;
-  state: Required<Pick<ViewState, "orderByTimeAsc" | "fullWidth" | "maxColumns">> & { timeBasis: MemoTimeBasis };
+  state: Required<Pick<ViewState, "orderByTimeAsc" | "maxColumns">> & { timeBasis: MemoTimeBasis };
   update: (patch: Partial<SpaceViewOverride["state"]>) => void;
 }
 
@@ -39,7 +36,7 @@ const ViewContext = createContext<ViewContextValue | null>(null);
 
 const LOCAL_STORAGE_KEY = "memos-view-setting";
 
-const DEFAULT_VIEW_STATE: ViewState = { orderByTimeAsc: false, fullWidth: false, maxColumns: 1 };
+const DEFAULT_VIEW_STATE: ViewState = { orderByTimeAsc: false, maxColumns: 1 };
 
 export function ViewProvider({
   children,
@@ -64,7 +61,6 @@ export function ViewProvider({
         return {
           orderByTimeAsc: Boolean(data.orderByTimeAsc ?? DEFAULT_VIEW_STATE.orderByTimeAsc),
           timeBasis,
-          fullWidth: Boolean(data.fullWidth ?? DEFAULT_VIEW_STATE.fullWidth),
           maxColumns,
         };
       }
@@ -98,7 +94,6 @@ export function ViewProvider({
   const change = (patch: Partial<SpaceViewOverride["state"]>) => (override ? override.update(patch) : updateState(patch));
   const setOrderByTimeAsc = (value: boolean) => change({ orderByTimeAsc: value });
   const setTimeBasis = (field: MemoTimeBasis) => change({ timeBasis: field });
-  const setFullWidth = (value: boolean) => change({ fullWidth: value });
   const setMaxColumns = (value: MemoMaxColumns) => change({ maxColumns: value });
 
   return (
@@ -106,11 +101,9 @@ export function ViewProvider({
       value={{
         orderByTimeAsc: activeState.orderByTimeAsc,
         timeBasis,
-        fullWidth: activeState.fullWidth,
         maxColumns: activeState.maxColumns,
         setOrderByTimeAsc,
         setTimeBasis,
-        setFullWidth,
         setMaxColumns,
       }}
     >

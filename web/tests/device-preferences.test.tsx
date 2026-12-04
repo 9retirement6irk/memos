@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import {
-  carryOverTimelineCompactMode,
+  carryOverTimelineChoices,
   DEVICE_PREFERENCES_KEY,
   updateDevicePreferences,
   useDevicePreferences,
@@ -17,6 +17,7 @@ describe("device preferences", () => {
       doubleClickEdit: false,
       hiddenSidebarSpaces: [],
       compactMode: false,
+      fullWidth: false,
       includeComments: false,
       keepOnDevice: true,
     });
@@ -25,32 +26,45 @@ describe("device preferences", () => {
   it("carries over a compact mode choice saved as a Timeline view option, once", () => {
     localStorage.setItem(DEVICE_PREFERENCES_KEY, JSON.stringify({ linkPreview: false }));
     localStorage.setItem("memos-view-setting", JSON.stringify({ compactMode: true, maxColumns: 1 }));
-    carryOverTimelineCompactMode();
+    carryOverTimelineChoices();
     const { result } = renderHook(() => useDevicePreferences());
     expect(result.current).toEqual({
       linkPreview: false,
       doubleClickEdit: false,
       hiddenSidebarSpaces: [],
       compactMode: true,
+      fullWidth: false,
       includeComments: false,
       keepOnDevice: true,
     });
 
     // The Timeline options are saved again without it; the copied choice stays.
     localStorage.setItem("memos-view-setting", JSON.stringify({ maxColumns: 2 }));
-    carryOverTimelineCompactMode();
+    carryOverTimelineChoices();
     expect(renderHook(() => useDevicePreferences()).result.current.compactMode).toBe(true);
 
     // A choice made here is never overwritten by the old one.
     act(() => updateDevicePreferences({ compactMode: false }));
     localStorage.setItem("memos-view-setting", JSON.stringify({ compactMode: true }));
-    carryOverTimelineCompactMode();
+    carryOverTimelineChoices();
     expect(result.current.compactMode).toBe(false);
   });
 
-  it("carries nothing over when the Timeline options never held compact mode", () => {
+  it("moves a full width choice out of the Timeline view options", () => {
+    localStorage.setItem("memos-view-setting", JSON.stringify({ fullWidth: true, maxColumns: 2, orderByTimeAsc: true }));
+    carryOverTimelineChoices();
+    expect(renderHook(() => useDevicePreferences()).result.current.fullWidth).toBe(true);
+    // The Timeline keeps its own options and no longer holds the moved one, so clearing the
+    // device preferences (signing out does) cannot bring the old choice back.
+    expect(JSON.parse(localStorage.getItem("memos-view-setting") ?? "null")).toEqual({ maxColumns: 2, orderByTimeAsc: true });
+    localStorage.removeItem(DEVICE_PREFERENCES_KEY);
+    carryOverTimelineChoices();
+    expect(renderHook(() => useDevicePreferences()).result.current.fullWidth).toBe(false);
+  });
+
+  it("carries nothing over when the Timeline options never held those choices", () => {
     localStorage.setItem("memos-view-setting", JSON.stringify({ maxColumns: 3 }));
-    carryOverTimelineCompactMode();
+    carryOverTimelineChoices();
     expect(localStorage.getItem(DEVICE_PREFERENCES_KEY)).toBeNull();
   });
 
@@ -65,6 +79,7 @@ describe("device preferences", () => {
       doubleClickEdit: false,
       hiddenSidebarSpaces: [],
       compactMode: false,
+      fullWidth: false,
       includeComments: false,
       keepOnDevice: true,
     });
@@ -79,6 +94,7 @@ describe("device preferences", () => {
       doubleClickEdit: true,
       hiddenSidebarSpaces: [],
       compactMode: false,
+      fullWidth: false,
       includeComments: true,
       keepOnDevice: true,
     };

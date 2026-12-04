@@ -16,7 +16,7 @@ export const buildWrittenPdf = async (url: string, markups: ReadonlyMap<number, 
   const original = await response.arrayBuffer();
   const writing = new Map<number, InkPicture>();
   for (const [page, markup] of markups) {
-    const content = await readDrawing(await fetchDrawingFile(markup, signal));
+    const content = await readDrawing(await fetchDrawingFile(markup, { signal }));
     const picture = content.scene ? await inkPicture(content.scene, INK_MAX_SIDE) : null;
     if (picture) writing.set(page, picture);
   }
