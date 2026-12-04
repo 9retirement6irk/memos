@@ -1,7 +1,6 @@
 import { create } from "@bufbuild/protobuf";
 import { Code, ConnectError } from "@connectrpc/connect";
 import { aiServiceClient } from "@/connect";
-import { toTranscriptionWav, wavFilename } from "@/lib/transcriptionWav";
 import { TranscribeRequestSchema, TranscriptionAudioSchema } from "@/types/proto/api/ai_service_pb";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import { fetchAttachmentFile } from "@/utils/attachment";
@@ -16,15 +15,6 @@ const checkAudioSize = (size: number) => {
 
 const transcribe = async (content: Uint8Array, filename: string, contentType: string, signal?: AbortSignal): Promise<string> => {
   signal?.throwIfAborted();
-  // A browser recording goes as 16 kHz mono WAV, which every speech-to-text server reads;
-  // one the browser can't decode, or too long to fit as WAV, goes as it is.
-  const wav = await toTranscriptionWav(content, contentType, MAX_AUDIO_SIZE);
-  signal?.throwIfAborted();
-  if (wav) {
-    content = wav;
-    filename = wavFilename(filename);
-    contentType = "audio/wav";
-  }
   const response = await aiServiceClient.transcribe(
     create(TranscribeRequestSchema, {
       audio: create(TranscriptionAudioSchema, {
