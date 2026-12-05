@@ -2108,7 +2108,10 @@
       "rooms-help": "Esybė, kurios reikšmė yra kambario kvapas, ir kambario pavadinimas.",
       "room": "Kambario pavadinimas",
       "add-room": "Pridėti kambarį",
-      "needs-connection": "Pirmiausia prijunkite Home Assistant: kortelė skaito iš to, kurį naudoja serijos priminimas."
+      "needs-connection": "Pirmiausia prijunkite Home Assistant: kortelė skaito iš to, kurį naudoja serijos priminimas.",
+      "detect": "Rasti mano kvapus",
+      "detected": "Užpildyta iš jūsų Home Assistant. Patikrinkite ir išsaugokite.",
+      "detected-none": "Jūsų Home Assistant nėra nieko panašaus į kvapą. Įveskite esybes patys."
     }
   }
 }

@@ -2100,7 +2100,10 @@
       "rooms-help": "En entitet, hvis værdi er et rums duft, og rummets navn.",
       "room": "Rummets navn",
       "add-room": "Tilføj et rum",
-      "needs-connection": "Forbind Home Assistant først: kortet læser fra den, din stime-påmindelse bruger."
+      "needs-connection": "Forbind Home Assistant først: kortet læser fra den, din stime-påmindelse bruger.",
+      "detect": "Find mine dufte",
+      "detected": "Udfyldt fra din Home Assistant. Tjek dem, og gem.",
+      "detected-none": "Intet i din Home Assistant ligner en duft. Skriv entiteterne selv."
     }
   }
 }

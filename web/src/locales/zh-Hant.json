@@ -2100,7 +2100,10 @@
       "rooms-help": "一個實體，其值是某個房間的香味，以及房間的名稱。",
       "room": "房間名稱",
       "add-room": "加入房間",
-      "needs-connection": "請先連線 Home Assistant：卡片讀取的是連續紀錄提醒所用的那個。"
+      "needs-connection": "請先連線 Home Assistant：卡片讀取的是連續紀錄提醒所用的那個。",
+      "detect": "尋找我的香味",
+      "detected": "已從你的 Home Assistant 填入。請檢查後儲存。",
+      "detected-none": "你的 Home Assistant 中沒有看起來像香味的內容。請手動輸入實體。"
     }
   }
 }

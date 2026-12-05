@@ -2108,7 +2108,10 @@
       "rooms-help": "Entita, jejíž hodnotou je vůně místnosti, a název místnosti.",
       "room": "Název místnosti",
       "add-room": "Přidat místnost",
-      "needs-connection": "Nejprve připojte Home Assistant: karta čte z toho, který používá připomenutí série."
+      "needs-connection": "Nejprve připojte Home Assistant: karta čte z toho, který používá připomenutí série.",
+      "detect": "Najít mé vůně",
+      "detected": "Vyplněno z vašeho Home Assistant. Zkontrolujte a uložte.",
+      "detected-none": "Nic ve vašem Home Assistant nevypadá jako vůně. Zadejte entity ručně."
     }
   }
 }

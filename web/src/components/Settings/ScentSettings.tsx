@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button, Field, Input } from "@usememos/ui";
-import { PlusIcon, XIcon } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { PlusIcon, SearchIcon, XIcon } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useJournalReminder, useJournalSettings, useSaveJournalSettings } from "@/hooks/useJournalQueries";
-import { listScentEntities } from "@/lib/journal/scents";
-import type { ScentSettings as Scents } from "@/lib/journal/settings";
+import { detectScents, listScentEntities } from "@/lib/journal/scents";
+import { hasScents, type ScentSettings as Scents } from "@/lib/journal/settings";
 import { showErrorToast } from "@/lib/toast";
 import { useTranslate } from "@/utils/i18n";
 import SettingGroup from "./SettingGroup";
@@ -21,9 +21,10 @@ export const tidyScents = (scents: Scents): Scents => ({
 
 /**
  * Where the scent card reads from: the Home Assistant entity that holds what the user is wearing,
- * the list of their fragrances, and an entity for each room's scent. The entities are offered
- * from the user's own Home Assistant once it is connected; the card itself is added from a
- * memo's ＋ menu.
+ * the list of their fragrances, and an entity for each room's scent. Once Home Assistant is
+ * connected the entities are found by how they are named: on their own while nothing is chosen
+ * yet, and again whenever asked. What is found only fills the form, for the user to check and
+ * save. The card itself is added from a memo's ＋ menu.
  */
 const ScentSettings = () => {
   const t = useTranslate();
@@ -33,10 +34,38 @@ const ScentSettings = () => {
   const { data: reminder } = useJournalReminder();
   const connected = Boolean(reminder?.configured);
   const [form, setForm] = useState<Scents>(settings.scents);
+  const [detecting, setDetecting] = useState(false);
+  /** How the last search went: something found and filled in, or nothing that looks like a scent. */
+  const [detected, setDetected] = useState<"found" | "none" | undefined>();
+  const lookedOnce = useRef(false);
 
   useEffect(() => {
     if (isLoaded) setForm(settings.scents);
   }, [isLoaded, settings.scents]);
+
+  const detect = async (quiet: boolean) => {
+    setDetecting(true);
+    try {
+      const found = tidyScents(await detectScents());
+      const any = hasScents(found) || Boolean(found.fragrances);
+      if (any) setForm(found);
+      // Looking unasked says nothing when there is nothing to say.
+      setDetected(any ? "found" : quiet ? undefined : "none");
+    } catch (failure) {
+      if (!quiet) showErrorToast((failure as Error).message);
+    } finally {
+      setDetecting(false);
+    }
+  };
+
+  // With Home Assistant connected and nothing chosen yet, look once without being asked.
+  const untouched = isLoaded && connected && !hasScents(settings.scents) && !settings.scents.fragrances;
+  // Once: the ref keeps a later render, or an emptied form, from looking again.
+  useEffect(() => {
+    if (!untouched || lookedOnce.current) return;
+    lookedOnce.current = true;
+    void detect(true);
+  }, [untouched]);
 
   // What can be chosen, for the fields' suggestions. Typing an entity ID works without it.
   const { data: entities = [] } = useQuery({
@@ -62,6 +91,16 @@ const ScentSettings = () => {
         }}
       >
         {!connected && <p className="mu-body text-mu-text-secondary">{t("scents.settings.needs-connection")}</p>}
+        {connected && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="neutral" icon={<SearchIcon />} loading={detecting} onClick={() => void detect(false)}>
+              {t("scents.settings.detect")}
+            </Button>
+            <span role="status" className="mu-body min-w-0 flex-1 text-mu-text-secondary">
+              {detected === "found" ? t("scents.settings.detected") : detected === "none" ? t("scents.settings.detected-none") : ""}
+            </span>
+          </div>
+        )}
         <datalist id={listId}>
           {entities.map((entity) => (
             <option key={entity.id} value={entity.id}>

@@ -2108,7 +2108,10 @@
       "rooms-help": "Entiteta, katere vrednost je vonj prostora, in ime prostora.",
       "room": "Ime prostora",
       "add-room": "Dodaj prostor",
-      "needs-connection": "Najprej povežite Home Assistant: kartica bere iz tistega, ki ga uporablja opomnik za niz."
+      "needs-connection": "Najprej povežite Home Assistant: kartica bere iz tistega, ki ga uporablja opomnik za niz.",
+      "detect": "Poišči moje vonje",
+      "detected": "Izpolnjeno iz vašega Home Assistanta. Preverite in shranite.",
+      "detected-none": "Nič v vašem Home Assistantu ni videti kot vonj. Entitete vnesite sami."
     }
   }
 }

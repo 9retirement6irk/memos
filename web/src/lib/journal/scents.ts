@@ -64,3 +64,6 @@ export const getScentPicture = async (picture: string, signal?: AbortSignal): Pr
 
 /** The entities of the user's Home Assistant that can name a scent, and its to-do lists. */
 export const listScentEntities = async () => (await apiJSON<{ entities: ScentEntity[] }>(`${BASE}/entities`)).entities;
+
+/** What in the user's Home Assistant looks like it holds their scents: a guess from how the entities are named. */
+export const detectScents = () => apiJSON<ScentSettings>(`${BASE}/detect`);

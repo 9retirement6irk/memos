@@ -110,7 +110,9 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
   what you wore, or only the house; the choice is remembered on that device.
 - **Setup:** in **Settings → Connections → Home Assistant**, under **Scent card**, name the entity whose value is what
   you're wearing, the to-do list of your fragrances, and an entity for each room with the room's
-  name. Your Home Assistant's entities are offered as you type. It uses the Home Assistant
+  name. With nothing chosen yet they are found for you, by how your entities are named, and
+  **Find my scents** looks again; what is found only fills the form, for you to check and save.
+  Your Home Assistant's entities are also offered as you type. It uses the Home Assistant
   connection saved for streak reminders.
 - **Where it reads:** the fragrances worn come from that entity's history for the day, plus any
   fragrance whose list item says `Last used:` that day. `Brand:` and `Image:` lines in an item's

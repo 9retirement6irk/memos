@@ -2103,7 +2103,10 @@
       "rooms-help": "Uma entidade cujo valor é o aroma de uma divisão, e o nome da divisão.",
       "room": "Nome da divisão",
       "add-room": "Adicionar uma divisão",
-      "needs-connection": "Ligue primeiro o Home Assistant: o cartão lê daquele que o seu lembrete de sequência usa."
+      "needs-connection": "Ligue primeiro o Home Assistant: o cartão lê daquele que o seu lembrete de sequência usa.",
+      "detect": "Encontrar os meus aromas",
+      "detected": "Preenchido a partir do seu Home Assistant. Verifique e guarde.",
+      "detected-none": "Nada no seu Home Assistant parece um aroma. Escreva as entidades."
     }
   }
 }

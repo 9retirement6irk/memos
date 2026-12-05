@@ -2104,7 +2104,10 @@
       "rooms-help": "ישות שהערך שלה הוא הריח בחדר, ושם החדר.",
       "room": "שם החדר",
       "add-room": "הוספת חדר",
-      "needs-connection": "חברו קודם את Home Assistant: הכרטיס קורא מזה שתזכורת הרצף משתמשת בו."
+      "needs-connection": "חברו קודם את Home Assistant: הכרטיס קורא מזה שתזכורת הרצף משתמשת בו.",
+      "detect": "מצא את הריחות שלי",
+      "detected": "מולא מתוך ה-Home Assistant שלך. בדקו ושמרו.",
+      "detected-none": "שום דבר ב-Home Assistant שלך לא נראה כמו ריח. הקלידו את הישויות בעצמכם."
     }
   }
 }

@@ -2101,7 +2101,10 @@
       "rooms-help": "Una entidad cuyo valor es el aroma de una habitación, y el nombre de la habitación.",
       "room": "Nombre de la habitación",
       "add-room": "Añadir una habitación",
-      "needs-connection": "Conecta primero Home Assistant: la tarjeta lee del que usa tu recordatorio de racha."
+      "needs-connection": "Conecta primero Home Assistant: la tarjeta lee del que usa tu recordatorio de racha.",
+      "detect": "Buscar mis aromas",
+      "detected": "Rellenado desde tu Home Assistant. Revísalos y guarda.",
+      "detected-none": "Nada en tu Home Assistant parece un aroma. Escribe las entidades tú mismo."
     }
   }
 }

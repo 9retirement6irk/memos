@@ -2104,7 +2104,10 @@
       "rooms-help": "O entitate a cărei valoare este aroma unei camere, și numele camerei.",
       "room": "Numele camerei",
       "add-room": "Adaugă o cameră",
-      "needs-connection": "Conectează mai întâi Home Assistant: cardul citește din cel folosit de mementoul de serie."
+      "needs-connection": "Conectează mai întâi Home Assistant: cardul citește din cel folosit de mementoul de serie.",
+      "detect": "Găsește aromele mele",
+      "detected": "Completat din Home Assistant-ul tău. Verifică, apoi salvează.",
+      "detected-none": "Nimic din Home Assistant-ul tău nu pare o aromă. Scrie entitățile manual."
     }
   }
 }

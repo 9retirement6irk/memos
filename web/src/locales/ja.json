@@ -2100,7 +2100,10 @@
       "rooms-help": "値が部屋の香りになっているエンティティと、部屋の名前。",
       "room": "部屋の名前",
       "add-room": "部屋を追加",
-      "needs-connection": "先に Home Assistant を連携してください。カードは連続記録リマインダーと同じ Home Assistant から読み取ります。"
+      "needs-connection": "先に Home Assistant を連携してください。カードは連続記録リマインダーと同じ Home Assistant から読み取ります。",
+      "detect": "香りを探す",
+      "detected": "Home Assistant から入力しました。確認して保存してください。",
+      "detected-none": "Home Assistant に香りらしいものが見つかりません。エンティティを入力してください。"
     }
   }
 }

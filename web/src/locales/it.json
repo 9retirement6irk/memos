@@ -2103,7 +2103,10 @@
       "rooms-help": "Un'entità il cui valore è il profumo di una stanza, e il nome della stanza.",
       "room": "Nome della stanza",
       "add-room": "Aggiungi una stanza",
-      "needs-connection": "Collega prima Home Assistant: la scheda legge da quello usato dal promemoria della serie."
+      "needs-connection": "Collega prima Home Assistant: la scheda legge da quello usato dal promemoria della serie.",
+      "detect": "Trova i miei profumi",
+      "detected": "Compilato dal tuo Home Assistant. Controlla e salva.",
+      "detected-none": "Niente nel tuo Home Assistant sembra un profumo. Scrivi tu le entità."
     }
   }
 }

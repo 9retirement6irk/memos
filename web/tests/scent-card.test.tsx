@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   dayScents: vi.fn(),
   picture: vi.fn(),
   entities: vi.fn(),
+  detect: vi.fn(),
   draw: vi.fn(),
 }));
 
@@ -32,6 +33,7 @@ vi.mock("@/lib/journal/scents", () => ({
   getDayScents: mocks.dayScents,
   getScentPicture: mocks.picture,
   listScentEntities: mocks.entities,
+  detectScents: mocks.detect,
 }));
 vi.mock("@/lib/scentCard", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/scentCard")>()),
@@ -78,7 +80,8 @@ beforeEach(() => {
   localStorage.clear();
   mocks.settings = { scents: SCENTS };
   mocks.reminder = { configured: true };
-  for (const mock of [mocks.saveSettings, mocks.dayScents, mocks.picture, mocks.entities, mocks.draw]) mock.mockReset();
+  for (const mock of [mocks.saveSettings, mocks.dayScents, mocks.picture, mocks.entities, mocks.detect, mocks.draw]) mock.mockReset();
+  mocks.detect.mockResolvedValue({ wearing: "", fragrances: "", rooms: [] });
   mocks.dayScents.mockResolvedValue(DAY);
   mocks.picture.mockResolvedValue(new Blob(["jpeg"]));
   mocks.entities.mockResolvedValue([{ id: "input_text.wearing_now", name: "Wearing Now" }]);
@@ -264,8 +267,57 @@ describe("ScentSettings", () => {
 
   it("says to connect Home Assistant first, and asks it nothing until then", () => {
     mocks.reminder = { configured: false };
+    mocks.settings = { scents: NO_SCENTS };
     render(wrap(<ScentSettings />));
     expect(screen.getByText("scents.settings.needs-connection")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "scents.settings.detect" })).not.toBeInTheDocument();
     expect(mocks.entities).not.toHaveBeenCalled();
+    expect(mocks.detect).not.toHaveBeenCalled();
+  });
+
+  it("finds the scents by itself while nothing is chosen, and saves nothing until told to", async () => {
+    mocks.settings = { scents: NO_SCENTS };
+    mocks.detect.mockResolvedValue({
+      wearing: "input_text.wearing_now",
+      fragrances: "todo.fragrances",
+      rooms: [{ entity: "input_select.bedroom_scentsy_bar", label: "Bedroom" }],
+    });
+    render(wrap(<ScentSettings />));
+
+    await waitFor(() => expect(screen.getByLabelText("scents.settings.wearing")).toHaveValue("input_text.wearing_now"));
+    expect(screen.getByLabelText("scents.settings.fragrances")).toHaveValue("todo.fragrances");
+    expect(screen.getByLabelText("scents.settings.rooms 1")).toHaveValue("input_select.bedroom_scentsy_bar");
+    expect(screen.getByLabelText("scents.settings.room 1")).toHaveValue("Bedroom");
+    expect(screen.getByRole("status")).toHaveTextContent("scents.settings.detected");
+    expect(mocks.detect).toHaveBeenCalledTimes(1);
+    expect(mocks.saveSettings).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
+    expect(mocks.saveSettings.mock.calls[0][0].scents.rooms).toEqual([{ entity: "input_select.bedroom_scentsy_bar", label: "Bedroom" }]);
+  });
+
+  it("stays quiet when it looks unasked and finds nothing, and says so when asked", async () => {
+    mocks.settings = { scents: NO_SCENTS };
+    render(wrap(<ScentSettings />));
+    await waitFor(() => expect(mocks.detect).toHaveBeenCalledTimes(1));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+
+    fireEvent.click(screen.getByRole("button", { name: "scents.settings.detect" }));
+    expect(await screen.findByText("scents.settings.detected-none")).toBeInTheDocument();
+    expect(mocks.detect).toHaveBeenCalledTimes(2);
+    expect(screen.getByLabelText("scents.settings.wearing")).toHaveValue("");
+  });
+
+  it("leaves what is already chosen alone until asked to look again", async () => {
+    mocks.detect.mockResolvedValue({ wearing: "input_text.other", fragrances: "", rooms: [] });
+    render(wrap(<ScentSettings />));
+    await waitFor(() => expect(mocks.entities).toHaveBeenCalled());
+    expect(mocks.detect).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "scents.settings.detect" }));
+    await waitFor(() => expect(screen.getByLabelText("scents.settings.wearing")).toHaveValue("input_text.other"));
+    // What was found replaces the form, rooms included, and is saved only by Save.
+    expect(screen.queryByLabelText("scents.settings.rooms 1")).not.toBeInTheDocument();
+    expect(mocks.saveSettings).not.toHaveBeenCalled();
   });
 });

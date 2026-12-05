@@ -2100,7 +2100,10 @@
       "rooms-help": "Olem, mille väärtus on ruumi lõhn, ja ruumi nimi.",
       "room": "Ruumi nimi",
       "add-room": "Lisa ruum",
-      "needs-connection": "Ühendage esmalt Home Assistant: kaart loeb sellest, mida kasutab teie seeria meeldetuletus."
+      "needs-connection": "Ühendage esmalt Home Assistant: kaart loeb sellest, mida kasutab teie seeria meeldetuletus.",
+      "detect": "Leia minu lõhnad",
+      "detected": "Täidetud teie Home Assistantist. Kontrollige ja salvestage.",
+      "detected-none": "Miski teie Home Assistantis ei näi lõhnana. Sisestage olemid ise."
     }
   }
 }

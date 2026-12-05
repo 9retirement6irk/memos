@@ -2103,7 +2103,10 @@
       "rooms-help": "Uma entidade cujo valor é o aroma de um cômodo, e o nome do cômodo.",
       "room": "Nome do cômodo",
       "add-room": "Adicionar um cômodo",
-      "needs-connection": "Conecte o Home Assistant primeiro: o cartão lê daquele que o seu lembrete de sequência usa."
+      "needs-connection": "Conecte o Home Assistant primeiro: o cartão lê daquele que o seu lembrete de sequência usa.",
+      "detect": "Encontrar meus aromas",
+      "detected": "Preenchido a partir do seu Home Assistant. Confira e salve.",
+      "detected-none": "Nada no seu Home Assistant parece um aroma. Digite as entidades você mesmo."
     }
   }
 }

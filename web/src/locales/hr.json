@@ -2104,7 +2104,10 @@
       "rooms-help": "Entitet čija je vrijednost miris prostorije, i naziv prostorije.",
       "room": "Naziv prostorije",
       "add-room": "Dodaj prostoriju",
-      "needs-connection": "Najprije povežite Home Assistant: kartica čita iz onoga koji koristi podsjetnik za niz."
+      "needs-connection": "Najprije povežite Home Assistant: kartica čita iz onoga koji koristi podsjetnik za niz.",
+      "detect": "Pronađi moje mirise",
+      "detected": "Ispunjeno iz vašeg Home Assistanta. Provjerite pa spremite.",
+      "detected-none": "Ništa u vašem Home Assistantu ne izgleda kao miris. Upišite entitete sami."
     }
   }
 }

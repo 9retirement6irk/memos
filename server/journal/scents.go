@@ -402,3 +402,122 @@ func (s *Service) listScentEntities(w http.ResponseWriter, r *http.Request) erro
 	}
 	return httphandler.JSON(w, http.StatusOK, map[string][]ScentEntity{"entities": entities})
 }
+
+// ScentsFound is what in the user's Home Assistant looks like it holds their
+// scents, to fill the scent settings with before they choose by hand.
+type ScentsFound struct {
+	// Wearing is the entity that looks like the fragrance worn now; empty when none does.
+	Wearing string `json:"wearing"`
+	// Fragrances is the to-do list that looks like the fragrances; empty when none does.
+	Fragrances string      `json:"fragrances"`
+	Rooms      []ScentRoom `json:"rooms"`
+}
+
+// ScentRoom is an entity that looks like a room's scent, and a name for the room.
+type ScentRoom struct {
+	Entity string `json:"entity"`
+	Label  string `json:"label"`
+}
+
+// scentWords are how an entity that has to do with scent is named.
+var scentWords = []string{"fragrance", "scent", "perfume", "cologne"}
+
+// roomScentWords are how a selector of what a room smells of is named: the
+// scent words, and the things that give a scent off.
+var roomScentWords = append([]string{"scentsy", "wax", "candle", "diffuser"}, scentWords...)
+
+// roomLabelNoise is what a room scent entity's name says besides the room,
+// longest first so "active fragrance" goes before "fragrance".
+var roomLabelNoise = []string{"active fragrance", "fragrance", "diffuser", "scentsy", "warmer", "candle", "scent", "pura", "wax", "bar"}
+
+func containsAny(text string, words []string) bool {
+	return slices.ContainsFunc(words, func(word string) bool { return strings.Contains(text, word) })
+}
+
+// roomLabel is the room in a room scent entity's name: "Bedroom" for "Bedroom
+// Scentsy Bar", "Main Room" for "Main Room Diffuser Active fragrance".
+func roomLabel(friendlyName string) string {
+	kept := []string{}
+	words := strings.Fields(friendlyName)
+	for i := 0; i < len(words); i++ {
+		// A two-word phrase first, then the word alone.
+		if i+1 < len(words) && slices.Contains(roomLabelNoise, strings.ToLower(words[i]+" "+words[i+1])) {
+			i++
+			continue
+		}
+		if !slices.Contains(roomLabelNoise, strings.ToLower(words[i])) {
+			kept = append(kept, words[i])
+		}
+	}
+	return cmp.Or(strings.Join(kept, " "), strings.TrimSpace(friendlyName))
+}
+
+// findScents picks out of every entity the ones that look like the user's
+// scents, by how they are named:
+//
+//   - what is worn: a text or choice entity named for "wearing", like
+//     input_text.wearing_now;
+//   - the fragrances: a to-do list named for fragrance, scent, perfume or cologne;
+//   - a room's scent: a sensor of the fragrance a diffuser is giving off now
+//     (…_active_fragrance, as Pura's are), or a choice the user keeps of what a
+//     warmer or candle holds (an input_select named for scent).
+//
+// A guess: the user sees what was found before any of it is saved.
+func findScents(states []homeassistant.State) ScentsFound {
+	found := ScentsFound{Rooms: []ScentRoom{}}
+	sorted := slices.Clone(states)
+	slices.SortFunc(sorted, func(a, b homeassistant.State) int { return strings.Compare(a.EntityID, b.EntityID) })
+	for _, state := range sorted {
+		if !homeassistant.IsEntityID(state.EntityID) {
+			continue
+		}
+		domain, object, _ := strings.Cut(state.EntityID, ".")
+		name := object + " " + strings.ToLower(state.FriendlyName)
+		switch domain {
+		case "todo":
+			if found.Fragrances == "" && containsAny(name, scentWords) {
+				found.Fragrances = state.EntityID
+			}
+		case "input_text", "input_select":
+			if strings.Contains(name, "wearing") {
+				// "wearing_now" before a suggestion of what to wear.
+				if found.Wearing == "" || strings.Contains(object, "wearing_now") {
+					found.Wearing = state.EntityID
+				}
+				continue
+			}
+			if domain == "input_select" && containsAny(name, roomScentWords) {
+				found.Rooms = append(found.Rooms, ScentRoom{Entity: state.EntityID, Label: roomLabel(state.FriendlyName)})
+			}
+		case "sensor":
+			if strings.HasSuffix(object, "_active_fragrance") || strings.HasSuffix(object, "_active_scent") {
+				found.Rooms = append(found.Rooms, ScentRoom{Entity: state.EntityID, Label: roomLabel(state.FriendlyName)})
+			}
+		default:
+			// Lights, switches and the rest don't name a scent.
+		}
+	}
+	slices.SortStableFunc(found.Rooms, func(a, b ScentRoom) int { return strings.Compare(strings.ToLower(a.Label), strings.ToLower(b.Label)) })
+	if len(found.Rooms) > maxHomeScentEntities {
+		found.Rooms = found.Rooms[:maxHomeScentEntities]
+	}
+	return found
+}
+
+// detectScents answers with what in the user's Home Assistant looks like
+// their scents.
+func (s *Service) detectScents(w http.ResponseWriter, r *http.Request) error {
+	user, err := s.currentUser(r)
+	if err != nil {
+		return err
+	}
+	client, err := s.homeAssistantClient(r.Context(), user.ID)
+	if err != nil {
+		return err
+	}
+	states, err := client.States(r.Context())
+	if err != nil {
+		return homeAssistantError(err)
+	}
+	return httphandler.JSON(w, http.StatusOK, findScents(states))
+}

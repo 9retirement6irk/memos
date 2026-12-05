@@ -2100,7 +2100,10 @@
       "rooms-help": "Eine Entität, deren Wert der Duft eines Raums ist, und der Name des Raums.",
       "room": "Raumname",
       "add-room": "Raum hinzufügen",
-      "needs-connection": "Verbinde zuerst Home Assistant: Die Karte liest aus dem, das deine Serien-Erinnerung nutzt."
+      "needs-connection": "Verbinde zuerst Home Assistant: Die Karte liest aus dem, das deine Serien-Erinnerung nutzt.",
+      "detect": "Meine Düfte finden",
+      "detected": "Aus deinem Home Assistant ausgefüllt. Prüfe sie und speichere.",
+      "detected-none": "Nichts in deinem Home Assistant sieht nach einem Duft aus. Gib die Entitäten selbst ein."
     }
   }
 }

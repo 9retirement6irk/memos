@@ -2108,7 +2108,10 @@
       "rooms-help": "Encja, której wartością jest zapach pokoju, oraz nazwa pokoju.",
       "room": "Nazwa pokoju",
       "add-room": "Dodaj pokój",
-      "needs-connection": "Najpierw połącz Home Assistant: karta czyta z tego, którego używa przypomnienie o serii."
+      "needs-connection": "Najpierw połącz Home Assistant: karta czyta z tego, którego używa przypomnienie o serii.",
+      "detect": "Znajdź moje zapachy",
+      "detected": "Wypełniono z Twojego Home Assistant. Sprawdź i zapisz.",
+      "detected-none": "Nic w Twoim Home Assistant nie wygląda na zapach. Wpisz encje samodzielnie."
     }
   }
 }
