@@ -11,14 +11,16 @@ import { SettingListItem } from "../Settings/SettingList";
  * wait. The server works through them a few at a time, whether or not this page stays open.
  */
 const ReadMyDrawings = () => {
-  const t = useTranslate();
   const user = useCurrentUser();
   const { readDrawings } = useTextExtractionStatus();
-  const shown = readDrawings && Boolean(user);
-  const { data: status } = useDrawingsStatus(shown);
-  const readOlder = useReadOlderDrawings();
+  // The row asks the server only when it shows, which also keeps it out of pages rendered without the app's providers.
+  return readDrawings && user ? <OlderDrawingsRow /> : null;
+};
 
-  if (!shown) return null;
+const OlderDrawingsRow = () => {
+  const t = useTranslate();
+  const { data: status } = useDrawingsStatus(true);
+  const readOlder = useReadOlderDrawings();
 
   const pending = status?.pending ?? 0;
   const description =

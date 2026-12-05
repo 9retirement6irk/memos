@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -220,7 +221,7 @@ func (s *Service) ReadDueDrawings(ctx context.Context) error {
 	for userID := range byUser {
 		users = append(users, userID)
 	}
-	sort.Slice(users, func(i, j int) bool { return users[i] < users[j] })
+	slices.Sort(users)
 
 	budget := maxReadsPerScan
 	for _, userID := range users {

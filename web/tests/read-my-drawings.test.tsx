@@ -39,7 +39,7 @@ describe("ReadMyDrawings", () => {
     mocks.status = { enabled: true, readDrawings: false };
     const { container } = render(<ReadMyDrawings />);
     expect(container).toBeEmptyDOMElement();
-    expect(mocks.asked).toEqual([false]);
+    expect(mocks.asked).toEqual([]);
   });
 
   it("asks the server to read the older drawings", () => {
