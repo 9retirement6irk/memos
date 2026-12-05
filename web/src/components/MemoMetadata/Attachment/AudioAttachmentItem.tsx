@@ -1,5 +1,5 @@
 import { Button, buttonClasses, Dialog, Tooltip } from "@usememos/ui";
-import { DownloadIcon, Maximize2Icon, PauseIcon, PlayIcon, RotateCcwIcon, RotateCwIcon } from "lucide-react";
+import { CaptionsIcon, DownloadIcon, Maximize2Icon, PauseIcon, PlayIcon, RotateCcwIcon, RotateCwIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { formatFileSize, getFileTypeLabel } from "@/utils/format";
@@ -70,6 +70,12 @@ interface AudioAttachmentItemProps {
   sourceUrl: string;
   mimeType: string;
   size?: number;
+  /** Adds the recording's transcript to its memo. Offered in the player when given. */
+  onTranscribe?: () => void;
+  /** This recording is being transcribed now. */
+  transcribing?: boolean;
+  /** Another recording is being transcribed, so this one has to wait. */
+  transcribeDisabled?: boolean;
 }
 
 /**
@@ -78,7 +84,15 @@ interface AudioAttachmentItemProps {
  * scrubber, skip, speed and download. The audio element lives here, not in the dialog, so
  * playback carries on when the dialog closes and the row's glyph always reflects it.
  */
-const AudioAttachmentItem = ({ filename, sourceUrl, mimeType, size }: AudioAttachmentItemProps) => {
+const AudioAttachmentItem = ({
+  filename,
+  sourceUrl,
+  mimeType,
+  size,
+  onTranscribe,
+  transcribing,
+  transcribeDisabled,
+}: AudioAttachmentItemProps) => {
   const t = useTranslate();
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -191,10 +205,30 @@ const AudioAttachmentItem = ({ filename, sourceUrl, mimeType, size }: AudioAttac
 
           {/* One 32px rail: download at the start, transport in the middle, speed at the end. */}
           <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-            <div className="flex justify-start">
+            <div className="flex justify-start gap-1">
               <a href={sourceUrl} download className={DOWNLOAD_CLASSES} aria-label={t("common.download-name", { name: filename })}>
                 <DownloadIcon className="mu-icon" />
               </a>
+              {onTranscribe && (
+                <Tooltip.Root>
+                  <Tooltip.Trigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        onClick={onTranscribe}
+                        loading={transcribing}
+                        loadingLabel={t("editor.audio-recorder.transcribing")}
+                        disabled={transcribeDisabled}
+                        aria-label={t("editor.audio-recorder.transcribe")}
+                        icon={<CaptionsIcon />}
+                      />
+                    }
+                  />
+                  <Tooltip.Popup>
+                    {t(transcribing ? "editor.audio-recorder.transcribing" : "editor.audio-recorder.transcribe")}
+                  </Tooltip.Popup>
+                </Tooltip.Root>
+              )}
             </div>
             <div className="flex items-center gap-1">
               <Tooltip.Root>

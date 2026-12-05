@@ -386,8 +386,23 @@ export const DocumentRow = ({ attachment }: { attachment: Attachment }) => {
   );
 };
 
+/** Lets a memo's recordings be transcribed into it: how to start one, and which is being read now. */
+export interface AudioTranscription {
+  transcribe: (attachment: Attachment) => void;
+  /** The attachment's name. */
+  transcribing?: string;
+}
+
 /** Audio and file attachments as metadata rows, for a host that owns the row list. */
-export const AttachmentRows = ({ audio, docs }: { audio: Attachment[]; docs: Attachment[] }) => (
+export const AttachmentRows = ({
+  audio,
+  docs,
+  transcription,
+}: {
+  audio: Attachment[];
+  docs: Attachment[];
+  transcription?: AudioTranscription;
+}) => (
   <>
     {audio.map((attachment) => (
       <AudioAttachmentItem
@@ -396,6 +411,10 @@ export const AttachmentRows = ({ audio, docs }: { audio: Attachment[]; docs: Att
         sourceUrl={getAttachmentUrl(attachment)}
         mimeType={attachment.type}
         size={Number(attachment.size)}
+        // A linked recording isn't this server's to read.
+        onTranscribe={transcription && !attachment.externalLink ? () => transcription.transcribe(attachment) : undefined}
+        transcribing={transcription?.transcribing === attachment.name}
+        transcribeDisabled={Boolean(transcription?.transcribing) && transcription?.transcribing !== attachment.name}
       />
     ))}
     {docs.map((attachment) => (

@@ -262,6 +262,14 @@ search both find it, and you can correct a misread word like any other text.
 
 Every drawing read this way is sent to the chosen provider.
 
+### Transcribing a recording later
+
+Stock Memos transcribes a voice note while you record it, or from the editor. Here a recording
+that is already on a memo can also be transcribed without opening the editor: click the
+recording's name to open its player and press **Transcribe**. The text is added at the end of
+the memo (before a journal entry's line of tags), and the recording stays as it is. It shows for
+whoever may edit the memo, when an admin has set up transcription under Settings → AI.
+
 ### AI search with your own model server
 
 Stock Memos' AI search ("find memos about…") scores every memo against the question and keeps
