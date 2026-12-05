@@ -131,7 +131,10 @@ describe("JournalStatePanel", () => {
     expect(panel).not.toBeNull();
     expect(container.querySelectorAll("[data-journal-scale] > [data-step]")).toHaveLength(7);
     expect(container.querySelector("[data-journal-scale] > [data-chosen]")).toHaveAttribute("data-step", "pleasant");
-    expect(container.querySelectorAll("[data-journal-tile]")).toHaveLength(2);
+    // What the day held is drawn like the feelings and causes: a chip with a small icon, not a tile.
+    expect(container.querySelector("[data-journal-tile]")).toBeNull();
+    const reading = screen.getByRole("button", { name: "Reading" });
+    expect(reading.className).toBe(screen.getByRole("button", { name: "Family" }).className);
     expect(container.querySelectorAll("button")).toHaveLength(1 + 2 + 1 + 2);
     fireEvent.click(screen.getByRole("button", { name: "Reading" }));
     expect(onTagClick).toHaveBeenCalledWith("did/reading");

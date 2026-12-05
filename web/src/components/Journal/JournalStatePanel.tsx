@@ -166,15 +166,10 @@ export const JournalStatePanel = ({ state, onTagClick, className }: Props) => {
                 tag,
                 label,
                 <>
-                  <span
-                    data-journal-tile=""
-                    className="flex size-9 items-center justify-center rounded-mu-md border border-mu-line bg-mu-surface"
-                  >
-                    <ActivityIconView icon={icon} className="size-5" />
-                  </span>
-                  <span className="mu-caption max-w-14 truncate">{label}</span>
+                  <ActivityIconView icon={icon} className="size-3.5 shrink-0" />
+                  <span className="max-w-40 truncate">{label}</span>
                 </>,
-                "flex w-14 flex-col items-center gap-0.5 rounded-mu-sm p-0.5 hover:bg-mu-hover",
+                cn(chip, "inline-flex items-center gap-1"),
               )}
             </span>
           ))}
