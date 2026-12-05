@@ -1982,10 +1982,8 @@
     "read-my-drawings": "Pročitaj moje starije crteže",
     "read-my-drawings-description": "Čita rukopis u crtežima vaših bilješki koji još nisu pročitani i dodaje ga svakoj bilješci.",
     "read-drawings-action": "Pročitaj",
-    "drawings-reading": "Čitanje crteža: bilješka {{done}} od {{total}}",
-    "drawings-read": "Gotovo. Crteži s dodanim tekstom: {{count}}",
-    "drawings-limit": "Dosegnuto je satno ograničenje. Crteži s dodanim tekstom: {{count}}. Za ostale pročitajte ponovno kasnije.",
-    "drawings-failed": "Gotovo. Crteži s dodanim tekstom: {{count}}. Nije pročitano: {{failed}}"
+    "drawings-pending": "Crteži koje još treba pročitati: {{count}}. Poslužitelj čita do 30 na sat; ne morate držati ovu stranicu otvorenom.",
+    "drawings-done": "Vaši stariji crteži su pročitani."
   },
   "flashcards": {
     "deck": "Kartice za učenje",

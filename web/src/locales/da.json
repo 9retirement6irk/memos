@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Læs mine ældre tegninger",
     "read-my-drawings-description": "Læser håndskriften i tegningerne i dine notater, som endnu ikke er læst, og tilføjer den til hvert notat.",
     "read-drawings-action": "Læs",
-    "drawings-reading": "Læser tegninger: notat {{done}} af {{total}}",
-    "drawings-read": "Færdig. Tegninger med tilføjet tekst: {{count}}",
-    "drawings-limit": "Timegrænsen er nået. Tegninger med tilføjet tekst: {{count}}. Læs igen senere for resten.",
-    "drawings-failed": "Færdig. Tegninger med tilføjet tekst: {{count}}. Kunne ikke læses: {{failed}}"
+    "drawings-pending": "Tegninger, der mangler at blive læst: {{count}}. Serveren læser op til 30 i timen; du behøver ikke holde denne side åben.",
+    "drawings-done": "Dine ældre tegninger er blevet læst."
   },
   "flashcards": {
     "deck": "Flashcards",

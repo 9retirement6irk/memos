@@ -1986,10 +1986,8 @@
     "read-my-drawings": "Preberi moje starejše risbe",
     "read-my-drawings-description": "Prebere rokopis v risbah vaših zapiskov, ki še niso bile prebrane, in ga doda vsakemu zapisku.",
     "read-drawings-action": "Preberi",
-    "drawings-reading": "Branje risb: zapisek {{done}} od {{total}}",
-    "drawings-read": "Končano. Risbe z dodanim besedilom: {{count}}",
-    "drawings-limit": "Dosežena je urna omejitev. Risbe z dodanim besedilom: {{count}}. Preostale preberite pozneje.",
-    "drawings-failed": "Končano. Risbe z dodanim besedilom: {{count}}. Ni bilo mogoče prebrati: {{failed}}"
+    "drawings-pending": "Risbe, ki jih je še treba prebrati: {{count}}. Strežnik jih prebere do 30 na uro; te strani vam ni treba pustiti odprte.",
+    "drawings-done": "Vaše starejše risbe so prebrane."
   },
   "flashcards": {
     "deck": "Kartice",

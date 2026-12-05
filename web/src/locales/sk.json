@@ -1986,10 +1986,8 @@
     "read-my-drawings": "Prečítať moje staršie kresby",
     "read-my-drawings-description": "Prečíta rukopis v kresbách vašich poznámok, ktoré ešte neboli prečítané, a pridá ho do každej poznámky.",
     "read-drawings-action": "Prečítať",
-    "drawings-reading": "Čítanie kresieb: poznámka {{done}} z {{total}}",
-    "drawings-read": "Hotovo. Kresby s pridaným textom: {{count}}",
-    "drawings-limit": "Dosiahol sa hodinový limit. Kresby s pridaným textom: {{count}}. Zvyšok prečítajte neskôr.",
-    "drawings-failed": "Hotovo. Kresby s pridaným textom: {{count}}. Nepodarilo sa prečítať: {{failed}}"
+    "drawings-pending": "Kresby, ktoré ešte čakajú na prečítanie: {{count}}. Server ich prečíta až 30 za hodinu; túto stránku nemusíte nechávať otvorenú.",
+    "drawings-done": "Vaše staršie kresby boli prečítané."
   },
   "flashcards": {
     "deck": "Kartičky",

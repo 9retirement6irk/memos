@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Lue vanhemmat piirrokseni",
     "read-my-drawings-description": "Lukee käsialan muistioidesi piirroksista, joita ei ole vielä luettu, ja lisää sen kuhunkin muistioon.",
     "read-drawings-action": "Lue",
-    "drawings-reading": "Luetaan piirroksia: muistio {{done}} / {{total}}",
-    "drawings-read": "Valmis. Piirroksia, joiden teksti lisättiin: {{count}}",
-    "drawings-limit": "Tuntiraja saavutettiin. Piirroksia, joiden teksti lisättiin: {{count}}. Lue loput myöhemmin uudelleen.",
-    "drawings-failed": "Valmis. Piirroksia, joiden teksti lisättiin: {{count}}. Lukeminen epäonnistui: {{failed}}"
+    "drawings-pending": "Vielä lukematta olevia piirroksia: {{count}}. Palvelin lukee enintään 30 tunnissa; tätä sivua ei tarvitse pitää auki.",
+    "drawings-done": "Vanhemmat piirroksesi on luettu."
   },
   "flashcards": {
     "deck": "Muistikortit",

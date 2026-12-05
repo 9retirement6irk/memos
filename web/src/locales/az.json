@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Köhnə rəsmlərimi oxu",
     "read-my-drawings-description": "Qeydlərinizdəki hələ oxunmamış rəsmlərin əl yazısını oxuyur və hər qeydə əlavə edir.",
     "read-drawings-action": "Oxu",
-    "drawings-reading": "Rəsmlər oxunur: qeyd {{done}} / {{total}}",
-    "drawings-read": "Hazırdır. Mətni əlavə olunan rəsmlər: {{count}}",
-    "drawings-limit": "Saatlıq limitə çatıldı. Mətni əlavə olunan rəsmlər: {{count}}. Qalanları üçün sonra yenidən oxuyun.",
-    "drawings-failed": "Hazırdır. Mətni əlavə olunan rəsmlər: {{count}}. Oxunmadı: {{failed}}"
+    "drawings-pending": "Hələ oxunmamış rəsmlər: {{count}}. Server saatda 30-a qədər rəsm oxuyur; bu səhifəni açıq saxlamağa ehtiyac yoxdur.",
+    "drawings-done": "Köhnə rəsmləriniz oxundu."
   },
   "flashcards": {
     "deck": "Fləş kartlar",

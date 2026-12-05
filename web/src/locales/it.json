@@ -1981,10 +1981,8 @@
     "read-my-drawings": "Leggi i miei disegni precedenti",
     "read-my-drawings-description": "Legge la scrittura a mano dei disegni delle tue note non ancora letti e la aggiunge a ciascuna nota.",
     "read-drawings-action": "Leggi",
-    "drawings-reading": "Lettura dei disegni: nota {{done}} di {{total}}",
-    "drawings-read": "Fatto. Disegni con testo aggiunto: {{count}}",
-    "drawings-limit": "È stato raggiunto il limite orario. Disegni con testo aggiunto: {{count}}. Rileggi più tardi per il resto.",
-    "drawings-failed": "Fatto. Disegni con testo aggiunto: {{count}}. Non letti: {{failed}}"
+    "drawings-pending": "Disegni ancora da leggere: {{count}}. Il server ne legge fino a 30 all'ora; non serve tenere aperta questa pagina.",
+    "drawings-done": "I tuoi disegni meno recenti sono stati letti."
   },
   "flashcards": {
     "deck": "Flashcard",

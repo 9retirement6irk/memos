@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Ler os meus debuxos anteriores",
     "read-my-drawings-description": "Le a escritura a man dos debuxos das túas notas que aínda non se leron e engádea a cada nota.",
     "read-drawings-action": "Ler",
-    "drawings-reading": "Lendo debuxos: nota {{done}} de {{total}}",
-    "drawings-read": "Feito. Debuxos con texto engadido: {{count}}",
-    "drawings-limit": "Acadouse o límite por hora. Debuxos con texto engadido: {{count}}. Volve ler máis tarde para o resto.",
-    "drawings-failed": "Feito. Debuxos con texto engadido: {{count}}. Non se puideron ler: {{failed}}"
+    "drawings-pending": "Debuxos que faltan por ler: {{count}}. O servidor le ata 30 por hora; non fai falta manter esta páxina aberta.",
+    "drawings-done": "Os teus debuxos anteriores xa se leron."
   },
   "flashcards": {
     "deck": "Tarxetas de estudo",

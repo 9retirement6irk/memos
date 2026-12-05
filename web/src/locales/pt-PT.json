@@ -1981,10 +1981,8 @@
     "read-my-drawings": "Ler os meus desenhos antigos",
     "read-my-drawings-description": "Lê a escrita à mão dos desenhos dos seus memos que ainda não foram lidos e adiciona-a a cada memo.",
     "read-drawings-action": "Ler",
-    "drawings-reading": "A ler desenhos: memo {{done}} de {{total}}",
-    "drawings-read": "Concluído. Desenhos com texto adicionado: {{count}}",
-    "drawings-limit": "O limite por hora foi atingido. Desenhos com texto adicionado: {{count}}. Volte a ler mais tarde para os restantes.",
-    "drawings-failed": "Concluído. Desenhos com texto adicionado: {{count}}. Não foi possível ler: {{failed}}"
+    "drawings-pending": "Desenhos que ainda faltam ler: {{count}}. O servidor lê até 30 por hora; não é preciso manter esta página aberta.",
+    "drawings-done": "Os seus desenhos mais antigos foram lidos."
   },
   "flashcards": {
     "deck": "Cartões de estudo",

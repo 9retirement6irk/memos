@@ -2,6 +2,7 @@ package store
 
 import (
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/usememos/memos/internal/profile"
@@ -19,6 +20,9 @@ type Store struct {
 	refreshTokenMu sync.Mutex
 	patMu          sync.Mutex
 	memoViewMu     sync.Mutex
+
+	// attachmentWatch is told of every attachment created or changed.
+	attachmentWatch atomic.Pointer[func(attachmentID int32)]
 
 	// Cache settings
 	cacheConfig cache.Config

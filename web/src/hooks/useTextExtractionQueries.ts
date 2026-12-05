@@ -3,8 +3,11 @@ import { useContext } from "react";
 import { getRequestToken } from "@/connect";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import {
+  type DrawingsStatus,
+  getDrawingsStatus,
   getTextExtractionSettings,
   getTextExtractionStatus,
+  readOlderDrawings,
   saveTextExtractionChoice,
   type TextExtractionSettings,
   type TextExtractionStatus,
@@ -14,6 +17,7 @@ import { User_Role } from "@/types/proto/api/user_service_pb";
 export const textExtractionKeys = {
   settings: ["text-extraction", "settings"] as const,
   status: ["text-extraction", "status"] as const,
+  drawings: ["text-extraction", "drawings"] as const,
 };
 
 /** Whether text extraction is on; false for a visitor who isn't signed in, without asking the server. */
@@ -38,10 +42,26 @@ export const useTextExtractionStatus = (): Required<TextExtractionStatus> => {
   return { enabled: Boolean(data?.enabled), readDrawings: Boolean(data?.enabled && data?.readDrawings) };
 };
 
-/** Whether drawings are read as they are saved, as last heard from the server; for code outside a component. */
-export const readsDrawings = (client: QueryClient): boolean => {
-  const status = client.getQueryData<TextExtractionStatus>(textExtractionKeys.status);
-  return Boolean(status?.enabled && status.readDrawings);
+/**
+ * How the server's reading of one's own drawings stands. While any wait, it is asked again each half minute, so the
+ * count goes down as one watches.
+ */
+export const useDrawingsStatus = (enabled: boolean) =>
+  useQuery({
+    queryKey: textExtractionKeys.drawings,
+    queryFn: getDrawingsStatus,
+    enabled,
+    retry: false,
+    refetchInterval: (query) => ((query.state.data?.pending ?? 0) > 0 ? 30_000 : false),
+  });
+
+/** Asks the server to read one's drawings from before reading was on. */
+export const useReadOlderDrawings = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: readOlderDrawings,
+    onSuccess: (status: DrawingsStatus) => queryClient.setQueryData(textExtractionKeys.drawings, status),
+  });
 };
 
 /** The instance's text extraction settings, for admins. */

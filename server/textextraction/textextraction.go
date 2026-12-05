@@ -3,9 +3,9 @@
 //
 // The setting is which of the instance's AI providers (Settings > AI) reads
 // the text, and with which model: an Anthropic or a Gemini one, the kinds that
-// read images, and whether browsers read a drawing on their own when it is
-// saved (the text goes into its memo, where search finds it). Only admins can
-// see or change it. The provider and its API key
+// read images, and whether the server reads a drawing on its own when it is
+// saved (the text goes into its memo, where search finds it; see drawings.go).
+// Only admins can see or change it. The provider and its API key
 // are stock Memos' own; this package only names the provider by its ID.
 //
 // Any signed-in user can ask for the text in an attachment they can read
@@ -29,12 +29,14 @@ import (
 	"net/http"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/pkg/errors"
 
 	"github.com/usememos/memos/internal/httphandler"
 	"github.com/usememos/memos/internal/ratelimit"
 	"github.com/usememos/memos/internal/safehttp"
+	"github.com/usememos/memos/markdown"
 	storepb "github.com/usememos/memos/proto/gen/store"
 	"github.com/usememos/memos/provider/ai/anthropic"
 	"github.com/usememos/memos/server/auth"
@@ -71,9 +73,12 @@ type Settings struct {
 	ProviderID string `json:"providerId"`
 	// Model is the provider's model; empty uses the default for its kind.
 	Model string `json:"model"`
-	// ReadDrawings has browsers read a drawing's handwriting when it is saved
-	// and add the text to its memo, without being asked each time.
+	// ReadDrawings has the server read a drawing's handwriting when it is
+	// saved and add the text to its memo, without being asked each time.
 	ReadDrawings bool `json:"readDrawings,omitempty"`
+	// ReadDrawingsSince is when that was turned on (Unix seconds): drawings
+	// from before it are read only when their owner asks.
+	ReadDrawingsSince int64 `json:"readDrawingsSince,omitempty"`
 	// Claude and TagSuggestionModel are from before stock Memos had Anthropic
 	// providers. They are only read by MoveClaudeConnection, which clears them.
 	Claude             *LegacyClaudeConnection `json:"claude,omitempty"`
@@ -106,6 +111,24 @@ type Service struct {
 	// first use.
 	Limiter     ratelimit.Limiter
 	limiterOnce sync.Once
+
+	// ReadBlob opens an attachment's file and Markdown rebuilds a memo's
+	// payload; without them drawings aren't read in the background.
+	ReadBlob func(ctx context.Context, attachment *store.Attachment) ([]byte, error)
+	Markdown markdown.Service
+	// MemoChanged is told when a drawing's text was put in a memo.
+	MemoChanged func(memoID int32)
+	// Now is the clock; nil uses the real one.
+	Now func() time.Time
+	// drawingsMu guards each user's record of drawings between the job and
+	// the routes.
+	drawingsMu sync.Mutex
+	// changed holds the attachments saved since the drawings were last looked
+	// at; rescan asks for all of them, as does a first scan (scanned false).
+	changedMu sync.Mutex
+	changed   map[int32]struct{}
+	rescan    bool
+	scanned   bool
 }
 
 // NewService returns the service for the store and the instance secret.
@@ -119,6 +142,8 @@ func (s *Service) RegisterRoutes(mux *http.ServeMux) {
 	mux.Handle("PUT /api/text-extraction/settings", httphandler.Func(s.putChoice))
 	mux.Handle("GET /api/text-extraction/status", httphandler.Func(s.getStatus))
 	mux.Handle("POST /api/text-extraction/extract", httphandler.Func(s.extract))
+	mux.Handle("GET /api/text-extraction/drawings", httphandler.Func(s.getDrawings))
+	mux.Handle("POST /api/text-extraction/drawings/older", httphandler.Func(s.readOlder))
 }
 
 var (
@@ -197,6 +222,11 @@ func (s *Service) putChoice(w http.ResponseWriter, r *http.Request) error {
 	settings.ProviderID = providerID
 	settings.Model = model
 	if request.ReadDrawings != nil {
+		if *request.ReadDrawings && !settings.ReadDrawings {
+			settings.ReadDrawingsSince = s.clock().Unix()
+			// Drawings saved while it was off are noted as they are.
+			defer s.lookAtAllDrawings()
+		}
 		settings.ReadDrawings = *request.ReadDrawings
 	}
 	if err := s.save(r.Context(), settings); err != nil {

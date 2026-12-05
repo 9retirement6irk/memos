@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Đọc các bản vẽ cũ của tôi",
     "read-my-drawings-description": "Đọc chữ viết tay trong các bản vẽ thuộc ghi chú của bạn chưa được đọc và thêm vào từng ghi chú.",
     "read-drawings-action": "Đọc",
-    "drawings-reading": "Đang đọc bản vẽ: ghi chú {{done}} / {{total}}",
-    "drawings-read": "Xong. Bản vẽ đã thêm văn bản: {{count}}",
-    "drawings-limit": "Đã đạt giới hạn mỗi giờ. Bản vẽ đã thêm văn bản: {{count}}. Hãy đọc lại sau cho phần còn lại.",
-    "drawings-failed": "Xong. Bản vẽ đã thêm văn bản: {{count}}. Không đọc được: {{failed}}"
+    "drawings-pending": "Bản vẽ còn chờ đọc: {{count}}. Máy chủ đọc tối đa 30 bản mỗi giờ; bạn không cần để trang này mở.",
+    "drawings-done": "Các bản vẽ cũ của bạn đã được đọc."
   },
   "flashcards": {
     "deck": "Thẻ ghi nhớ",

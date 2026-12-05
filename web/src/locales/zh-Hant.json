@@ -1978,10 +1978,8 @@
     "read-my-drawings": "讀取我以前的繪圖",
     "read-my-drawings-description": "讀取你的備忘錄中尚未讀取的繪圖裡的手寫文字，並加到各備忘錄。",
     "read-drawings-action": "讀取",
-    "drawings-reading": "正在讀取繪圖：第 {{done}} 則備忘錄，共 {{total}} 則",
-    "drawings-read": "已完成。已加入文字的繪圖：{{count}}",
-    "drawings-limit": "已達每小時上限。已加入文字的繪圖：{{count}}。其餘的請稍後再讀取。",
-    "drawings-failed": "已完成。已加入文字的繪圖：{{count}}。無法讀取：{{failed}}"
+    "drawings-pending": "尚未讀取的繪圖：{{count}} 張。伺服器每小時最多讀取 30 張，無需一直開啟此頁面。",
+    "drawings-done": "您先前的繪圖已全部讀取。"
   },
   "flashcards": {
     "deck": "抽認卡",

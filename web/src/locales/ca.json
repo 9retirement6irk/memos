@@ -1979,10 +1979,8 @@
     "read-my-drawings": "Llegeix els meus dibuixos antics",
     "read-my-drawings-description": "Llegeix l'escriptura a mà dels dibuixos de les teves notes que encara no s'han llegit i l'afegeix a cada nota.",
     "read-drawings-action": "Llegeix",
-    "drawings-reading": "S'estan llegint els dibuixos: nota {{done}} de {{total}}",
-    "drawings-read": "Fet. Dibuixos amb text afegit: {{count}}",
-    "drawings-limit": "S'ha arribat al límit per hora. Dibuixos amb text afegit: {{count}}. Torna a llegir més tard per a la resta.",
-    "drawings-failed": "Fet. Dibuixos amb text afegit: {{count}}. No s'han pogut llegir: {{failed}}"
+    "drawings-pending": "Dibuixos que encara s'han de llegir: {{count}}. El servidor en llegeix fins a 30 per hora; no cal que mantingueu aquesta pàgina oberta.",
+    "drawings-done": "Els vostres dibuixos més antics s'han llegit."
   },
   "flashcards": {
     "deck": "Targetes de memòria",

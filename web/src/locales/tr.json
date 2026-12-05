@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Eski çizimlerimi oku",
     "read-my-drawings-description": "Notlarınızdaki henüz okunmamış çizimlerin el yazısını okur ve her nota ekler.",
     "read-drawings-action": "Oku",
-    "drawings-reading": "Çizimler okunuyor: not {{done}} / {{total}}",
-    "drawings-read": "Tamamlandı. Metni eklenen çizimler: {{count}}",
-    "drawings-limit": "Saatlik sınıra ulaşıldı. Metni eklenen çizimler: {{count}}. Kalanlar için daha sonra yeniden okuyun.",
-    "drawings-failed": "Tamamlandı. Metni eklenen çizimler: {{count}}. Okunamadı: {{failed}}"
+    "drawings-pending": "Henüz okunmamış çizimler: {{count}}. Sunucu saatte en fazla 30 çizim okur; bu sayfayı açık tutmanız gerekmez.",
+    "drawings-done": "Eski çizimleriniz okundu."
   },
   "flashcards": {
     "deck": "Bilgi kartları",

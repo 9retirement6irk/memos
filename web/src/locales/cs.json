@@ -1986,10 +1986,8 @@
     "read-my-drawings": "Přečíst mé starší kresby",
     "read-my-drawings-description": "Přečte rukopis v kresbách vašich poznámek, které ještě nebyly přečteny, a přidá ho do každé poznámky.",
     "read-drawings-action": "Přečíst",
-    "drawings-reading": "Čtení kreseb: poznámka {{done}} z {{total}}",
-    "drawings-read": "Hotovo. Kresby s přidaným textem: {{count}}",
-    "drawings-limit": "Byl dosažen hodinový limit. Kresby s přidaným textem: {{count}}. Zbytek přečtěte později.",
-    "drawings-failed": "Hotovo. Kresby s přidaným textem: {{count}}. Nepodařilo se přečíst: {{failed}}"
+    "drawings-pending": "Kresby, které ještě čekají na přečtení: {{count}}. Server jich přečte až 30 za hodinu; tuto stránku nemusíte nechávat otevřenou.",
+    "drawings-done": "Vaše starší kresby byly přečteny."
   },
   "flashcards": {
     "deck": "Kartičky",

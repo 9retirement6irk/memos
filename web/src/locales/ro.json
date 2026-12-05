@@ -1982,10 +1982,8 @@
     "read-my-drawings": "Citește desenele mele mai vechi",
     "read-my-drawings-description": "Citește scrisul de mână din desenele notițelor tale care nu au fost încă citite și îl adaugă la fiecare notiță.",
     "read-drawings-action": "Citește",
-    "drawings-reading": "Se citesc desenele: notița {{done}} din {{total}}",
-    "drawings-read": "Gata. Desene cu text adăugat: {{count}}",
-    "drawings-limit": "S-a atins limita pe oră. Desene cu text adăugat: {{count}}. Citește din nou mai târziu pentru rest.",
-    "drawings-failed": "Gata. Desene cu text adăugat: {{count}}. Nu s-au putut citi: {{failed}}"
+    "drawings-pending": "Desene care mai trebuie citite: {{count}}. Serverul citește până la 30 pe oră; nu este nevoie să ții această pagină deschisă.",
+    "drawings-done": "Desenele tale mai vechi au fost citite."
   },
   "flashcards": {
     "deck": "Cartonașe",

@@ -157,6 +157,7 @@ func (s *Store) CreateAttachment(ctx context.Context, create *Attachment) (*Atta
 	if shouldFailCreateAttachmentPostCommit(ctx) {
 		return nil, ErrCreateAttachmentPostCommitFailpoint
 	}
+	s.attachmentChanged(attachment.ID)
 	return attachment, nil
 }
 
@@ -200,9 +201,12 @@ func (s *Store) UpdateAttachment(ctx context.Context, update *UpdateAttachment) 
 		if update.MemoID != nil {
 			return errors.New("policy-bearing attachment updates cannot change memo binding")
 		}
-		return s.driver.UpdateAttachment(ctx, update)
 	}
-	return s.driver.UpdateAttachment(ctx, update)
+	if err := s.driver.UpdateAttachment(ctx, update); err != nil {
+		return err
+	}
+	s.attachmentChanged(update.ID)
+	return nil
 }
 
 func (s *Store) DeleteAttachment(ctx context.Context, delete *DeleteAttachment) error {

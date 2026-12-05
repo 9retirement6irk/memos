@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Les dei eldre teikningane mine",
     "read-my-drawings-description": "Les handskrifta i teikningane i notata dine som ikkje er lesne enno, og legg ho til i kvart notat.",
     "read-drawings-action": "Les",
-    "drawings-reading": "Les teikningar: notat {{done}} av {{total}}",
-    "drawings-read": "Ferdig. Teikningar med tekst lagd til: {{count}}",
-    "drawings-limit": "Timegrensa er nådd. Teikningar med tekst lagd til: {{count}}. Les igjen seinare for resten.",
-    "drawings-failed": "Ferdig. Teikningar med tekst lagd til: {{count}}. Kunne ikkje lesast: {{failed}}"
+    "drawings-pending": "Teikningar som står att å lese: {{count}}. Tenaren les opptil 30 i timen; du treng ikkje halde denne sida open.",
+    "drawings-done": "Dei eldre teikningane dine er lesne."
   },
   "flashcards": {
     "deck": "Studiekort",

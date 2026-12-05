@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Mijn oudere tekeningen lezen",
     "read-my-drawings-description": "Leest het handschrift in de tekeningen van je memo's die nog niet gelezen zijn en voegt het aan elke memo toe.",
     "read-drawings-action": "Lezen",
-    "drawings-reading": "Tekeningen lezen: memo {{done}} van {{total}}",
-    "drawings-read": "Klaar. Tekeningen met toegevoegde tekst: {{count}}",
-    "drawings-limit": "De uurlimiet is bereikt. Tekeningen met toegevoegde tekst: {{count}}. Lees later opnieuw voor de rest.",
-    "drawings-failed": "Klaar. Tekeningen met toegevoegde tekst: {{count}}. Niet gelezen: {{failed}}"
+    "drawings-pending": "Tekeningen die nog gelezen moeten worden: {{count}}. De server leest er maximaal 30 per uur; je hoeft deze pagina niet open te houden.",
+    "drawings-done": "Je oudere tekeningen zijn gelezen."
   },
   "flashcards": {
     "deck": "Flashcards",
