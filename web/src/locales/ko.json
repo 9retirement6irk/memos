@@ -1978,10 +1978,8 @@
     "read-my-drawings": "이전 그림 읽기",
     "read-my-drawings-description": "아직 읽지 않은 내 메모 속 그림의 손글씨를 읽어 각 메모에 추가합니다.",
     "read-drawings-action": "읽기",
-    "drawings-reading": "그림 읽는 중: 메모 {{done}} / {{total}}",
-    "drawings-read": "완료했습니다. 텍스트를 추가한 그림: {{count}}",
-    "drawings-limit": "시간당 한도에 도달했습니다. 텍스트를 추가한 그림: {{count}}. 나머지는 나중에 다시 읽어 주세요.",
-    "drawings-failed": "완료했습니다. 텍스트를 추가한 그림: {{count}}. 읽지 못함: {{failed}}"
+    "drawings-pending": "아직 읽지 않은 그림: {{count}}개. 서버는 한 시간에 최대 30개를 읽습니다. 이 페이지를 열어 둘 필요는 없습니다.",
+    "drawings-done": "이전 그림을 모두 읽었습니다."
   },
   "flashcards": {
     "deck": "플래시카드",

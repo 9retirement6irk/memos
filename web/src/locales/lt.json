@@ -1986,10 +1986,8 @@
     "read-my-drawings": "Perskaityti mano senesnius piešinius",
     "read-my-drawings-description": "Perskaito rašyseną jūsų užrašų piešiniuose, kurie dar neperskaityti, ir prideda ją prie kiekvieno užrašo.",
     "read-drawings-action": "Skaityti",
-    "drawings-reading": "Skaitomi piešiniai: užrašas {{done}} iš {{total}}",
-    "drawings-read": "Atlikta. Piešiniai su pridėtu tekstu: {{count}}",
-    "drawings-limit": "Pasiektas valandos limitas. Piešiniai su pridėtu tekstu: {{count}}. Likusius perskaitykite vėliau.",
-    "drawings-failed": "Atlikta. Piešiniai su pridėtu tekstu: {{count}}. Nepavyko perskaityti: {{failed}}"
+    "drawings-pending": "Dar neperskaityti piešiniai: {{count}}. Serveris perskaito iki 30 per valandą; šio puslapio laikyti atidaryto nereikia.",
+    "drawings-done": "Jūsų senesni piešiniai perskaityti."
   },
   "flashcards": {
     "deck": "Kortelės",

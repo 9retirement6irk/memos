@@ -229,12 +229,24 @@ collapsed "Text from …" section that stock Memos shows too.
 
 **Drawings read as they're saved.** Search only sees a memo's typed text, so a memo that is all
 handwriting can't be found by what it says. An admin can turn on **Read drawings as they're
-saved** under Text extraction: each new or edited drawing is then read in the background and its
-text added under the memo's own, in the same collapsed section **Add to memo** makes. Ordinary
-search and AI search both find it, and you can correct a misread word like any other text.
-Editing the drawing replaces its section. **Read my older drawings**, in Settings → Preferences,
-does the same for drawings saved before this was on; it stops at the hourly limit and carries on
-from there the next time. Every drawing read this way is sent to the chosen provider.
+saved** under Text extraction: each new or edited drawing is then read and its text added under
+the memo's own, in the same collapsed section **Add to memo** makes. Ordinary search and AI
+search both find it, and you can correct a misread word like any other text.
+
+- **The server does the reading,** so it doesn't matter what saved the drawing: the web app,
+  [GZreader](https://github.com/9retirement6irk/GZreader) on a Kindle, or anything else that
+  uses the API. No browser needs to be open.
+- **Editing a drawing replaces its section** with what the new page says; there is never a
+  second copy. A drawing that no longer holds any text loses its section.
+- **It waits about three minutes** after a drawing was last saved, so a page you are still
+  working on is read once, when you're done.
+- **Read my older drawings,** in Settings → Preferences, has the server read your drawings from
+  before this was on as well, and shows how many still wait. It reads up to 30 an hour for each
+  user, the same limit as **Read text**, so a large backlog takes a while; you can close the page.
+- With attachments stored in the database (rather than on disk or S3), an edit is noticed by the
+  file's size changing.
+
+Every drawing read this way is sent to the chosen provider.
 
 ### AI search with your own model server
 

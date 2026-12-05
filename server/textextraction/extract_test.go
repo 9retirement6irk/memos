@@ -34,6 +34,24 @@ type fakeAI struct {
 	requests []fakeRequest
 	// fail makes the next text request fail with this status.
 	fail int
+	// text is what Claude reads next; empty reads "Text from Claude".
+	text string
+}
+
+func (f *fakeAI) claudeText() string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.text != "" {
+		return f.text
+	}
+	return "Text from Claude"
+}
+
+// reads makes Claude read text from now on.
+func (f *fakeAI) reads(text string) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.text = text
 }
 
 type fakeRequest struct {
@@ -82,7 +100,9 @@ func newFakeAI(t *testing.T) *fakeAI {
 			}
 		}
 		if fake.record(request, w) {
-			_, _ = io.WriteString(w, `{"content":[{"type":"text","text":"Text from Claude"}],"stop_reason":"end_turn"}`)
+			text, err := json.Marshal(fake.claudeText())
+			require.NoError(t, err)
+			_, _ = io.WriteString(w, `{"content":[{"type":"text","text":`+string(text)+`}],"stop_reason":"end_turn"}`)
 		}
 	})
 	mux.HandleFunc("POST /v1beta/models/{model}", func(w http.ResponseWriter, r *http.Request) {

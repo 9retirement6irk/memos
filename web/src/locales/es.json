@@ -1979,10 +1979,8 @@
     "read-my-drawings": "Leer mis dibujos anteriores",
     "read-my-drawings-description": "Lee la escritura a mano de los dibujos de tus notas que aún no se han leído y la añade a cada nota.",
     "read-drawings-action": "Leer",
-    "drawings-reading": "Leyendo dibujos: nota {{done}} de {{total}}",
-    "drawings-read": "Listo. Dibujos con texto añadido: {{count}}",
-    "drawings-limit": "Se alcanzó el límite por hora. Dibujos con texto añadido: {{count}}. Vuelve a leer más tarde para el resto.",
-    "drawings-failed": "Listo. Dibujos con texto añadido: {{count}}. No se pudieron leer: {{failed}}"
+    "drawings-pending": "Dibujos que faltan por leer: {{count}}. El servidor lee hasta 30 por hora; no hace falta que mantengas esta página abierta.",
+    "drawings-done": "Tus dibujos anteriores ya se han leído."
   },
   "flashcards": {
     "deck": "Tarjetas de estudio",

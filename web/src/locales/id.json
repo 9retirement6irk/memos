@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Baca gambar lama saya",
     "read-my-drawings-description": "Membaca tulisan tangan pada gambar di memo Anda yang belum dibaca, lalu menambahkannya ke setiap memo.",
     "read-drawings-action": "Baca",
-    "drawings-reading": "Membaca gambar: memo {{done}} dari {{total}}",
-    "drawings-read": "Selesai. Gambar dengan teks ditambahkan: {{count}}",
-    "drawings-limit": "Batas per jam tercapai. Gambar dengan teks ditambahkan: {{count}}. Baca lagi nanti untuk sisanya.",
-    "drawings-failed": "Selesai. Gambar dengan teks ditambahkan: {{count}}. Tidak dapat dibaca: {{failed}}"
+    "drawings-pending": "Gambar yang belum dibaca: {{count}}. Server membaca hingga 30 per jam; halaman ini tidak perlu tetap dibuka.",
+    "drawings-done": "Gambar lama Anda sudah dibaca."
   },
   "flashcards": {
     "deck": "Kartu belajar",

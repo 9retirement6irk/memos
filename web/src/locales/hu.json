@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Régebbi rajzaim olvasása",
     "read-my-drawings-description": "Beolvassa a jegyzeteid még be nem olvasott rajzainak kézírását, és hozzáadja az egyes jegyzetekhez.",
     "read-drawings-action": "Olvasás",
-    "drawings-reading": "Rajzok olvasása: {{done}}. jegyzet, összesen {{total}}",
-    "drawings-read": "Kész. Rajzok hozzáadott szöveggel: {{count}}",
-    "drawings-limit": "Elérted az óránkénti korlátot. Rajzok hozzáadott szöveggel: {{count}}. A többihez olvass újra később.",
-    "drawings-failed": "Kész. Rajzok hozzáadott szöveggel: {{count}}. Nem sikerült beolvasni: {{failed}}"
+    "drawings-pending": "Még olvasásra váró rajzok: {{count}}. A szerver óránként legfeljebb 30-at olvas be; nem kell nyitva tartanod ezt az oldalt.",
+    "drawings-done": "A régebbi rajzaid beolvasása kész."
   },
   "flashcards": {
     "deck": "Tanulókártyák",

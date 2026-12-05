@@ -89,7 +89,7 @@ type ExtractResponse struct {
 }
 
 // StatusResponse tells any signed-in user whether text extraction is on, and
-// whether their browser should read drawings as they are saved.
+// whether the server reads drawings as they are saved.
 type StatusResponse struct {
 	Enabled      bool `json:"enabled"`
 	ReadDrawings bool `json:"readDrawings"`

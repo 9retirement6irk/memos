@@ -43,6 +43,19 @@ export interface TextExtractionStatus {
 
 export const getTextExtractionStatus = () => apiJSON<TextExtractionStatus>(`${BASE}/status`);
 
+/** How the server's reading of one's own drawings stands. */
+export interface DrawingsStatus {
+  /** Whether one asked for the drawings from before reading was on. */
+  older: boolean;
+  /** How many drawings are still to be read. */
+  pending: number;
+}
+
+export const getDrawingsStatus = () => apiJSON<DrawingsStatus>(`${BASE}/drawings`);
+
+/** Has the server read one's drawings from before reading was on, a few at a time. */
+export const readOlderDrawings = () => apiJSON<DrawingsStatus>(`${BASE}/drawings/older`, { method: "POST" });
+
 /** Asks the chosen AI for the text in the pictures of one attachment, which the user must be able to read. */
 export const extractText = (attachment: string, images: ExtractImage[], signal?: AbortSignal) =>
   apiJSON<ExtractResult>(`${BASE}/extract`, { method: "POST", body: JSON.stringify({ attachment, images }), signal });
