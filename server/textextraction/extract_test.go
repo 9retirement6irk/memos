@@ -394,4 +394,10 @@ func TestAnswerSplitsPages(t *testing.T) {
 	require.Equal(t, "One\n\nTwo", mismatched.Text)
 	require.True(t, mismatched.Truncated)
 	require.Equal(t, &ExtractResponse{Pages: []string{""}}, answer("", false, 1))
+	// A page the AI read nothing on is a page without text, not its own words about that.
+	require.Equal(t, &ExtractResponse{Pages: []string{""}}, answer(" <<<NONE>>>\n", false, 1))
+	require.Equal(t, &ExtractResponse{Text: "One\n\nThree", Pages: []string{"One", "", "Three"}}, answer("One\n<<<PAGE>>>\n<<<NONE>>>\n<<<PAGE>>>\nThree", false, 3))
+	for _, asked := range []string{"sideways or upside down", "never explain", NoText} {
+		require.Contains(t, Instructions, asked)
+	}
 }
