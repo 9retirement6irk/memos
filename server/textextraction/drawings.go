@@ -225,8 +225,11 @@ func (s *Service) ReadDueDrawings(ctx context.Context) error {
 
 	budget := maxReadsPerScan
 	for _, userID := range users {
-		if ctx.Err() != nil {
-			break
+		select {
+		case <-ctx.Done():
+			// Shutting down: the rest waits for the next start.
+			return nil
+		default:
 		}
 		if err := s.readUserDrawings(ctx, userID, byUser[userID], settings.ReadDrawingsSince, read, &budget); err != nil {
 			slog.Warn("failed to read a user's drawings", slog.Int("userID", int(userID)), slog.String("error", err.Error()))
