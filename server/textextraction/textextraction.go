@@ -123,6 +123,12 @@ type Service struct {
 	// drawingsMu guards each user's record of drawings between the job and
 	// the routes.
 	drawingsMu sync.Mutex
+	// changed holds the attachments saved since the drawings were last looked
+	// at; rescan asks for all of them, as does a first scan (scanned false).
+	changedMu sync.Mutex
+	changed   map[int32]struct{}
+	rescan    bool
+	scanned   bool
 }
 
 // NewService returns the service for the store and the instance secret.
@@ -218,6 +224,8 @@ func (s *Service) putChoice(w http.ResponseWriter, r *http.Request) error {
 	if request.ReadDrawings != nil {
 		if *request.ReadDrawings && !settings.ReadDrawings {
 			settings.ReadDrawingsSince = s.clock().Unix()
+			// Drawings saved while it was off are noted as they are.
+			defer s.lookAtAllDrawings()
 		}
 		settings.ReadDrawings = *request.ReadDrawings
 	}

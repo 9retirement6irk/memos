@@ -236,6 +236,10 @@ search both find it, and you can correct a misread word like any other text.
 - **The server does the reading,** so it doesn't matter what saved the drawing: the web app,
   [GZreader](https://github.com/9retirement6irk/GZreader) on a Kindle, or anything else that
   uses the API. No browser needs to be open.
+- **Only what was saved is looked at.** The server notes each drawing as it is saved and checks
+  just those, once a minute; while nothing is saved and nothing waits, it does nothing. It goes
+  through all drawings only when it starts, when this is turned on, and when someone asks for
+  their older drawings.
 - **Editing a drawing replaces its section** with what the new page says; there is never a
   second copy. A drawing that no longer holds any text loses its section.
 - **It waits about three minutes** after a drawing was last saved, so a page you are still

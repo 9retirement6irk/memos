@@ -24,10 +24,14 @@ import (
 
 // Drawings are read on the server, so it doesn't matter what saved one: the
 // browser, GZreader on a Kindle, or anything else that talks to the API. While
-// an admin has "Read drawings as they're saved" on, RunDrawings looks at every
-// drawing each minute. One that is new or whose file changed is read once it
-// has been left alone for a few minutes, and its text goes into its memo as
-// the drawing's section, in place of the section it had.
+// an admin has "Read drawings as they're saved" on, RunDrawings looks each
+// minute at the drawings that were saved since it last looked: the store says
+// which attachments were created or changed (NoteAttachment). One that is new
+// or whose file changed is read once it has been left alone for a few minutes,
+// and its text goes into its memo as the drawing's section, in place of the
+// section it had. While nothing is saved and nothing waits, the job does
+// nothing. Every drawing is looked at once when the server starts, when
+// reading is turned on and when someone asks for their older drawings.
 //
 // What has been read is kept per user (store.UserRecordDrawingText), by
 // attachment and the version of its file. Replacing a drawing's file keeps its
@@ -37,7 +41,7 @@ import (
 
 const (
 	drawingSuffix = ".canvas.png"
-	// drawingScanEvery is how often the drawings are looked at.
+	// drawingScanEvery is how often the changed drawings are looked at.
 	drawingScanEvery = time.Minute
 	// drawingQuiet is how long a drawing is left alone after it was last seen
 	// to change, so one being worked on page by page is read once.
@@ -121,11 +125,17 @@ func (e *drawingEntry) ready(older bool, now int64) bool {
 	return now >= e.Since+int64(wait/time.Second)
 }
 
-// note brings the user's record up to date with the drawings they have now.
-// A drawing from before since is taken as it is; a newer or changed one waits
-// to be read.
-func (r *drawingRecord) note(drawings []*store.Attachment, since, now int64) {
-	seen := make(map[string]*drawingEntry, len(drawings))
+// note brings the user's record up to date with these drawings of theirs. A
+// drawing from before since is taken as it is; a newer or changed one waits
+// to be read. When the drawings are all the user has (complete), the ones
+// that are gone are forgotten.
+func (r *drawingRecord) note(drawings []*store.Attachment, since, now int64, complete bool) {
+	seen := make(map[string]*drawingEntry, max(len(drawings), len(r.Drawings)))
+	if !complete {
+		for uid, entry := range r.Drawings {
+			seen[uid] = entry
+		}
+	}
 	for _, drawing := range drawings {
 		version := drawingVersion(drawing)
 		entry := r.Drawings[drawing.UID]
@@ -143,7 +153,6 @@ func (r *drawingRecord) note(drawings []*store.Attachment, since, now int64) {
 		}
 		seen[drawing.UID] = entry
 	}
-	// Deleted drawings are forgotten.
 	r.Drawings = seen
 }
 
@@ -180,7 +189,61 @@ func (s *Service) RunDrawings(ctx context.Context) {
 	}
 }
 
-// ReadDueDrawings looks at every drawing once and reads a few that are due.
+// NoteAttachment marks an attachment as created or changed, to be looked at
+// by the next scan.
+func (s *Service) NoteAttachment(attachmentID int32) {
+	s.changedMu.Lock()
+	defer s.changedMu.Unlock()
+	if s.changed == nil {
+		s.changed = map[int32]struct{}{}
+	}
+	s.changed[attachmentID] = struct{}{}
+}
+
+// lookAtAllDrawings has the next scan look at every drawing.
+func (s *Service) lookAtAllDrawings() {
+	s.changedMu.Lock()
+	defer s.changedMu.Unlock()
+	s.rescan = true
+}
+
+// takeChanged returns what the next scan is to look at, and clears it:
+// everything, or the attachments with these IDs.
+func (s *Service) takeChanged() (all bool, ids []int32) {
+	s.changedMu.Lock()
+	defer s.changedMu.Unlock()
+	all = s.rescan || !s.scanned
+	ids = make([]int32, 0, len(s.changed))
+	for id := range s.changed {
+		ids = append(ids, id)
+	}
+	slices.Sort(ids)
+	s.rescan, s.scanned, s.changed = false, true, nil
+	return all, ids
+}
+
+// changedDrawings lists the drawings a scan is to look at.
+func (s *Service) changedDrawings(ctx context.Context, all bool, ids []int32) ([]*store.Attachment, error) {
+	if all {
+		search := drawingSuffix
+		return s.Store.ListAttachments(ctx, &store.FindAttachment{FilenameSearch: &search, HasRelatedMemo: true, SkipDefaultLimit: true})
+	}
+	attachments := make([]*store.Attachment, 0, len(ids))
+	for _, id := range ids {
+		attachment, err := s.Store.GetAttachment(ctx, &store.FindAttachment{ID: &id})
+		if err != nil {
+			return nil, err
+		}
+		// Deleted since it changed.
+		if attachment != nil {
+			attachments = append(attachments, attachment)
+		}
+	}
+	return attachments, nil
+}
+
+// ReadDueDrawings looks at the drawings saved since it last ran, and those
+// still waiting, and reads a few that are due.
 func (s *Service) ReadDueDrawings(ctx context.Context) error {
 	if s.ReadBlob == nil || s.Markdown == nil {
 		return nil
@@ -206,9 +269,14 @@ func (s *Service) ReadDueDrawings(ctx context.Context) error {
 		}
 	}
 
-	search := drawingSuffix
-	attachments, err := s.Store.ListAttachments(ctx, &store.FindAttachment{FilenameSearch: &search, HasRelatedMemo: true, SkipDefaultLimit: true})
+	all, ids := s.takeChanged()
+	if !all && len(ids) == 0 {
+		return nil
+	}
+	attachments, err := s.changedDrawings(ctx, all, ids)
 	if err != nil {
+		// Nothing was looked at: look at everything next time.
+		s.lookAtAllDrawings()
 		return errors.Wrap(err, "failed to list drawings")
 	}
 	byUser := map[int32][]*store.Attachment{}
@@ -231,21 +299,25 @@ func (s *Service) ReadDueDrawings(ctx context.Context) error {
 			return nil
 		default:
 		}
-		if err := s.readUserDrawings(ctx, userID, byUser[userID], settings.ReadDrawingsSince, read, &budget); err != nil {
+		if err := s.readUserDrawings(ctx, userID, byUser[userID], settings.ReadDrawingsSince, all, read, &budget); err != nil {
+			// What was not looked at is looked at again.
+			for _, drawing := range byUser[userID] {
+				s.NoteAttachment(drawing.ID)
+			}
 			slog.Warn("failed to read a user's drawings", slog.Int("userID", int(userID)), slog.String("error", err.Error()))
 		}
 	}
 	return nil
 }
 
-func (s *Service) readUserDrawings(ctx context.Context, userID int32, drawings []*store.Attachment, since int64, read reader, budget *int) error {
+func (s *Service) readUserDrawings(ctx context.Context, userID int32, drawings []*store.Attachment, since int64, complete bool, read reader, budget *int) error {
 	record := &drawingRecord{}
 	if _, err := s.Store.GetUserRecord(ctx, store.UserRecordDrawingText, userID, record); err != nil {
 		return err
 	}
 	before, _ := json.Marshal(record)
 	now := s.clock().Unix()
-	record.note(drawings, since, now)
+	record.note(drawings, since, now, complete)
 
 	// Changed drawings first, then older ones, each oldest first.
 	slices.SortStableFunc(drawings, func(a, b *store.Attachment) int {
@@ -292,7 +364,16 @@ func (s *Service) readUserDrawings(ctx context.Context, userID int32, drawings [
 			return err
 		}
 	}
-	return failure
+	// A drawing that still waits is looked at again next time.
+	for _, drawing := range drawings {
+		if record.Drawings[drawing.UID].wanted(record.Older) {
+			s.NoteAttachment(drawing.ID)
+		}
+	}
+	if failure != nil {
+		slog.Warn("failed to read a drawing", slog.Int("userID", int(userID)), slog.String("error", failure.Error()))
+	}
+	return nil
 }
 
 // saveDrawings saves what the job learned. The user may have asked for their
@@ -429,7 +510,7 @@ func (s *Service) drawingsOf(ctx context.Context, userID int32) (*drawingRecord,
 	if since == 0 {
 		since = now
 	}
-	record.note(drawings, since, now)
+	record.note(drawings, since, now, true)
 	return record, nil
 }
 
@@ -485,6 +566,7 @@ func (s *Service) readOlder(w http.ResponseWriter, r *http.Request) error {
 	if err := s.askForOlder(r.Context(), user.ID); err != nil {
 		return &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to save your drawings' record", Cause: err}
 	}
+	s.lookAtAllDrawings()
 	record, err := s.drawingsOf(r.Context(), user.ID)
 	if err != nil {
 		return err

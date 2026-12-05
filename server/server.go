@@ -135,6 +135,7 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	s.textExtraction.ReadBlob = apiService.GetAttachmentBlob
 	s.textExtraction.Markdown = apiService.MarkdownService
 	s.textExtraction.MemoChanged = apiService.MemoTextChanged
+	s.Store.WatchAttachments(s.textExtraction.NoteAttachment)
 	s.textExtraction.RegisterRoutes(mux)
 	// Every share link a user has made, in one list.
 	apiService.RegisterMemoShareListRoute(mux)

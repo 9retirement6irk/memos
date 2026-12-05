@@ -39,6 +39,7 @@ func newDrawingEnv(ctx context.Context, t *testing.T) *drawingEnv {
 		defer env.mu.Unlock()
 		env.changed = append(env.changed, memoID)
 	}
+	env.store.WatchAttachments(env.service.NoteAttachment)
 	env.service.Now = func() time.Time {
 		env.mu.Lock()
 		defer env.mu.Unlock()
@@ -113,8 +114,10 @@ func TestNewDrawingIsReadOnceItIsLeftAlone(t *testing.T) {
 	ctx := context.Background()
 	env := newDrawingEnv(ctx, t)
 	env.turnOn(ctx, t)
+	// The first scan looks at everything; from then on, only at what is saved.
+	require.Equal(t, 0, env.scan(ctx, t))
 	env.later(time.Second)
-	memo, _ := env.newDrawing(ctx, t, env.userID, "d1", "page.canvas.png", "Shopping #list")
+	memo, drawing := env.newDrawing(ctx, t, env.userID, "d1", "page.canvas.png", "Shopping #list")
 	// Not drawings: a photo, and the writing on a PDF's page.
 	env.newDrawing(ctx, t, env.userID, "d2", "photo.png", "A photo")
 	env.newDrawing(ctx, t, env.userID, "d3", "scan.pdf.p2.canvas.png", "A PDF")
@@ -135,9 +138,21 @@ func TestNewDrawingIsReadOnceItIsLeftAlone(t *testing.T) {
 	require.Equal(t, []string{"list"}, found.Payload.GetTags())
 	require.Equal(t, 0, env.drawings(t, env.user).Pending)
 
-	// It is not read again.
+	// It is not read again, and nothing is left to look at.
 	env.later(time.Hour)
 	require.Equal(t, 1, env.scan(ctx, t))
+	all, ids := env.service.takeChanged()
+	require.False(t, all)
+	require.Empty(t, ids)
+
+	// Saving the memo's attachments in another order isn't a new file.
+	stamp := env.service.clock().Unix()
+	require.NoError(t, env.store.UpdateAttachment(ctx, &store.UpdateAttachment{ID: drawing.ID, UpdatedTs: &stamp}))
+	require.Equal(t, 1, env.scan(ctx, t))
+	env.later(time.Hour)
+	require.Equal(t, 1, env.scan(ctx, t))
+	_, ids = env.service.takeChanged()
+	require.Empty(t, ids)
 }
 
 func TestChangedDrawingHasItsTextReplaced(t *testing.T) {
@@ -240,6 +255,7 @@ func TestReadingStopsAtTheLimits(t *testing.T) {
 	env := newDrawingEnv(ctx, t)
 	env.service.Limiter = ratelimit.NewMemoryLimiter(ratelimit.Policy{rateLimitScope: {Limit: 4, Window: time.Hour}})
 	env.turnOn(ctx, t)
+	env.scan(ctx, t)
 	env.later(time.Second)
 	for _, uid := range []string{"d1", "d2", "d3", "d4", "d5"} {
 		env.newDrawing(ctx, t, env.userID, uid, uid+".canvas.png", "Typed")
