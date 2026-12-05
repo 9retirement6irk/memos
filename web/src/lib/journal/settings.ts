@@ -1,4 +1,6 @@
 import { apiJSON } from "./api";
+import { IMPACTS, isBuiltInImpact } from "./mood";
+import { tagSegment } from "./tags";
 
 /** The icons an activity can show; each is a Lucide icon, which the Aero themes draw as a Vista picture. */
 export const ACTIVITY_ICONS = [
@@ -24,6 +26,34 @@ export interface JournalActivity {
   label: string;
   icon: ActivityIcon;
 }
+
+/** A cause offered under "What's having the biggest impact?". */
+export interface JournalImpact {
+  /** The tag's last segment, like "work" for #impact/work. */
+  id: string;
+  /** The user's own name for it. Without one, a built-in cause shows its name in the reader's language. */
+  label?: string;
+}
+
+/**
+ * The causes for a list of names, as the settings' list is edited: a name already in `current` is
+ * that cause, and a new one is the built-in cause it names (so one taken off comes back by typing
+ * its name) or one of the user's own, tagged with the name. `nameOf` is how a cause is shown.
+ */
+export const impactsFromNames = (
+  names: readonly string[],
+  current: readonly JournalImpact[],
+  nameOf: (id: string) => string,
+): JournalImpact[] => {
+  const impacts: JournalImpact[] = [];
+  for (const name of names) {
+    const known = current.find((impact) => nameOf(impact.id) === name);
+    const id = known?.id ?? tagSegment(name);
+    if (!id || impacts.some((impact) => impact.id === id)) continue;
+    impacts.push(known ?? (isBuiltInImpact(id) && nameOf(id) === name ? { id } : { id, label: name }));
+  }
+  return impacts;
+};
 
 /**
  * How the journal Space lists its entries, kept apart from the view Home and other Spaces use.
@@ -87,7 +117,9 @@ export interface JournalSettings {
   feelingTagPrefix: string;
   /** Written before what's behind a feeling, like "impact/" for #impact/work. */
   impactTagPrefix: string;
-  /** Causes left out of "What's having the biggest impact?". */
+  /** The causes to pick from, in order: built-in ones and the user's own. */
+  impacts: JournalImpact[];
+  /** No longer read once `impacts` is saved: the built-in causes left out, from before the list could be edited. */
   hiddenImpacts: string[];
   activityTagPrefix: string;
   activities: JournalActivity[];
@@ -119,6 +151,7 @@ export const defaultJournalSettings = (label: (id: string) => string): JournalSe
   moodTagPrefix: "mood/",
   feelingTagPrefix: "felt/",
   impactTagPrefix: "impact/",
+  impacts: IMPACTS.map((id) => ({ id })),
   hiddenImpacts: [],
   activityTagPrefix: "did/",
   activities: (
@@ -155,8 +188,15 @@ export const withDefaults = (stored: Partial<JournalSettings>, defaults: Journal
     ...Object.fromEntries(Object.entries(stored).filter(([, value]) => value !== undefined && value !== null)),
   };
   const scents = typeof stored.scents === "object" && stored.scents ? stored.scents : NO_SCENTS;
+  const hidden = Array.isArray(stored.hiddenImpacts) ? stored.hiddenImpacts : [];
   return {
     ...merged,
+    // Settings saved before the causes could be edited name only the built-in ones left out.
+    impacts: Array.isArray(stored.impacts)
+      ? stored.impacts
+          .filter((impact) => typeof impact?.id === "string" && impact.id)
+          .map(({ id, label }) => (typeof label === "string" && label ? { id, label } : { id }))
+      : IMPACTS.filter((id) => !hidden.includes(id)).map((id) => ({ id })),
     // A view saved by an older version may lack fields added since.
     view: { ...defaults.view, ...(typeof stored.view === "object" ? stored.view : {}) },
     scents: {

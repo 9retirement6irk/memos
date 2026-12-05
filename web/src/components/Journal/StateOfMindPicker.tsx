@@ -5,16 +5,19 @@ import {
   type FeelingKind,
   feelingsNear,
   IMPACTS,
+  impactLabel,
   type StateOfMind,
   SUGGESTED_FEELINGS,
   VALENCES,
   type Valence,
 } from "@/lib/journal/mood";
+import type { JournalImpact } from "@/lib/journal/settings";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import { MoodFace, moodColor } from "./MoodFace";
 
 const NEUTRAL_INDEX = 3;
+const BUILT_IN: readonly JournalImpact[] = IMPACTS.map((id) => ({ id }));
 const TRACK = `linear-gradient(to right, ${VALENCES.map(moodColor).join(", ")})`;
 
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
@@ -24,15 +27,15 @@ interface Props {
   onChange: (next: StateOfMind) => void;
   /** The kind shown until the user picks one: the day for a journal entry, right now for a check-in. */
   defaultKind: FeelingKind;
-  /** Causes the user chose not to be offered. */
-  hiddenImpacts?: string[];
+  /** The causes to pick from; the built-in ones when not given. */
+  impacts?: readonly JournalImpact[];
 }
 
 /**
  * Apple Health's State of Mind, step by step: the day or right now, how pleasant on a
  * seven-step slider, then words for the feeling and what's behind it, both optional.
  */
-export const StateOfMindPicker = ({ value, onChange, defaultKind, hiddenImpacts = [] }: Props) => {
+export const StateOfMindPicker = ({ value, onChange, defaultKind, impacts: offered = BUILT_IN }: Props) => {
   const t = useTranslate();
   const sliderId = useId();
   const [showAllFeelings, setShowAllFeelings] = useState(false);
@@ -46,7 +49,8 @@ export const StateOfMindPicker = ({ value, onChange, defaultKind, hiddenImpacts 
   const shownFeelings = showAllFeelings
     ? [...nearest].sort((a, b) => t(`journal.feeling.${a}` as never).localeCompare(t(`journal.feeling.${b}` as never)))
     : [...new Set([...nearest.slice(0, SUGGESTED_FEELINGS), ...value.feelings])];
-  const impacts = IMPACTS.filter((id) => !hiddenImpacts.includes(id) || value.impacts.includes(id));
+  // A chosen cause stays in view though it is no longer in the list.
+  const impacts = [...new Set([...offered.map((impact) => impact.id), ...value.impacts])];
 
   return (
     <div className="flex w-full flex-col gap-3" data-state-of-mind="">
@@ -153,7 +157,7 @@ export const StateOfMindPicker = ({ value, onChange, defaultKind, hiddenImpacts 
                   aria-pressed={on}
                   onClick={() => update({ impacts: toggle(value.impacts, id) })}
                 >
-                  {t(`journal.impact.${id}` as never)}
+                  {impactLabel(id, offered, (builtIn) => t(`journal.impact.${builtIn}` as never))}
                 </Button>
               );
             })}

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { composeEntry, moodFromTags, normalizePrefix, tagSegment, weatherLine } from "@/lib/journal/entry";
-import { defaultJournalSettings, withDefaults } from "@/lib/journal/settings";
+import { defaultJournalSettings, impactsFromNames, withDefaults } from "@/lib/journal/settings";
 import { groupPhotos, type SuggestionPhoto, spreadPick } from "@/lib/journal/suggestions";
 import { weatherAt, weatherKind } from "@/lib/journal/weather";
 import { formatDistance, projectRoute } from "@/lib/routeImage";
@@ -78,6 +78,37 @@ describe("journal entries", () => {
     expect(settings.space).toBe("spaces/journal");
     expect(settings.moodTagPrefix).toBe("mood/");
     expect(settings.activities.find((activity) => activity.id === "work")?.label).toBe("label:work");
+    // Every built-in cause, until the list is edited.
+    expect(settings.impacts).toHaveLength(18);
+    expect(settings.impacts[0]).toEqual({ id: "community" });
+  });
+
+  it("turns the causes left out by an older version into the list of causes", () => {
+    const defaults = defaultJournalSettings((id) => `label:${id}`);
+    const older = withDefaults({ hiddenImpacts: ["dating", "weather"] }, defaults);
+    expect(older.impacts).toHaveLength(16);
+    expect(older.impacts.map((impact) => impact.id)).not.toContain("dating");
+
+    // Once the list is saved it is what counts, and a broken item is dropped.
+    const saved = withDefaults(
+      { hiddenImpacts: ["dating"], impacts: [{ id: "dating" }, { id: "side-project", label: "Side project" }, { id: "" }] },
+      defaults,
+    );
+    expect(saved.impacts).toEqual([{ id: "dating" }, { id: "side-project", label: "Side project" }]);
+  });
+
+  it("edits the causes by name", () => {
+    const nameOf = (id: string) => ({ work: "Work", money: "Money", "side-project": "Side project" })[id] ?? id;
+    const current = [{ id: "work" }, { id: "side-project", label: "Side project" }];
+    // Removing one, and adding one of the user's own, tagged with its name.
+    expect(impactsFromNames(["Side project", "Night shifts"], current, nameOf)).toEqual([
+      { id: "side-project", label: "Side project" },
+      { id: "night-shifts", label: "Night shifts" },
+    ]);
+    // A built-in cause that was taken off comes back by its name, still translated; a second copy is not added.
+    expect(impactsFromNames(["Work", "Money", "work"], current, nameOf)).toEqual([{ id: "work" }, { id: "money" }]);
+    // A built-in cause can be given another name.
+    expect(impactsFromNames(["Job"], [], (id) => (id === "work" ? "Work" : id))).toEqual([{ id: "job", label: "Job" }]);
   });
 });
 

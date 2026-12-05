@@ -20,7 +20,7 @@ import {
   WalletIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { type Impact, VALENCES } from "@/lib/journal/mood";
+import { type Impact, isBuiltInImpact, VALENCES } from "@/lib/journal/mood";
 import type { JournalState } from "@/lib/journal/state";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
@@ -139,8 +139,8 @@ export const JournalStatePanel = ({ state, onTagClick, className }: Props) => {
       )}
       {impacts.length > 0 && (
         <Section title={t("journal.state.impacts")}>
-          {impacts.map(({ id, tag }) => {
-            const label = t(`journal.impact.${id}` as never);
+          {impacts.map(({ id, tag, label: own }) => {
+            const label = own || (isBuiltInImpact(id) ? t(`journal.impact.${id}` as never) : id);
             const Icon = IMPACT_ICONS[id as Impact] ?? SparklesIcon;
             return (
               <span key={id}>

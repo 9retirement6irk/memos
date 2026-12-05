@@ -48,7 +48,16 @@ describe("journalState", () => {
   });
 
   it("leaves tags it does not know, and memos without journal tags, alone", () => {
-    expect(journalState(["trip", "felt/nonsense", "impact/unknown", "mood/sub/deep"], settings)).toBeNull();
+    expect(journalState(["trip", "felt/nonsense", "impact/sub/deep", "mood/sub/deep"], settings)).toBeNull();
+    // A cause is the user's to name, so one that isn't in the list (any more) is still drawn, like an activity.
+    const own = journalState(["impact/night-shifts", "impact/old-cause"], {
+      ...settings,
+      impacts: [{ id: "night-shifts", label: "Night shifts" }],
+    });
+    expect(own?.impacts).toEqual([
+      { id: "night-shifts", tag: "impact/night-shifts", label: "Night shifts" },
+      { id: "old-cause", tag: "impact/old-cause", label: undefined },
+    ]);
     const state = journalState(["felt/nonsense", "felt/calm"], settings);
     expect(state?.feelings.map((item) => item.id)).toEqual(["calm"]);
     expect(state?.shownTags).toEqual(["felt/calm"]);
