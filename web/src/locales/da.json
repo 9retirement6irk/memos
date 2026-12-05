@@ -1810,11 +1810,13 @@
       "tags-description": "Humør og aktiviteter skrives som tags, så enhver Memos kan søge i dem.",
       "mood-prefix": "Humør-tag",
       "activity-prefix": "Aktivitets-tag",
+      "goal-prefix": "Måltag",
+      "weather-prefix": "Vejrtag",
       "activities-title": "Aktiviteter",
       "activities-description": "Aktiviteterne at vælge imellem.",
       "add-activity": "Ny aktivitet",
       "goals-title": "Daglige mål",
-      "goals-description": "Krydses af i hvert indlæg og gemmes som tjekliste.",
+      "goals-description": "Krydses af i hvert indlæg; dem, du nåede, gemmes som tags.",
       "add-goal": "Nyt mål",
       "remove": "Fjern {{name}}",
       "reminder-title": "Påmindelse om stime",
@@ -1944,7 +1946,8 @@
       "label": "Sindstilstand",
       "feelings": "Følelser",
       "impacts": "På grund af",
-      "activities": "Lavede"
+      "activities": "Lavede",
+      "weather": "Vejr"
     }
   },
   "dawarich": {

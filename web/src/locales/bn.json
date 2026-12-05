@@ -1810,11 +1810,13 @@
       "tags-description": "মেজাজ আর কাজকর্ম ট্যাগ হিসেবে লেখা হয়, তাই যেকোনো Memos এগুলো খুঁজতে পারে।",
       "mood-prefix": "মেজাজের ট্যাগ",
       "activity-prefix": "কাজকর্মের ট্যাগ",
+      "goal-prefix": "লক্ষ্যের ট্যাগ",
+      "weather-prefix": "আবহাওয়ার ট্যাগ",
       "activities-title": "কাজকর্ম",
       "activities-description": "যেসব কাজকর্ম থেকে বেছে নেওয়া যায়।",
       "add-activity": "নতুন কাজকর্ম",
       "goals-title": "দৈনিক লক্ষ্য",
-      "goals-description": "প্রতিটি লেখায় টিক দেওয়া হয় এবং চেকলিস্ট হিসেবে সংরক্ষিত হয়।",
+      "goals-description": "প্রতিটি এন্ট্রিতে টিক দেওয়া হয়; যেগুলো পূরণ করেছেন সেগুলো ট্যাগ হিসেবে সংরক্ষিত হয়।",
       "add-goal": "নতুন লক্ষ্য",
       "remove": "{{name}} সরান",
       "reminder-title": "ধারার রিমাইন্ডার",
@@ -1944,7 +1946,8 @@
       "label": "মনের অবস্থা",
       "feelings": "অনুভূতি",
       "impacts": "যার কারণে",
-      "activities": "যা করেছি"
+      "activities": "যা করেছি",
+      "weather": "আবহাওয়া"
     }
   },
   "dawarich": {

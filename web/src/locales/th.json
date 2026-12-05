@@ -1810,11 +1810,13 @@
       "tags-description": "อารมณ์และกิจกรรมจะเขียนเป็นแท็ก เพื่อให้ Memos ใดก็ค้นหาได้",
       "mood-prefix": "แท็กอารมณ์",
       "activity-prefix": "แท็กกิจกรรม",
+      "goal-prefix": "แท็กเป้าหมาย",
+      "weather-prefix": "แท็กสภาพอากาศ",
       "activities-title": "กิจกรรม",
       "activities-description": "กิจกรรมให้เลือก",
       "add-activity": "กิจกรรมใหม่",
       "goals-title": "เป้าหมายประจำวัน",
-      "goals-description": "ติ๊กในทุกบันทึกและบันทึกเป็นเช็กลิสต์",
+      "goals-description": "ติ๊กในแต่ละบันทึก เป้าหมายที่ทำสำเร็จจะบันทึกเป็นแท็ก",
       "add-goal": "เป้าหมายใหม่",
       "remove": "ลบ {{name}}",
       "reminder-title": "การแจ้งเตือนต่อเนื่อง",
@@ -1944,7 +1946,8 @@
       "label": "สภาวะจิตใจ",
       "feelings": "ความรู้สึก",
       "impacts": "เพราะ",
-      "activities": "สิ่งที่ทำ"
+      "activities": "สิ่งที่ทำ",
+      "weather": "สภาพอากาศ"
     }
   },
   "dawarich": {

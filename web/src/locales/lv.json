@@ -1814,11 +1814,13 @@
       "tags-description": "Garastāvoklis un nodarbes tiek rakstītas kā birkas, tāpēc jebkurš Memos var tās meklēt.",
       "mood-prefix": "Garastāvokļa birka",
       "activity-prefix": "Nodarbes birka",
+      "goal-prefix": "Mērķa birka",
+      "weather-prefix": "Laikapstākļu birka",
       "activities-title": "Nodarbes",
       "activities-description": "Nodarbes, no kurām izvēlēties.",
       "add-activity": "Jauna nodarbe",
       "goals-title": "Dienas mērķi",
-      "goals-description": "Atzīmē katrā ierakstā un saglabā kā kontrolsarakstu.",
+      "goals-description": "Atzīmējami katrā ierakstā; sasniegtie tiek saglabāti kā birkas.",
       "add-goal": "Jauns mērķis",
       "remove": "Noņemt {{name}}",
       "reminder-title": "Sērijas atgādinājums",
@@ -1948,7 +1950,8 @@
       "label": "Garastāvoklis",
       "feelings": "Sajūtas",
       "impacts": "Dēļ",
-      "activities": "Darīju"
+      "activities": "Darīju",
+      "weather": "Laikapstākļi"
     }
   },
   "dawarich": {

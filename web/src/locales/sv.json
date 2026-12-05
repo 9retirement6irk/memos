@@ -1810,11 +1810,13 @@
       "tags-description": "Humör och aktiviteter skrivs som taggar, så att alla Memos kan söka efter dem.",
       "mood-prefix": "Humörtagg",
       "activity-prefix": "Aktivitetstagg",
+      "goal-prefix": "Måltagg",
+      "weather-prefix": "Vädertagg",
       "activities-title": "Aktiviteter",
       "activities-description": "Aktiviteterna att välja bland.",
       "add-activity": "Ny aktivitet",
       "goals-title": "Dagliga mål",
-      "goals-description": "Bockas av i varje inlägg och sparas som checklista.",
+      "goals-description": "Bockas av i varje inlägg; de du nådde sparas som taggar.",
       "add-goal": "Nytt mål",
       "remove": "Ta bort {{name}}",
       "reminder-title": "Påminnelse om svit",
@@ -1944,7 +1946,8 @@
       "label": "Sinnesstämning",
       "feelings": "Känslor",
       "impacts": "På grund av",
-      "activities": "Gjorde"
+      "activities": "Gjorde",
+      "weather": "Väder"
     }
   },
   "dawarich": {

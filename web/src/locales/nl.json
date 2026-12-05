@@ -1810,11 +1810,13 @@
       "tags-description": "Stemming en activiteiten worden als tags geschreven, zodat elke Memos ze kan doorzoeken.",
       "mood-prefix": "Stemmingstag",
       "activity-prefix": "Activiteitstag",
+      "goal-prefix": "Doeltag",
+      "weather-prefix": "Weertag",
       "activities-title": "Activiteiten",
       "activities-description": "De activiteiten om uit te kiezen.",
       "add-activity": "Nieuwe activiteit",
       "goals-title": "Dagelijkse doelen",
-      "goals-description": "In elk item afgevinkt en als checklist opgeslagen.",
+      "goals-description": "Afgevinkt in elke notitie; de behaalde worden als tags opgeslagen.",
       "add-goal": "Nieuw doel",
       "remove": "{{name}} verwijderen",
       "reminder-title": "Reeksherinnering",
@@ -1944,7 +1946,8 @@
       "label": "Gemoedstoestand",
       "feelings": "Gevoelens",
       "impacts": "Vanwege",
-      "activities": "Gedaan"
+      "activities": "Gedaan",
+      "weather": "Weer"
     }
   },
   "dawarich": {

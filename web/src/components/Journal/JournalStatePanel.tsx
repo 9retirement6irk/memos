@@ -1,6 +1,11 @@
 import {
   BathIcon,
   BriefcaseIcon,
+  CloudDrizzleIcon,
+  CloudFogIcon,
+  CloudIcon,
+  CloudLightningIcon,
+  CloudRainIcon,
   CloudSunIcon,
   DumbbellIcon,
   FingerprintIcon,
@@ -15,13 +20,18 @@ import {
   NewspaperIcon,
   PaletteIcon,
   PlaneIcon,
+  SnowflakeIcon,
   SparklesIcon,
+  SquareCheckIcon,
+  SunIcon,
   UsersIcon,
   WalletIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { weatherLine } from "@/lib/journal/entry";
 import { type Impact, isBuiltInImpact, VALENCES } from "@/lib/journal/mood";
 import type { JournalState } from "@/lib/journal/state";
+import type { WeatherKind } from "@/lib/journal/weather";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import { ActivityIconView } from "./ActivityIconView";
@@ -47,6 +57,19 @@ export const IMPACT_ICONS: Record<Impact, LucideIcon> = {
   travel: PlaneIcon,
   weather: CloudSunIcon,
   work: BriefcaseIcon,
+};
+
+/** An icon for each sky the weather line can name. */
+const WEATHER_ICONS: Record<WeatherKind, LucideIcon> = {
+  clear: SunIcon,
+  "mostly-clear": SunIcon,
+  "partly-cloudy": CloudSunIcon,
+  cloudy: CloudIcon,
+  fog: CloudFogIcon,
+  drizzle: CloudDrizzleIcon,
+  rain: CloudRainIcon,
+  snow: SnowflakeIcon,
+  thunderstorm: CloudLightningIcon,
 };
 
 interface Props {
@@ -95,6 +118,18 @@ export const JournalStatePanel = ({ state, onTagClick, className }: Props) => {
   const valenceLabel = valence ? t(`journal.valence.${valence}` as never) : "";
   const kindLabel = t(`journal.kind.${mind.kind ?? "today"}` as never);
   const chip = "rounded-mu-sm border border-mu-line px-1.5 py-0.5 mu-caption hover:bg-mu-hover";
+  const sky = state.weather && {
+    kind: state.weather.kind,
+    tag: state.weather.tag,
+    text: weatherLine(state.weather.temperature, state.weather.unit, t(`journal.weather.${state.weather.kind}` as never)),
+  };
+  const SkyIcon = sky ? WEATHER_ICONS[sky.kind] : undefined;
+  const skyContent = sky && SkyIcon && (
+    <>
+      <SkyIcon className="size-3.5 shrink-0" aria-hidden="true" />
+      {sky.text}
+    </>
+  );
 
   return (
     <section
@@ -173,6 +208,29 @@ export const JournalStatePanel = ({ state, onTagClick, className }: Props) => {
               )}
             </span>
           ))}
+        </Section>
+      )}
+      {state.goals.length > 0 && (
+        <Section title={t("journal.settings.goals-title")}>
+          {/* Goals met, from the entry's tags: each filters by its tag, like the rows above. */}
+          {state.goals.map(({ id, tag, label }) => (
+            <span key={id} data-journal-goal="">
+              {item(
+                tag,
+                label,
+                <>
+                  <SquareCheckIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span className="max-w-40 truncate">{label}</span>
+                </>,
+                cn(chip, "inline-flex items-center gap-1"),
+              )}
+            </span>
+          ))}
+        </Section>
+      )}
+      {sky && (
+        <Section title={t("journal.state.weather")}>
+          <span data-journal-weather={sky.kind}>{item(sky.tag, sky.text, skyContent, cn(chip, "inline-flex items-center gap-1"))}</span>
         </Section>
       )}
     </section>

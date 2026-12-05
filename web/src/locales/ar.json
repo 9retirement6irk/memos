@@ -1826,11 +1826,13 @@
       "tags-description": "يُكتب المزاج والأنشطة كوسوم، ليتمكن أي Memos من البحث فيها.",
       "mood-prefix": "وسم المزاج",
       "activity-prefix": "وسم النشاط",
+      "goal-prefix": "وسم الهدف",
+      "weather-prefix": "وسم الطقس",
       "activities-title": "الأنشطة",
       "activities-description": "الأنشطة المتاحة للاختيار.",
       "add-activity": "نشاط جديد",
       "goals-title": "الأهداف اليومية",
-      "goals-description": "تُحدَّد في كل إدخال وتُحفظ كقائمة تحقق.",
+      "goals-description": "تُحدَّد في كل تدوينة، وتُحفظ التي أنجزتها كوسوم.",
       "add-goal": "هدف جديد",
       "remove": "إزالة {{name}}",
       "reminder-title": "تذكير السلسلة",
@@ -1960,7 +1962,8 @@
       "label": "الحالة النفسية",
       "feelings": "المشاعر",
       "impacts": "بسبب",
-      "activities": "ما فعلته"
+      "activities": "ما فعلته",
+      "weather": "الطقس"
     }
   },
   "dawarich": {

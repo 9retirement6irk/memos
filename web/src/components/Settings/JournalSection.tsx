@@ -285,6 +285,28 @@ const JournalSection = () => {
               className="w-36"
             />
           </SettingListItem>
+          <SettingListItem
+            label={t("journal.settings.goal-prefix")}
+            description={`#${normalizePrefix(settings.goalTagPrefix)}${tagSegment(settings.goals[0] ?? "") || "read"}`}
+          >
+            <SavedInput
+              aria-label={t("journal.settings.goal-prefix")}
+              value={settings.goalTagPrefix}
+              onSave={(value) => save({ goalTagPrefix: normalizePrefix(value) })}
+              className="w-36"
+            />
+          </SettingListItem>
+          <SettingListItem
+            label={t("journal.settings.weather-prefix")}
+            description={`#${normalizePrefix(settings.weatherTagPrefix)}clear/37f`}
+          >
+            <SavedInput
+              aria-label={t("journal.settings.weather-prefix")}
+              value={settings.weatherTagPrefix}
+              onSave={(value) => save({ weatherTagPrefix: normalizePrefix(value) })}
+              className="w-36"
+            />
+          </SettingListItem>
         </SettingList>
       </SettingGroup>
 

@@ -1810,11 +1810,13 @@
       "tags-description": "心情和活动以标签形式写入，任何 Memos 都能搜索。",
       "mood-prefix": "心情标签",
       "activity-prefix": "活动标签",
+      "goal-prefix": "目标标签",
+      "weather-prefix": "天气标签",
       "activities-title": "活动",
       "activities-description": "可选的活动。",
       "add-activity": "新活动",
       "goals-title": "每日目标",
-      "goals-description": "在每个条目中勾选，并保存为清单。",
+      "goals-description": "在每篇日记中勾选；已完成的目标会保存为标签。",
       "add-goal": "新目标",
       "remove": "移除 {{name}}",
       "reminder-title": "连续记录提醒",
@@ -1944,7 +1946,8 @@
       "label": "心理状态",
       "feelings": "感受",
       "impacts": "原因",
-      "activities": "做了"
+      "activities": "做了",
+      "weather": "天气"
     }
   },
   "dawarich": {

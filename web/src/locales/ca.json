@@ -1811,11 +1811,13 @@
       "tags-description": "L’estat d’ànim i les activitats s’escriuen com a etiquetes, perquè qualsevol Memos les pugui cercar.",
       "mood-prefix": "Etiqueta d’estat d’ànim",
       "activity-prefix": "Etiqueta d’activitat",
+      "goal-prefix": "Etiqueta d’objectiu",
+      "weather-prefix": "Etiqueta del temps",
       "activities-title": "Activitats",
       "activities-description": "Les activitats per triar.",
       "add-activity": "Activitat nova",
       "goals-title": "Objectius diaris",
-      "goals-description": "Es marquen a cada entrada i es desen com a llista de verificació.",
+      "goals-description": "Es marquen a cada entrada; els que has complert es desen com a etiquetes.",
       "add-goal": "Objectiu nou",
       "remove": "Treu {{name}}",
       "reminder-title": "Recordatori de ratxa",
@@ -1945,7 +1947,8 @@
       "label": "Estat d'ànim",
       "feelings": "Sentiments",
       "impacts": "A causa de",
-      "activities": "Fet"
+      "activities": "Fet",
+      "weather": "Temps"
     }
   },
   "dawarich": {

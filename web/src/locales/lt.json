@@ -1818,11 +1818,13 @@
       "tags-description": "Nuotaika ir veiklos rašomos kaip žymos, todėl bet kuris Memos gali jų ieškoti.",
       "mood-prefix": "Nuotaikos žyma",
       "activity-prefix": "Veiklos žyma",
+      "goal-prefix": "Tikslo žyma",
+      "weather-prefix": "Oro žyma",
       "activities-title": "Veiklos",
       "activities-description": "Veiklos, iš kurių renkiesi.",
       "add-activity": "Nauja veikla",
       "goals-title": "Dienos tikslai",
-      "goals-description": "Pažymimi kiekviename įraše ir išsaugomi kaip kontrolinis sąrašas.",
+      "goals-description": "Pažymimi kiekviename įraše; įvykdyti išsaugomi kaip žymos.",
       "add-goal": "Naujas tikslas",
       "remove": "Pašalinti {{name}}",
       "reminder-title": "Serijos priminimas",
@@ -1952,7 +1954,8 @@
       "label": "Nuotaika",
       "feelings": "Jausmai",
       "impacts": "Dėl",
-      "activities": "Veikiau"
+      "activities": "Veikiau",
+      "weather": "Orai"
     }
   },
   "dawarich": {

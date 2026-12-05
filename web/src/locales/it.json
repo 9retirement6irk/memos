@@ -1813,11 +1813,13 @@
       "tags-description": "Umore e attività sono scritti come tag, così qualsiasi Memos può cercarli.",
       "mood-prefix": "Tag dell’umore",
       "activity-prefix": "Tag dell’attività",
+      "goal-prefix": "Tag dell’obiettivo",
+      "weather-prefix": "Tag del meteo",
       "activities-title": "Attività",
       "activities-description": "Le attività tra cui scegliere.",
       "add-activity": "Nuova attività",
       "goals-title": "Obiettivi giornalieri",
-      "goals-description": "Spuntati in ogni voce e salvati come checklist.",
+      "goals-description": "Spuntati in ogni voce; quelli raggiunti vengono salvati come tag.",
       "add-goal": "Nuovo obiettivo",
       "remove": "Rimuovi {{name}}",
       "reminder-title": "Promemoria della serie",
@@ -1947,7 +1949,8 @@
       "label": "Stato d'animo",
       "feelings": "Sentimenti",
       "impacts": "A causa di",
-      "activities": "Fatto"
+      "activities": "Fatto",
+      "weather": "Meteo"
     }
   },
   "dawarich": {

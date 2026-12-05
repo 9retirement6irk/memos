@@ -1813,11 +1813,13 @@
       "tags-description": "L’humeur et les activités sont écrites en étiquettes, pour que n’importe quel Memos puisse les rechercher.",
       "mood-prefix": "Étiquette d’humeur",
       "activity-prefix": "Étiquette d’activité",
+      "goal-prefix": "Étiquette d’objectif",
+      "weather-prefix": "Étiquette de météo",
       "activities-title": "Activités",
       "activities-description": "Les activités proposées.",
       "add-activity": "Nouvelle activité",
       "goals-title": "Objectifs quotidiens",
-      "goals-description": "Cochés dans chaque entrée et enregistrés comme liste de contrôle.",
+      "goals-description": "Cochés dans chaque entrée ; ceux que vous avez atteints sont enregistrés comme étiquettes.",
       "add-goal": "Nouvel objectif",
       "remove": "Retirer {{name}}",
       "reminder-title": "Rappel de série",
@@ -1947,7 +1949,8 @@
       "label": "État d'esprit",
       "feelings": "Émotions",
       "impacts": "À cause de",
-      "activities": "Fait"
+      "activities": "Fait",
+      "weather": "Météo"
     }
   },
   "dawarich": {

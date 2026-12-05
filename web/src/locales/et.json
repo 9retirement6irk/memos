@@ -1810,11 +1810,13 @@
       "tags-description": "Meeleolu ja tegevused kirjutatakse siltidena, nii et iga Memos saab neid otsida.",
       "mood-prefix": "Meeleolu silt",
       "activity-prefix": "Tegevuse silt",
+      "goal-prefix": "Eesmärgi silt",
+      "weather-prefix": "Ilma silt",
       "activities-title": "Tegevused",
       "activities-description": "Valitavad tegevused.",
       "add-activity": "Uus tegevus",
       "goals-title": "Igapäevased eesmärgid",
-      "goals-description": "Märgitakse igas sissekandes ja salvestatakse kontrollnimekirjana.",
+      "goals-description": "Märgitakse igas sissekandes; täidetud eesmärgid salvestatakse siltidena.",
       "add-goal": "Uus eesmärk",
       "remove": "Eemalda {{name}}",
       "reminder-title": "Seeria meeldetuletus",
@@ -1944,7 +1946,8 @@
       "label": "Meeleseisund",
       "feelings": "Tunded",
       "impacts": "Põhjuseks",
-      "activities": "Tegin"
+      "activities": "Tegin",
+      "weather": "Ilm"
     }
   },
   "dawarich": {

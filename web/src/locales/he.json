@@ -1814,11 +1814,13 @@
       "tags-description": "מצב הרוח והפעילויות נכתבים כתגיות, כך שכל Memos יכול לחפש בהם.",
       "mood-prefix": "תגית מצב רוח",
       "activity-prefix": "תגית פעילות",
+      "goal-prefix": "תגית יעד",
+      "weather-prefix": "תגית מזג אוויר",
       "activities-title": "פעילויות",
       "activities-description": "הפעילויות לבחירה.",
       "add-activity": "פעילות חדשה",
       "goals-title": "יעדים יומיים",
-      "goals-description": "מסומנים בכל רשומה ונשמרים כרשימת משימות.",
+      "goals-description": "מסומנים בכל רשומה; אלה שהושגו נשמרים כתגיות.",
       "add-goal": "יעד חדש",
       "remove": "הסרת {{name}}",
       "reminder-title": "תזכורת רצף",
@@ -1948,7 +1950,8 @@
       "label": "מצב רוח",
       "feelings": "רגשות",
       "impacts": "בגלל",
-      "activities": "עשיתי"
+      "activities": "עשיתי",
+      "weather": "מזג אוויר"
     }
   },
   "dawarich": {

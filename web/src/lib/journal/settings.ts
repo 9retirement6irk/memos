@@ -123,6 +123,10 @@ export interface JournalSettings {
   hiddenImpacts: string[];
   activityTagPrefix: string;
   activities: JournalActivity[];
+  /** Written before a goal that was met, like "goals/" for #goals/worked-out. */
+  goalTagPrefix: string;
+  /** Written before an entry's weather, like "weather/" for #weather/clear/37f. */
+  weatherTagPrefix: string;
   goals: string[];
   /** Where the weather is for when an entry has no location, like "Boston, MA". */
   defaultCity: string;
@@ -167,6 +171,8 @@ export const defaultJournalSettings = (label: (id: string) => string): JournalSe
       ["drawing", "palette"],
     ] as const
   ).map(([id, icon]) => ({ id, icon, label: label(id) })),
+  goalTagPrefix: "goals/",
+  weatherTagPrefix: "weather/",
   goals: [],
   defaultCity: "",
   temperatureUnit: defaultUnit(),

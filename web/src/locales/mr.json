@@ -1810,11 +1810,13 @@
       "tags-description": "मूड आणि उपक्रम टॅग म्हणून लिहिले जातात, त्यामुळे कोणतेही Memos ते शोधू शकते.",
       "mood-prefix": "मूड टॅग",
       "activity-prefix": "उपक्रम टॅग",
+      "goal-prefix": "उद्दिष्ट टॅग",
+      "weather-prefix": "हवामान टॅग",
       "activities-title": "उपक्रम",
       "activities-description": "निवडण्यासाठी उपक्रम.",
       "add-activity": "नवीन उपक्रम",
       "goals-title": "दैनिक उद्दिष्टे",
-      "goals-description": "प्रत्येक नोंदीत खूण केली जाते आणि चेकलिस्ट म्हणून जतन होतात.",
+      "goals-description": "प्रत्येक नोंदीत खूण केली जाते; पूर्ण झालेली टॅग म्हणून जतन होतात.",
       "add-goal": "नवीन उद्दिष्ट",
       "remove": "{{name}} काढा",
       "reminder-title": "सलगतेचे स्मरणपत्र",
@@ -1944,7 +1946,8 @@
       "label": "मनःस्थिती",
       "feelings": "भावना",
       "impacts": "यामुळे",
-      "activities": "केले"
+      "activities": "केले",
+      "weather": "हवामान"
     }
   },
   "dawarich": {

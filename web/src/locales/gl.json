@@ -1810,11 +1810,13 @@
       "tags-description": "O estado de ánimo e as actividades escríbense como etiquetas, para que calquera Memos poida buscalas.",
       "mood-prefix": "Etiqueta de ánimo",
       "activity-prefix": "Etiqueta de actividade",
+      "goal-prefix": "Etiqueta de meta",
+      "weather-prefix": "Etiqueta do tempo",
       "activities-title": "Actividades",
       "activities-description": "As actividades entre as que escoller.",
       "add-activity": "Nova actividade",
       "goals-title": "Metas diarias",
-      "goals-description": "Márcanse en cada entrada e gárdanse como lista de verificación.",
+      "goals-description": "Márcanse en cada entrada; as que cumpriches gárdanse como etiquetas.",
       "add-goal": "Nova meta",
       "remove": "Quitar {{name}}",
       "reminder-title": "Lembrete de racha",
@@ -1944,7 +1946,8 @@
       "label": "Estado de ánimo",
       "feelings": "Sentimentos",
       "impacts": "Por mor de",
-      "activities": "Fixen"
+      "activities": "Fixen",
+      "weather": "Tempo"
     }
   },
   "dawarich": {
