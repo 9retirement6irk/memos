@@ -23,14 +23,12 @@ import {
   SnowflakeIcon,
   SparklesIcon,
   SquareCheckIcon,
-  SquareIcon,
   SunIcon,
   UsersIcon,
   WalletIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { weatherLine } from "@/lib/journal/entry";
-import type { EntryGoal, EntryWeather } from "@/lib/journal/extras";
 import { type Impact, VALENCES } from "@/lib/journal/mood";
 import type { JournalState } from "@/lib/journal/state";
 import type { WeatherKind } from "@/lib/journal/weather";
@@ -76,12 +74,6 @@ const WEATHER_ICONS: Record<WeatherKind, LucideIcon> = {
 
 interface Props {
   state: JournalState;
-  /** An older entry's daily goals, from its checklist. Goals written as tags are in `state`. */
-  goals?: readonly EntryGoal[];
-  /** Ticks or unticks a goal, for someone who may edit the memo. Without it the goals only show. */
-  onGoalToggle?: (goal: EntryGoal) => void;
-  /** An older entry's weather line. Weather written as a tag is in `state`. */
-  weather?: EntryWeather;
   /** Filters by the tag an item stands for. Without it the items are plain text. */
   onTagClick?: (tag: string) => void;
   className?: string;
@@ -97,10 +89,9 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 /**
  * The state of mind panel at the foot of a journal entry: the mood on its seven-step scale, the
  * feelings, what they were because of, and what the day held. It draws the memo's journal tags,
- * which stay in the memo as written; each item filters by its tag. The entry's daily goals and
- * weather, which are text in the memo, are drawn here as chips too.
+ * which stay in the memo as written; each item filters by its tag.
  */
-export const JournalStatePanel = ({ state, goals = [], onGoalToggle, weather, onTagClick, className }: Props) => {
+export const JournalStatePanel = ({ state, onTagClick, className }: Props) => {
   const t = useTranslate();
   const { mind, moodTag, feelings, impacts, activities } = state;
   const item = (tag: string, title: string, content: ReactNode, itemClass: string) =>
@@ -127,13 +118,11 @@ export const JournalStatePanel = ({ state, goals = [], onGoalToggle, weather, on
   const valenceLabel = valence ? t(`journal.valence.${valence}` as never) : "";
   const kindLabel = t(`journal.kind.${mind.kind ?? "today"}` as never);
   const chip = "rounded-mu-sm border border-mu-line px-1.5 py-0.5 mu-caption hover:bg-mu-hover";
-  // The weather from the entry's tag, or, in an older entry, from its line of text.
-  const sky = state.weather
-    ? {
-        kind: state.weather.kind,
-        text: weatherLine(state.weather.temperature, state.weather.unit, t(`journal.weather.${state.weather.kind}` as never)),
-      }
-    : weather;
+  const sky = state.weather && {
+    kind: state.weather.kind,
+    tag: state.weather.tag,
+    text: weatherLine(state.weather.temperature, state.weather.unit, t(`journal.weather.${state.weather.kind}` as never)),
+  };
   const SkyIcon = sky ? WEATHER_ICONS[sky.kind] : undefined;
   const skyContent = sky && SkyIcon && (
     <>
@@ -226,7 +215,7 @@ export const JournalStatePanel = ({ state, goals = [], onGoalToggle, weather, on
           ))}
         </Section>
       )}
-      {(state.goals.length > 0 || goals.length > 0) && (
+      {state.goals.length > 0 && (
         <Section title={t("journal.settings.goals-title")}>
           {/* Goals met, from the entry's tags: each filters by its tag, like the rows above. */}
           {state.goals.map(({ id, tag, label }) => (
@@ -242,48 +231,11 @@ export const JournalStatePanel = ({ state, goals = [], onGoalToggle, weather, on
               )}
             </span>
           ))}
-          {/* An older entry's checklist: a goal's chip ticks it, for someone who may edit the memo. */}
-          {goals.map((goal) => {
-            const Box = goal.done ? SquareCheckIcon : SquareIcon;
-            const content = (
-              <>
-                <Box className="size-3.5 shrink-0" aria-hidden="true" />
-                <span className="max-w-40 truncate">{goal.label}</span>
-              </>
-            );
-            const goalClass = cn(chip, "inline-flex items-center gap-1", !goal.done && "text-mu-text-secondary");
-            return onGoalToggle ? (
-              <button
-                key={goal.line}
-                type="button"
-                role="checkbox"
-                aria-checked={goal.done}
-                data-journal-goal=""
-                className={cn("mu-focus cursor-pointer", goalClass)}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onGoalToggle(goal);
-                }}
-              >
-                {content}
-              </button>
-            ) : (
-              <span key={goal.line} data-journal-goal="" data-done={goal.done ? "" : undefined} className={goalClass}>
-                {content}
-              </span>
-            );
-          })}
         </Section>
       )}
       {sky && (
         <Section title={t("journal.state.weather")}>
-          <span data-journal-weather={sky.kind}>
-            {state.weather ? (
-              item(state.weather.tag, sky.text, skyContent, cn(chip, "inline-flex items-center gap-1"))
-            ) : (
-              <span className={cn(chip, "inline-flex items-center gap-1 hover:bg-transparent")}>{skyContent}</span>
-            )}
-          </span>
+          <span data-journal-weather={sky.kind}>{item(sky.tag, sky.text, skyContent, cn(chip, "inline-flex items-center gap-1"))}</span>
         </Section>
       )}
     </section>

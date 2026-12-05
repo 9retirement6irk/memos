@@ -1,8 +1,8 @@
 /**
  * A journal entry is an ordinary memo. Its state of mind, activities, the goals it met and its
  * weather are tags on its last line, so stock Memos shows, searches and filters by them all.
- * (Entries from before goals and weather were tags hold a checklist and a weather line instead;
- * lib/journal/extras reads those.)
+ * (Entries from before goals and weather were tags hold a checklist and a weather line instead,
+ * which show as the text they are.)
  */
 import { type FeelingKind, type MindTagPrefixes, mindTags, type StateOfMind } from "./mood";
 import { normalizePrefix, tagSegment } from "./tags";

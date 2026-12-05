@@ -4,11 +4,10 @@
  * Memos still shows and searches them; the panel only draws them differently.
  */
 
-import { WEATHER_KINDS } from "./extras";
 import { FEELINGS, IMPACTS, type MindTagPrefixes, mindFromTags, moodFromTags, type StateOfMind } from "./mood";
 import type { ActivityIcon, JournalActivity } from "./settings";
 import { normalizePrefix, tagSegment } from "./tags";
-import type { Weather, WeatherKind } from "./weather";
+import { WEATHER_KINDS, type Weather, type WeatherKind } from "./weather";
 
 export interface JournalTagSettings extends MindTagPrefixes {
   activityTagPrefix: string;
@@ -49,7 +48,7 @@ export interface JournalState {
   feelings: JournalTagItem[];
   impacts: JournalTagItem[];
   activities: JournalActivityItem[];
-  /** The goals met, from tags. An entry from before goals were tags has a checklist instead (lib/journal/extras). */
+  /** The goals met, from tags. */
   goals: JournalGoalItem[];
   weather?: JournalWeatherItem;
   /** Every tag the panel stands for, lowercased, so the memo's line of them can be hidden. */

@@ -3,7 +3,7 @@ import { Editor } from "@usememos/editor";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { JournalStatePanel } from "@/components/Journal/JournalStatePanel";
-import { isJournalLine, isJournalTagLine, journalTagLinesExtension } from "@/components/MemoEditor/view/journalTagLines";
+import { isJournalTagLine, journalTagLinesExtension } from "@/components/MemoEditor/view/journalTagLines";
 import { MemoContentView } from "@/components/MemoEditor/view/MemoContentView";
 import { defaultJournalSettings } from "@/lib/journal/settings";
 import { journalState } from "@/lib/journal/state";
@@ -87,31 +87,6 @@ describe("the line of journal tags", () => {
     expect(instance.getMarkdown().trim()).toBe(content);
   });
 
-  it("hides the weather line and the goals the panel draws, and nothing like them", () => {
-    const lines = new Set(["p:37°F, clear", "t:Worked Out", "t:Read"]);
-    const content = "Quiet day.\n\n- [ ] Worked Out\n- [x] Read\n\n- [ ] Buy milk\n\n37°F, clear\n\nRead";
-    const element = document.createElement("div");
-    document.body.appendChild(element);
-    editor = new Editor({
-      element,
-      content,
-      editable: false,
-      markdown: { breaks: true },
-      sanitizeHtml: (tree) => tree,
-      extensions: [
-        journalTagLinesExtension(
-          () => new Set(),
-          () => lines,
-        ),
-      ],
-    });
-    const hidden = editor.state.doc.blocks.filter((block) => isJournalLine(block, lines));
-    // The two goals and the weather: not the other task, and not a paragraph that says "Read".
-    expect(hidden).toHaveLength(3);
-    expect(editor.root.querySelectorAll("[data-journal-tags]")).toHaveLength(3);
-    expect(editor.getMarkdown()).toContain("- [x] Read");
-  });
-
   it("keeps lines with other words or other tags", () => {
     const instance = create("Calm today #felt/calm\n\n#felt/calm #trip\n\n#mood/pleasant");
     const [words, mixed, alone] = instance.state.doc.blocks;
@@ -175,6 +150,8 @@ describe("JournalStatePanel", () => {
     expect(journalState(["weather/lovely/70f"], tagged)).toBeNull();
     expect(journalState(["weather/clear"], tagged)).toBeNull();
     expect(journalState(["weather/snow/-4c"], tagged)?.weather).toMatchObject({ kind: "snow", temperature: -4, unit: "celsius" });
+    // An entry from before these were tags keeps its checklist and weather line as text: no chips for those.
+    expect(journalState([], tagged)).toBeNull();
 
     if (!state) throw new Error("no state");
     const onTagClick = vi.fn();
@@ -187,30 +164,6 @@ describe("JournalStatePanel", () => {
     expect(weather).toHaveTextContent("37°F");
     fireEvent.click(weather?.querySelector("button") as HTMLElement);
     expect(onTagClick).toHaveBeenLastCalledWith("Weather/Clear/37F");
-  });
-
-  it("draws an older entry's checklist and weather line as chips, and ticks a goal", () => {
-    const state = journalState(TAGS, settings);
-    if (!state) throw new Error("no state");
-    const goals = [
-      { label: "Worked Out", done: false, line: 4 },
-      { label: "Read", done: true, line: 5 },
-    ];
-    const onGoalToggle = vi.fn();
-    const { container, rerender } = render(
-      <JournalStatePanel state={state} goals={goals} weather={{ text: "37°F, clear", kind: "clear" }} onGoalToggle={onGoalToggle} />,
-    );
-    expect(container.querySelector("[data-journal-weather]")).toHaveTextContent("37°F, clear");
-    expect(container.querySelector("[data-journal-weather]")).toHaveAttribute("data-journal-weather", "clear");
-    expect(screen.getByRole("checkbox", { name: "Read" })).toBeChecked();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Worked Out" }));
-    expect(onGoalToggle).toHaveBeenCalledWith(goals[0]);
-
-    // Someone who can't edit the memo sees the goals, without being able to tick them.
-    rerender(<JournalStatePanel state={state} goals={goals} />);
-    expect(screen.queryByRole("checkbox")).toBeNull();
-    expect(container.querySelectorAll("[data-journal-goal]")).toHaveLength(2);
-    expect(container.querySelector("[data-journal-weather]")).toBeNull();
   });
 
   it("shows plain items without a click handler", () => {

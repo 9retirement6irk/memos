@@ -34,8 +34,6 @@ export interface MemoContentViewProps {
    * nothing but these is hidden, since the panel draws them.
    */
   journalTags?: readonly string[];
-  /** The entry's weather line and goals, which the panel draws too and the text hides. See lib/journal/extras. */
-  journalLines?: readonly string[];
   /**
    * Lets the viewer tick task items, for a memo they can manage. Called with the new
    * Markdown, in which only the ticked item's `[ ]` or `[x]` changed.
@@ -82,7 +80,6 @@ const MemoContentViewImpl = (props: MemoContentViewProps) => {
     parentPage,
     compact,
     journalTags,
-    journalLines,
     onTaskToggle,
     onClick,
     onDoubleClick,
@@ -104,14 +101,9 @@ const MemoContentViewImpl = (props: MemoContentViewProps) => {
   linkPreviewEnabledRef.current = linkPreviewEnabled;
   // The journal tags the state of mind panel draws: their line is hidden, read through a ref
   // like the link setting and applied with a refresh of that view.
-  const shownTagKey = (journalTags ?? []).join(" ");
+  const journalTagKey = (journalTags ?? []).join(" ");
   const journalTagsRef = useRef<ReadonlySet<string>>(new Set(journalTags));
-  journalTagsRef.current = useMemo(() => new Set(shownTagKey ? shownTagKey.split(" ") : []), [shownTagKey]);
-  // The weather line and goals it draws are hidden the same way.
-  const journalLineKey = (journalLines ?? []).join("\n");
-  const journalLinesRef = useRef<ReadonlySet<string>>(new Set(journalLines));
-  journalLinesRef.current = useMemo(() => new Set(journalLineKey ? journalLineKey.split("\n") : []), [journalLineKey]);
-  const journalTagKey = `${shownTagKey}\n${journalLineKey}`;
+  journalTagsRef.current = useMemo(() => new Set(journalTagKey ? journalTagKey.split(" ") : []), [journalTagKey]);
   const linkCards = useMemo(
     () => [
       linkCardsExtension({
@@ -120,10 +112,7 @@ const MemoContentViewImpl = (props: MemoContentViewProps) => {
           setCards((previous) => [...previous.filter((card) => card.element !== mount.element), { ...mount, key: nextLinkCardKey++ }]),
         onUnmount: (element) => setCards((previous) => previous.filter((card) => card.element !== element)),
       }),
-      journalTagLinesExtension(
-        () => journalTagsRef.current,
-        () => journalLinesRef.current,
-      ),
+      journalTagLinesExtension(() => journalTagsRef.current),
     ],
     [],
   );

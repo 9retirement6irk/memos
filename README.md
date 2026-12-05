@@ -53,8 +53,8 @@ chooses which Spaces are listed.
     journal tags at the end of the memo, and clicking an item shows the memos with its tag.
     The goals you met and the weather show there as chips too. They are tags like the rest
     (`#goals/worked-out`, `#weather/clear/37f`), so clicking one shows the memos with it, and you
-    can change both prefixes in Settings → Journal. Entries from before these were tags, with a
-    checklist and a weather line in their text, show the same chips; there a goal's chip ticks it.
+    can change both prefixes in Settings → Journal. Entries from before these were tags keep
+    the checklist and weather line they were written with, as text.
 - **Place and weather:** the place can be where you are now, where Dawarich says you were, or a
   search. The weather comes from Open-Meteo for that place and hour, past dates included.
 - **Suggestions from your photos:** recent Immich photos are grouped into outings. **Write about
