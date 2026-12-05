@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"hash/fnv"
 	"log/slog"
+	"maps"
 	"net/http"
 	"regexp"
 	"slices"
@@ -132,9 +133,7 @@ func (e *drawingEntry) ready(older bool, now int64) bool {
 func (r *drawingRecord) note(drawings []*store.Attachment, since, now int64, complete bool) {
 	seen := make(map[string]*drawingEntry, max(len(drawings), len(r.Drawings)))
 	if !complete {
-		for uid, entry := range r.Drawings {
-			seen[uid] = entry
-		}
+		maps.Copy(seen, r.Drawings)
 	}
 	for _, drawing := range drawings {
 		version := drawingVersion(drawing)
