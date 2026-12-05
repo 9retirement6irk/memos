@@ -9,6 +9,7 @@ import { useTagNavigation } from "@/components/MemoEditor/view/useTagNavigation"
 import { AttachmentGallery, MemoMetadataRows, PdfAttachment } from "@/components/MemoMetadata";
 import { isInlinePdf, separateAttachments } from "@/components/MemoMetadata/Attachment/attachmentHelpers";
 import { isReferenceRelation } from "@/components/MemoMetadata/Relation/relationHelpers";
+import { useInstance } from "@/contexts/InstanceContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useJournalSettings } from "@/hooks/useJournalQueries";
 import { flashcardDeck } from "@/lib/flashcards";
@@ -20,6 +21,7 @@ import { filterInlineManagedAttachments } from "@/utils/managed-attachment";
 import { canManageMemo } from "@/utils/user";
 import { MemoReactionListView } from "../../MemoReactionListView";
 import { useMemoHandlers } from "../hooks";
+import { useMemoTranscription } from "../hooks/useMemoTranscription";
 import { useMemoViewContext } from "../MemoViewContext";
 import type { MemoBodyProps } from "../types";
 import { CreatorDisplay } from "./MemoHeader";
@@ -72,6 +74,10 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   const { settings: journalSettings } = useJournalSettings();
   const state = useMemo(() => journalState(memo.tags, journalSettings), [memo.tags, journalSettings]);
   const navigateToTag = useTagNavigation(parentPage);
+  // A recording already on the memo can be transcribed into it, by whoever may edit the memo.
+  const { profile } = useInstance();
+  const transcription = useMemoTranscription(memo.name);
+  const canTranscribe = Boolean(profile.aiFeatures?.transcription) && !readonly && canManageMemo(memo, currentUser);
   // A memo tagged #flashcards draws its cards as a deck, below the rest of its text.
   const deck = useMemo(() => flashcardDeck(memo.content, memo.tags), [memo.content, memo.tags]);
 
@@ -145,6 +151,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
               currentMemoName={memo.name}
               parentPage={parentPage}
               location={memo.location}
+              transcription={canTranscribe ? transcription : undefined}
             />
           </ClampedSection>
         </div>

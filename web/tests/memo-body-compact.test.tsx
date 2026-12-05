@@ -63,6 +63,10 @@ vi.mock("@/components/MemoReactionListView", () => ({
     ) : null,
 }));
 
+vi.mock("@/contexts/InstanceContext", () => ({ useInstance: () => ({ profile: {} }) }));
+vi.mock("@/components/MemoView/hooks/useMemoTranscription", () => ({
+  useMemoTranscription: () => ({ transcribe: vi.fn(), transcribing: undefined }),
+}));
 vi.mock("@/components/MemoView/hooks", () => ({
   useMemoHandlers: () => ({
     handleMemoContentClick: vi.fn(),
