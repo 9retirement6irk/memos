@@ -1943,7 +1943,8 @@
       "label": "Душевно състояние",
       "feelings": "Чувства",
       "impacts": "Заради",
-      "activities": "Направено"
+      "activities": "Направено",
+      "weather": "Време"
     }
   },
   "dawarich": {

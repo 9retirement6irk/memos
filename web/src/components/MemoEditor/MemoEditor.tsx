@@ -45,6 +45,8 @@ export interface MemoEditorViewProps {
   parentPage?: string;
   /** Journal tags the memo's state of mind panel draws; their line is hidden. See MemoContentView. */
   journalTags?: readonly string[];
+  /** The entry's weather line and goals, which that panel draws too; the text hides them. */
+  journalLines?: readonly string[];
   /**
    * The memo's attachments as its view serves them, in place of the stored memo's. A share link's
    * page gives each attachment a link that carries the share token, and a picture in the text
@@ -146,6 +148,7 @@ const MemoEditorView = ({
   compact,
   parentPage,
   journalTags,
+  journalLines,
   attachments,
   content,
   className,
@@ -168,6 +171,7 @@ const MemoEditorView = ({
       parentPage={parentPage}
       compact={compact}
       journalTags={journalTags}
+      journalLines={journalLines}
       onTaskToggle={content === undefined && canManageMemo(memo, currentUser) ? handleTaskToggle : undefined}
       className={className}
       contentClassName={contentClassName}

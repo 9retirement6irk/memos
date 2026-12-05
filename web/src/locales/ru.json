@@ -1951,7 +1951,8 @@
       "label": "Душевное состояние",
       "feelings": "Чувства",
       "impacts": "Из-за",
-      "activities": "Занятия"
+      "activities": "Занятия",
+      "weather": "Погода"
     }
   },
   "dawarich": {

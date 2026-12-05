@@ -11,8 +11,11 @@ import { isInlinePdf, separateAttachments } from "@/components/MemoMetadata/Atta
 import { isReferenceRelation } from "@/components/MemoMetadata/Relation/relationHelpers";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useJournalSettings } from "@/hooks/useJournalQueries";
+import { useUpdateMemo } from "@/hooks/useMemoQueries";
 import { flashcardDeck } from "@/lib/flashcards";
-import { journalState } from "@/lib/journal/state";
+import { type EntryGoal, entryExtras, hiddenJournalLines, toggleGoal } from "@/lib/journal/extras";
+import { emptyMind } from "@/lib/journal/mood";
+import { type JournalState, journalState } from "@/lib/journal/state";
 import { isPdfMarkup } from "@/lib/pdfMarkup";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
@@ -70,7 +73,22 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   // A journal entry's mood, feelings and activities show as a panel at its foot, in place of
   // the line of tags that records them.
   const { settings: journalSettings } = useJournalSettings();
-  const state = useMemo(() => journalState(memo.tags, journalSettings), [memo.tags, journalSettings]);
+  const t = useTranslate();
+  const tagState = useMemo(() => journalState(memo.tags, journalSettings), [memo.tags, journalSettings]);
+  // Its daily goals and weather are text, which the panel draws as chips and the text then hides.
+  const extras = useMemo(
+    () => entryExtras(memo.content, journalSettings.goals, (kind) => t(`journal.weather.${kind}` as never)),
+    [memo.content, journalSettings.goals, t],
+  );
+  const hasExtras = Boolean(extras.weather) || extras.goals.length > 0;
+  const journalLines = useMemo(() => hiddenJournalLines(extras), [extras]);
+  const state: JournalState | null =
+    tagState ?? (hasExtras ? { mind: emptyMind(), feelings: [], impacts: [], activities: [], shownTags: [] } : null);
+  const { mutate: updateMemo } = useUpdateMemo(memo.name);
+  const handleGoalToggle = (goal: EntryGoal) => {
+    const content = toggleGoal(memo.content, goal);
+    if (content !== undefined) updateMemo({ update: { name: memo.name, content }, updateMask: ["content", "update_time"] });
+  };
   const navigateToTag = useTagNavigation(parentPage);
   // A memo tagged #flashcards draws its cards as a deck, below the rest of its text.
   const deck = useMemo(() => flashcardDeck(memo.content, memo.tags), [memo.content, memo.tags]);
@@ -115,6 +133,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
                 parentPage={parentPage}
                 compact={Boolean(compact)}
                 journalTags={state?.shownTags}
+                journalLines={journalLines}
                 // The view's own attachments: on a share link's page their links carry the share token.
                 attachments={memo.attachments}
                 content={deck?.rest}
@@ -123,7 +142,15 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
               />
             )}
             {deck && <FlashcardDeckView memoName={memo.name} cards={deck.cards} />}
-            {state && <JournalStatePanel state={state} onTagClick={navigateToTag} />}
+            {state && (
+              <JournalStatePanel
+                state={state}
+                goals={extras.goals}
+                weather={extras.weather}
+                onGoalToggle={!readonly && canManageMemo(memo, currentUser) ? handleGoalToggle : undefined}
+                onTagClick={navigateToTag}
+              />
+            )}
             <AttachmentGallery
               visual={visual}
               onImagePreview={openPreview}

@@ -1943,7 +1943,8 @@
       "label": "Gemoedstoestand",
       "feelings": "Gevoelens",
       "impacts": "Vanwege",
-      "activities": "Gedaan"
+      "activities": "Gedaan",
+      "weather": "Weer"
     }
   },
   "dawarich": {
