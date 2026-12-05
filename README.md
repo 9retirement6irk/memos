@@ -226,6 +226,9 @@ collapsed "Text from …" section that stock Memos shows too.
   **Add provider** in the same page.
 - **What's sent:** only what's needed. Images are scaled down first. A PDF's own text is read in
   your browser, and only its scanned pages are sent; a PDF with text on every page is never sent.
+- **Unreadable pages:** when the AI can't make out any writing, you get "No text was found"
+  and nothing is added to the memo, rather than the AI's explanation of why. Sideways and
+  upside-down writing is read in its own direction.
 - **Limits:** 20 scanned pages at a time, and 30 reads an hour for each user, since each one is
   paid for with the instance's key.
 

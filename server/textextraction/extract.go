@@ -52,8 +52,15 @@ var rateLimitRule = ratelimit.Rule{Limit: 30, Window: time.Hour}
 const Instructions = `Transcribe all of the text in these images exactly as it is written, including handwriting.
 The images are the pages of one file, in order. Between the text of one page and the next, put a line containing only ` + PageBreak + `.
 Keep the original line breaks, spelling and punctuation. Don't correct, translate, summarize or describe anything.
+The writing may be sideways or upside down: read it in the direction it was written.
 Answer with the text alone: no introduction, no commentary and no Markdown formatting.
-If there is no text at all, answer with nothing.`
+Where a word can't be made out, give your best reading of it; never explain, apologize or say what you can't do.
+For a page that has no text, or none that you can read at all, write a line containing only ` + NoText + ` in its place.`
+
+// NoText is the line the AI writes for a page it reads nothing on. Asked to
+// answer with nothing, a model tends to explain itself instead, and that
+// explanation would land in a memo as if it were the page's text.
+const NoText = "<<<NONE>>>"
 
 // PageBreak is the line the AI puts between pages, so the browser can put each
 // page's text back in its place among the pages it read itself.
@@ -308,6 +315,9 @@ func answer(text string, truncated bool, images int) *ExtractResponse {
 	pages := []string{}
 	current := []string{}
 	for _, line := range lines {
+		if strings.TrimSpace(line) == NoText {
+			continue
+		}
 		if strings.TrimSpace(line) == PageBreak {
 			pages = append(pages, strings.TrimSpace(strings.Join(current, "\n")))
 			current = current[:0]
