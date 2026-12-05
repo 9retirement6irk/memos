@@ -1943,7 +1943,8 @@
       "label": "心の状態",
       "feelings": "気持ち",
       "impacts": "要因",
-      "activities": "したこと"
+      "activities": "したこと",
+      "weather": "天気"
     }
   },
   "dawarich": {

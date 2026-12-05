@@ -1943,7 +1943,8 @@
       "label": "Gemütszustand",
       "feelings": "Gefühle",
       "impacts": "Wegen",
-      "activities": "Gemacht"
+      "activities": "Gemacht",
+      "weather": "Wetter"
     }
   },
   "dawarich": {

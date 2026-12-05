@@ -1943,7 +1943,8 @@
       "label": "สภาวะจิตใจ",
       "feelings": "ความรู้สึก",
       "impacts": "เพราะ",
-      "activities": "สิ่งที่ทำ"
+      "activities": "สิ่งที่ทำ",
+      "weather": "สภาพอากาศ"
     }
   },
   "dawarich": {
