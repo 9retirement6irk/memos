@@ -12,12 +12,7 @@ export const JournalPicks = ({ journal }: { journal: JournalSession }) => {
   const { settings, draft, update } = journal;
   return (
     <div className="flex w-full flex-col gap-3" data-journal-picks="">
-      <StateOfMindPicker
-        value={draft.mind}
-        onChange={(mind) => update({ mind })}
-        defaultKind="today"
-        hiddenImpacts={settings.hiddenImpacts}
-      />
+      <StateOfMindPicker value={draft.mind} onChange={(mind) => update({ mind })} defaultKind="today" impacts={settings.impacts} />
 
       {settings.activities.length > 0 && (
         <fieldset className="flex flex-col gap-1.5">

@@ -31,7 +31,7 @@ export const MoodCheckInDialog = ({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Popup className="sm:max-w-lg" closeLabel={t("common.close")}>
         <Dialog.Title>{t("journal.checkin.title")}</Dialog.Title>
-        <StateOfMindPicker value={mind} onChange={setMind} defaultKind="now" hiddenImpacts={journal.settings.hiddenImpacts} />
+        <StateOfMindPicker value={mind} onChange={setMind} defaultKind="now" impacts={journal.settings.impacts} />
         <Dialog.Footer>
           <Dialog.Close render={<Button variant="ghost">{t("common.cancel")}</Button>} />
           <Button

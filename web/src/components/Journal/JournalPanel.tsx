@@ -6,7 +6,7 @@ import { memoServiceClient } from "@/connect";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useJournalSettings } from "@/hooks/useJournalQueries";
 import { combineCELFilters, TOP_LEVEL_MEMO_FILTER } from "@/lib/cel-filter";
-import { mindFromTags, moodFromTags, type Valence, valenceFromScore, valenceScore } from "@/lib/journal/mood";
+import { impactLabel, mindFromTags, moodFromTags, type Valence, valenceFromScore, valenceScore } from "@/lib/journal/mood";
 import type { JournalSettings } from "@/lib/journal/settings";
 import { normalizePrefix } from "@/lib/journal/tags";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
@@ -203,7 +203,9 @@ export const JournalPanel = () => {
       day.setDate(day.getDate() - 1);
     }
     const label = (kind: "impact" | "activity", id: string) =>
-      kind === "impact" ? t(`journal.impact.${id}` as never) : (settings.activities.find((activity) => activity.id === id)?.label ?? id);
+      kind === "impact"
+        ? impactLabel(id, settings.impacts, (builtIn) => t(`journal.impact.${builtIn}` as never))
+        : (settings.activities.find((activity) => activity.id === id)?.label ?? id);
     return { streak: count, days: moodsByDay(recent, settings), ...influences(recent, settings, label) };
   }, [recent, now, settings, t]);
 

@@ -48,7 +48,16 @@ describe("journalState", () => {
   });
 
   it("leaves tags it does not know, and memos without journal tags, alone", () => {
-    expect(journalState(["trip", "felt/nonsense", "impact/unknown", "mood/sub/deep"], settings)).toBeNull();
+    expect(journalState(["trip", "felt/nonsense", "impact/sub/deep", "mood/sub/deep"], settings)).toBeNull();
+    // A cause is the user's to name, so one that isn't in the list (any more) is still drawn, like an activity.
+    const own = journalState(["impact/night-shifts", "impact/old-cause"], {
+      ...settings,
+      impacts: [{ id: "night-shifts", label: "Night shifts" }],
+    });
+    expect(own?.impacts).toEqual([
+      { id: "night-shifts", tag: "impact/night-shifts", label: "Night shifts" },
+      { id: "old-cause", tag: "impact/old-cause", label: undefined },
+    ]);
     const state = journalState(["felt/nonsense", "felt/calm"], settings);
     expect(state?.feelings.map((item) => item.id)).toEqual(["calm"]);
     expect(state?.shownTags).toEqual(["felt/calm"]);
@@ -131,7 +140,10 @@ describe("JournalStatePanel", () => {
     expect(panel).not.toBeNull();
     expect(container.querySelectorAll("[data-journal-scale] > [data-step]")).toHaveLength(7);
     expect(container.querySelector("[data-journal-scale] > [data-chosen]")).toHaveAttribute("data-step", "pleasant");
-    expect(container.querySelectorAll("[data-journal-tile]")).toHaveLength(2);
+    // What the day held is drawn like the feelings and causes: a chip with a small icon, not a tile.
+    expect(container.querySelector("[data-journal-tile]")).toBeNull();
+    const reading = screen.getByRole("button", { name: "Reading" });
+    expect(reading.className).toBe(screen.getByRole("button", { name: "Family" }).className);
     expect(container.querySelectorAll("button")).toHaveLength(1 + 2 + 1 + 2);
     fireEvent.click(screen.getByRole("button", { name: "Reading" }));
     expect(onTagClick).toHaveBeenCalledWith("did/reading");

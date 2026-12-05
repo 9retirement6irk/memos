@@ -1841,6 +1841,7 @@
       "impact-prefix": "Syytunniste",
       "impacts-title": "Syyt",
       "impacts-description": "Syyt, joita tarjotaan kohdassa ”Mikä vaikuttaa sinuun eniten?”.",
+      "add-impact": "Uusi syy",
       "view-title": "Päiväkirjan tilan näkymä",
       "view-description": "Miten päiväkirjan tila näyttää merkinnät. Kun muutat näkymää päiväkirjan tilassa, se muuttuu myös täällä.",
       "own-view": "Pidä oma näkymä",

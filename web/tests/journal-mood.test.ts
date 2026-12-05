@@ -4,6 +4,7 @@ import {
   FEELING_IDS,
   feelingsNear,
   IMPACTS,
+  impactLabel,
   mindFromTags,
   mindTags,
   SUGGESTED_FEELINGS,
@@ -49,8 +50,20 @@ describe("state of mind", () => {
   });
 
   it("writes tags in order and reads them back", () => {
-    const tags = mindTags({ valence: "unpleasant", feelings: ["stressed", "drained"], impacts: ["work", "nonsense"] }, "now", prefixes);
+    const tags = mindTags({ valence: "unpleasant", feelings: ["stressed", "drained"], impacts: ["work", "a/b", ""] }, "now", prefixes);
     expect(tags).toEqual(["#mood/unpleasant", "#mood/now", "#felt/stressed", "#felt/drained", "#impact/work"]);
+    // A cause of the user's own is written and read like a built-in one.
+    const own = mindTags({ valence: "pleasant", feelings: [], impacts: ["side-project"] }, "today", prefixes);
+    expect(own).toEqual(["#mood/pleasant", "#mood/today", "#impact/side-project"]);
+    expect(
+      mindFromTags(
+        own.map((tag) => tag.slice(1)),
+        prefixes,
+      ).impacts,
+    ).toEqual(["side-project"]);
+    expect(impactLabel("side-project", [{ id: "side-project", label: "Side project" }], (id) => `built-in ${id}`)).toBe("Side project");
+    expect(impactLabel("work", [{ id: "work" }], (id) => `built-in ${id}`)).toBe("built-in work");
+    expect(impactLabel("old-cause", [], (id) => `built-in ${id}`)).toBe("old-cause");
     expect(
       mindFromTags(
         tags.map((tag) => tag.slice(1)),

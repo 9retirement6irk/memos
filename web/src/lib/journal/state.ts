@@ -3,15 +3,16 @@
  * entry (components/Journal/JournalStatePanel). The tags stay in the memo as written, so stock
  * Memos still shows and searches them; the panel only draws them differently.
  */
-
-import { FEELINGS, IMPACTS, type MindTagPrefixes, mindFromTags, moodFromTags, type StateOfMind } from "./mood";
-import type { ActivityIcon, JournalActivity } from "./settings";
+import { FEELINGS, type MindTagPrefixes, mindFromTags, moodFromTags, type StateOfMind } from "./mood";
+import type { ActivityIcon, JournalActivity, JournalImpact } from "./settings";
 import { normalizePrefix, tagSegment } from "./tags";
 import { WEATHER_KINDS, type Weather, type WeatherKind } from "./weather";
 
 export interface JournalTagSettings extends MindTagPrefixes {
   activityTagPrefix: string;
   activities: readonly JournalActivity[];
+  /** The causes to pick from; one of the user's own is named by its label. */
+  impacts?: readonly JournalImpact[];
   /** Before a goal that was met; its tag's last part is the goal's name as a tag. */
   goalTagPrefix?: string;
   /** The user's goals, for their names. */
@@ -24,6 +25,11 @@ export interface JournalTagSettings extends MindTagPrefixes {
 export interface JournalTagItem {
   id: string;
   tag: string;
+}
+
+export interface JournalImpactItem extends JournalTagItem {
+  /** The user's own name for the cause, when they gave it one. */
+  label?: string;
 }
 
 export interface JournalActivityItem extends JournalTagItem {
@@ -46,7 +52,7 @@ export interface JournalState {
   /** The tag that records the mood's step, to filter by. */
   moodTag?: string;
   feelings: JournalTagItem[];
-  impacts: JournalTagItem[];
+  impacts: JournalImpactItem[];
   activities: JournalActivityItem[];
   /** The goals met, from tags. */
   goals: JournalGoalItem[];
@@ -92,7 +98,10 @@ export const journalState = (tags: readonly string[], settings: JournalTagSettin
     }
   }
   const feelings = items(settings.feelingTagPrefix, (id) => id in FEELINGS);
-  const impacts = items(settings.impactTagPrefix, (id) => (IMPACTS as readonly string[]).includes(id));
+  const impacts = items(settings.impactTagPrefix, () => true).map((item) => ({
+    ...item,
+    label: settings.impacts?.find((impact) => impact.id.toLowerCase() === item.id)?.label,
+  }));
   const activities = items(settings.activityTagPrefix, () => true).map((item) => {
     const known = settings.activities.find((activity) => activity.id.toLowerCase() === item.id);
     return { ...item, label: known?.label ?? item.id, icon: known?.icon ?? ("star" as ActivityIcon) };
