@@ -1978,10 +1978,8 @@
     "read-my-drawings": "以前の手書きを読み取る",
     "read-my-drawings-description": "まだ読み取っていない自分のメモの手書きの文字を読み取り、各メモに追加します。",
     "read-drawings-action": "読み取る",
-    "drawings-reading": "手書きを読み取り中: メモ {{done}} / {{total}}",
-    "drawings-read": "完了しました。テキストを追加した手書き: {{count}}",
-    "drawings-limit": "1時間あたりの上限に達しました。テキストを追加した手書き: {{count}}。残りは後でもう一度読み取ってください。",
-    "drawings-failed": "完了しました。テキストを追加した手書き: {{count}}。読み取れなかった数: {{failed}}"
+    "drawings-pending": "まだ読み取られていない描画: {{count}}件。サーバーは1時間に最大30件を読み取ります。このページを開いたままにする必要はありません。",
+    "drawings-done": "以前の描画の読み取りが完了しました。"
   },
   "flashcards": {
     "deck": "フラッシュカード",

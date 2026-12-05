@@ -1981,10 +1981,8 @@
     "read-my-drawings": "Lire mes anciens dessins",
     "read-my-drawings-description": "Lit l'écriture manuscrite des dessins de vos mémos qui n'ont pas encore été lus et l'ajoute à chaque mémo.",
     "read-drawings-action": "Lire",
-    "drawings-reading": "Lecture des dessins : mémo {{done}} sur {{total}}",
-    "drawings-read": "Terminé. Dessins dont le texte a été ajouté : {{count}}",
-    "drawings-limit": "La limite horaire est atteinte. Dessins dont le texte a été ajouté : {{count}}. Relancez la lecture plus tard pour le reste.",
-    "drawings-failed": "Terminé. Dessins dont le texte a été ajouté : {{count}}. Illisibles : {{failed}}"
+    "drawings-pending": "Dessins restant à lire : {{count}}. Le serveur en lit jusqu'à 30 par heure ; inutile de garder cette page ouverte.",
+    "drawings-done": "Vos anciens dessins ont été lus."
   },
   "flashcards": {
     "deck": "Cartes mémoire",

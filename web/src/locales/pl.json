@@ -1986,10 +1986,8 @@
     "read-my-drawings": "Odczytaj moje starsze rysunki",
     "read-my-drawings-description": "Odczytuje pismo odręczne z rysunków w Twoich notatkach, które nie zostały jeszcze odczytane, i dodaje je do każdej notatki.",
     "read-drawings-action": "Odczytaj",
-    "drawings-reading": "Odczytywanie rysunków: notatka {{done}} z {{total}}",
-    "drawings-read": "Gotowe. Rysunki z dodanym tekstem: {{count}}",
-    "drawings-limit": "Osiągnięto limit godzinowy. Rysunki z dodanym tekstem: {{count}}. Resztę odczytaj później.",
-    "drawings-failed": "Gotowe. Rysunki z dodanym tekstem: {{count}}. Nie udało się odczytać: {{failed}}"
+    "drawings-pending": "Rysunki czekające na odczytanie: {{count}}. Serwer odczytuje do 30 na godzinę; nie musisz zostawiać tej strony otwartej.",
+    "drawings-done": "Twoje starsze rysunki zostały odczytane."
   },
   "flashcards": {
     "deck": "Fiszki",

@@ -1982,10 +1982,8 @@
     "read-my-drawings": "Nolasīt manus vecākos zīmējumus",
     "read-my-drawings-description": "Nolasa rokrakstu jūsu piezīmju zīmējumos, kas vēl nav nolasīti, un pievieno to katrai piezīmei.",
     "read-drawings-action": "Nolasīt",
-    "drawings-reading": "Notiek zīmējumu lasīšana: piezīme {{done}} no {{total}}",
-    "drawings-read": "Gatavs. Zīmējumi ar pievienotu tekstu: {{count}}",
-    "drawings-limit": "Sasniegts stundas limits. Zīmējumi ar pievienotu tekstu: {{count}}. Pārējiem nolasiet vēlāk vēlreiz.",
-    "drawings-failed": "Gatavs. Zīmējumi ar pievienotu tekstu: {{count}}. Neizdevās nolasīt: {{failed}}"
+    "drawings-pending": "Vēl nenolasītie zīmējumi: {{count}}. Serveris nolasa līdz 30 stundā; šī lapa nav jātur atvērta.",
+    "drawings-done": "Jūsu vecākie zīmējumi ir nolasīti."
   },
   "flashcards": {
     "deck": "Zibkartītes",

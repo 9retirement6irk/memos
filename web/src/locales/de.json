@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Meine älteren Zeichnungen lesen",
     "read-my-drawings-description": "Liest die Handschrift in den Zeichnungen deiner Notizen, die noch nicht gelesen wurden, und fügt sie der jeweiligen Notiz hinzu.",
     "read-drawings-action": "Lesen",
-    "drawings-reading": "Zeichnungen werden gelesen: Notiz {{done}} von {{total}}",
-    "drawings-read": "Fertig. Zeichnungen mit hinzugefügtem Text: {{count}}",
-    "drawings-limit": "Das Stundenlimit wurde erreicht. Zeichnungen mit hinzugefügtem Text: {{count}}. Lies später erneut für den Rest.",
-    "drawings-failed": "Fertig. Zeichnungen mit hinzugefügtem Text: {{count}}. Nicht lesbar: {{failed}}"
+    "drawings-pending": "Noch zu lesende Zeichnungen: {{count}}. Der Server liest bis zu 30 pro Stunde; du musst diese Seite nicht geöffnet lassen.",
+    "drawings-done": "Deine älteren Zeichnungen wurden gelesen."
   },
   "flashcards": {
     "deck": "Lernkarten",

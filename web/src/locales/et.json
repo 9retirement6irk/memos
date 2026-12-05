@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Loe minu vanemaid joonistusi",
     "read-my-drawings-description": "Loeb käekirja teie märkmete joonistustest, mida pole veel loetud, ja lisab selle igale märkmele.",
     "read-drawings-action": "Loe",
-    "drawings-reading": "Joonistuste lugemine: märge {{done}} / {{total}}",
-    "drawings-read": "Valmis. Lisatud tekstiga joonistusi: {{count}}",
-    "drawings-limit": "Tunnilimiit on täis. Lisatud tekstiga joonistusi: {{count}}. Ülejäänute jaoks lugege hiljem uuesti.",
-    "drawings-failed": "Valmis. Lisatud tekstiga joonistusi: {{count}}. Lugemine ebaõnnestus: {{failed}}"
+    "drawings-pending": "Veel lugemata joonistusi: {{count}}. Server loeb kuni 30 tunnis; seda lehte ei pea lahti hoidma.",
+    "drawings-done": "Sinu vanemad joonistused on loetud."
   },
   "flashcards": {
     "deck": "Õppekaardid",

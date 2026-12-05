@@ -54,6 +54,8 @@ type Server struct {
 	handler    http.Handler
 	httpServer *http.Server
 	apiService *api.APIService
+	// textExtraction also reads drawings in the background.
+	textExtraction *textextraction.Service
 
 	// backgroundCancel stops the background jobs, and backgroundJobs waits for
 	// them, before the store closes.
@@ -128,7 +130,13 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	// Each user's Mealie recipes: their saved connection and a read-only recipe proxy.
 	mealie.NewService(s.Store, s.Secret).RegisterRoutes(mux)
 	// Which AI provider reads text out of images, drawings and PDFs.
-	textextraction.NewService(s.Store, s.Secret).RegisterRoutes(mux)
+	// It also reads drawings as they are saved, whatever saved them.
+	s.textExtraction = textextraction.NewService(s.Store, s.Secret)
+	s.textExtraction.ReadBlob = apiService.GetAttachmentBlob
+	s.textExtraction.Markdown = apiService.MarkdownService
+	s.textExtraction.MemoChanged = apiService.MemoTextChanged
+	s.Store.WatchAttachments(s.textExtraction.NoteAttachment)
+	s.textExtraction.RegisterRoutes(mux)
 	// Every share link a user has made, in one list.
 	apiService.RegisterMemoShareListRoute(mux)
 	// Wrong answers for a flashcard deck's multiple-choice quiz.
@@ -211,6 +219,10 @@ func (s *Server) startBackgroundJobs() {
 	// Journal streak reminders, sent through each user's Home Assistant.
 	reminders := journal.NewService(s.Store, s.Secret)
 	s.backgroundJobs.Go(func() { reminders.RunReminders(ctx) })
+	// The handwriting in new and changed drawings, read into their memos.
+	if s.textExtraction != nil {
+		s.backgroundJobs.Go(func() { s.textExtraction.RunDrawings(ctx) })
+	}
 }
 
 func (s *Server) stopBackgroundJobs() {

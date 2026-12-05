@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Read my older drawings",
     "read-my-drawings-description": "Reads the handwriting in the drawings of your memos that haven't been read yet, and adds it to each memo.",
     "read-drawings-action": "Read",
-    "drawings-reading": "Reading drawings: memo {{done}} of {{total}}",
-    "drawings-read": "Done. Drawings with text added: {{count}}",
-    "drawings-limit": "The hourly limit was reached. Drawings with text added: {{count}}. Read again later for the rest.",
-    "drawings-failed": "Done. Drawings with text added: {{count}}. Couldn't be read: {{failed}}"
+    "drawings-pending": "Drawings still to be read: {{count}}. The server reads up to 30 an hour; you don't need to keep this page open.",
+    "drawings-done": "Your older drawings have been read."
   },
   "flashcards": {
     "deck": "Flashcards",

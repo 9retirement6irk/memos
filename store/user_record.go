@@ -29,10 +29,13 @@ const (
 	UserRecordJournalReminder UserRecordKind = "JOURNAL_REMINDER_"
 	// UserRecordMealieConnection holds the user's Mealie address and API token.
 	UserRecordMealieConnection UserRecordKind = "MEALIE_CONNECTION_"
+	// UserRecordDrawingText holds which of the user's drawings have had their
+	// handwriting read into their memos.
+	UserRecordDrawingText UserRecordKind = "DRAWING_TEXT_"
 )
 
 // userRecordKinds lists every kind, so a deleted user's records all go.
-var userRecordKinds = []UserRecordKind{UserRecordJournalSettings, UserRecordDawarichConnection, UserRecordJournalReminder, UserRecordMealieConnection}
+var userRecordKinds = []UserRecordKind{UserRecordJournalSettings, UserRecordDawarichConnection, UserRecordJournalReminder, UserRecordMealieConnection, UserRecordDrawingText}
 
 func userRecordName(kind UserRecordKind, userID int32) string {
 	return string(kind) + strconv.FormatInt(int64(userID), 10)

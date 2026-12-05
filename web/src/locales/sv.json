@@ -1978,10 +1978,8 @@
     "read-my-drawings": "Läs mina äldre teckningar",
     "read-my-drawings-description": "Läser handskriften i teckningarna i dina anteckningar som ännu inte har lästs och lägger till den i varje anteckning.",
     "read-drawings-action": "Läs",
-    "drawings-reading": "Läser teckningar: anteckning {{done}} av {{total}}",
-    "drawings-read": "Klart. Teckningar med tillagd text: {{count}}",
-    "drawings-limit": "Timgränsen har nåtts. Teckningar med tillagd text: {{count}}. Läs igen senare för resten.",
-    "drawings-failed": "Klart. Teckningar med tillagd text: {{count}}. Kunde inte läsas: {{failed}}"
+    "drawings-pending": "Teckningar som återstår att läsa: {{count}}. Servern läser upp till 30 i timmen; du behöver inte ha den här sidan öppen.",
+    "drawings-done": "Dina äldre teckningar har lästs."
   },
   "flashcards": {
     "deck": "Studiekort",
