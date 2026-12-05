@@ -83,7 +83,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   const hasExtras = Boolean(extras.weather) || extras.goals.length > 0;
   const journalLines = useMemo(() => hiddenJournalLines(extras), [extras]);
   const state: JournalState | null =
-    tagState ?? (hasExtras ? { mind: emptyMind(), feelings: [], impacts: [], activities: [], shownTags: [] } : null);
+    tagState ?? (hasExtras ? { mind: emptyMind(), feelings: [], impacts: [], activities: [], goals: [], shownTags: [] } : null);
   const { mutate: updateMemo } = useUpdateMemo(memo.name);
   const handleGoalToggle = (goal: EntryGoal) => {
     const content = toggleGoal(memo.content, goal);

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { composeEntry, moodFromTags, normalizePrefix, tagSegment, weatherLine } from "@/lib/journal/entry";
+import { composeEntry, moodFromTags, normalizePrefix, tagSegment, weatherLine, weatherTag } from "@/lib/journal/entry";
 import { defaultJournalSettings, withDefaults } from "@/lib/journal/settings";
 import { groupPhotos, type SuggestionPhoto, spreadPick } from "@/lib/journal/suggestions";
 import { weatherAt, weatherKind } from "@/lib/journal/weather";
@@ -14,10 +14,12 @@ const base = {
   feelingTagPrefix: "felt/",
   impactTagPrefix: "impact/",
   activityTagPrefix: "did/",
+  goalTagPrefix: "goals/",
+  weatherTagPrefix: "weather/",
 };
 
 describe("journal entries", () => {
-  it("writes an entry stock Memos can read: heading, prompt, body, goals, weather, then tags", () => {
+  it("writes an entry stock Memos can read: heading, prompt, body, then tags for the mood, the goals met and the weather", () => {
     const content = composeEntry({
       ...base,
       heading: "Wednesday, November 11",
@@ -27,7 +29,7 @@ describe("journal entries", () => {
         { label: "Walk 30 minutes", done: true },
         { label: "Read", done: false },
       ],
-      weather: weatherLine(51, "fahrenheit", "partly cloudy"),
+      weather: { temperature: 51, unit: "fahrenheit", kind: "partly-cloudy" },
       mind: { valence: "pleasant", feelings: ["grateful", "made-up"], impacts: ["family"] },
       activities: ["family", "exercise"],
     });
@@ -37,11 +39,36 @@ describe("journal entries", () => {
         "## Wednesday, November 11",
         "> What made you smile?",
         "The dog found a stick twice his size.",
-        "- [x] Walk 30 minutes\n- [ ] Read",
-        "51°F, partly cloudy",
-        "#mood/pleasant #mood/today #felt/grateful #impact/family #did/family #did/exercise",
+        "#mood/pleasant #mood/today #felt/grateful #impact/family #did/family #did/exercise #goals/walk-30-minutes #weather/partly-cloudy/51f",
       ].join("\n\n") + "\n",
     );
+    expect(weatherLine(51, "fahrenheit", "partly cloudy")).toBe("51°F, partly cloudy");
+    expect(weatherTag({ temperature: -3.6, unit: "celsius", kind: "snow" }, "Weather")).toBe("#weather/snow/-4c");
+
+    // Without a prefix, goals and weather aren't written; a goal with no name that can be a tag isn't either.
+    const bare = composeEntry({
+      ...base,
+      body: "x",
+      goals: [
+        { label: "Read", done: true },
+        { label: "//", done: true },
+      ],
+      weather: { temperature: 51, unit: "fahrenheit", kind: "clear" },
+      goalTagPrefix: "",
+      weatherTagPrefix: "",
+    });
+    expect(bare).toBe("x\n");
+    expect(
+      composeEntry({
+        ...base,
+        body: "x",
+        goals: [
+          { label: "Read", done: true },
+          { label: "read", done: true },
+          { label: "Run", done: false },
+        ],
+      }),
+    ).toBe("x\n\n#goals/read\n");
   });
 
   it("leaves out an unanswered prompt and anything not picked", () => {

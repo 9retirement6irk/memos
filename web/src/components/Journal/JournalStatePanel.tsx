@@ -29,6 +29,7 @@ import {
   WalletIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { weatherLine } from "@/lib/journal/entry";
 import type { EntryGoal, EntryWeather } from "@/lib/journal/extras";
 import { type Impact, VALENCES } from "@/lib/journal/mood";
 import type { JournalState } from "@/lib/journal/state";
@@ -75,11 +76,11 @@ const WEATHER_ICONS: Record<WeatherKind, LucideIcon> = {
 
 interface Props {
   state: JournalState;
-  /** The entry's daily goals, from its checklist. */
+  /** An older entry's daily goals, from its checklist. Goals written as tags are in `state`. */
   goals?: readonly EntryGoal[];
   /** Ticks or unticks a goal, for someone who may edit the memo. Without it the goals only show. */
   onGoalToggle?: (goal: EntryGoal) => void;
-  /** The entry's weather line. */
+  /** An older entry's weather line. Weather written as a tag is in `state`. */
   weather?: EntryWeather;
   /** Filters by the tag an item stands for. Without it the items are plain text. */
   onTagClick?: (tag: string) => void;
@@ -126,6 +127,20 @@ export const JournalStatePanel = ({ state, goals = [], onGoalToggle, weather, on
   const valenceLabel = valence ? t(`journal.valence.${valence}` as never) : "";
   const kindLabel = t(`journal.kind.${mind.kind ?? "today"}` as never);
   const chip = "rounded-mu-sm border border-mu-line px-1.5 py-0.5 mu-caption hover:bg-mu-hover";
+  // The weather from the entry's tag, or, in an older entry, from its line of text.
+  const sky = state.weather
+    ? {
+        kind: state.weather.kind,
+        text: weatherLine(state.weather.temperature, state.weather.unit, t(`journal.weather.${state.weather.kind}` as never)),
+      }
+    : weather;
+  const SkyIcon = sky ? WEATHER_ICONS[sky.kind] : undefined;
+  const skyContent = sky && SkyIcon && (
+    <>
+      <SkyIcon className="size-3.5 shrink-0" aria-hidden="true" />
+      {sky.text}
+    </>
+  );
 
   return (
     <section
@@ -211,8 +226,23 @@ export const JournalStatePanel = ({ state, goals = [], onGoalToggle, weather, on
           ))}
         </Section>
       )}
-      {goals.length > 0 && (
-        <Section title={t("journal.goals", { done: goals.filter((goal) => goal.done).length, total: goals.length })}>
+      {(state.goals.length > 0 || goals.length > 0) && (
+        <Section title={t("journal.settings.goals-title")}>
+          {/* Goals met, from the entry's tags: each filters by its tag, like the rows above. */}
+          {state.goals.map(({ id, tag, label }) => (
+            <span key={id} data-journal-goal="">
+              {item(
+                tag,
+                label,
+                <>
+                  <SquareCheckIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span className="max-w-40 truncate">{label}</span>
+                </>,
+                cn(chip, "inline-flex items-center gap-1"),
+              )}
+            </span>
+          ))}
+          {/* An older entry's checklist: a goal's chip ticks it, for someone who may edit the memo. */}
           {goals.map((goal) => {
             const Box = goal.done ? SquareCheckIcon : SquareIcon;
             const content = (
@@ -245,14 +275,14 @@ export const JournalStatePanel = ({ state, goals = [], onGoalToggle, weather, on
           })}
         </Section>
       )}
-      {weather && (
+      {sky && (
         <Section title={t("journal.state.weather")}>
-          <span data-journal-weather={weather.kind} className={cn(chip, "inline-flex items-center gap-1 hover:bg-transparent")}>
-            {(() => {
-              const Icon = WEATHER_ICONS[weather.kind];
-              return <Icon className="size-3.5 shrink-0" aria-hidden="true" />;
-            })()}
-            {weather.text}
+          <span data-journal-weather={sky.kind}>
+            {state.weather ? (
+              item(state.weather.tag, sky.text, skyContent, cn(chip, "inline-flex items-center gap-1"))
+            ) : (
+              <span className={cn(chip, "inline-flex items-center gap-1 hover:bg-transparent")}>{skyContent}</span>
+            )}
           </span>
         </Section>
       )}

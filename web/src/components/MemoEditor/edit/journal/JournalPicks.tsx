@@ -57,7 +57,7 @@ export const JournalPicks = ({ journal }: { journal: JournalSession }) => {
   );
 };
 
-/** The day's goals, to tick off. Saved as a checklist. */
+/** The day's goals, to tick off. The ones met are saved as tags. */
 export const JournalGoals = ({ journal }: { journal: JournalSession }) => {
   const t = useTranslate();
   const { settings, draft, update } = journal;

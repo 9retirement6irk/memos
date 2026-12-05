@@ -162,7 +162,34 @@ describe("JournalStatePanel", () => {
     expect(onTagClick).toHaveBeenCalledWith("did/reading");
   });
 
-  it("draws the entry's goals and weather as chips, and ticks a goal", () => {
+  it("draws the goals met and the weather from the entry's tags, each filtering by its tag", () => {
+    const tagged = { ...settings, goals: ["Worked Out", "Read"] };
+    const state = journalState(["mood/pleasant", "goals/worked-out", "goals/old-goal", "Weather/Clear/37F"], tagged);
+    expect(state?.goals).toEqual([
+      { id: "worked-out", tag: "goals/worked-out", label: "Worked Out" },
+      { id: "old-goal", tag: "goals/old-goal", label: "old-goal" },
+    ]);
+    expect(state?.weather).toEqual({ tag: "Weather/Clear/37F", kind: "clear", temperature: 37, unit: "fahrenheit" });
+    expect(state?.shownTags).toEqual(["mood/pleasant", "goals/worked-out", "goals/old-goal", "weather/clear/37f"]);
+    // Not weather: no such sky, or no temperature.
+    expect(journalState(["weather/lovely/70f"], tagged)).toBeNull();
+    expect(journalState(["weather/clear"], tagged)).toBeNull();
+    expect(journalState(["weather/snow/-4c"], tagged)?.weather).toMatchObject({ kind: "snow", temperature: -4, unit: "celsius" });
+
+    if (!state) throw new Error("no state");
+    const onTagClick = vi.fn();
+    const { container } = render(<JournalStatePanel state={state} onTagClick={onTagClick} />);
+    expect(container.querySelectorAll("[data-journal-goal]")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Worked Out" }));
+    expect(onTagClick).toHaveBeenCalledWith("goals/worked-out");
+    const weather = container.querySelector("[data-journal-weather]");
+    expect(weather).toHaveAttribute("data-journal-weather", "clear");
+    expect(weather).toHaveTextContent("37°F");
+    fireEvent.click(weather?.querySelector("button") as HTMLElement);
+    expect(onTagClick).toHaveBeenLastCalledWith("Weather/Clear/37F");
+  });
+
+  it("draws an older entry's checklist and weather line as chips, and ticks a goal", () => {
     const state = journalState(TAGS, settings);
     if (!state) throw new Error("no state");
     const goals = [

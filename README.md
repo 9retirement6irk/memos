@@ -51,8 +51,10 @@ chooses which Spaces are listed.
   - A **State of mind** panel at the foot of the memo shows the mood on its scale, the feelings,
     what they were because of, and the activities you did as icon tiles. It replaces the line of
     journal tags at the end of the memo, and clicking an item shows the memos with its tag.
-    The entry's daily goals and weather show there as chips too, in place of the checklist and
-    the weather line in the text; a goal's chip ticks it. The memo's own text stays as written.
+    The goals you met and the weather show there as chips too. They are tags like the rest
+    (`#goals/worked-out`, `#weather/clear/37f`), so clicking one shows the memos with it, and you
+    can change both prefixes in Settings → Journal. Entries from before these were tags, with a
+    checklist and a weather line in their text, show the same chips; there a goal's chip ticks it.
 - **Place and weather:** the place can be where you are now, where Dawarich says you were, or a
   search. The weather comes from Open-Meteo for that place and hour, past dates included.
 - **Suggestions from your photos:** recent Immich photos are grouped into outings. **Write about
