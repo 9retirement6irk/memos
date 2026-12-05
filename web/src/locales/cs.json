@@ -1818,11 +1818,13 @@
       "tags-description": "Nálada a činnosti se zapisují jako štítky, takže je najde jakýkoli Memos.",
       "mood-prefix": "Štítek nálady",
       "activity-prefix": "Štítek činnosti",
+      "goal-prefix": "Štítek cíle",
+      "weather-prefix": "Štítek počasí",
       "activities-title": "Činnosti",
       "activities-description": "Činnosti na výběr.",
       "add-activity": "Nová činnost",
       "goals-title": "Denní cíle",
-      "goals-description": "Odškrtávají se v každém záznamu a ukládají se jako kontrolní seznam.",
+      "goals-description": "Odškrtávají se v každém záznamu; splněné se ukládají jako štítky.",
       "add-goal": "Nový cíl",
       "remove": "Odebrat {{name}}",
       "reminder-title": "Připomenutí série",
@@ -1847,6 +1849,7 @@
       "impact-prefix": "Štítek příčiny",
       "impacts-title": "Příčiny",
       "impacts-description": "Příčiny nabízené v „Co tě nejvíc ovlivňuje?“.",
+      "add-impact": "Nová příčina",
       "view-title": "Zobrazení prostoru deníku",
       "view-description": "Jak prostor deníku zobrazuje záznamy. Když změníš zobrazení v prostoru deníku, změní se i zde.",
       "own-view": "Ponechat vlastní zobrazení",
@@ -1951,7 +1954,8 @@
       "label": "Duševní stav",
       "feelings": "Pocity",
       "impacts": "Kvůli",
-      "activities": "Dělal(a) jsem"
+      "activities": "Dělal(a) jsem",
+      "weather": "Počasí"
     }
   },
   "dawarich": {

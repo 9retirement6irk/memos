@@ -1810,11 +1810,13 @@
       "tags-description": "気分とアクティビティはタグとして書かれるので、どの Memos でも検索できます。",
       "mood-prefix": "気分のタグ",
       "activity-prefix": "アクティビティのタグ",
+      "goal-prefix": "目標のタグ",
+      "weather-prefix": "天気のタグ",
       "activities-title": "アクティビティ",
       "activities-description": "選べるアクティビティ。",
       "add-activity": "新しいアクティビティ",
       "goals-title": "毎日の目標",
-      "goals-description": "各エントリーでチェックし、チェックリストとして保存します。",
+      "goals-description": "各エントリーでチェックし、達成したものはタグとして保存します。",
       "add-goal": "新しい目標",
       "remove": "{{name}} を削除",
       "reminder-title": "連続記録のリマインダー",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "要因のタグ",
       "impacts-title": "要因",
       "impacts-description": "「何がいちばん影響していますか？」に表示する要因。",
+      "add-impact": "新しい要因",
       "view-title": "ジャーナルのスペースの表示",
       "view-description": "ジャーナルのスペースでのエントリーの並べ方。ジャーナルのスペースで表示を変えると、ここも変わります。",
       "own-view": "独自の表示を使う",
@@ -1943,7 +1946,8 @@
       "label": "心の状態",
       "feelings": "気持ち",
       "impacts": "要因",
-      "activities": "したこと"
+      "activities": "したこと",
+      "weather": "天気"
     }
   },
   "dawarich": {

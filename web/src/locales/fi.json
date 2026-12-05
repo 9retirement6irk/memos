@@ -1810,11 +1810,13 @@
       "tags-description": "Mieliala ja tekemiset kirjoitetaan tunnisteina, joten mikä tahansa Memos voi hakea niitä.",
       "mood-prefix": "Mielialan tunniste",
       "activity-prefix": "Tekemisen tunniste",
+      "goal-prefix": "Tavoitetunniste",
+      "weather-prefix": "Säätunniste",
       "activities-title": "Tekemiset",
       "activities-description": "Valittavat tekemiset.",
       "add-activity": "Uusi tekeminen",
       "goals-title": "Päivittäiset tavoitteet",
-      "goals-description": "Rastitaan jokaisessa merkinnässä ja tallennetaan tarkistuslistana.",
+      "goals-description": "Merkitään jokaisessa merkinnässä; saavutetut tallennetaan tunnisteina.",
       "add-goal": "Uusi tavoite",
       "remove": "Poista {{name}}",
       "reminder-title": "Putkimuistutus",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "Syytunniste",
       "impacts-title": "Syyt",
       "impacts-description": "Syyt, joita tarjotaan kohdassa ”Mikä vaikuttaa sinuun eniten?”.",
+      "add-impact": "Uusi syy",
       "view-title": "Päiväkirjan tilan näkymä",
       "view-description": "Miten päiväkirjan tila näyttää merkinnät. Kun muutat näkymää päiväkirjan tilassa, se muuttuu myös täällä.",
       "own-view": "Pidä oma näkymä",
@@ -1943,7 +1946,8 @@
       "label": "Mielentila",
       "feelings": "Tunteet",
       "impacts": "Syynä",
-      "activities": "Tein"
+      "activities": "Tein",
+      "weather": "Sää"
     }
   },
   "dawarich": {

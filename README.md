@@ -46,11 +46,16 @@ chooses which Spaces are listed.
 - **Moods:** modelled on Apple's State of Mind.
   - Rate the whole day or right now, on a seven-step scale from very unpleasant to very pleasant.
   - Optionally add feeling words (Apple's 38) and what had the biggest impact (Apple's 18
-    causes).
+    causes to start with; in Settings → Journal you can take any off the list and add your own,
+    as with activities).
   - **Log how I feel** in the ＋ menu adds a quick check-in to any memo.
   - A **State of mind** panel at the foot of the memo shows the mood on its scale, the feelings,
-    what they were because of, and the activities you did as icon tiles. It replaces the line of
+    what they were because of, and the activities you did, each as a small chip. It replaces the line of
     journal tags at the end of the memo, and clicking an item shows the memos with its tag.
+    The goals you met and the weather show there as chips too. They are tags like the rest
+    (`#goals/worked-out`, `#weather/clear/37f`), so clicking one shows the memos with it, and you
+    can change both prefixes in Settings → Journal. Entries from before these were tags keep
+    the checklist and weather line they were written with, as text.
 - **Place and weather:** the place can be where you are now, where Dawarich says you were, or a
   search. The weather comes from Open-Meteo for that place and hour, past dates included.
 - **Suggestions from your photos:** recent Immich photos are grouped into outings. **Write about

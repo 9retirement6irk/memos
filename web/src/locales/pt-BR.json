@@ -1813,11 +1813,13 @@
       "tags-description": "Humor e atividades são escritos como tags, para que qualquer Memos possa pesquisá-los.",
       "mood-prefix": "Tag de humor",
       "activity-prefix": "Tag de atividade",
+      "goal-prefix": "Tag de meta",
+      "weather-prefix": "Tag de clima",
       "activities-title": "Atividades",
       "activities-description": "As atividades para escolher.",
       "add-activity": "Nova atividade",
       "goals-title": "Metas diárias",
-      "goals-description": "Marcadas em cada entrada e salvas como checklist.",
+      "goals-description": "Marcadas em cada entrada; as que você cumpriu são salvas como tags.",
       "add-goal": "Nova meta",
       "remove": "Remover {{name}}",
       "reminder-title": "Lembrete de sequência",
@@ -1842,6 +1844,7 @@
       "impact-prefix": "Tag de causa",
       "impacts-title": "Causas",
       "impacts-description": "As causas oferecidas em “O que mais está influenciando você?”.",
+      "add-impact": "Nova causa",
       "view-title": "Visualização do espaço do diário",
       "view-description": "Como o espaço do diário lista as entradas. Mudar a visualização dentro do espaço do diário também muda aqui.",
       "own-view": "Manter visualização própria",
@@ -1946,7 +1949,8 @@
       "label": "Estado de espírito",
       "feelings": "Sentimentos",
       "impacts": "Por causa de",
-      "activities": "Fiz"
+      "activities": "Fiz",
+      "weather": "Clima"
     }
   },
   "dawarich": {

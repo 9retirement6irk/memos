@@ -1813,11 +1813,13 @@
       "tags-description": "O humor e as atividades são escritos como etiquetas, para que qualquer Memos os possa pesquisar.",
       "mood-prefix": "Etiqueta de humor",
       "activity-prefix": "Etiqueta de atividade",
+      "goal-prefix": "Etiqueta de objetivo",
+      "weather-prefix": "Etiqueta do tempo",
       "activities-title": "Atividades",
       "activities-description": "As atividades por onde escolher.",
       "add-activity": "Nova atividade",
       "goals-title": "Objetivos diários",
-      "goals-description": "Assinalados em cada entrada e guardados como lista de verificação.",
+      "goals-description": "Assinalados em cada entrada; os que cumpriu são guardados como etiquetas.",
       "add-goal": "Novo objetivo",
       "remove": "Remover {{name}}",
       "reminder-title": "Lembrete de sequência",
@@ -1842,6 +1844,7 @@
       "impact-prefix": "Etiqueta de causa",
       "impacts-title": "Causas",
       "impacts-description": "As causas propostas em “O que o está a influenciar mais?”.",
+      "add-impact": "Nova causa",
       "view-title": "Vista do espaço do diário",
       "view-description": "Como o espaço do diário lista as entradas. Alterar a vista dentro do espaço do diário também a altera aqui.",
       "own-view": "Manter vista própria",
@@ -1946,7 +1949,8 @@
       "label": "Estado de espírito",
       "feelings": "Sentimentos",
       "impacts": "Por causa de",
-      "activities": "Fiz"
+      "activities": "Fiz",
+      "weather": "Tempo"
     }
   },
   "dawarich": {

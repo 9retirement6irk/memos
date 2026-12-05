@@ -1810,11 +1810,13 @@
       "tags-description": "Meeleolu ja tegevused kirjutatakse siltidena, nii et iga Memos saab neid otsida.",
       "mood-prefix": "Meeleolu silt",
       "activity-prefix": "Tegevuse silt",
+      "goal-prefix": "Eesmärgi silt",
+      "weather-prefix": "Ilma silt",
       "activities-title": "Tegevused",
       "activities-description": "Valitavad tegevused.",
       "add-activity": "Uus tegevus",
       "goals-title": "Igapäevased eesmärgid",
-      "goals-description": "Märgitakse igas sissekandes ja salvestatakse kontrollnimekirjana.",
+      "goals-description": "Märgitakse igas sissekandes; täidetud eesmärgid salvestatakse siltidena.",
       "add-goal": "Uus eesmärk",
       "remove": "Eemalda {{name}}",
       "reminder-title": "Seeria meeldetuletus",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "Põhjuse silt",
       "impacts-title": "Põhjused",
       "impacts-description": "Põhjused, mida pakutakse küsimuse „Mis mõjutab sind kõige rohkem?“ all.",
+      "add-impact": "Uus põhjus",
       "view-title": "Päeviku ruumi vaade",
       "view-description": "Kuidas päeviku ruum sissekandeid näitab. Kui muudad vaadet päeviku ruumis, muutub see ka siin.",
       "own-view": "Hoia oma vaadet",
@@ -1943,7 +1946,8 @@
       "label": "Meeleseisund",
       "feelings": "Tunded",
       "impacts": "Põhjuseks",
-      "activities": "Tegin"
+      "activities": "Tegin",
+      "weather": "Ilm"
     }
   },
   "dawarich": {

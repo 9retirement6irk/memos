@@ -1810,11 +1810,13 @@
       "tags-description": "기분과 활동은 태그로 기록되어 어떤 Memos에서도 검색할 수 있습니다.",
       "mood-prefix": "기분 태그",
       "activity-prefix": "활동 태그",
+      "goal-prefix": "목표 태그",
+      "weather-prefix": "날씨 태그",
       "activities-title": "활동",
       "activities-description": "선택할 수 있는 활동.",
       "add-activity": "새 활동",
       "goals-title": "일일 목표",
-      "goals-description": "항목마다 체크하고 체크리스트로 저장합니다.",
+      "goals-description": "각 항목에서 체크하며, 달성한 목표는 태그로 저장됩니다.",
       "add-goal": "새 목표",
       "remove": "{{name}} 제거",
       "reminder-title": "연속 기록 알림",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "원인 태그",
       "impacts-title": "원인",
       "impacts-description": "“무엇이 가장 큰 영향을 주고 있나요?”에 표시할 원인.",
+      "add-impact": "새 원인",
       "view-title": "일기 스페이스 보기",
       "view-description": "일기 스페이스에서 항목을 보여 주는 방식. 일기 스페이스에서 보기를 바꾸면 여기도 바뀝니다.",
       "own-view": "별도 보기 유지",
@@ -1943,7 +1946,8 @@
       "label": "마음 상태",
       "feelings": "감정",
       "impacts": "영향을 준 것",
-      "activities": "한 일"
+      "activities": "한 일",
+      "weather": "날씨"
     }
   },
   "dawarich": {

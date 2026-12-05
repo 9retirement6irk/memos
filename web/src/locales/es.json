@@ -1811,11 +1811,13 @@
       "tags-description": "El ánimo y las actividades se escriben como etiquetas, así cualquier Memos puede buscarlas.",
       "mood-prefix": "Etiqueta de ánimo",
       "activity-prefix": "Etiqueta de actividad",
+      "goal-prefix": "Etiqueta de meta",
+      "weather-prefix": "Etiqueta del tiempo",
       "activities-title": "Actividades",
       "activities-description": "Las actividades entre las que elegir.",
       "add-activity": "Nueva actividad",
       "goals-title": "Metas diarias",
-      "goals-description": "Se marcan en cada entrada y se guardan como lista de verificación.",
+      "goals-description": "Se marcan en cada entrada; las que cumpliste se guardan como etiquetas.",
       "add-goal": "Nueva meta",
       "remove": "Quitar {{name}}",
       "reminder-title": "Recordatorio de racha",
@@ -1840,6 +1842,7 @@
       "impact-prefix": "Etiqueta de causa",
       "impacts-title": "Causas",
       "impacts-description": "Las causas que se ofrecen en «¿Qué es lo que más te está afectando?».",
+      "add-impact": "Nueva causa",
       "view-title": "Vista del espacio del diario",
       "view-description": "Cómo muestra sus entradas el espacio del diario. Si cambias la vista dentro del espacio del diario, también cambia aquí.",
       "own-view": "Mantener su propia vista",
@@ -1944,7 +1947,8 @@
       "label": "Estado de ánimo",
       "feelings": "Sentimientos",
       "impacts": "Por",
-      "activities": "Hice"
+      "activities": "Hice",
+      "weather": "Tiempo"
     }
   },
   "dawarich": {

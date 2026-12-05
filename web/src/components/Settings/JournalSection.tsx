@@ -1,16 +1,17 @@
-import { Button, Checkbox, Input, Select, Switch } from "@usememos/ui";
-import { PlusIcon, XIcon } from "lucide-react";
+import { Button, Input, Select, Switch } from "@usememos/ui";
+import { PlusIcon, SparklesIcon, XIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ActivityIconView } from "@/components/Journal/ActivityIconView";
+import { IMPACT_ICONS } from "@/components/Journal/JournalStatePanel";
 import { MemoDisplaySettingsContent } from "@/components/MemoDisplaySettingMenu";
 import { useAuth } from "@/contexts/AuthContext";
 import { ViewProvider } from "@/contexts/ViewContext";
 import { useJournalSettings, useSaveJournalSettings } from "@/hooks/useJournalQueries";
 import { useSpaces } from "@/hooks/useSpaceQueries";
 import { normalizePrefix, tagSegment } from "@/lib/journal/entry";
-import { IMPACTS } from "@/lib/journal/mood";
-import type { JournalSettings } from "@/lib/journal/settings";
+import { impactLabel, isBuiltInImpact } from "@/lib/journal/mood";
+import { impactsFromNames, type JournalSettings } from "@/lib/journal/settings";
 import { showErrorToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { ROUTES } from "@/router/routes";
@@ -127,6 +128,7 @@ const JournalSection = () => {
   const { settings, isLoaded } = useJournalSettings();
   const saveSettings = useSaveJournalSettings();
 
+  const impactName = (id: string) => impactLabel(id, settings.impacts, (builtIn) => t(`journal.impact.${builtIn}` as never));
   const save = (patch: Partial<JournalSettings>) => {
     saveSettings.mutate({ ...settings, ...patch }, { onError: (failure) => showErrorToast(failure.message) });
   };
@@ -283,25 +285,52 @@ const JournalSection = () => {
               className="w-36"
             />
           </SettingListItem>
+          <SettingListItem
+            label={t("journal.settings.goal-prefix")}
+            description={`#${normalizePrefix(settings.goalTagPrefix)}${tagSegment(settings.goals[0] ?? "") || "read"}`}
+          >
+            <SavedInput
+              aria-label={t("journal.settings.goal-prefix")}
+              value={settings.goalTagPrefix}
+              onSave={(value) => save({ goalTagPrefix: normalizePrefix(value) })}
+              className="w-36"
+            />
+          </SettingListItem>
+          <SettingListItem
+            label={t("journal.settings.weather-prefix")}
+            description={`#${normalizePrefix(settings.weatherTagPrefix)}clear/37f`}
+          >
+            <SavedInput
+              aria-label={t("journal.settings.weather-prefix")}
+              value={settings.weatherTagPrefix}
+              onSave={(value) => save({ weatherTagPrefix: normalizePrefix(value) })}
+              className="w-36"
+            />
+          </SettingListItem>
         </SettingList>
       </SettingGroup>
 
       <SettingGroup title={t("journal.settings.impacts-title")} description={t("journal.settings.impacts-description")} showSeparator>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3" data-journal-impacts="">
-          {IMPACTS.map((id) => (
-            <label key={id} className="mu-body flex min-h-8 cursor-pointer items-center gap-2.5">
-              <Checkbox
-                checked={!settings.hiddenImpacts.includes(id)}
-                onCheckedChange={(offered) =>
-                  save({
-                    hiddenImpacts: offered ? settings.hiddenImpacts.filter((hidden) => hidden !== id) : [...settings.hiddenImpacts, id],
-                  })
-                }
-              />
-              {t(`journal.impact.${id}` as never)}
-            </label>
-          ))}
-        </div>
+        <EditableList
+          items={settings.impacts.map((impact) => impactName(impact.id))}
+          label={t("journal.settings.impacts-title")}
+          addLabel={t("journal.settings.add-impact")}
+          render={(label, index) => {
+            const id = settings.impacts[index]?.id ?? "";
+            const Icon = (isBuiltInImpact(id) && IMPACT_ICONS[id]) || SparklesIcon;
+            return (
+              <span className="flex items-center gap-1.5">
+                <Icon className="mu-icon-sm" aria-hidden="true" />
+                {label}
+                <span className="mu-caption text-mu-text-secondary">
+                  #{normalizePrefix(settings.impactTagPrefix)}
+                  {id}
+                </span>
+              </span>
+            );
+          }}
+          onChange={(names) => save({ impacts: impactsFromNames(names, settings.impacts, impactName) })}
+        />
       </SettingGroup>
 
       <SettingGroup title={t("journal.settings.activities-title")} description={t("journal.settings.activities-description")} showSeparator>

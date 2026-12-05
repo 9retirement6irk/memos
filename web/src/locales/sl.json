@@ -1818,11 +1818,13 @@
       "tags-description": "Razpoloženje in dejavnosti se zapišejo kot oznake, zato jih lahko išče vsak Memos.",
       "mood-prefix": "Oznaka razpoloženja",
       "activity-prefix": "Oznaka dejavnosti",
+      "goal-prefix": "Oznaka cilja",
+      "weather-prefix": "Oznaka vremena",
       "activities-title": "Dejavnosti",
       "activities-description": "Dejavnosti za izbiro.",
       "add-activity": "Nova dejavnost",
       "goals-title": "Dnevni cilji",
-      "goals-description": "Odkljukajo se v vsakem vnosu in shranijo kot kontrolni seznam.",
+      "goals-description": "Odkljukajo se v vsakem vnosu; doseženi se shranijo kot oznake.",
       "add-goal": "Nov cilj",
       "remove": "Odstrani {{name}}",
       "reminder-title": "Opomnik za niz",
@@ -1847,6 +1849,7 @@
       "impact-prefix": "Oznaka vzroka",
       "impacts-title": "Vzroki",
       "impacts-description": "Vzroki, ponujeni pod »Kaj najbolj vpliva nate?«.",
+      "add-impact": "Nov vzrok",
       "view-title": "Pogled prostora dnevnika",
       "view-description": "Kako prostor dnevnika prikazuje vnose. Če spremeniš pogled v prostoru dnevnika, se spremeni tudi tukaj.",
       "own-view": "Obdrži lasten pogled",
@@ -1951,7 +1954,8 @@
       "label": "Razpoloženje",
       "feelings": "Občutki",
       "impacts": "Zaradi",
-      "activities": "Počel(a) sem"
+      "activities": "Počel(a) sem",
+      "weather": "Vreme"
     }
   },
   "dawarich": {

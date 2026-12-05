@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { composeEntry, moodFromTags, normalizePrefix, tagSegment, weatherLine } from "@/lib/journal/entry";
-import { defaultJournalSettings, withDefaults } from "@/lib/journal/settings";
+import { composeEntry, moodFromTags, normalizePrefix, tagSegment, weatherLine, weatherTag } from "@/lib/journal/entry";
+import { defaultJournalSettings, impactsFromNames, withDefaults } from "@/lib/journal/settings";
 import { groupPhotos, type SuggestionPhoto, spreadPick } from "@/lib/journal/suggestions";
 import { weatherAt, weatherKind } from "@/lib/journal/weather";
 import { formatDistance, projectRoute } from "@/lib/routeImage";
@@ -14,10 +14,12 @@ const base = {
   feelingTagPrefix: "felt/",
   impactTagPrefix: "impact/",
   activityTagPrefix: "did/",
+  goalTagPrefix: "goals/",
+  weatherTagPrefix: "weather/",
 };
 
 describe("journal entries", () => {
-  it("writes an entry stock Memos can read: heading, prompt, body, goals, weather, then tags", () => {
+  it("writes an entry stock Memos can read: heading, prompt, body, then tags for the mood, the goals met and the weather", () => {
     const content = composeEntry({
       ...base,
       heading: "Wednesday, November 11",
@@ -27,7 +29,7 @@ describe("journal entries", () => {
         { label: "Walk 30 minutes", done: true },
         { label: "Read", done: false },
       ],
-      weather: weatherLine(51, "fahrenheit", "partly cloudy"),
+      weather: { temperature: 51, unit: "fahrenheit", kind: "partly-cloudy" },
       mind: { valence: "pleasant", feelings: ["grateful", "made-up"], impacts: ["family"] },
       activities: ["family", "exercise"],
     });
@@ -37,11 +39,36 @@ describe("journal entries", () => {
         "## Wednesday, November 11",
         "> What made you smile?",
         "The dog found a stick twice his size.",
-        "- [x] Walk 30 minutes\n- [ ] Read",
-        "51°F, partly cloudy",
-        "#mood/pleasant #mood/today #felt/grateful #impact/family #did/family #did/exercise",
+        "#mood/pleasant #mood/today #felt/grateful #impact/family #did/family #did/exercise #goals/walk-30-minutes #weather/partly-cloudy/51f",
       ].join("\n\n") + "\n",
     );
+    expect(weatherLine(51, "fahrenheit", "partly cloudy")).toBe("51°F, partly cloudy");
+    expect(weatherTag({ temperature: -3.6, unit: "celsius", kind: "snow" }, "Weather")).toBe("#weather/snow/-4c");
+
+    // Without a prefix, goals and weather aren't written; a goal with no name that can be a tag isn't either.
+    const bare = composeEntry({
+      ...base,
+      body: "x",
+      goals: [
+        { label: "Read", done: true },
+        { label: "//", done: true },
+      ],
+      weather: { temperature: 51, unit: "fahrenheit", kind: "clear" },
+      goalTagPrefix: "",
+      weatherTagPrefix: "",
+    });
+    expect(bare).toBe("x\n");
+    expect(
+      composeEntry({
+        ...base,
+        body: "x",
+        goals: [
+          { label: "Read", done: true },
+          { label: "read", done: true },
+          { label: "Run", done: false },
+        ],
+      }),
+    ).toBe("x\n\n#goals/read\n");
   });
 
   it("leaves out an unanswered prompt and anything not picked", () => {
@@ -78,6 +105,37 @@ describe("journal entries", () => {
     expect(settings.space).toBe("spaces/journal");
     expect(settings.moodTagPrefix).toBe("mood/");
     expect(settings.activities.find((activity) => activity.id === "work")?.label).toBe("label:work");
+    // Every built-in cause, until the list is edited.
+    expect(settings.impacts).toHaveLength(18);
+    expect(settings.impacts[0]).toEqual({ id: "community" });
+  });
+
+  it("turns the causes left out by an older version into the list of causes", () => {
+    const defaults = defaultJournalSettings((id) => `label:${id}`);
+    const older = withDefaults({ hiddenImpacts: ["dating", "weather"] }, defaults);
+    expect(older.impacts).toHaveLength(16);
+    expect(older.impacts.map((impact) => impact.id)).not.toContain("dating");
+
+    // Once the list is saved it is what counts, and a broken item is dropped.
+    const saved = withDefaults(
+      { hiddenImpacts: ["dating"], impacts: [{ id: "dating" }, { id: "side-project", label: "Side project" }, { id: "" }] },
+      defaults,
+    );
+    expect(saved.impacts).toEqual([{ id: "dating" }, { id: "side-project", label: "Side project" }]);
+  });
+
+  it("edits the causes by name", () => {
+    const nameOf = (id: string) => ({ work: "Work", money: "Money", "side-project": "Side project" })[id] ?? id;
+    const current = [{ id: "work" }, { id: "side-project", label: "Side project" }];
+    // Removing one, and adding one of the user's own, tagged with its name.
+    expect(impactsFromNames(["Side project", "Night shifts"], current, nameOf)).toEqual([
+      { id: "side-project", label: "Side project" },
+      { id: "night-shifts", label: "Night shifts" },
+    ]);
+    // A built-in cause that was taken off comes back by its name, still translated; a second copy is not added.
+    expect(impactsFromNames(["Work", "Money", "work"], current, nameOf)).toEqual([{ id: "work" }, { id: "money" }]);
+    // A built-in cause can be given another name.
+    expect(impactsFromNames(["Job"], [], (id) => (id === "work" ? "Work" : id))).toEqual([{ id: "job", label: "Job" }]);
   });
 });
 

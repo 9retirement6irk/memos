@@ -1810,11 +1810,13 @@
       "tags-description": "A hangulat és a tevékenységek címkeként íródnak, így bármely Memos kereshet bennük.",
       "mood-prefix": "Hangulatcímke",
       "activity-prefix": "Tevékenységcímke",
+      "goal-prefix": "Célcímke",
+      "weather-prefix": "Időjáráscímke",
       "activities-title": "Tevékenységek",
       "activities-description": "A választható tevékenységek.",
       "add-activity": "Új tevékenység",
       "goals-title": "Napi célok",
-      "goals-description": "Minden bejegyzésben kipipálhatók, és ellenőrzőlistaként mentődnek.",
+      "goals-description": "Minden bejegyzésben kipipálhatók; a teljesítettek címkeként mentődnek.",
       "add-goal": "Új cél",
       "remove": "{{name}} eltávolítása",
       "reminder-title": "Sorozat-emlékeztető",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "Okcímke",
       "impacts-title": "Okok",
       "impacts-description": "A „Mi hat rád a legjobban?” alatt felkínált okok.",
+      "add-impact": "Új ok",
       "view-title": "A napló terének nézete",
       "view-description": "Hogyan sorolja fel a napló tere a bejegyzéseket. Ha a napló terében módosítod a nézetet, itt is módosul.",
       "own-view": "Saját nézet megtartása",
@@ -1943,7 +1946,8 @@
       "label": "Lelkiállapot",
       "feelings": "Érzések",
       "impacts": "Ami miatt",
-      "activities": "Csináltam"
+      "activities": "Csináltam",
+      "weather": "Időjárás"
     }
   },
   "dawarich": {

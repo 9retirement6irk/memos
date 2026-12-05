@@ -1810,11 +1810,13 @@
       "tags-description": "Mood and activities are written as tags, so any Memos can search them.",
       "mood-prefix": "Mood tag",
       "activity-prefix": "Activity tag",
+      "goal-prefix": "Goal tag",
+      "weather-prefix": "Weather tag",
       "activities-title": "Activities",
       "activities-description": "The activities to pick from.",
       "add-activity": "New activity",
       "goals-title": "Daily goals",
-      "goals-description": "Ticked off in each entry and saved as a checklist.",
+      "goals-description": "Ticked off in each entry; the ones you met are saved as tags.",
       "add-goal": "New goal",
       "remove": "Remove {{name}}",
       "reminder-title": "Streak reminder",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "Cause tag",
       "impacts-title": "Causes",
       "impacts-description": "The causes offered under “What's having the biggest impact?”.",
+      "add-impact": "New cause",
       "view-title": "Journal Space view",
       "view-description": "How the journal Space lists its entries. Changing the view while in the journal Space changes it here too.",
       "own-view": "Keep its own view",
@@ -1943,7 +1946,8 @@
       "label": "State of mind",
       "feelings": "Feelings",
       "impacts": "Because of",
-      "activities": "Did"
+      "activities": "Did",
+      "weather": "Weather"
     }
   },
   "dawarich": {

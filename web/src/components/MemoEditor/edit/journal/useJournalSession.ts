@@ -122,9 +122,9 @@ export const useJournalSession = ({
         prompt: settings.showPrompt ? t(`journal.prompt.p${draft.prompt}` as never) : undefined,
         body,
         goals: settings.goals.map((label) => ({ label, done: draft.goalsDone.includes(label) })),
-        weather: draft.weather
-          ? `${draft.weather.temperature}°${draft.weather.unit === "fahrenheit" ? "F" : "C"}, ${t(`journal.weather.${draft.weather.kind}` as never)}`
-          : undefined,
+        goalTagPrefix: settings.goalTagPrefix,
+        weather: draft.weather,
+        weatherTagPrefix: settings.weatherTagPrefix,
         mind: draft.mind,
         mindKind: "today",
         activities: draft.activities.filter((id) => settings.activities.some((activity) => activity.id === id)),

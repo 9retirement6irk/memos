@@ -48,7 +48,16 @@ describe("journalState", () => {
   });
 
   it("leaves tags it does not know, and memos without journal tags, alone", () => {
-    expect(journalState(["trip", "felt/nonsense", "impact/unknown", "mood/sub/deep"], settings)).toBeNull();
+    expect(journalState(["trip", "felt/nonsense", "impact/sub/deep", "mood/sub/deep"], settings)).toBeNull();
+    // A cause is the user's to name, so one that isn't in the list (any more) is still drawn, like an activity.
+    const own = journalState(["impact/night-shifts", "impact/old-cause"], {
+      ...settings,
+      impacts: [{ id: "night-shifts", label: "Night shifts" }],
+    });
+    expect(own?.impacts).toEqual([
+      { id: "night-shifts", tag: "impact/night-shifts", label: "Night shifts" },
+      { id: "old-cause", tag: "impact/old-cause", label: undefined },
+    ]);
     const state = journalState(["felt/nonsense", "felt/calm"], settings);
     expect(state?.feelings.map((item) => item.id)).toEqual(["calm"]);
     expect(state?.shownTags).toEqual(["felt/calm"]);
@@ -131,10 +140,42 @@ describe("JournalStatePanel", () => {
     expect(panel).not.toBeNull();
     expect(container.querySelectorAll("[data-journal-scale] > [data-step]")).toHaveLength(7);
     expect(container.querySelector("[data-journal-scale] > [data-chosen]")).toHaveAttribute("data-step", "pleasant");
-    expect(container.querySelectorAll("[data-journal-tile]")).toHaveLength(2);
+    // What the day held is drawn like the feelings and causes: a chip with a small icon, not a tile.
+    expect(container.querySelector("[data-journal-tile]")).toBeNull();
+    const reading = screen.getByRole("button", { name: "Reading" });
+    expect(reading.className).toBe(screen.getByRole("button", { name: "Family" }).className);
     expect(container.querySelectorAll("button")).toHaveLength(1 + 2 + 1 + 2);
     fireEvent.click(screen.getByRole("button", { name: "Reading" }));
     expect(onTagClick).toHaveBeenCalledWith("did/reading");
+  });
+
+  it("draws the goals met and the weather from the entry's tags, each filtering by its tag", () => {
+    const tagged = { ...settings, goals: ["Worked Out", "Read"] };
+    const state = journalState(["mood/pleasant", "goals/worked-out", "goals/old-goal", "Weather/Clear/37F"], tagged);
+    expect(state?.goals).toEqual([
+      { id: "worked-out", tag: "goals/worked-out", label: "Worked Out" },
+      { id: "old-goal", tag: "goals/old-goal", label: "old-goal" },
+    ]);
+    expect(state?.weather).toEqual({ tag: "Weather/Clear/37F", kind: "clear", temperature: 37, unit: "fahrenheit" });
+    expect(state?.shownTags).toEqual(["mood/pleasant", "goals/worked-out", "goals/old-goal", "weather/clear/37f"]);
+    // Not weather: no such sky, or no temperature.
+    expect(journalState(["weather/lovely/70f"], tagged)).toBeNull();
+    expect(journalState(["weather/clear"], tagged)).toBeNull();
+    expect(journalState(["weather/snow/-4c"], tagged)?.weather).toMatchObject({ kind: "snow", temperature: -4, unit: "celsius" });
+    // An entry from before these were tags keeps its checklist and weather line as text: no chips for those.
+    expect(journalState([], tagged)).toBeNull();
+
+    if (!state) throw new Error("no state");
+    const onTagClick = vi.fn();
+    const { container } = render(<JournalStatePanel state={state} onTagClick={onTagClick} />);
+    expect(container.querySelectorAll("[data-journal-goal]")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Worked Out" }));
+    expect(onTagClick).toHaveBeenCalledWith("goals/worked-out");
+    const weather = container.querySelector("[data-journal-weather]");
+    expect(weather).toHaveAttribute("data-journal-weather", "clear");
+    expect(weather).toHaveTextContent("37°F");
+    fireEvent.click(weather?.querySelector("button") as HTMLElement);
+    expect(onTagClick).toHaveBeenLastCalledWith("Weather/Clear/37F");
   });
 
   it("shows plain items without a click handler", () => {

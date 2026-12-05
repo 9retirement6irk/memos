@@ -1810,11 +1810,13 @@
       "tags-description": "Stimmung und Aktivitäten werden als Tags geschrieben, damit jedes Memos sie durchsuchen kann.",
       "mood-prefix": "Stimmungs-Tag",
       "activity-prefix": "Aktivitäts-Tag",
+      "goal-prefix": "Ziel-Tag",
+      "weather-prefix": "Wetter-Tag",
       "activities-title": "Aktivitäten",
       "activities-description": "Die Aktivitäten zur Auswahl.",
       "add-activity": "Neue Aktivität",
       "goals-title": "Tägliche Ziele",
-      "goals-description": "In jedem Eintrag abgehakt und als Checkliste gespeichert.",
+      "goals-description": "In jedem Eintrag abgehakt; die erreichten werden als Tags gespeichert.",
       "add-goal": "Neues Ziel",
       "remove": "{{name}} entfernen",
       "reminder-title": "Serie-Erinnerung",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "Ursachen-Tag",
       "impacts-title": "Ursachen",
       "impacts-description": "Die Ursachen, die unter „Was beeinflusst dich am meisten?“ angeboten werden.",
+      "add-impact": "Neue Ursache",
       "view-title": "Ansicht des Tagebuch-Space",
       "view-description": "Wie der Tagebuch-Space seine Einträge auflistet. Änderst du die Ansicht im Tagebuch-Space, ändert sie sich auch hier.",
       "own-view": "Eigene Ansicht behalten",
@@ -1943,7 +1946,8 @@
       "label": "Gemütszustand",
       "feelings": "Gefühle",
       "impacts": "Wegen",
-      "activities": "Gemacht"
+      "activities": "Gemacht",
+      "weather": "Wetter"
     }
   },
   "dawarich": {

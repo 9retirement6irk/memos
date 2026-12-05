@@ -1810,11 +1810,13 @@
       "tags-description": "Tâm trạng và hoạt động được ghi dưới dạng thẻ, để bất kỳ Memos nào cũng tìm được.",
       "mood-prefix": "Thẻ tâm trạng",
       "activity-prefix": "Thẻ hoạt động",
+      "goal-prefix": "Thẻ mục tiêu",
+      "weather-prefix": "Thẻ thời tiết",
       "activities-title": "Hoạt động",
       "activities-description": "Các hoạt động để chọn.",
       "add-activity": "Hoạt động mới",
       "goals-title": "Mục tiêu hằng ngày",
-      "goals-description": "Được đánh dấu trong mỗi mục và lưu thành danh sách kiểm tra.",
+      "goals-description": "Được đánh dấu trong mỗi mục; những mục tiêu đã đạt được lưu dưới dạng thẻ.",
       "add-goal": "Mục tiêu mới",
       "remove": "Xóa {{name}}",
       "reminder-title": "Lời nhắc giữ chuỗi",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "Thẻ nguyên nhân",
       "impacts-title": "Nguyên nhân",
       "impacts-description": "Các nguyên nhân được đưa ra trong “Điều gì đang ảnh hưởng đến bạn nhiều nhất?”.",
+      "add-impact": "Nguyên nhân mới",
       "view-title": "Chế độ xem không gian nhật ký",
       "view-description": "Cách không gian nhật ký liệt kê các mục. Đổi chế độ xem trong không gian nhật ký cũng đổi ở đây.",
       "own-view": "Giữ chế độ xem riêng",
@@ -1943,7 +1946,8 @@
       "label": "Trạng thái tâm trí",
       "feelings": "Cảm xúc",
       "impacts": "Vì",
-      "activities": "Đã làm"
+      "activities": "Đã làm",
+      "weather": "Thời tiết"
     }
   },
   "dawarich": {

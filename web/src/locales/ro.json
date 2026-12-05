@@ -1814,11 +1814,13 @@
       "tags-description": "Dispoziția și activitățile sunt scrise ca etichete, ca orice Memos să le poată căuta.",
       "mood-prefix": "Etichetă de dispoziție",
       "activity-prefix": "Etichetă de activitate",
+      "goal-prefix": "Etichetă de obiectiv",
+      "weather-prefix": "Etichetă de vreme",
       "activities-title": "Activități",
       "activities-description": "Activitățile din care alegi.",
       "add-activity": "Activitate nouă",
       "goals-title": "Obiective zilnice",
-      "goals-description": "Bifate în fiecare intrare și salvate ca listă de verificare.",
+      "goals-description": "Bifate în fiecare intrare; cele îndeplinite sunt salvate ca etichete.",
       "add-goal": "Obiectiv nou",
       "remove": "Elimină {{name}}",
       "reminder-title": "Memento pentru serie",
@@ -1843,6 +1845,7 @@
       "impact-prefix": "Etichetă de cauză",
       "impacts-title": "Cauze",
       "impacts-description": "Cauzele oferite la „Ce te influențează cel mai mult?”.",
+      "add-impact": "Cauză nouă",
       "view-title": "Afișarea spațiului jurnalului",
       "view-description": "Cum își listează intrările spațiul jurnalului. Dacă schimbi afișarea în spațiul jurnalului, se schimbă și aici.",
       "own-view": "Păstrează o afișare proprie",
@@ -1947,7 +1950,8 @@
       "label": "Stare de spirit",
       "feelings": "Sentimente",
       "impacts": "Din cauza",
-      "activities": "Am făcut"
+      "activities": "Am făcut",
+      "weather": "Vreme"
     }
   },
   "dawarich": {

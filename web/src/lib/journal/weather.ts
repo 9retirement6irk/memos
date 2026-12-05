@@ -6,6 +6,19 @@
 
 export type WeatherKind = "clear" | "mostly-clear" | "partly-cloudy" | "cloudy" | "fog" | "drizzle" | "rain" | "snow" | "thunderstorm";
 
+/** Every sky, in the order they clear up. */
+export const WEATHER_KINDS: readonly WeatherKind[] = [
+  "clear",
+  "mostly-clear",
+  "partly-cloudy",
+  "cloudy",
+  "fog",
+  "drizzle",
+  "rain",
+  "snow",
+  "thunderstorm",
+];
+
 export interface Weather {
   temperature: number;
   unit: "fahrenheit" | "celsius";

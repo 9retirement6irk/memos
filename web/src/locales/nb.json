@@ -1810,11 +1810,13 @@
       "tags-description": "Humør og aktiviteter skrives som tagger, så enhver Memos kan søke i dem.",
       "mood-prefix": "Humørtagg",
       "activity-prefix": "Aktivitetstagg",
+      "goal-prefix": "Måltagg",
+      "weather-prefix": "Værtagg",
       "activities-title": "Aktiviteter",
       "activities-description": "Aktivitetene du kan velge mellom.",
       "add-activity": "Ny aktivitet",
       "goals-title": "Daglige mål",
-      "goals-description": "Krysses av i hvert innlegg og lagres som sjekkliste.",
+      "goals-description": "Krysses av i hver oppføring; de du nådde, lagres som tagger.",
       "add-goal": "Nytt mål",
       "remove": "Fjern {{name}}",
       "reminder-title": "Påminnelse om rekke",
@@ -1839,6 +1841,7 @@
       "impact-prefix": "Årsakstagg",
       "impacts-title": "Årsaker",
       "impacts-description": "Årsakene som tilbys under «Hva påvirker deg mest?».",
+      "add-impact": "Ny årsak",
       "view-title": "Visning av dagbokområdet",
       "view-description": "Hvordan dagbokområdet viser innleggene sine. Endrer du visningen i dagbokområdet, endres den her også.",
       "own-view": "Behold egen visning",
@@ -1943,7 +1946,8 @@
       "label": "Sinnstilstand",
       "feelings": "Følelser",
       "impacts": "På grunn av",
-      "activities": "Gjorde"
+      "activities": "Gjorde",
+      "weather": "Vær"
     }
   },
   "dawarich": {
