@@ -1,6 +1,7 @@
 package textextraction
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"hash/fnv"
@@ -8,7 +9,6 @@ import (
 	"net/http"
 	"regexp"
 	"slices"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -226,7 +226,7 @@ func (s *Service) ReadDueDrawings(ctx context.Context) error {
 	budget := maxReadsPerScan
 	for _, userID := range users {
 		if ctx.Err() != nil {
-			return nil
+			break
 		}
 		if err := s.readUserDrawings(ctx, userID, byUser[userID], settings.ReadDrawingsSince, read, &budget); err != nil {
 			slog.Warn("failed to read a user's drawings", slog.Int("userID", int(userID)), slog.String("error", err.Error()))
@@ -245,12 +245,15 @@ func (s *Service) readUserDrawings(ctx context.Context, userID int32, drawings [
 	record.note(drawings, since, now)
 
 	// Changed drawings first, then older ones, each oldest first.
-	sort.SliceStable(drawings, func(i, j int) bool {
-		a, b := record.Drawings[drawings[i].UID], record.Drawings[drawings[j].UID]
-		if (a.Waiting != "") != (b.Waiting != "") {
-			return a.Waiting != ""
+	slices.SortStableFunc(drawings, func(a, b *store.Attachment) int {
+		first, second := record.Drawings[a.UID].Waiting != "", record.Drawings[b.UID].Waiting != ""
+		if first != second {
+			if first {
+				return -1
+			}
+			return 1
 		}
-		return drawings[i].ID < drawings[j].ID
+		return cmp.Compare(a.ID, b.ID)
 	})
 	var failure error
 	for _, drawing := range drawings {

@@ -5,8 +5,7 @@ import (
 	"image"
 	"image/color"
 	"image/jpeg"
-	// A drawing is a PNG; one made from a photo may be a JPEG inside.
-	_ "image/png"
+	_ "image/png" // A drawing is a PNG; one made from a photo may be a JPEG inside.
 
 	"github.com/disintegration/imaging"
 	"github.com/pkg/errors"
