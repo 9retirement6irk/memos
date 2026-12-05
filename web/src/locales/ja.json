@@ -1839,6 +1839,7 @@
       "impact-prefix": "要因のタグ",
       "impacts-title": "要因",
       "impacts-description": "「何がいちばん影響していますか？」に表示する要因。",
+      "add-impact": "新しい要因",
       "view-title": "ジャーナルのスペースの表示",
       "view-description": "ジャーナルのスペースでのエントリーの並べ方。ジャーナルのスペースで表示を変えると、ここも変わります。",
       "own-view": "独自の表示を使う",

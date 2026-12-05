@@ -1842,6 +1842,7 @@
       "impact-prefix": "Étiquette de cause",
       "impacts-title": "Causes",
       "impacts-description": "Les causes proposées sous « Qu’est-ce qui vous influence le plus ? ».",
+      "add-impact": "Nouvelle cause",
       "view-title": "Affichage de l’espace journal",
       "view-description": "Comment l’espace journal liste ses entrées. Changer l’affichage dans l’espace journal le change aussi ici.",
       "own-view": "Garder son propre affichage",

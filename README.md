@@ -46,7 +46,8 @@ chooses which Spaces are listed.
 - **Moods:** modelled on Apple's State of Mind.
   - Rate the whole day or right now, on a seven-step scale from very unpleasant to very pleasant.
   - Optionally add feeling words (Apple's 38) and what had the biggest impact (Apple's 18
-    causes).
+    causes to start with; in Settings → Journal you can take any off the list and add your own,
+    as with activities).
   - **Log how I feel** in the ＋ menu adds a quick check-in to any memo.
   - A **State of mind** panel at the foot of the memo shows the mood on its scale, the feelings,
     what they were because of, and the activities you did as icon tiles. It replaces the line of

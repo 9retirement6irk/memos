@@ -107,6 +107,13 @@ export const IMPACTS = [
 ] as const;
 export type Impact = (typeof IMPACTS)[number];
 
+/** Whether a cause is one of the built-in ones, whose name is translated; any other is the user's own. */
+export const isBuiltInImpact = (id: string): id is Impact => (IMPACTS as readonly string[]).includes(id);
+
+/** A cause's name: the user's own name for it, the built-in one in the reader's language, or the tag itself. */
+export const impactLabel = (id: string, impacts: readonly { id: string; label?: string }[], builtIn: (id: Impact) => string): string =>
+  impacts.find((impact) => impact.id === id)?.label || (isBuiltInImpact(id) ? builtIn(id) : id);
+
 export interface StateOfMind {
   valence?: Valence;
   kind?: FeelingKind;
@@ -139,9 +146,7 @@ export const mindTags = (mind: StateOfMind, kind: FeelingKind, prefixes: MindTag
     `#${mood}${mind.valence}`,
     `#${mood}${mind.kind ?? kind}`,
     ...mind.feelings.filter((id) => id in FEELINGS).map((id) => `#${normalizePrefix(prefixes.feelingTagPrefix)}${id}`),
-    ...mind.impacts
-      .filter((id) => (IMPACTS as readonly string[]).includes(id))
-      .map((id) => `#${normalizePrefix(prefixes.impactTagPrefix)}${id}`),
+    ...mind.impacts.filter((id) => id && !id.includes("/")).map((id) => `#${normalizePrefix(prefixes.impactTagPrefix)}${id}`),
   ];
 };
 
@@ -168,6 +173,7 @@ export const mindFromTags = (tags: readonly string[], prefixes: MindTagPrefixes)
     valence,
     kind: valence ? (moodValues.includes("now") ? "now" : "today") : undefined,
     feelings: segmentsAfter(tags, prefixes.feelingTagPrefix).filter((id) => id in FEELINGS),
-    impacts: segmentsAfter(tags, prefixes.impactTagPrefix).filter((id) => (IMPACTS as readonly string[]).includes(id)),
+    // Any cause, since the list is the user's to edit and an entry keeps the ones it was written with.
+    impacts: [...new Set(segmentsAfter(tags, prefixes.impactTagPrefix).filter((id) => id && !id.includes("/")))],
   };
 };

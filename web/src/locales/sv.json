@@ -1839,6 +1839,7 @@
       "impact-prefix": "Orsakstagg",
       "impacts-title": "Orsaker",
       "impacts-description": "Orsakerna som erbjuds under ”Vad påverkar dig mest?”.",
+      "add-impact": "Ny orsak",
       "view-title": "Vy för dagboksutrymmet",
       "view-description": "Hur dagboksutrymmet listar sina inlägg. Ändrar du vyn i dagboksutrymmet ändras den här också.",
       "own-view": "Behåll en egen vy",
