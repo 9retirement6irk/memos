@@ -30,6 +30,9 @@ vi.mock("@/hooks/useJournalQueries", async () => {
   return { useJournalSettings: () => ({ settings }) };
 });
 
+// The deck a #flashcards memo draws asks who is signed in.
+vi.mock("@/hooks/useCurrentUser", () => ({ default: () => undefined }));
+
 vi.mock("@/components/MemoEditor/view/useTagNavigation", () => ({ useTagNavigation: () => mockState.tagClick }));
 
 vi.mock("@/contexts/MentionResolutionContext", () => ({

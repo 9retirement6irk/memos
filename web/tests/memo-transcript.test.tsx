@@ -41,7 +41,7 @@ describe("a recording's player", () => {
       <AudioAttachmentItem filename="voice.webm" sourceUrl="/file/voice" mimeType="audio/webm" onTranscribe={onTranscribe} transcribing />,
     );
     open();
-    const busy = screen.getByRole("button", { name: "Transcribing..." });
+    const busy = screen.getByRole("button", { name: "Transcribing…" });
     expect(busy).toHaveAttribute("aria-busy", "true");
     fireEvent.click(busy);
 
