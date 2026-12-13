@@ -136,6 +136,17 @@ describe("the draft of an edit", () => {
       expect(draft.baseUpdateTime).toBe(memoUpdateTimeKey(memo));
     });
 
+    it("keeps a timestamp-only change and leaves an untouched server timestamp alone", () => {
+      const memo = memoOf();
+      const date = new Date("2024-01-01T12:00:00Z");
+      const view = open(memo);
+      act(() => api.dispatch(api.actions.setTimestamps({ createTime: date })));
+      view.unmount();
+      expect(cacheService.loadDraft(KEY).updateTime).toBeUndefined();
+      const state = initialEditorState({ memo, draftKey: KEY });
+      expect(state.timestamps).toEqual({ createTime: date, updateTime: SAVED_AT });
+    });
+
     it("drops the draft again when the text is put back as it was", () => {
       const view = open(memoOf());
       act(() => api.dispatch(api.actions.updateContent("changed")));
@@ -152,19 +163,6 @@ describe("the draft of an edit", () => {
       view.unmount();
 
       expect(cacheService.has(KEY)).toBe(false);
-    });
-
-    it("leaves nothing behind once saved, though the editor is cleared after the save, so the next edit asks nothing", () => {
-      const view = open(memoOf());
-      act(() => api.dispatch(api.actions.updateContent("about to be saved")));
-      // useMemoSave: the draft is discarded, then the editor's state is reset.
-      act(() => api.discardDraft());
-      act(() => api.dispatch(api.actions.reset()));
-      view.unmount();
-
-      expect(cacheService.has(KEY)).toBe(false);
-      const savedNow = memoOf({ content: "about to be saved", updateTime: timestampFromDate(new Date("2026-11-29T09:00:00Z")) });
-      expect(initialEditorState({ memo: savedNow, draftKey: KEY }).restoredEditDraft).toBeUndefined();
     });
 
     it("leaves nothing behind once a save has reset the editor", async () => {

@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { cacheService } from "@/components/MemoEditor/edit/services/cacheService";
 import { useAuth } from "@/contexts/AuthContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { discardOutboxForUser, loadOutbox } from "@/lib/offline/outbox";
@@ -19,6 +20,11 @@ export const useSignOut = () => {
   return useCallback(async () => {
     await loadOutbox();
     if (currentUser) await discardOutboxForUser(currentUser.name);
+    try {
+      if (currentUser) await cacheService.discardOnSignOut(currentUser.name);
+    } catch (error) {
+      console.error("Could not clear local drafts", error);
+    }
     await logout();
     try {
       const keysToRemove: string[] = [];

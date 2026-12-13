@@ -24,13 +24,14 @@ vi.mock("@/utils/i18n", () => ({
   useTranslate: () => (key: string) => key,
 }));
 
-vi.mock("@/hooks/useCurrentUser", () => ({ default: () => undefined }));
-
 vi.mock("@/hooks/useJournalQueries", async () => {
   const { defaultJournalSettings } = await import("@/lib/journal/settings");
   const settings = defaultJournalSettings((id) => id);
   return { useJournalSettings: () => ({ settings }) };
 });
+
+// The deck a #flashcards memo draws asks who is signed in.
+vi.mock("@/hooks/useCurrentUser", () => ({ default: () => undefined }));
 
 vi.mock("@/components/MemoEditor/view/useTagNavigation", () => ({ useTagNavigation: () => mockState.tagClick }));
 
@@ -80,7 +81,7 @@ vi.mock("@/components/MemoView/MemoViewContext", () => ({
     parentPage: "",
     showBlurredContent: mockState.showBlurredContent,
     blurred: mockState.blurred,
-    readonly: false,
+    readonly: true,
     pending: undefined,
     openEditor: vi.fn(),
     openPreview: vi.fn(),

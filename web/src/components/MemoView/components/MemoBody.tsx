@@ -10,7 +10,6 @@ import { AttachmentGallery, MemoMetadataRows, PdfAttachment } from "@/components
 import { isInlinePdf, separateAttachments } from "@/components/MemoMetadata/Attachment/attachmentHelpers";
 import { isReferenceRelation } from "@/components/MemoMetadata/Relation/relationHelpers";
 import { useInstance } from "@/contexts/InstanceContext";
-import useCurrentUser from "@/hooks/useCurrentUser";
 import { useJournalSettings } from "@/hooks/useJournalQueries";
 import { flashcardDeck } from "@/lib/flashcards";
 import { journalState } from "@/lib/journal/state";
@@ -18,7 +17,7 @@ import { isPdfMarkup } from "@/lib/pdfMarkup";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import { filterInlineManagedAttachments } from "@/utils/managed-attachment";
-import { canManageMemo } from "@/utils/user";
+import { isCreatorOrInstanceAdmin } from "@/utils/user";
 import { MemoReactionListView } from "../../MemoReactionListView";
 import { useMemoHandlers } from "../hooks";
 import { useMemoTranscription } from "../hooks/useMemoTranscription";
@@ -41,6 +40,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   const {
     memo,
     creator,
+    currentUser,
     parentPage,
     showBlurredContent,
     blurred,
@@ -53,11 +53,14 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
     toggleBlurVisibility,
   } = useMemoViewContext();
 
-  const { handleMemoContentClick, handleMemoContentDoubleClick } = useMemoHandlers({ readonly, openEditor, openPreview });
+  const { handleMemoContentClick, handleMemoContentDoubleClick } = useMemoHandlers({
+    readonly,
+    openEditor,
+    openPreview,
+  });
 
   const referencedMemos = memo.relations.filter(isReferenceRelation);
   const hasText = memo.content.trim() !== "";
-  const currentUser = useCurrentUser();
   // Memoized so AttachmentListView's own useMemo chain keeps its cache across body renders.
   const attachmentOnlyItems = useMemo(
     () => filterInlineManagedAttachments(memo.content, memo.attachments),
@@ -77,7 +80,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   // A recording already on the memo can be transcribed into it, by whoever may edit the memo.
   const { profile } = useInstance();
   const transcription = useMemoTranscription(memo.name);
-  const canTranscribe = Boolean(profile.aiFeatures?.transcription) && !readonly && canManageMemo(memo, currentUser);
+  const canTranscribe = Boolean(profile.aiFeatures?.transcription) && !readonly && isCreatorOrInstanceAdmin(memo, currentUser);
   // A memo tagged #flashcards draws its cards as a deck, below the rest of its text.
   const deck = useMemo(() => flashcardDeck(memo.content, memo.tags), [memo.content, memo.tags]);
 
@@ -133,7 +136,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
             <AttachmentGallery
               visual={visual}
               onImagePreview={openPreview}
-              drawings={{ memo, canEdit: !readonly && canManageMemo(memo, currentUser) }}
+              drawings={{ memo, canEdit: !readonly && isCreatorOrInstanceAdmin(memo, currentUser) }}
             />
             {pdfs.map((attachment) => (
               <PdfAttachment
@@ -141,7 +144,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
                 attachment={attachment}
                 memoName={memo.name}
                 memo={memo}
-                canEdit={!readonly && canManageMemo(memo, currentUser)}
+                canEdit={!readonly && isCreatorOrInstanceAdmin(memo, currentUser)}
               />
             ))}
             <MemoMetadataRows

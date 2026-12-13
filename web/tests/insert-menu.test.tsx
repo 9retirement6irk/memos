@@ -37,20 +37,9 @@ beforeAll(() => {
   Element.prototype.releasePointerCapture = vi.fn();
 });
 
-const viewToggles = {
-  onToggleFocusMode: vi.fn(),
-};
-
 const richMode = { isSourceMode: false, onToggle: vi.fn() };
 
-/** `hosted` mirrors an editor whose presentation belongs to a host (the global composer). */
-const renderMenu = (
-  onInsertImages = vi.fn(),
-  isSaving = false,
-  hosted = false,
-  sourceMode = richMode,
-  onAttachFiles?: (files: File[]) => void,
-) =>
+const renderMenu = (onInsertImages = vi.fn(), isSaving = false, sourceMode = richMode, onAttachFiles?: (files: File[]) => void) =>
   render(
     <EditorProvider>
       <InsertMenu
@@ -59,7 +48,6 @@ const renderMenu = (
         onLocationChange={vi.fn()}
         onInsertImages={onInsertImages}
         onAudioRecorderClick={vi.fn()}
-        viewToggles={hosted ? undefined : viewToggles}
         sourceMode={sourceMode}
       />
     </EditorProvider>,
@@ -67,7 +55,7 @@ const renderMenu = (
 
 describe("InsertMenu", () => {
   test("offers Immich photos only once the user has connected Immich", () => {
-    renderMenu(vi.fn(), false, false, richMode, vi.fn());
+    renderMenu(vi.fn(), false, richMode, vi.fn());
     fireEvent.click(screen.getByRole("button", { name: "common.add" }));
     expect(screen.queryByRole("menuitem", { name: "immich.insert" })).not.toBeInTheDocument();
   });
@@ -76,7 +64,7 @@ describe("InsertMenu", () => {
     immich.connection = { configured: true, url: "http://immich.example.com" };
     try {
       const onInsertImages = vi.fn();
-      renderMenu(onInsertImages, false, false, richMode, vi.fn());
+      renderMenu(onInsertImages, false, richMode, vi.fn());
       fireEvent.click(screen.getByRole("button", { name: "common.add" }));
       expect(screen.queryByRole("menuitem", { name: "immich.insert" })).not.toBeInTheDocument();
 
@@ -93,7 +81,7 @@ describe("InsertMenu", () => {
     dawarich.connection = { configured: true, url: "http://dawarich.example.com" };
     mealie.connection = { configured: true, url: "http://mealie.example.com" };
     try {
-      renderMenu(vi.fn(), false, false, richMode, vi.fn());
+      renderMenu(vi.fn(), false, richMode, vi.fn());
       fireEvent.click(screen.getByRole("button", { name: "common.add" }));
       const labels = screen.getAllByRole("menuitem").map((item) => item.textContent);
       const location = labels.indexOf("editor.insert-menu.add-location");
@@ -109,20 +97,20 @@ describe("InsertMenu", () => {
   });
 
   test("offers no recipes until Mealie is connected", () => {
-    renderMenu(vi.fn(), false, false, richMode, vi.fn());
+    renderMenu(vi.fn(), false, richMode, vi.fn());
     fireEvent.click(screen.getByRole("button", { name: "common.add" }));
     expect(screen.queryByRole("menuitem", { name: "mealie.insert" })).not.toBeInTheDocument();
   });
 
   test("offers Add scents, after the recipes, once the settings say where the scents are", () => {
-    const { unmount } = renderMenu(vi.fn(), false, false, richMode, vi.fn());
+    const { unmount } = renderMenu(vi.fn(), false, richMode, vi.fn());
     fireEvent.click(screen.getByRole("button", { name: "common.add" }));
     expect(screen.queryByRole("menuitem", { name: "scents.insert" })).not.toBeInTheDocument();
     unmount();
 
     journal.scents = { wearing: "input_text.wearing_now", fragrances: "", rooms: [] };
     try {
-      renderMenu(vi.fn(), false, false, richMode, vi.fn());
+      renderMenu(vi.fn(), false, richMode, vi.fn());
       fireEvent.click(screen.getByRole("button", { name: "common.add" }));
       fireEvent.click(screen.getByRole("menuitem", { name: "scents.insert" }));
       expect(screen.getByTestId("scent-card")).toBeInTheDocument();
@@ -144,12 +132,27 @@ describe("InsertMenu", () => {
       "editor.audio-recorder.trigger",
       "editor.insert-menu.link-memo",
       "editor.insert-menu.add-location",
-      "editor.focus-mode",
     ]);
   });
 
-  test("drops focus mode but keeps source mode when a host owns the editor's presentation", () => {
-    renderMenu(vi.fn(), false, true);
+  test("offers focus mode above Markdown mode in Add and omits the standalone toolbar button", () => {
+    const onExpand = vi.fn();
+    render(
+      <EditorProvider>
+        <EditorToolbar onSave={vi.fn()} onAudioRecorderClick={vi.fn()} onExpand={onExpand} sourceMode={richMode} onInsertImages={vi.fn()} />
+      </EditorProvider>,
+    );
+
+    expect(screen.queryByRole("button", { name: "editor.focus-mode" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "common.add" }));
+    const item = screen.getByRole("menuitem", { name: "editor.focus-mode" });
+    expect(item.nextElementSibling).toBe(screen.getByRole("menuitemcheckbox", { name: "editor.markdown-mode" }));
+    fireEvent.click(item);
+    expect(onExpand).toHaveBeenCalledOnce();
+  });
+
+  test("keeps Markdown mode available when expansion is unavailable", () => {
+    renderMenu();
 
     fireEvent.click(screen.getByRole("button", { name: "common.add" }));
 
@@ -160,7 +163,7 @@ describe("InsertMenu", () => {
 
   test.each([false, true])("shows source mode as a checkbox item that toggles it (on: %s)", (isSourceMode) => {
     const onToggle = vi.fn();
-    renderMenu(vi.fn(), false, false, { isSourceMode, onToggle });
+    renderMenu(vi.fn(), false, { isSourceMode, onToggle });
 
     fireEvent.click(screen.getByRole("button", { name: "common.add" }));
     const item = screen.getByRole("menuitemcheckbox", { name: "editor.markdown-mode" });
@@ -203,13 +206,7 @@ describe("InsertMenu", () => {
 
     render(
       <EditorProvider initialEditorState={state}>
-        <EditorToolbar
-          onSave={vi.fn()}
-          onAudioRecorderClick={vi.fn()}
-          viewToggles={viewToggles}
-          sourceMode={richMode}
-          onInsertImages={vi.fn()}
-        />
+        <EditorToolbar onSave={vi.fn()} onAudioRecorderClick={vi.fn()} sourceMode={richMode} onInsertImages={vi.fn()} />
       </EditorProvider>,
     );
 
