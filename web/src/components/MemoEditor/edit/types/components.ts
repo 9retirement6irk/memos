@@ -62,20 +62,13 @@ export interface EditSessionProps {
 }
 
 export interface EditorContentProps {
+  onFocusModeExit?: () => void;
   onSuggestTags?: (content: string) => void;
   placeholder?: string;
   sourceMode: EditorSourceModeToggle;
   /** Invoked by the in-editor save shortcut (Cmd/Ctrl+Enter). */
   onSubmit: () => void;
   onFiles: (files: File[], origin: EditorFileOrigin) => void;
-}
-
-/**
- * The ＋ menu's view toggles. They change how the editor presents itself
- * inline, so a hosted editor omits the whole group.
- */
-export interface EditorViewToggles {
-  onToggleFocusMode: () => void;
 }
 
 /** Journaling mode's switch: a checked item in the ＋ menu, offered for new memos of their own. */
@@ -93,6 +86,7 @@ export interface EditorSourceModeToggle {
 }
 
 export interface EditorToolbarProps {
+  onExpand?: () => void;
   onSave: () => void;
   onCancel?: () => void;
   memoName?: string;
@@ -105,7 +99,6 @@ export interface EditorToolbarProps {
   /** The audience the draft started with: a new memo placed in a Space leaves it for the Space's members, and returns to it. */
   defaultVisibility?: Visibility;
   onAudioRecorderClick: () => void;
-  viewToggles?: EditorViewToggles;
   sourceMode: EditorSourceModeToggle;
   onInsertImages: (files: File[]) => void;
   /** Opens the drawing sheet for a new drawing. */
@@ -142,11 +135,6 @@ export interface AudioRecorderPanelProps {
   isTranscribing?: boolean;
 }
 
-export interface FocusModeOverlayProps {
-  isActive: boolean;
-  onToggle: () => void;
-}
-
 export interface FocusModeExitButtonProps {
   /** "minimize" collapses inline focus mode back into the page; "close" dismisses a host-owned frame. */
   action: "minimize" | "close";
@@ -154,13 +142,13 @@ export interface FocusModeExitButtonProps {
 }
 
 export interface InsertMenuProps {
+  onExpand?: () => void;
   isUploading?: boolean;
   isSaving?: boolean;
   location?: Location;
   onLocationChange: (location?: Location) => void;
   memoName?: string;
   onAudioRecorderClick?: () => void;
-  viewToggles?: EditorViewToggles;
   sourceMode: EditorSourceModeToggle;
   onInsertImages: (files: File[]) => void;
   onDrawingClick?: () => void;

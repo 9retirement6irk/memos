@@ -34,6 +34,7 @@ describe("icon sizes", () => {
   it("leaves Lucide's stroke to the package instead of setting it by hand", () => {
     // Drawn artwork (illustrations, the avatar fallback, the title's slash, mood faces, the mood line, quiz scores) sets its own strokes.
     const allowed = [
+      "components/AboutLandscape.tsx",
       "components/Placeholder/InkIllustration.tsx",
       "components/UserAvatar.tsx",
       "components/AppSidebar/SpaceSwitcher.tsx",

@@ -5,7 +5,6 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useSpaceContext } from "@/contexts/SpaceContext";
 import { updateDevicePreferences, useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { useUpdateUserGeneralSetting } from "@/hooks/useUserQueries";
-import { canKeepReadingCopy, clearReadingCopy, syncImageCache } from "@/lib/offline/reading-copy";
 import { extractSpaceUidFromName } from "@/lib/space-display";
 import { UserSetting_GeneralSetting, UserSetting_GeneralSettingSchema } from "@/types/proto/api/user_service_pb";
 import { loadLocale, useTranslate } from "@/utils/i18n";
@@ -30,13 +29,6 @@ const PreferencesSection = () => {
   const showSpaceInSidebar = (space: string, shown: boolean) => {
     const hidden = devicePreferences.hiddenSidebarSpaces.filter((name) => name !== space);
     updateDevicePreferences({ hiddenSidebarSpaces: shown ? hidden : [...hidden, space] });
-  };
-
-  // Turning the reading copy off deletes it at once; turning it on lets it fill again.
-  const handleKeepOnDeviceChange = (keepOnDevice: boolean) => {
-    updateDevicePreferences({ keepOnDevice });
-    if (!keepOnDevice) void clearReadingCopy();
-    void syncImageCache(Boolean(currentUser));
   };
 
   const handleLocaleSelectChange = (locale: Locale) => {
@@ -207,20 +199,6 @@ const PreferencesSection = () => {
               aria-label={t("memo.full-width")}
               checked={devicePreferences.fullWidth}
               onCheckedChange={(fullWidth) => updateDevicePreferences({ fullWidth })}
-            />
-          </SettingListItem>
-
-          <SettingListItem
-            label={t("offline.keep-on-device")}
-            // A browser only lets the app start with no network on HTTPS or localhost. Elsewhere
-            // the switch stays in place, off, and says why.
-            description={canKeepReadingCopy() ? t("offline.keep-on-device-description") : t("offline.needs-https")}
-          >
-            <Switch
-              aria-label={t("offline.keep-on-device")}
-              checked={canKeepReadingCopy() && devicePreferences.keepOnDevice}
-              disabled={!canKeepReadingCopy()}
-              onCheckedChange={handleKeepOnDeviceChange}
             />
           </SettingListItem>
 

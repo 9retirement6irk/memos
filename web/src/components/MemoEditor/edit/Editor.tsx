@@ -5,7 +5,7 @@ import { memoSlashMenu } from "@/components/Flashcards/editor/slashMenu";
 import { useIsAero } from "@/hooks/useAppearance";
 import { useTagCounts } from "@/hooks/useUserQueries";
 import { aeroEditorIcons } from "@/lib/aero-editor-icons";
-import { MEMO_FOCUS_EDITOR_THEME, memoEditorLabels } from "@/lib/memo-markdown";
+import { memoEditorLabels } from "@/lib/memo-markdown";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import { useTranslate } from "@/utils/i18n";
@@ -26,7 +26,7 @@ interface EditorProps {
   onFiles: (files: File[], origin: EditorFileOrigin) => void;
   /** Invoked by the in-editor save shortcut (Cmd/Ctrl+Enter). */
   onSubmit: () => void;
-  isFocusMode?: boolean;
+  onFocusModeExit?: () => void;
   /** Rich text, or the whole memo as Markdown text. Switching changes no text. */
   mode?: EditorMode;
   /** The draft's attachments, so images of managed attachments show. */
@@ -44,7 +44,8 @@ const EDITOR_ATTRIBUTES = {
 
 /** The composer's editor: MemoMarkdown, editable, with the composer's extensions, behind the EditorController contract. */
 const Editor = forwardRef(function Editor(props: EditorProps, ref: React.ForwardedRef<EditorController>) {
-  const { className, value, placeholder, onContentChange, onFiles, onSubmit, isFocusMode, mode, attachments } = props;
+  const { className, value, placeholder, onContentChange, onFiles, onSubmit, onFocusModeExit, mode, attachments } = props;
+  const isFocusMode = Boolean(onFocusModeExit);
   const t = useTranslate();
   const editorRef = useRef<MarkdownEditorInstance | null>(null);
   // The extensions read the latest callbacks through refs, written after commit so
@@ -52,9 +53,11 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
   const onContentChangeRef = useRef(onContentChange);
   const tagActionRef = useRef<TagAction | undefined>(undefined);
   const onFilesRef = useRef(onFiles);
+  const onFocusModeExitRef = useRef(onFocusModeExit);
   useLayoutEffect(() => {
     onContentChangeRef.current = onContentChange;
     onFilesRef.current = onFiles;
+    onFocusModeExitRef.current = onFocusModeExit;
     tagActionRef.current = props.onSuggestTags ? { label: t("editor.suggest-tags"), request: props.onSuggestTags } : undefined;
   });
   // A user can only author their own memos. Reuse the current-user stats query
@@ -99,6 +102,11 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
       ...buildEditorExtensions({
         getTagAction: () => tagActionRef.current,
         getTags: () => tagsRef.current,
+        onEscape: () => {
+          if (!onFocusModeExitRef.current) return false;
+          onFocusModeExitRef.current();
+          return true;
+        },
         onFiles: (files, origin) => onFilesRef.current(files, origin),
         // Read once, like the rest: the popup keeps the language the composer opened in.
         emojiLabel: t("editor.blocks.emoji"),
@@ -122,11 +130,11 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
 
   return (
     <div
-      className={cn("relative flex w-full flex-col items-start justify-start bg-inherit", isFocusMode && "min-h-0 flex-1", className)}
+      className={cn("relative flex w-full flex-col items-start justify-start bg-inherit", isFocusMode && "min-h-0 flex-auto", className)}
       data-focus-mode={isFocusMode || undefined}
       data-source-mode={mode === "source" || undefined}
     >
-      <div className={cn("memo-editor-scroller w-full text-base leading-6", isFocusMode && "min-h-0 flex-1")}>
+      <div className={cn("memo-editor-scroller w-full text-base leading-6", isFocusMode && "min-h-0 flex-auto")}>
         <MemoMarkdown
           key={isAero ? "aero" : "standard"}
           editorRef={editorRef}
@@ -140,7 +148,6 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
           extensions={extensions}
           slashMenu={false}
           attributes={EDITOR_ATTRIBUTES}
-          theme={isFocusMode ? MEMO_FOCUS_EDITOR_THEME : undefined}
           icons={icons}
           className="memo-editor-root"
         />

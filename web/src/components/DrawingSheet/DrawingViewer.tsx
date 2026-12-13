@@ -15,7 +15,7 @@ import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { getAttachmentUrl } from "@/utils/attachment";
 import { useTranslate } from "@/utils/i18n";
-import { canManageAttachment, canManageMemo } from "@/utils/user";
+import { canManageAttachment, isCreatorOrInstanceAdmin } from "@/utils/user";
 import { DrawingDialogPopup, FloatingAction, FloatingBar, FloatingRow } from "./DrawingFrame";
 import DrawingSheet from "./DrawingSheet";
 import {
@@ -188,7 +188,8 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
       throw new DrawingActionError("editor.drawing.unavailable");
     });
     const sourceGone = annotate && !current.attachments.some((item) => item.name === initialAttachment.name);
-    if (!canEdit || !canManageMemo(current, currentUser) || sourceGone) throw new DrawingActionError("editor.drawing.unavailable");
+    if (!canEdit || !isCreatorOrInstanceAdmin(current, currentUser) || sourceGone)
+      throw new DrawingActionError("editor.drawing.unavailable");
     const byName = new Map(current.attachments.map((item) => [item.name, item]));
     const saved = new Map<string, Attachment>();
     // Each new file, by the page it belongs after (itself, for a new page).

@@ -42,7 +42,7 @@ const InsertMenu = (props: InsertMenuProps) => {
   const t = useTranslate();
   const { actions, dispatch, getState } = useEditorContext();
   const relations = useEditorSelector((s) => s.metadata.relations);
-  const { location: initialLocation, onLocationChange, viewToggles, sourceMode, isUploading: isUploadingProp } = props;
+  const { location: initialLocation, onLocationChange, sourceMode, isUploading: isUploadingProp } = props;
 
   const [linkDialogOpen, setLinkDialogOpen] = useState(false);
   const [locationDialogOpen, setLocationDialogOpen] = useState(false);
@@ -63,6 +63,7 @@ const InsertMenu = (props: InsertMenuProps) => {
   const { settings: journalSettings } = useJournalSettings();
   const scentsAvailable = Boolean(hasScents(journalSettings.scents) && props.onAttachFiles);
   const createTime = useEditorSelector((s) => s.timestamps.createTime);
+  const returningFromMenu = useRef(false);
   const inlineImageInputRef = useRef<HTMLInputElement>(null);
 
   const convertHeic = useHeicConversion();
@@ -188,8 +189,20 @@ const InsertMenu = (props: InsertMenuProps) => {
 
   return (
     <>
-      <Menu.Root modal={false}>
-        <Tooltip.Root>
+      <Menu.Root
+        modal={false}
+        onOpenChange={(open, details) => {
+          returningFromMenu.current = !open && details.reason === "escape-key";
+        }}
+      >
+        <Tooltip.Root
+          onOpenChange={(open, details) => {
+            // Escape restores focus to Add. Don't immediately open a tooltip
+            // that would consume the next Escape meant for the dialog.
+            if (open && returningFromMenu.current && details.reason === "trigger-focus") details.cancel();
+            if (open) returningFromMenu.current = false;
+          }}
+        >
           <Tooltip.Trigger
             render={
               <Menu.Trigger
@@ -234,13 +247,9 @@ const InsertMenu = (props: InsertMenuProps) => {
               </Menu.Item>
             ),
           )}
-          {/* How the composer presents itself. Focus mode is absent when a host owns the
-              editor's presentation; Markdown mode (the editor's source mode) only changes how
-              the text is edited, so every composer has it. Checked while on.
-              The code glyph says this mode shows the markup. */}
           <Menu.Separator />
-          {viewToggles && (
-            <Menu.Item onClick={viewToggles.onToggleFocusMode} icon={<Maximize2Icon />}>
+          {props.onExpand && (
+            <Menu.Item onClick={props.onExpand} icon={<Maximize2Icon />}>
               {t("editor.focus-mode")}
             </Menu.Item>
           )}

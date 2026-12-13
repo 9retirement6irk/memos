@@ -18,7 +18,7 @@ import { readPageLinks } from "@/lib/pdfLinks";
 import { markupFilename, pdfMarkups, placeMarkups, renderPdfPage } from "@/lib/pdfMarkup";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
-import { canManageAttachment, canManageMemo } from "@/utils/user";
+import { canManageAttachment, isCreatorOrInstanceAdmin } from "@/utils/user";
 
 const PAGE_KEY = "pdf-page:";
 const pageKey = (page: number) => `${PAGE_KEY}${page}`;
@@ -73,7 +73,7 @@ const PdfMarkup = ({ pdf, attachment, memo, initialPage, onClose }: Props) => {
     const current = await memoServiceClient.getMemo({ name: memo.name }).catch(() => {
       throw new DrawingActionError("editor.drawing.unavailable");
     });
-    if (!canManageMemo(current, currentUser) || !current.attachments.some((item) => item.name === attachment.name)) {
+    if (!isCreatorOrInstanceAdmin(current, currentUser) || !current.attachments.some((item) => item.name === attachment.name)) {
       throw new DrawingActionError("editor.drawing.unavailable");
     }
     const markups = pdfMarkups(attachment, current.attachments);

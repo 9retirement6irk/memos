@@ -23,6 +23,7 @@ export interface EditorExtensionsOptions {
   /** Known tags, read when the popup asks for items. */
   getTags: () => string[];
   getTagAction?: () => TagAction | undefined;
+  onEscape?: () => boolean;
   onFiles: (files: File[], origin: EditorFileOrigin) => void;
   /** Accessible name of the emoji popup. */
   emojiLabel: string;
@@ -73,6 +74,7 @@ export function buildEditorExtensions({
   getTags,
   getTagAction,
   onFiles,
+  onEscape,
   emojiLabel,
   textColourLabels,
 }: EditorExtensionsOptions): Extension[] {
@@ -125,6 +127,8 @@ export function buildEditorExtensions({
     }),
     // ":tada" lists emoji by name; a pick writes the emoji itself. The list loads on first use.
     emoji({ label: emojiLabel }),
+    // Leave focus mode before the default keymap selects the whole block.
+    { name: "focusModeEscape", keymap: { Escape: () => onEscape?.() ?? false } },
     // Pasted files join the attachment list (a paste carries no placement
     // gesture); dropped files land where they were dropped.
     fileHandler({
