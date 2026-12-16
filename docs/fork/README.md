@@ -1,6 +1,6 @@
 # Notes for working on this fork
 
-Read these before changing the fork's code, after the repository's `AGENTS.md`.
+Read these before changing the fork's code, after the repository's `AGENTS.md`, whose "This Fork" section holds the standing rules in short.
 
 - [`agent-guide.md`](agent-guide.md): the fork's rules, its CI, how to merge upstream, and what the fork adds to stock Memos.
 - [`handoff.md`](handoff.md): decisions already made, known open problems, and dead ends.
