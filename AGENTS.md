@@ -3,6 +3,13 @@
 Repository instructions for AI coding agents. Keep this file short, concrete, and tied to commands that actually work in this
 repo. If a fact here conflicts with source files or CI config, trust the source file and update this guide.
 
+## This Fork
+
+This repository is the fork `9retirement6irk/memos`, not upstream `usememos/memos`. Before changing anything, read
+`docs/fork/agent-guide.md` (the fork's rules, CI and features) and `docs/fork/handoff.md` (decisions made and open problems).
+Where they differ from this file, they win: in particular, this fork never changes the database schema. Keep both current
+in the same PR as the change that makes them wrong.
+
 ## Project Snapshot
 
 Memos is a self-hosted note-taking app.
