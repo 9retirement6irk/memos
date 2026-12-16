@@ -31,6 +31,8 @@ Memo content uses 16px text on 24px lines with 12px between blocks; the editor k
 
 Code blocks use lazy-loaded `@pierre/highlights` tokens as editor decorations, without an HTML conversion. GitHub Light and GitHub Dark Dimmed colors follow the document's color scheme; ordinary text and structural punctuation keep the editor's text color. Unsupported languages, unavailable WebAssembly, or browsers without `light-dark()` colors leave the code as plain text. Highlighting never changes the saved Markdown.
 
+When sanitization would discard content such as a script or an untrusted iframe, `sanitizeMemoHtml` returns `null`. The editor shows the original HTML block as text. For inline HTML it shows the original tags and still renders Markdown between them. Ordinary wrappers such as `<picture>` go through DOMPurify so allowed children such as `<img>` can render.
+
 ## Data
 
 - **Reads are by name.** `useMemoByName` (`hooks/useMemoQueries.ts`) returns the freshest copy of the memo any query holds (a list, a comment page, the calendar month, a detail, a shared memo) and fetches the detail only when nothing holds it. A card in a list therefore costs no request beyond the list's, follows the list's refetches, and never refetches on its own.
@@ -126,6 +128,8 @@ When text generation is configured, the `#` picker in new and existing top-level
 - **In a card** (`frameless`): the card is the frame, so the session has no background, border or padding of its own outside focus mode. `MemoView` flips its body into the session by name and keeps its header, frame and reactions mounted.
 - **Inline** (Home, panels): the session brings its own frame. Choosing **Focus mode** from the `+` menu opens a modal in place. The editor stays mounted through expansion and collapse so selection, undo and attachments survive. Escape, the backdrop and the minimize button return to the inline editor.
 - **Hosted** (`onFocusModeExit`): the global composer opens directly in a dialog (`contexts/GlobalMemoEditorContext.tsx`). Closing it keeps the independent global draft and returns focus to its trigger.
+
+**Preferences → This device → Edit in focus mode** controls how an existing top-level memo opens for editing. It defaults to inline editing. Entering or leaving focus mode during an edit updates the same browser preference. Saving, cancelling, composing a new memo and editing comments leave it unchanged.
 
 Escape dismisses the innermost editor popup first. Leaving focus mode in a calendar or map panel keeps the panel open. The inline toolbar and attachment previews sit outside the closed focus dialog so their own dialogs can show a backdrop.
 

@@ -62,6 +62,7 @@ describe("PreferencesSection", () => {
 
     fireEvent.click(screen.getByRole("switch", { name: "memo.link-preview" }));
     fireEvent.click(screen.getByRole("switch", { name: "setting.preference.double-click-edit" }));
+    fireEvent.click(screen.getByRole("switch", { name: "setting.preference.edit-in-focus-mode" }));
     fireEvent.click(screen.getByRole("switch", { name: "memo.compact-mode" }));
     fireEvent.click(screen.getByRole("switch", { name: "memo.full-width" }));
     fireEvent.click(screen.getByRole("switch", { name: "memo.include-comments" }));
@@ -70,6 +71,7 @@ describe("PreferencesSection", () => {
       linkPreview: false,
       doubleClickEdit: true,
       hiddenSidebarSpaces: [],
+      editInFocusMode: true,
       compactMode: true,
       fullWidth: true,
       includeComments: true,

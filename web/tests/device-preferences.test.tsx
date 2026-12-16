@@ -16,6 +16,7 @@ describe("device preferences", () => {
       linkPreview: true,
       doubleClickEdit: false,
       hiddenSidebarSpaces: [],
+      editInFocusMode: false,
       compactMode: false,
       fullWidth: false,
       includeComments: false,
@@ -32,6 +33,7 @@ describe("device preferences", () => {
       linkPreview: false,
       doubleClickEdit: false,
       hiddenSidebarSpaces: [],
+      editInFocusMode: false,
       compactMode: true,
       fullWidth: false,
       includeComments: false,
@@ -71,13 +73,14 @@ describe("device preferences", () => {
   it("reads saved values and ignores malformed ones", () => {
     localStorage.setItem(
       DEVICE_PREFERENCES_KEY,
-      JSON.stringify({ linkPreview: false, doubleClickEdit: "yes", hiddenSidebarSpaces: "all" }),
+      JSON.stringify({ linkPreview: false, doubleClickEdit: "yes", hiddenSidebarSpaces: "all", editInFocusMode: 1 }),
     );
     const { result } = renderHook(() => useDevicePreferences());
     expect(result.current).toEqual({
       linkPreview: false,
       doubleClickEdit: false,
       hiddenSidebarSpaces: [],
+      editInFocusMode: false,
       compactMode: false,
       fullWidth: false,
       includeComments: false,
@@ -88,11 +91,12 @@ describe("device preferences", () => {
   it("persists updates and shares them with every reader", () => {
     const first = renderHook(() => useDevicePreferences());
     const second = renderHook(() => useDevicePreferences());
-    act(() => updateDevicePreferences({ doubleClickEdit: true, includeComments: true }));
+    act(() => updateDevicePreferences({ doubleClickEdit: true, editInFocusMode: true, includeComments: true }));
     const expected = {
       linkPreview: true,
       doubleClickEdit: true,
       hiddenSidebarSpaces: [],
+      editInFocusMode: true,
       compactMode: false,
       fullWidth: false,
       includeComments: true,
