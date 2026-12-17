@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { paintMode } from "@/components/DrawingSheet/paintMode";
+import { paintModes } from "@/components/DrawingSheet/paintMode";
 import { extensionFileUrl, getExtensions, parseExtensions, refreshExtensions } from "@/lib/extensions";
 import { themeEditorIcons } from "@/lib/extensions/editor-icons";
 import {
@@ -13,10 +13,11 @@ import {
   resolveTheme,
   themeLabel,
 } from "@/utils/theme";
-import { installExtensions, samplePlugin, sampleTheme } from "./helpers/extensions";
+import { installExtensions, otherTheme, samplePlugin, sampleTheme } from "./helpers/extensions";
 
 const root = document.documentElement;
 const t = (key: string) => key;
+const none = { themes: [], plugins: [] };
 
 const preferDark = (dark: boolean) =>
   vi.stubGlobal(
@@ -38,23 +39,26 @@ afterEach(() => {
 
 describe("parseExtensions", () => {
   it("reads a theme and a plugin", () => {
-    const { theme, plugin } = parseExtensions({ extensions: [sampleTheme, samplePlugin] });
-    expect(theme?.manifest.themes.map((entry) => entry.value)).toEqual(["sample-system", "sample", "sample-dark"]);
-    expect(theme?.manifest.appFrame).toBe(true);
-    expect(plugin?.manifest.paintMode?.labels.fr).toBe("Peinture");
+    const { themes, plugins } = parseExtensions({ extensions: [sampleTheme, samplePlugin, otherTheme] });
+    expect(themes.map((theme) => theme.manifest.id)).toEqual(["sample", "other"]);
+    expect(themes[0].manifest.themes.map((entry) => entry.value)).toEqual(["sample-system", "sample", "sample-dark"]);
+    expect(themes[0].manifest.appFrame).toBe(true);
+    expect(plugins[0].manifest.paintMode?.labels.fr).toBe("Peinture");
+    // One of each id: a second with the same id is left out.
+    expect(parseExtensions({ extensions: [sampleTheme, { ...sampleTheme, revision: "again" }] }).themes).toHaveLength(1);
   });
 
   it("leaves out what is not well formed", () => {
-    expect(parseExtensions(null)).toEqual({});
+    expect(parseExtensions(null)).toEqual(none);
     expect(
       parseExtensions({ extensions: [{ kind: "theme", revision: "r", manifest: { kind: "theme", id: "x", name: "X", version: "1" } }] }),
-    ).toEqual({});
+    ).toEqual(none);
     // A plugin in the theme slot is not a theme.
-    expect(parseExtensions({ extensions: [{ ...samplePlugin, kind: "theme" }] })).toEqual({});
-    const { theme } = parseExtensions({
+    expect(parseExtensions({ extensions: [{ ...samplePlugin, kind: "theme" }] })).toEqual(none);
+    const { themes } = parseExtensions({
       extensions: [{ ...sampleTheme, manifest: { ...sampleTheme.manifest, themes: [{ labels: {} }, "x", { value: "only" }] } }],
     });
-    expect(theme?.manifest.themes).toEqual([
+    expect(themes[0].manifest.themes).toEqual([
       { value: "only", appearance: "only", dark: false, themeColor: undefined, system: undefined, labels: {}, signIn: false },
     ]);
   });
@@ -79,6 +83,31 @@ describe("a theme extension", () => {
     ]);
   });
 
+  it("lists every theme extension's themes, in the order the extensions were installed", () => {
+    installExtensions(sampleTheme, otherTheme);
+    expect(
+      getThemeOptions()
+        .map((option) => option.value)
+        .slice(4),
+    ).toEqual(["sample-system", "sample", "sample-dark", "other"]);
+    loadTheme("other");
+    expect(root).toHaveAttribute("data-theme", "other-look");
+    // Removing one theme leaves the other's themes, and falls back from a theme that went with it.
+    installExtensions(sampleTheme);
+    expect(isKnownTheme("other")).toBe(false);
+    expect(isKnownTheme("sample")).toBe(true);
+  });
+
+  it("gives a theme value two extensions both name to the first", () => {
+    installExtensions(sampleTheme, {
+      ...otherTheme,
+      manifest: { ...otherTheme.manifest, themes: [{ value: "sample", appearance: "stolen", labels: {} }] },
+    });
+    loadTheme("sample");
+    expect(root).toHaveAttribute("data-theme", "sample-light");
+    expect(getThemeOptions().filter((option) => option.value === "sample")).toHaveLength(1);
+  });
+
   it("names a theme in the reader's language, then English", () => {
     installExtensions(sampleTheme);
     const option = getThemeOptions()[4];
@@ -89,9 +118,16 @@ describe("a theme extension", () => {
 
   it("links its stylesheet, and unlinks it when the extension goes", () => {
     installExtensions(sampleTheme);
-    expect(document.getElementById("memos-extension-theme")).toHaveAttribute("href", "/api/extensions/theme/files/rev1/theme.css");
+    const links = () => Array.from(document.head.querySelectorAll("link[data-extension-theme]")).map((link) => link.getAttribute("href"));
+    installExtensions(sampleTheme);
+    expect(links()).toEqual(["/api/extensions/theme/files/rev1/theme.css"]);
+    // A second theme's stylesheet is linked beside the first's.
+    installExtensions(sampleTheme, otherTheme);
+    expect(links()).toEqual(["/api/extensions/theme/files/rev1/theme.css", "/api/extensions/theme/files/rev9/other.css"]);
+    installExtensions(otherTheme);
+    expect(links()).toEqual(["/api/extensions/theme/files/rev9/other.css"]);
     installExtensions();
-    expect(document.getElementById("memos-extension-theme")).toBeNull();
+    expect(links()).toEqual([]);
   });
 
   it("draws its themes: data-theme, the dark mark and the browser chrome's color", () => {
@@ -177,7 +213,7 @@ describe("refreshExtensions", () => {
       vi.fn(async () => new Response(JSON.stringify({ extensions: [sampleTheme] }), { status: 200 })),
     );
     await refreshExtensions();
-    expect(getExtensions().theme?.manifest.name).toBe("Sample");
+    expect(getExtensions().themes[0].manifest.name).toBe("Sample");
     expect(JSON.parse(localStorage.getItem("memos-extensions") ?? "{}").extensions).toHaveLength(1);
   });
 
@@ -190,25 +226,45 @@ describe("refreshExtensions", () => {
       }),
     );
     await refreshExtensions();
-    expect(getExtensions().theme?.revision).toBe("rev1");
+    expect(getExtensions().themes[0].revision).toBe("rev1");
   });
 });
 
-describe("a plugin's paint mode", () => {
-  it("is absent without a plugin, so the drawing sheet shows no way in", () => {
-    expect(paintMode("en")).toBeNull();
+describe("plugins' paint modes", () => {
+  it("are absent without a plugin, so the drawing sheet shows no way in", () => {
+    expect(paintModes("en")).toEqual([]);
     // A plugin that provides something else adds no paint mode either.
     installExtensions({ ...samplePlugin, manifest: { ...samplePlugin.manifest, paintMode: undefined } });
-    expect(paintMode("en")).toBeNull();
+    expect(paintModes("en")).toEqual([]);
   });
 
-  it("is described by the plugin's manifest, in the reader's language", () => {
+  it("are described by each plugin's manifest, in the reader's language", () => {
     installExtensions(samplePlugin);
-    const mode = paintMode("fr-CA");
-    expect(mode).toMatchObject({ name: "Peinture", iconUrl: "/api/extensions/plugin/files/rev2/icon.png", sideWidth: 80, fullHeight: 500 });
-    expect(paintMode("ja")?.name).toBe("Paint");
-    // The same object each render, and the same layer whatever the language.
-    expect(paintMode("fr-CA")).toBe(paintMode("fr-CA"));
-    expect(paintMode("ja")?.Layer).toBe(mode?.Layer);
+    const [mode] = paintModes("fr-CA");
+    expect(mode).toMatchObject({
+      id: "sample-paint",
+      name: "Peinture",
+      iconUrl: "/api/extensions/plugin/files/rev2/icon.png",
+      sideWidth: 80,
+      fullHeight: 500,
+    });
+    expect(paintModes("ja")[0].name).toBe("Paint");
+    // The same array each render, and the same layer whatever the language.
+    expect(paintModes("fr-CA")).toBe(paintModes("fr-CA"));
+    expect(paintModes("ja")[0].Layer).toBe(mode.Layer);
+  });
+
+  it("come one from each plugin that has one", () => {
+    const second = {
+      ...samplePlugin,
+      revision: "rev5",
+      manifest: { ...samplePlugin.manifest, id: "second", paintMode: { labels: { en: "Second" } } },
+    };
+    installExtensions(samplePlugin, second);
+    expect(paintModes("en").map((mode) => [mode.id, mode.name])).toEqual([
+      ["sample-paint", "Paint"],
+      ["second", "Second"],
+    ]);
+    expect(paintModes("en")[0].Layer).not.toBe(paintModes("en")[1].Layer);
   });
 });

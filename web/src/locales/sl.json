@@ -1396,7 +1396,6 @@
       "plugin-help": "Doda funkcijo, na primer način slikanja za risbe.",
       "none": "Nič ni nameščeno",
       "upload": "Naloži zip",
-      "replace": "Zamenjaj",
       "remove": "Odstrani",
       "installed": "{{name}} je nameščeno.",
       "removed": "{{name}} je odstranjeno."

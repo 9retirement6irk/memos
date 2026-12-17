@@ -1393,7 +1393,6 @@
       "plugin-help": "Ajoute une fonction, par exemple un mode peinture pour les dessins.",
       "none": "Rien d'installé",
       "upload": "Importer un zip",
-      "replace": "Remplacer",
       "remove": "Retirer",
       "installed": "{{name}} est installé.",
       "removed": "{{name}} a été retiré."

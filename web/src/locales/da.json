@@ -1428,7 +1428,6 @@
       "plugin-help": "Tilføjer en funktion, f.eks. en maletilstand til tegninger.",
       "none": "Intet installeret",
       "upload": "Upload zip",
-      "replace": "Erstat",
       "remove": "Fjern",
       "installed": "{{name}} er installeret.",
       "removed": "{{name}} blev fjernet."

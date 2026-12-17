@@ -1382,7 +1382,6 @@
       "plugin-help": "添加一项功能，例如绘图的绘画模式。",
       "none": "未安装",
       "upload": "上传 zip",
-      "replace": "替换",
       "remove": "移除",
       "installed": "已安装 {{name}}。",
       "removed": "已移除 {{name}}。"

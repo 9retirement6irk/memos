@@ -1393,7 +1393,6 @@
       "plugin-help": "Dodaje značajku, primjerice način slikanja za crteže.",
       "none": "Ništa nije instalirano",
       "upload": "Prenesi zip",
-      "replace": "Zamijeni",
       "remove": "Ukloni",
       "installed": "{{name}} je instalirano.",
       "removed": "{{name}} je uklonjeno."

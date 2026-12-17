@@ -1396,7 +1396,6 @@
       "plugin-help": "Dodaje funkcję, na przykład tryb malowania dla rysunków.",
       "none": "Nic nie zainstalowano",
       "upload": "Prześlij zip",
-      "replace": "Zastąp",
       "remove": "Usuń",
       "installed": "Zainstalowano {{name}}.",
       "removed": "Usunięto {{name}}."
