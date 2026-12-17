@@ -1397,8 +1397,9 @@
     "text-extraction": {
       "description": "Lukee tekstin kuvista, piirroksista ja skannatuista PDF-tiedostoista pyydettäessä. Tiedosto lähetetään joka kerta tässä valitulle palveluntarjoajalle.",
       "model-help": "Jätä tyhjäksi käyttääksesi mallia {{model}}.",
+      "model-required": "Pakollinen OpenAI-yhteensopivalle palveluntarjoajalle: sen tarjoaman, kuvia lukevan mallin nimi.",
       "off": "Pois",
-      "provider-help": "Anthropic- (Claude) tai Gemini-palveluntarjoaja yllä olevasta luettelosta.",
+      "provider-help": "Anthropicin (Claude), Geminin, OpenAI:n, OpenRouterin tai OpenAI-yhteensopiva palveluntarjoaja yllä olevasta luettelosta.",
       "title": "Tekstin poiminta",
       "read-drawings": "Lue piirrokset tallennettaessa",
       "read-drawings-help": "Jokaisen uuden tai muutetun piirroksen käsiala luetaan ja lisätään muistion tekstin alle, mistä haku löytää sen. Jokainen piirros lähetetään tässä valitulle palveluntarjoajalle."

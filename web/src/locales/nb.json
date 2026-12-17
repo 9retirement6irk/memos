@@ -1359,8 +1359,9 @@
     "text-extraction": {
       "description": "Leser teksten i bilder, tegninger og skannede PDF-er når noen ber om det. Hver gang sendes filen til leverandøren som er valgt her.",
       "model-help": "La feltet stå tomt for å bruke {{model}}.",
+      "model-required": "Påkrevd for en OpenAI-kompatibel leverandør: navnet på en modell den tilbyr som kan lese bilder.",
       "off": "Av",
-      "provider-help": "En Anthropic- (Claude) eller Gemini-leverandør fra listen ovenfor.",
+      "provider-help": "En leverandør fra Anthropic (Claude), Gemini, OpenAI, OpenRouter eller en OpenAI-kompatibel leverandør fra listen over.",
       "title": "Tekstuttrekk",
       "read-drawings": "Les tegninger når de lagres",
       "read-drawings-help": "Håndskriften i hver ny eller endret tegning leses og legges til under notatets tekst, der søket finner den. Hver tegning sendes til leverandøren som er valgt her."

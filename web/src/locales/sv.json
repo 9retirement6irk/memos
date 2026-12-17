@@ -1359,8 +1359,9 @@
     "text-extraction": {
       "description": "Läser texten i bilder, teckningar och skannade PDF-filer när någon ber om det. Varje gång skickas filen till leverantören som valts här.",
       "model-help": "Lämna tomt för att använda {{model}}.",
+      "model-required": "Krävs för en OpenAI-kompatibel leverantör: namnet på en modell den erbjuder som kan läsa bilder.",
       "off": "Av",
-      "provider-help": "En Anthropic- (Claude) eller Gemini-leverantör från listan ovan.",
+      "provider-help": "En leverantör från Anthropic (Claude), Gemini, OpenAI, OpenRouter eller en OpenAI-kompatibel leverantör i listan ovan.",
       "title": "Textextrahering",
       "read-drawings": "Läs teckningar när de sparas",
       "read-drawings-help": "Handskriften i varje ny eller ändrad teckning läses och läggs till under anteckningens text, där sökningen hittar den. Varje teckning skickas till leverantören som valts här."

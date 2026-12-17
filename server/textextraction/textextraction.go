@@ -1,9 +1,10 @@
 // Package textextraction serves /api/text-extraction: reading the text out of
-// images, drawings and PDFs with Claude or Gemini, and the settings for it.
+// images, drawings and PDFs with an AI model that reads pictures, and the
+// settings for it.
 //
 // The setting is which of the instance's AI providers (Settings > AI) reads
-// the text, and with which model: an Anthropic or a Gemini one, the kinds that
-// read images, and whether the server reads a drawing on its own when it is
+// the text, and with which model: an Anthropic, Gemini, OpenAI, OpenRouter or
+// OpenAI-compatible one, the kinds that read images here, and whether the server reads a drawing on its own when it is
 // saved (the text goes into its memo, where search finds it; see drawings.go).
 // Only admins can see or change it. The provider and its API key
 // are stock Memos' own; this package only names the provider by its ID.
@@ -39,6 +40,8 @@ import (
 	"github.com/usememos/memos/markdown"
 	storepb "github.com/usememos/memos/proto/gen/store"
 	"github.com/usememos/memos/provider/ai/anthropic"
+	"github.com/usememos/memos/provider/ai/geminivision"
+	"github.com/usememos/memos/provider/ai/openaivision"
 	"github.com/usememos/memos/server/auth"
 	"github.com/usememos/memos/store"
 )
@@ -104,8 +107,9 @@ type ChoiceRequest struct {
 type Service struct {
 	Store         *store.Store
 	authenticator *auth.Authenticator
-	// HTTPClient calls Claude and Gemini; nil uses a client that refuses
-	// private addresses. Tests replace it to reach a fake server on loopback.
+	// HTTPClient calls the AI provider; nil uses safehttp's client, which
+	// reaches the home network but refuses loopback, link-local and cloud
+	// metadata addresses. Tests replace it to reach a fake server on loopback.
 	HTTPClient *http.Client
 	// Limiter counts each user's extractions; nil makes an in-memory one on
 	// first use.
@@ -216,7 +220,7 @@ func (s *Service) putChoice(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if err := s.checkProvider(r.Context(), providerID); err != nil {
+	if err := s.checkProvider(r.Context(), providerID, model); err != nil {
 		return err
 	}
 	settings.ProviderID = providerID
@@ -236,19 +240,49 @@ func (s *Service) putChoice(w http.ResponseWriter, r *http.Request) error {
 }
 
 // readsImages reports whether a provider of this type can read text out of
-// pictures here: Anthropic's Messages API and Gemini can.
+// pictures here: Anthropic's Messages API, Gemini, and OpenAI-style chat
+// completions from OpenAI, OpenRouter or a compatible server. DeepSeek's API
+// takes no images, and Ollama only does with a vision model loaded, so
+// neither is offered.
 func readsImages(providerType storepb.AIProviderType) bool {
 	switch providerType {
 	case storepb.AIProviderType_GEMINI, storepb.AIProviderType_ANTHROPIC, storepb.AIProviderType_ANTHROPIC_COMPATIBLE:
+		return true
+	default:
+		return speaksOpenAI(providerType)
+	}
+}
+
+// speaksOpenAI reports whether a provider type reads images through OpenAI-style chat completions.
+func speaksOpenAI(providerType storepb.AIProviderType) bool {
+	switch providerType {
+	case storepb.AIProviderType_OPENAI, storepb.AIProviderType_OPENROUTER, storepb.AIProviderType_OPENAI_COMPATIBLE:
 		return true
 	default:
 		return false
 	}
 }
 
-// checkProvider accepts no provider, or one of the instance's Anthropic or
-// Gemini providers: those are the ones that can read images and PDFs.
-func (s *Service) checkProvider(ctx context.Context, providerID string) error {
+// defaultModel is the model a provider type reads with when none is chosen;
+// empty when the type has no sensible default and a model must be chosen.
+func defaultModel(providerType storepb.AIProviderType) string {
+	switch providerType {
+	case storepb.AIProviderType_GEMINI:
+		return geminivision.DefaultModel
+	case storepb.AIProviderType_ANTHROPIC, storepb.AIProviderType_ANTHROPIC_COMPATIBLE:
+		return anthropic.DefaultModel
+	case storepb.AIProviderType_OPENAI:
+		return openaivision.DefaultOpenAIModel
+	case storepb.AIProviderType_OPENROUTER:
+		return openaivision.DefaultOpenRouterModel
+	default:
+		return ""
+	}
+}
+
+// checkProvider accepts no provider, or one of the instance's providers that
+// can read images. A provider type with no default model needs one chosen.
+func (s *Service) checkProvider(ctx context.Context, providerID, model string) error {
 	if providerID == "" {
 		return nil
 	}
@@ -261,7 +295,10 @@ func (s *Service) checkProvider(ctx context.Context, providerID string) error {
 			continue
 		}
 		if !readsImages(provider.GetType()) {
-			return &httphandler.Error{Code: http.StatusBadRequest, Message: "this provider can't read images; choose an Anthropic or a Gemini provider"}
+			return &httphandler.Error{Code: http.StatusBadRequest, Message: "this provider can't read images; choose an Anthropic, Gemini, OpenAI, OpenRouter or OpenAI-compatible provider"}
+		}
+		if model == "" && defaultModel(provider.GetType()) == "" {
+			return &httphandler.Error{Code: http.StatusBadRequest, Message: "choose a model for this provider: one that can read images"}
 		}
 		return nil
 	}

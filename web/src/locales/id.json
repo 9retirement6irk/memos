@@ -1315,8 +1315,9 @@
     "text-extraction": {
       "description": "Membaca teks pada gambar, lukisan, dan PDF hasil pindaian saat diminta. Setiap kali, berkas itu dikirim ke penyedia yang dipilih di sini.",
       "model-help": "Biarkan kosong untuk memakai {{model}}.",
+      "model-required": "Wajib untuk penyedia yang kompatibel dengan OpenAI: nama model yang disediakannya dan bisa membaca gambar.",
       "off": "Mati",
-      "provider-help": "Penyedia Anthropic (Claude) atau Gemini dari daftar di atas.",
+      "provider-help": "Penyedia Anthropic (Claude), Gemini, OpenAI, OpenRouter, atau yang kompatibel dengan OpenAI dari daftar di atas.",
       "title": "Ekstraksi teks",
       "read-drawings": "Baca gambar saat disimpan",
       "read-drawings-help": "Tulisan tangan di setiap gambar baru atau yang diubah dibaca dan ditambahkan di bawah teks memo, tempat pencarian menemukannya. Setiap gambar dikirim ke penyedia yang dipilih di sini."

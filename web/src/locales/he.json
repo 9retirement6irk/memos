@@ -1433,8 +1433,9 @@
     "text-extraction": {
       "description": "קורא את הטקסט בתמונות, בציורים ובקובצי PDF סרוקים לפי בקשה. בכל פעם הקובץ נשלח לספק שנבחר כאן.",
       "model-help": "השאירו ריק כדי להשתמש ב-{{model}}.",
+      "model-required": "חובה לספק תואם OpenAI: שם של מודל שהוא מציע ושיכול לקרוא תמונות.",
       "off": "כבוי",
-      "provider-help": "ספק Anthropic ‏(Claude) או Gemini מהרשימה שלמעלה.",
+      "provider-help": "ספק Anthropic (Claude),‏ Gemini,‏ OpenAI,‏ OpenRouter או ספק תואם OpenAI מהרשימה שלמעלה.",
       "title": "חילוץ טקסט",
       "read-drawings": "קריאת ציורים בעת השמירה",
       "read-drawings-help": "כתב היד בכל ציור חדש או ששונה נקרא ומתווסף מתחת לטקסט של הפתק, שם החיפוש מוצא אותו. כל ציור נשלח לספק שנבחר כאן."

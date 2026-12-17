@@ -1359,8 +1359,9 @@
     "text-extraction": {
       "description": "Kérésre kiolvassa a szöveget képekből, rajzokból és szkennelt PDF-ekből. A fájlt minden alkalommal az itt választott szolgáltatónak küldi el.",
       "model-help": "Hagyd üresen a(z) {{model}} használatához.",
+      "model-required": "OpenAI-kompatibilis szolgáltatónál kötelező: egy általa kínált, képeket olvasni tudó modell neve.",
       "off": "Ki",
-      "provider-help": "Egy Anthropic (Claude) vagy Gemini szolgáltató a fenti listáról.",
+      "provider-help": "Anthropic (Claude), Gemini, OpenAI, OpenRouter vagy OpenAI-kompatibilis szolgáltató a fenti listából.",
       "title": "Szövegkinyerés",
       "read-drawings": "Rajzok olvasása mentéskor",
       "read-drawings-help": "Minden új vagy módosított rajz kézírását beolvassuk, és a jegyzet szövege alá kerül, ahol a keresés megtalálja. Minden rajzot elküldünk az itt kiválasztott szolgáltatónak."

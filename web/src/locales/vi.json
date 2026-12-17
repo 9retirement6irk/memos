@@ -1315,8 +1315,9 @@
     "text-extraction": {
       "description": "Đọc văn bản trong hình ảnh, bản vẽ và PDF quét khi có người yêu cầu. Mỗi lần, tệp đó được gửi đến nhà cung cấp chọn ở đây.",
       "model-help": "Để trống để dùng {{model}}.",
+      "model-required": "Bắt buộc với nhà cung cấp tương thích OpenAI: tên một mô hình mà nhà cung cấp đó có và đọc được hình ảnh.",
       "off": "Tắt",
-      "provider-help": "Một nhà cung cấp Anthropic (Claude) hoặc Gemini trong danh sách ở trên.",
+      "provider-help": "Một nhà cung cấp Anthropic (Claude), Gemini, OpenAI, OpenRouter hoặc tương thích OpenAI trong danh sách ở trên.",
       "title": "Trích xuất văn bản",
       "read-drawings": "Đọc bản vẽ khi lưu",
       "read-drawings-help": "Chữ viết tay trong mỗi bản vẽ mới hoặc đã thay đổi được đọc và thêm vào bên dưới nội dung ghi chú, nơi tìm kiếm có thể thấy. Mỗi bản vẽ được gửi đến nhà cung cấp đã chọn ở đây."

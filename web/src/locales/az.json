@@ -1493,8 +1493,9 @@
     "text-extraction": {
       "description": "İstənildikdə şəkillərdəki, rəsmlərdəki və skan edilmiş PDF-lərdəki mətni oxuyur. Hər dəfə həmin fayl burada seçilmiş provayderə göndərilir.",
       "model-help": "{{model}} istifadə etmək üçün boş saxlayın.",
+      "model-required": "OpenAI ilə uyğun provayder üçün mütləqdir: onun təqdim etdiyi və şəkilləri oxuya bilən modelin adı.",
       "off": "Söndürülüb",
-      "provider-help": "Yuxarıdakı siyahıdan Anthropic (Claude) və ya Gemini provayderi.",
+      "provider-help": "Yuxarıdakı siyahıdan Anthropic (Claude), Gemini, OpenAI, OpenRouter və ya OpenAI ilə uyğun provayder.",
       "title": "Mətnin çıxarılması",
       "read-drawings": "Rəsmləri saxlanılan kimi oxu",
       "read-drawings-help": "Hər yeni və ya dəyişdirilmiş rəsmdəki əl yazısı oxunur və qeydin mətninin altına əlavə olunur ki, axtarış onu tapsın. Hər rəsm burada seçilmiş provayderə göndərilir."

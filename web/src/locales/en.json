@@ -1493,8 +1493,9 @@
     "text-extraction": {
       "description": "Reads the text in images, drawings and scanned PDFs when someone asks. Each time, that file is sent to the provider chosen here.",
       "model-help": "Leave empty to use {{model}}.",
+      "model-required": "Required for an OpenAI-compatible provider: the name of a model it serves that can read images.",
       "off": "Off",
-      "provider-help": "An Anthropic (Claude) or Gemini provider from the list above.",
+      "provider-help": "An Anthropic (Claude), Gemini, OpenAI, OpenRouter or OpenAI-compatible provider from the list above.",
       "title": "Text extraction",
       "read-drawings": "Read drawings as they're saved",
       "read-drawings-help": "The handwriting in each new or changed drawing is read and added under the memo's text, where search finds it. Every drawing is sent to the provider chosen here."

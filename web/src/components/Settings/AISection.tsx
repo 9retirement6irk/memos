@@ -202,12 +202,20 @@ const AISection = () => {
   const queryClient = useQueryClient();
   const { aiSetting: originalSetting } = useInstance();
   const providers = useMemo(() => originalSetting.providers.map(toLocalProvider), [originalSetting.providers]);
-  // The providers that can read images for the fork's text extraction: Anthropic's and Gemini's, with a key.
+  // The providers that can read images for the fork's text extraction: Anthropic, Gemini, OpenAI,
+  // OpenRouter and OpenAI-compatible ones. All but a compatible server need their key.
   const extractionProviders = useMemo(
     () =>
       providers.flatMap((provider): ExtractionProvider[] => {
+        if (provider.type === InstanceSetting_AIProviderType.OPENAI_COMPATIBLE) {
+          return [{ id: provider.id, title: provider.title, kind: "compatible" }];
+        }
         if (!provider.apiKeySet) return [];
         switch (provider.type) {
+          case InstanceSetting_AIProviderType.OPENAI:
+            return [{ id: provider.id, title: provider.title, kind: "openai" }];
+          case InstanceSetting_AIProviderType.OPENROUTER:
+            return [{ id: provider.id, title: provider.title, kind: "openrouter" }];
           case InstanceSetting_AIProviderType.ANTHROPIC:
           case InstanceSetting_AIProviderType.ANTHROPIC_COMPATIBLE:
             return [{ id: provider.id, title: provider.title, kind: "anthropic" }];

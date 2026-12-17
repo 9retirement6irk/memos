@@ -1362,8 +1362,9 @@
     "text-extraction": {
       "description": "Lê o texto de imagens, desenhos e PDF digitalizados quando alguém pede. De cada vez, o ficheiro é enviado ao fornecedor escolhido aqui.",
       "model-help": "Deixe vazio para usar {{model}}.",
+      "model-required": "Obrigatório para um fornecedor compatível com OpenAI: o nome de um modelo que ele disponibilize e que consiga ler imagens.",
       "off": "Desativado",
-      "provider-help": "Um fornecedor Anthropic (Claude) ou Gemini da lista acima.",
+      "provider-help": "Um fornecedor Anthropic (Claude), Gemini, OpenAI, OpenRouter ou compatível com OpenAI da lista acima.",
       "title": "Extração de texto",
       "read-drawings": "Ler desenhos ao guardar",
       "read-drawings-help": "A escrita à mão de cada desenho novo ou alterado é lida e adicionada por baixo do texto do memo, onde a pesquisa a encontra. Cada desenho é enviado ao fornecedor escolhido aqui."

@@ -207,13 +207,16 @@ revoke it. New links are still made on a memo, from **Share**.
 ### Reading text from files
 
 **Read text** pulls the text out of an image, a drawing or a PDF, handwriting included, using
-Claude or Gemini. It's in the image viewer, the drawing viewer and under a PDF in a memo. You
+an AI model that can read pictures. It's in the image viewer, the drawing viewer and under a PDF in a memo. You
 can edit the text, copy it, or **Add to memo**, which adds it to the end of the memo as a
 collapsed "Text from …" section that stock Memos shows too.
 
-- **Setup:** an admin picks one of the Anthropic (Claude) or Gemini providers in Settings → AI,
-  under **Text extraction**. It's off until then. The providers themselves are stock Memos':
-  **Add provider** in the same page.
+- **Setup:** an admin picks one of the instance's Anthropic (Claude), Gemini, OpenAI, OpenRouter
+  or OpenAI-compatible providers in Settings → AI, under **Text extraction**. It's off until
+  then. The providers themselves are stock Memos': **Add provider** in the same page.
+- **Models:** each kind has a default model except an OpenAI-compatible server (LiteLLM, vLLM
+  and the like), where you name one it serves that can read images. DeepSeek and Ollama aren't
+  offered: DeepSeek's API takes no images, and Ollama only reads them with a vision model loaded.
 - **What's sent:** only what's needed. Images are scaled down first. A PDF's own text is read in
   your browser, and only its scanned pages are sent; a PDF with text on every page is never sent.
 - **Unreadable pages:** when the AI can't make out any writing, you get "No text was found"
@@ -369,7 +372,7 @@ The fork's extras reach outside your server only when you use them:
 | [Open-Meteo](https://open-meteo.com) | Weather in a journal entry | The entry's place and hour, from your browser |
 | [Nominatim](https://nominatim.openstreetmap.org) (OpenStreetMap) | Searching for, or naming, a place | The search text or coordinates, from your browser |
 | OpenStreetMap tiles | Route maps with the map turned on | The map area shown, from your browser |
-| Anthropic (Claude) or Google (Gemini), whichever an admin chose | Read text; saving a drawing, when an admin has drawings read as they're saved | The picture of an image, drawing or scanned PDF page, from the Memos server with the instance's key |
+| The AI provider an admin chose for text extraction: Anthropic (Claude), Google (Gemini), OpenAI, OpenRouter or an OpenAI-compatible server | Read text; saving a drawing, when an admin has drawings read as they're saved | The picture of an image, drawing or scanned PDF page, from the Memos server with the instance's key |
 
 Addresses you enter for Immich, Dawarich, Mealie and Home Assistant are checked before the server
 connects, and so is the address of the provider that **Read text** calls. Loopback, link-local and

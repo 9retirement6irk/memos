@@ -1362,8 +1362,9 @@
     "text-extraction": {
       "description": "Na zahtjev čita tekst sa slika, crteža i skeniranih PDF-ova. Svaki put datoteka se šalje pružatelju odabranom ovdje.",
       "model-help": "Ostavite prazno za {{model}}.",
+      "model-required": "Obavezno za pružatelja kompatibilnog s OpenAI: naziv modela koji nudi i koji može čitati slike.",
       "off": "Isključeno",
-      "provider-help": "Pružatelj Anthropic (Claude) ili Gemini s popisa iznad.",
+      "provider-help": "Pružatelj Anthropic (Claude), Gemini, OpenAI, OpenRouter ili kompatibilan s OpenAI s popisa iznad.",
       "title": "Izdvajanje teksta",
       "read-drawings": "Čitaj crteže pri spremanju",
       "read-drawings-help": "Rukopis u svakom novom ili izmijenjenom crtežu čita se i dodaje ispod teksta bilješke, gdje ga pretraga pronalazi. Svaki crtež šalje se ovdje odabranom pružatelju."
