@@ -311,17 +311,17 @@ func (s *Storage) InstallFrom(kind, id string, body io.Reader, limit int64) (*In
 	if closeErr != nil {
 		return nil, closeErr
 	}
-	return s.install(kind, id, upload.Name())
+	return s.unpackInto(kind, id, upload.Name())
 }
 
 // Install unpacks the zip at zipPath as an extension of this kind. It
 // replaces the one with the same id, if there is one, and leaves the others
 // alone. Nothing changes when the zip is refused.
 func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
-	return s.install(kind, "", zipPath)
+	return s.unpackInto(kind, "", zipPath)
 }
 
-func (s *Storage) install(kind, only, zipPath string) (*Installed, error) {
+func (s *Storage) unpackInto(kind, only, zipPath string) (*Installed, error) {
 	if !ValidKind(kind) {
 		return nil, invalid("unknown kind of extension")
 	}
