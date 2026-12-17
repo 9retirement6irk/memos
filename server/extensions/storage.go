@@ -162,7 +162,7 @@ func cleanEntryName(name string) (string, bool) {
 // skipped reports entries that are left out: hidden files, and the ones an
 // archive tool adds on its own.
 func skipped(name string) bool {
-	for _, part := range strings.Split(name, "/") {
+	for part := range strings.SplitSeq(name, "/") {
 		if strings.HasPrefix(part, ".") || part == "__MACOSX" || part == "Thumbs.db" {
 			return true
 		}
