@@ -476,6 +476,8 @@ func openAIService(provider *storepb.AIProviderConfig) safehttp.Service {
 		service.Name, service.ExampleHost = "OpenAI", "api.openai.com"
 	case storepb.AIProviderType_OPENROUTER:
 		service.Name, service.ExampleHost = "OpenRouter", "openrouter.ai"
+	default:
+		// A compatible server keeps its own name and the example host above.
 	}
 	return service
 }

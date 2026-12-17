@@ -203,8 +203,9 @@ func (c *Client) ReadText(ctx context.Context, request TextRequest) (*TextResult
 		return &TextResult{Text: text, Truncated: true}, nil
 	case "content_filter":
 		return nil, errors.Wrap(ErrBlocked, "content filter")
+	default:
+		return &TextResult{Text: text}, nil
 	}
-	return &TextResult{Text: text}, nil
 }
 
 // contentText reads a message's content, whether a string or a list of parts.
