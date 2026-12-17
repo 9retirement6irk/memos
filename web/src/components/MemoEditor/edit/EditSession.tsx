@@ -5,7 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useInstance } from "@/contexts/InstanceContext";
 import { useSpaceByName } from "@/contexts/SpaceContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
-import { useDevicePreferences } from "@/hooks/useDevicePreferences";
+import { updateDevicePreferences, useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { useSourceMode } from "@/hooks/useSourceMode";
 import { isHeicFile } from "@/lib/heic";
 import { extractSpaceUidFromName } from "@/lib/space-display";
@@ -91,8 +91,8 @@ export const EditSession: React.FC<EditSessionProps> = ({
   // typing (which changes content) does not re-render the editor shell and its
   // toolbar/metadata children.
   const isFocusMode = useEditorSelector((s) => s.ui.isFocusMode);
-  // Report focus-mode changes so a host can react; inline hosts pass nothing.
-  useEffect(() => {
+  // Let the grid release the tile before the fixed dialog's first paint.
+  useLayoutEffect(() => {
     onFocusModeChange?.(isFocusMode);
   }, [isFocusMode, onFocusModeChange]);
   const isSaving = useEditorSelector((s) => s.ui.isLoading.saving);
@@ -286,6 +286,7 @@ export const EditSession: React.FC<EditSessionProps> = ({
       onFocusModeExit();
       return;
     }
+    if (memo && !isComment) updateDevicePreferences({ editInFocusMode: !isFocusMode });
     dispatch(actions.toggleFocusMode());
   };
 
@@ -486,7 +487,7 @@ export const EditSession: React.FC<EditSessionProps> = ({
                 size="sm"
                 onClick={() => {
                   discardDraft();
-                  onUseCurrentMemo();
+                  onUseCurrentMemo(isFocusMode);
                 }}
               >
                 {t("offline.use-current")}

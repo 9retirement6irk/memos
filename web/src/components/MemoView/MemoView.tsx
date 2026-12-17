@@ -20,6 +20,7 @@ import { useResolvedUser } from "@/contexts/MentionResolutionContext";
 import { useCanManageMemo } from "@/hooks/useCanManageMemo";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { usePendingMemo } from "@/hooks/useOutbox";
+import { getMemoLabel } from "@/lib/memo-label";
 import { isMemoBlurred } from "@/lib/tag";
 import { cn } from "@/lib/utils";
 import { State } from "@/types/proto/api/common_pb";
@@ -52,6 +53,7 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
   } = props;
   const cardRef = useRef<HTMLElement>(null);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [initialEditHeight, setInitialEditHeight] = useState<number>();
   const [cardWidth, setCardWidth] = useState(0);
 
   const currentUser = useCurrentUser();
@@ -110,6 +112,8 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
       focusMountedEditor();
       return;
     }
+    // A session that starts in focus mode has no inline editor height for its placeholder yet.
+    setInitialEditHeight(cardRef.current?.getBoundingClientRect().height);
     setEditorOpen(true);
   }, [canOpenEditor, focusMountedEditor, isEditing, selecting]);
   const closeEditor = useCallback(() => setEditorOpen(false), []);
@@ -122,6 +126,7 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
       if (isFocusMode) {
         setUntrappedKey(memoData.name);
       } else {
+        setInitialEditHeight(undefined);
         clearUntrappedKey(memoData.name);
       }
     },
@@ -226,6 +231,7 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
         className,
       )}
       ref={cardRef}
+      style={isEditing ? { minHeight: initialEditHeight } : undefined}
       tabIndex={readonly ? -1 : 0}
       // Styling hooks for app themes: every memo card, whether it shows as pinned, and
       // whether it's open on its own page.
@@ -298,7 +304,7 @@ function SelectionButton({ disabled, onClick }: { disabled: boolean; onClick: ()
   const t = useTranslate();
   const { memo, blurred } = useMemoViewContext();
   const selected = useContext(SelectedMemoNamesContext)?.has(memo.name);
-  const label = blurred ? memo.name : memo.content.slice(0, 80) || memo.name;
+  const label = blurred ? memo.name : getMemoLabel(memo, 80) || memo.name;
   return (
     <button
       type="button"

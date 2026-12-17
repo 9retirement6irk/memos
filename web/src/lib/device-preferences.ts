@@ -1,5 +1,5 @@
 /**
- * Reading choices kept in this browser only. Nothing here reaches the server, so they differ
+ * Reading and editing choices kept in this browser only. Nothing here reaches the server, so they differ
  * from account settings (locale, theme, default visibility) that follow the user across
  * devices, and from the Timeline view options, which only shape the feed. A choice that
  * applies wherever memos are shown belongs here, not in a view option.
@@ -11,6 +11,8 @@ export interface DevicePreferences {
   doubleClickEdit: boolean;
   /** Spaces (resource names) left out of the sidebar's Spaces list. A new Space is listed until switched off. */
   hiddenSidebarSpaces: string[];
+  /** Start edits of existing top-level memos in focus mode. */
+  editInFocusMode: boolean;
   /** Collapse longer memos in every memo list. A grid layout collapses them regardless. */
   compactMode: boolean;
   /** Let memos use the whole width of the window, in every memo list and on a memo's own page. */
@@ -30,6 +32,7 @@ export const DEFAULT_DEVICE_PREFERENCES: DevicePreferences = {
   linkPreview: true,
   doubleClickEdit: false,
   hiddenSidebarSpaces: [],
+  editInFocusMode: false,
   compactMode: false,
   fullWidth: false,
   includeComments: false,
@@ -48,6 +51,7 @@ const parse = (raw: string | null): DevicePreferences => {
       linkPreview: readBoolean(data.linkPreview, DEFAULT_DEVICE_PREFERENCES.linkPreview),
       doubleClickEdit: readBoolean(data.doubleClickEdit, DEFAULT_DEVICE_PREFERENCES.doubleClickEdit),
       hiddenSidebarSpaces: readStrings(data.hiddenSidebarSpaces),
+      editInFocusMode: readBoolean(data.editInFocusMode, DEFAULT_DEVICE_PREFERENCES.editInFocusMode),
       compactMode: readBoolean(data.compactMode, DEFAULT_DEVICE_PREFERENCES.compactMode),
       fullWidth: readBoolean(data.fullWidth, DEFAULT_DEVICE_PREFERENCES.fullWidth),
       includeComments: readBoolean(data.includeComments, DEFAULT_DEVICE_PREFERENCES.includeComments),
