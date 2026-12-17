@@ -1401,6 +1401,7 @@
       "plugin-help": "Přidá funkci, například režim malování pro kresby.",
       "none": "Nic není nainstalováno",
       "upload": "Nahrát zip",
+      "update": "Aktualizovat",
       "remove": "Odebrat",
       "installed": "{{name}} je nainstalováno.",
       "removed": "{{name}} bylo odebráno."

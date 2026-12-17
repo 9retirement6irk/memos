@@ -1398,6 +1398,7 @@
       "plugin-help": "Adiciona uma funcionalidade, como um modo de pintura para os desenhos.",
       "none": "Nada instalado",
       "upload": "Carregar zip",
+      "update": "Atualizar",
       "remove": "Remover",
       "installed": "{{name}} foi instalado.",
       "removed": "{{name}} foi removido."

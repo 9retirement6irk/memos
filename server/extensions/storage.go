@@ -285,7 +285,10 @@ func skipped(name string) bool {
 }
 
 // InstallFrom saves an uploaded zip of at most limit bytes and installs it.
-func (s *Storage) InstallFrom(kind string, body io.Reader, limit int64) (*Installed, error) {
+//
+// With an id, the zip must be that extension's: an update of one already
+// there cannot turn into another being added.
+func (s *Storage) InstallFrom(kind, id string, body io.Reader, limit int64) (*Installed, error) {
 	if !ValidKind(kind) {
 		return nil, invalid("unknown kind of extension")
 	}
@@ -308,13 +311,17 @@ func (s *Storage) InstallFrom(kind string, body io.Reader, limit int64) (*Instal
 	if closeErr != nil {
 		return nil, closeErr
 	}
-	return s.Install(kind, upload.Name())
+	return s.install(kind, id, upload.Name())
 }
 
 // Install unpacks the zip at zipPath as an extension of this kind. It
 // replaces the one with the same id, if there is one, and leaves the others
 // alone. Nothing changes when the zip is refused.
 func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
+	return s.install(kind, "", zipPath)
+}
+
+func (s *Storage) install(kind, only, zipPath string) (*Installed, error) {
 	if !ValidKind(kind) {
 		return nil, invalid("unknown kind of extension")
 	}
@@ -346,6 +353,9 @@ func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
 	manifest, err := checkManifest(kind, rawManifest, entries)
 	if err != nil {
 		return nil, err
+	}
+	if only != "" && manifest.ID != only {
+		return nil, invalid("this zip is \"%s\", not \"%s\"; to add it beside the others, use the upload button", manifest.ID, only)
 	}
 
 	s.mu.Lock()

@@ -100,13 +100,13 @@ describe("Settings → System → Extensions", () => {
     installExtensions(sampleTheme, otherTheme);
     render(<ExtensionsSettings />);
     expect(Array.from(slot("theme").querySelectorAll("[data-extension]")).map((row) => row.textContent)).toEqual([
-      "Sample 1.0.0setting.extensions.remove",
-      "Other 0.1.0setting.extensions.remove",
+      "Sample 1.0.0setting.extensions.updatesetting.extensions.remove",
+      "Other 0.1.0setting.extensions.updatesetting.extensions.remove",
     ]);
     expect(slot("plugin").querySelector("[data-extension-installed]")).toHaveTextContent("setting.extensions.none");
-    // Each kind has one button to upload, and each extension one to remove it.
+    // Each kind has one button to upload, and each extension one to update it and one to remove it.
     expect(slot("plugin").querySelectorAll("button")).toHaveLength(1);
-    expect(slot("theme").querySelectorAll("button")).toHaveLength(3);
+    expect(slot("theme").querySelectorAll("button")).toHaveLength(5);
   });
 
   it("uploads the chosen zip into the slot it was chosen for", async () => {
@@ -114,8 +114,22 @@ describe("Settings → System → Extensions", () => {
     render(<ExtensionsSettings />);
     const file = new File(["zip"], "paint.zip", { type: "application/zip" });
     fireEvent.change(slot("plugin").querySelector("input") as HTMLInputElement, { target: { files: [file] } });
-    await waitFor(() => expect(mocks.upload).toHaveBeenCalledWith("plugin", file));
+    await waitFor(() => expect(mocks.upload).toHaveBeenCalledWith("plugin", file, undefined));
     await waitFor(() => expect(mocks.toast).toHaveBeenCalledWith({ title: "setting.extensions.installed:paint.zip", type: "success" }));
+  });
+
+  it("uploads a newer zip as an update of the one whose Update was pressed", async () => {
+    mocks.upload.mockResolvedValue(undefined);
+    installExtensions(sampleTheme, otherTheme);
+    render(<ExtensionsSettings />);
+    const file = new File(["zip"], "other-2.zip", { type: "application/zip" });
+    fireEvent.click(screen.getByRole("button", { name: "setting.extensions.update: Other 0.1.0" }));
+    fireEvent.change(slot("theme").querySelector("input") as HTMLInputElement, { target: { files: [file] } });
+    await waitFor(() => expect(mocks.upload).toHaveBeenCalledWith("theme", file, "other"));
+    // The Upload button after that is a plain upload again.
+    fireEvent.click(slot("theme").querySelector("button") as HTMLButtonElement);
+    fireEvent.change(slot("theme").querySelector("input") as HTMLInputElement, { target: { files: [file] } });
+    await waitFor(() => expect(mocks.upload).toHaveBeenLastCalledWith("theme", file, undefined));
   });
 
   it("says why the server refused a zip", async () => {

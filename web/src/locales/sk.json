@@ -1439,6 +1439,7 @@
       "plugin-help": "Pridá funkciu, napríklad režim maľovania pre kresby.",
       "none": "Nič nie je nainštalované",
       "upload": "Nahrať zip",
+      "update": "Aktualizovať",
       "remove": "Odstrániť",
       "installed": "{{name}} je nainštalované.",
       "removed": "{{name}} bolo odstránené."

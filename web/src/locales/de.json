@@ -1395,6 +1395,7 @@
       "plugin-help": "Fügt eine Funktion hinzu, etwa einen Malmodus für Zeichnungen.",
       "none": "Nichts installiert",
       "upload": "Zip hochladen",
+      "update": "Aktualisieren",
       "remove": "Entfernen",
       "installed": "{{name}} ist installiert.",
       "removed": "{{name}} wurde entfernt."

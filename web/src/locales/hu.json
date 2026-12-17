@@ -1395,6 +1395,7 @@
       "plugin-help": "Új funkciót ad, például festő módot a rajzokhoz.",
       "none": "Nincs telepítve semmi",
       "upload": "Zip feltöltése",
+      "update": "Frissítés",
       "remove": "Eltávolítás",
       "installed": "{{name}} telepítve.",
       "removed": "{{name}} eltávolítva."

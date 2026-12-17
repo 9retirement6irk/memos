@@ -1529,6 +1529,7 @@
       "plugin-help": "Rəsmlər üçün boyama rejimi kimi bir funksiya əlavə edir.",
       "none": "Heç nə quraşdırılmayıb",
       "upload": "Zip yüklə",
+      "update": "Yenilə",
       "remove": "Sil",
       "installed": "{{name}} quraşdırıldı.",
       "removed": "{{name}} silindi."

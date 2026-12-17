@@ -16,6 +16,7 @@ The fork's own repository holds no theme and no plugin. The owner keeps theirs i
 | --- | --- |
 | `GET /api/extensions` | Lists what is installed: `{ "extensions": [{ kind, id, revision, size, files, installedTs, manifest }] }`. |
 | `PUT /api/extensions/{theme\|plugin}` | Installs the zip in the request body. Admin only. |
+| `PUT /api/extensions/{theme\|plugin}/{id}` | Updates the one with that id from the zip in the request body. Refused when the zip is some other extension's. Admin only. |
 | `DELETE /api/extensions/{theme\|plugin}/{id}` | Removes the one with that id. Admin only. |
 | `GET /api/extensions/{kind}/files/{revision}/{path}` | Serves one file. |
 

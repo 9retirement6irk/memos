@@ -1433,6 +1433,7 @@
       "plugin-help": "Lisab funktsiooni, näiteks joonistuste maalimisrežiimi.",
       "none": "Midagi pole paigaldatud",
       "upload": "Laadi zip üles",
+      "update": "Uuenda",
       "remove": "Eemalda",
       "installed": "{{name}} on paigaldatud.",
       "removed": "{{name}} eemaldati."
