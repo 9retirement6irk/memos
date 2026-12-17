@@ -22,11 +22,14 @@ import (
 	"github.com/usememos/memos/store"
 )
 
-const geminiKey = "test-gemini-key-0003"
+const (
+	geminiKey = "test-gemini-key-0003"
+	openAIKey = "test-openai-key-0004"
+)
 
-// fakeAI is a Claude and Gemini in one server. It answers the Claude model
-// list for goodKey, and both APIs' text requests with "Text from <api>",
-// recording what each request asked.
+// fakeAI is a Claude, a Gemini and an OpenAI-style API in one server. It
+// answers the Claude model list for goodKey, and each API's text requests
+// with "Text from <api>", recording what each request asked.
 type fakeAI struct {
 	server *httptest.Server
 
@@ -60,6 +63,10 @@ type fakeRequest struct {
 	model      string
 	mediaTypes []string
 	prompt     string
+	// tokenField is the OpenAI-style request's token limit field.
+	tokenField string
+	// authorization is the OpenAI-style request's Authorization header.
+	authorization string
 }
 
 func newFakeAI(t *testing.T) *fakeAI {
@@ -133,6 +140,43 @@ func newFakeAI(t *testing.T) *fakeAI {
 			_, _ = io.WriteString(w, `{"candidates":[{"content":{"parts":[{"text":"Text from Gemini"}]},"finishReason":"STOP"}]}`)
 		}
 	})
+	// OpenAI-style chat completions, under /openai/v1 as OpenAI's own and under /litellm/v1 as a compatible server.
+	openAI := func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			Model    string `json:"model"`
+			Messages []struct {
+				Content []struct {
+					Type     string `json:"type"`
+					Text     string `json:"text"`
+					ImageURL *struct {
+						URL string `json:"url"`
+					} `json:"image_url"`
+				} `json:"content"`
+			} `json:"messages"`
+			MaxTokens           int `json:"max_tokens"`
+			MaxCompletionTokens int `json:"max_completion_tokens"`
+		}
+		require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
+		request := fakeRequest{api: "openai", path: r.URL.Path, model: body.Model, authorization: r.Header.Get("Authorization")}
+		for _, part := range body.Messages[0].Content {
+			if part.ImageURL != nil {
+				mediaType, _, _ := strings.Cut(strings.TrimPrefix(part.ImageURL.URL, "data:"), ";")
+				request.mediaTypes = append(request.mediaTypes, mediaType)
+			} else {
+				request.prompt = part.Text
+			}
+		}
+		if body.MaxCompletionTokens > 0 {
+			request.tokenField = "max_completion_tokens"
+		} else if body.MaxTokens > 0 {
+			request.tokenField = "max_tokens"
+		}
+		if fake.record(request, w) {
+			_, _ = io.WriteString(w, `{"choices":[{"message":{"role":"assistant","content":"Text from OpenAI"},"finish_reason":"stop"}]}`)
+		}
+	}
+	mux.HandleFunc("POST /openai/v1/chat/completions", openAI)
+	mux.HandleFunc("POST /litellm/v1/chat/completions", openAI)
 	fake.server = httptest.NewServer(mux)
 	t.Cleanup(fake.server.Close)
 	return fake
@@ -356,6 +400,49 @@ func TestExtractWithGemini(t *testing.T) {
 	require.Equal(t, http.StatusBadGateway, refused.Code)
 	require.Contains(t, refused.Body.String(), "rate limited")
 	require.NotContains(t, refused.Body.String(), geminiKey)
+}
+
+func TestExtractWithOpenAI(t *testing.T) {
+	ctx := context.Background()
+	fake := newFakeAI(t)
+	env := newTestEnv(ctx, t, fake.server)
+	setProviders(ctx, t, env,
+		&storepb.AIProviderConfig{Id: "openai-1", Title: "OpenAI", Type: storepb.AIProviderType_OPENAI, Endpoint: fake.server.URL + "/openai/v1", ApiKey: openAIKey},
+		&storepb.AIProviderConfig{Id: "litellm-1", Title: "LiteLLM", Type: storepb.AIProviderType_OPENAI_COMPATIBLE, Endpoint: fake.server.URL + "/litellm/v1"},
+	)
+	scan := newAttachment(ctx, t, env, env.userID, "scan", "image/png", store.Private)
+
+	// OpenAI with no model chosen reads with its default, bounded by OpenAI's own token field.
+	decode(t, env.do(http.MethodPut, "/api/text-extraction/settings", `{"providerId":"openai-1"}`, env.admin))
+	require.True(t, status(t, env, env.user))
+	recorder := env.do(http.MethodPost, "/api/text-extraction/extract", extractBody(scan, pngPicture(t)), env.user)
+	require.Equal(t, http.StatusOK, recorder.Code, recorder.Body.String())
+	require.Contains(t, recorder.Body.String(), "Text from OpenAI")
+	request := fake.last(t)
+	require.Equal(t, "/openai/v1/chat/completions", request.path)
+	require.Equal(t, "gpt-5-mini", request.model)
+	require.Equal(t, []string{"image/png"}, request.mediaTypes)
+	require.Equal(t, Instructions, request.prompt)
+	require.Equal(t, "max_completion_tokens", request.tokenField)
+	require.Equal(t, "Bearer "+openAIKey, request.authorization)
+
+	// A compatible server with no key: the model it was given, and the older token field.
+	decode(t, env.do(http.MethodPut, "/api/text-extraction/settings", `{"providerId":"litellm-1","model":"claude-haiku-latest"}`, env.admin))
+	recorder = env.do(http.MethodPost, "/api/text-extraction/extract", extractBody(scan, pngPicture(t)), env.user)
+	require.Equal(t, http.StatusOK, recorder.Code, recorder.Body.String())
+	request = fake.last(t)
+	require.Equal(t, "/litellm/v1/chat/completions", request.path)
+	require.Equal(t, "claude-haiku-latest", request.model)
+	require.Equal(t, "max_tokens", request.tokenField)
+	require.Empty(t, request.authorization)
+
+	// A refused request says why, without the key.
+	fake.failNext(http.StatusTooManyRequests)
+	decode(t, env.do(http.MethodPut, "/api/text-extraction/settings", `{"providerId":"openai-1"}`, env.admin))
+	refused := env.do(http.MethodPost, "/api/text-extraction/extract", extractBody(scan, pngPicture(t)), env.user)
+	require.Equal(t, http.StatusBadGateway, refused.Code)
+	require.Contains(t, refused.Body.String(), "rate limiting")
+	require.NotContains(t, refused.Body.String(), openAIKey)
 }
 
 func TestExtractRateLimit(t *testing.T) {

@@ -1365,8 +1365,9 @@
     "text-extraction": {
       "description": "Na požádání přečte text v obrázcích, kresbách a naskenovaných PDF. Pokaždé se daný soubor odešle poskytovateli zvolenému zde.",
       "model-help": "Ponechte prázdné pro použití {{model}}.",
+      "model-required": "Povinné u poskytovatele kompatibilního s OpenAI: název modelu, který nabízí a který umí číst obrázky.",
       "off": "Vypnuto",
-      "provider-help": "Poskytovatel Anthropic (Claude) nebo Gemini ze seznamu výše.",
+      "provider-help": "Poskytovatel Anthropic (Claude), Gemini, OpenAI, OpenRouter nebo kompatibilní s OpenAI ze seznamu výše.",
       "title": "Extrakce textu",
       "read-drawings": "Číst kresby při uložení",
       "read-drawings-help": "Rukopis v každé nové nebo změněné kresbě se přečte a přidá pod text poznámky, kde ho najde vyhledávání. Každá kresba se odešle zde zvolenému poskytovateli."

@@ -1352,8 +1352,9 @@
     "text-extraction": {
       "description": "在有人请求时读取图片、绘图和扫描 PDF 中的文字。每次都会把该文件发送给此处选择的提供商。",
       "model-help": "留空则使用 {{model}}。",
+      "model-required": "兼容 OpenAI 的提供商必须填写：它所提供的、能读取图片的模型名称。",
       "off": "关闭",
-      "provider-help": "上方列表中的 Anthropic（Claude）或 Gemini 提供商。",
+      "provider-help": "上方列表中的 Anthropic (Claude)、Gemini、OpenAI、OpenRouter 或兼容 OpenAI 的提供商。",
       "title": "文本提取",
       "read-drawings": "保存时读取绘图",
       "read-drawings-help": "每张新建或修改的绘图中的手写文字都会被读取，并添加到备忘录正文下方，以便搜索找到。每张绘图都会发送给此处选择的提供商。"

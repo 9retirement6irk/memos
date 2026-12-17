@@ -1400,8 +1400,9 @@
     "text-extraction": {
       "description": "Citește textul din imagini, desene și PDF-uri scanate la cerere. De fiecare dată, fișierul este trimis furnizorului ales aici.",
       "model-help": "Lasă gol pentru a folosi {{model}}.",
+      "model-required": "Obligatoriu pentru un furnizor compatibil cu OpenAI: numele unui model pe care îl oferă și care poate citi imagini.",
       "off": "Dezactivat",
-      "provider-help": "Un furnizor Anthropic (Claude) sau Gemini din lista de mai sus.",
+      "provider-help": "Un furnizor Anthropic (Claude), Gemini, OpenAI, OpenRouter sau compatibil cu OpenAI din lista de mai sus.",
       "title": "Extragerea textului",
       "read-drawings": "Citește desenele la salvare",
       "read-drawings-help": "Scrisul de mână din fiecare desen nou sau modificat este citit și adăugat sub textul notiței, unde îl găsește căutarea. Fiecare desen este trimis furnizorului ales aici."

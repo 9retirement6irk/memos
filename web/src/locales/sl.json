@@ -1365,8 +1365,9 @@
     "text-extraction": {
       "description": "Na zahtevo prebere besedilo s slik, risb in optično prebranih PDF-jev. Vsakič se datoteka pošlje ponudniku, izbranemu tukaj.",
       "model-help": "Pustite prazno za uporabo {{model}}.",
+      "model-required": "Obvezno za ponudnika, združljivega z OpenAI: ime modela, ki ga ponuja in ki zna brati slike.",
       "off": "Izklopljeno",
-      "provider-help": "Ponudnik Anthropic (Claude) ali Gemini s seznama zgoraj.",
+      "provider-help": "Ponudnik Anthropic (Claude), Gemini, OpenAI, OpenRouter ali združljiv z OpenAI s seznama zgoraj.",
       "title": "Izločanje besedila",
       "read-drawings": "Beri risbe ob shranjevanju",
       "read-drawings-help": "Rokopis v vsaki novi ali spremenjeni risbi se prebere in doda pod besedilo zapiska, kjer ga najde iskanje. Vsaka risba se pošlje tukaj izbranemu ponudniku."

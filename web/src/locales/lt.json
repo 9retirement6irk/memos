@@ -1403,8 +1403,9 @@
     "text-extraction": {
       "description": "Paprašius perskaito tekstą paveikslėliuose, piešiniuose ir nuskenuotuose PDF. Kiekvieną kartą failas siunčiamas čia pasirinktam teikėjui.",
       "model-help": "Palikite tuščią, kad būtų naudojamas {{model}}.",
+      "model-required": "Privaloma su OpenAI suderinamam teikėjui: jo siūlomo modelio, galinčio skaityti vaizdus, pavadinimas.",
       "off": "Išjungta",
-      "provider-help": "„Anthropic“ („Claude“) arba „Gemini“ teikėjas iš aukščiau esančio sąrašo.",
+      "provider-help": "Anthropic (Claude), Gemini, OpenAI, OpenRouter arba su OpenAI suderinamas teikėjas iš sąrašo viršuje.",
       "title": "Teksto išgavimas",
       "read-drawings": "Skaityti piešinius išsaugant",
       "read-drawings-help": "Kiekvieno naujo ar pakeisto piešinio rašysena perskaitoma ir pridedama po užrašo tekstu, kur ją randa paieška. Kiekvienas piešinys siunčiamas čia pasirinktam teikėjui."

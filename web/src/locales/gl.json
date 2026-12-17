@@ -1359,8 +1359,9 @@
     "text-extraction": {
       "description": "Le o texto de imaxes, debuxos e PDF escaneados cando alguén o pide. Cada vez, o ficheiro envíase ao provedor escollido aquí.",
       "model-help": "Déixao baleiro para usar {{model}}.",
+      "model-required": "Obrigatorio para un provedor compatible con OpenAI: o nome dun modelo que ofreza e que poida ler imaxes.",
       "off": "Desactivado",
-      "provider-help": "Un provedor de Anthropic (Claude) ou de Gemini da lista de enriba.",
+      "provider-help": "Un provedor de Anthropic (Claude), Gemini, OpenAI, OpenRouter ou compatible con OpenAI da lista de arriba.",
       "title": "Extracción de texto",
       "read-drawings": "Ler os debuxos ao gardalos",
       "read-drawings-help": "A escritura a man de cada debuxo novo ou modificado lese e engádese baixo o texto da nota, onde a busca a atopa. Cada debuxo envíase ao provedor escollido aquí."

@@ -1359,8 +1359,9 @@
     "text-extraction": {
       "description": "Leest de tekst in afbeeldingen, tekeningen en gescande pdf's als iemand daarom vraagt. Elke keer gaat dat bestand naar de aanbieder die hier is gekozen.",
       "model-help": "Laat leeg om {{model}} te gebruiken.",
+      "model-required": "Verplicht voor een OpenAI-compatibele provider: de naam van een model dat hij aanbiedt en dat afbeeldingen kan lezen.",
       "off": "Uit",
-      "provider-help": "Een Anthropic- (Claude) of Gemini-aanbieder uit de lijst hierboven.",
+      "provider-help": "Een provider van Anthropic (Claude), Gemini, OpenAI, OpenRouter of een OpenAI-compatibele uit de lijst hierboven.",
       "title": "Tekstherkenning",
       "read-drawings": "Tekeningen lezen bij het opslaan",
       "read-drawings-help": "Het handschrift in elke nieuwe of gewijzigde tekening wordt gelezen en onder de tekst van de memo gezet, waar de zoekfunctie het vindt. Elke tekening wordt naar de hier gekozen provider gestuurd."

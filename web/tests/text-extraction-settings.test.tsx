@@ -21,6 +21,9 @@ vi.mock("@/lib/toast", () => ({ showErrorToast: mocks.toast }));
 const providers: ExtractionProvider[] = [
   { id: "claude-1", title: "Claude", kind: "anthropic" },
   { id: "gemini-1", title: "My Gemini", kind: "gemini" },
+  { id: "openai-1", title: "OpenAI", kind: "openai" },
+  { id: "router-1", title: "OpenRouter", kind: "openrouter" },
+  { id: "litellm-1", title: "LiteLLM", kind: "compatible" },
 ];
 
 const choose = async (name: string) => {
@@ -98,5 +101,33 @@ describe("TextExtractionSettings", () => {
     expect(screen.getByRole("combobox")).toHaveTextContent("gone-1");
     fireEvent.click(screen.getByRole("combobox"));
     expect(await screen.findByRole("option", { name: "gone-1" })).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("gives OpenAI and OpenRouter a default model", async () => {
+    render(<TextExtractionSettings providers={providers} />);
+    await choose("OpenAI");
+    expect(screen.getByText(/setting\.text-extraction\.model-help/)).toHaveTextContent("gpt-5-mini");
+    await choose("OpenRouter");
+    expect(screen.getByText(/setting\.text-extraction\.model-help/)).toHaveTextContent("openai/gpt-5-mini");
+    expect(screen.queryByText("setting.text-extraction.model-required")).toBeNull();
+  });
+
+  it("asks for a model before an OpenAI-compatible provider can be saved", async () => {
+    render(<TextExtractionSettings providers={providers} />);
+    const save = screen.getByRole("button", { name: "common.save" });
+    const model = screen.getByRole("textbox");
+    await choose("LiteLLM");
+    expect(screen.getByText("setting.text-extraction.model-required")).toBeInTheDocument();
+    expect(screen.queryByText(/setting\.text-extraction\.model-help/)).toBeNull();
+    expect(model).toHaveAttribute("placeholder", "");
+    expect(save).toBeDisabled();
+
+    fireEvent.change(model, { target: { value: " claude-haiku-latest " } });
+    await waitFor(() => expect(save).toBeEnabled());
+    fireEvent.click(save);
+    expect(mocks.saveChoice).toHaveBeenCalledWith(
+      { providerId: "litellm-1", model: "claude-haiku-latest", readDrawings: false },
+      expect.anything(),
+    );
   });
 });

@@ -1362,8 +1362,9 @@
     "text-extraction": {
       "description": "Llegeix el text d'imatges, dibuixos i PDF escanejats quan algú ho demana. Cada vegada, el fitxer s'envia al proveïdor triat aquí.",
       "model-help": "Deixeu-ho en blanc per fer servir {{model}}.",
+      "model-required": "Obligatori per a un proveïdor compatible amb OpenAI: el nom d'un model que ofereixi i que pugui llegir imatges.",
       "off": "Desactivat",
-      "provider-help": "Un proveïdor d'Anthropic (Claude) o de Gemini de la llista de més amunt.",
+      "provider-help": "Un proveïdor d'Anthropic (Claude), Gemini, OpenAI, OpenRouter o compatible amb OpenAI de la llista de dalt.",
       "title": "Extracció de text",
       "read-drawings": "Llegeix els dibuixos en desar-los",
       "read-drawings-help": "L'escriptura a mà de cada dibuix nou o modificat es llegeix i s'afegeix sota el text de la nota, on la cerca la troba. Cada dibuix s'envia al proveïdor triat aquí."

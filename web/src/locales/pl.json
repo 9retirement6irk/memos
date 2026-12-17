@@ -1365,8 +1365,9 @@
     "text-extraction": {
       "description": "Na żądanie odczytuje tekst z obrazów, rysunków i zeskanowanych plików PDF. Za każdym razem plik jest wysyłany do wybranego tu dostawcy.",
       "model-help": "Zostaw puste, aby użyć {{model}}.",
+      "model-required": "Wymagane dla dostawcy zgodnego z OpenAI: nazwa udostępnianego przez niego modelu, który potrafi czytać obrazy.",
       "off": "Wyłączone",
-      "provider-help": "Dostawca Anthropic (Claude) lub Gemini z listy powyżej.",
+      "provider-help": "Dostawca Anthropic (Claude), Gemini, OpenAI, OpenRouter lub zgodny z OpenAI z listy powyżej.",
       "title": "Wyodrębnianie tekstu",
       "read-drawings": "Odczytuj rysunki przy zapisie",
       "read-drawings-help": "Pismo odręczne z każdego nowego lub zmienionego rysunku jest odczytywane i dodawane pod tekstem notatki, gdzie znajdzie je wyszukiwanie. Każdy rysunek jest wysyłany do wybranego tutaj dostawcy."

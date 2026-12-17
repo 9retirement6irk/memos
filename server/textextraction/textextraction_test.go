@@ -127,6 +127,9 @@ func TestChoosingTheProvider(t *testing.T) {
 	setProviders(ctx, t, env,
 		&storepb.AIProviderConfig{Id: "gemini-1", Title: "Gemini", Type: storepb.AIProviderType_GEMINI, ApiKey: "gemini-test-key"},
 		&storepb.AIProviderConfig{Id: "openai-1", Title: "OpenAI", Type: storepb.AIProviderType_OPENAI, ApiKey: "openai-test-key"},
+		&storepb.AIProviderConfig{Id: "compatible-1", Title: "LiteLLM", Type: storepb.AIProviderType_OPENAI_COMPATIBLE, Endpoint: "https://llm.example.com/v1"},
+		&storepb.AIProviderConfig{Id: "deepseek-1", Title: "DeepSeek", Type: storepb.AIProviderType_DEEPSEEK, ApiKey: "deepseek-test-key"},
+		&storepb.AIProviderConfig{Id: "ollama-1", Title: "Ollama", Type: storepb.AIProviderType_OLLAMA},
 		&storepb.AIProviderConfig{Id: "claude-1", Title: "Claude", Type: storepb.AIProviderType_ANTHROPIC, ApiKey: goodKey},
 		&storepb.AIProviderConfig{Id: "proxy-1", Title: "Proxy", Type: storepb.AIProviderType_ANTHROPIC_COMPATIBLE, Endpoint: "https://claude.example.com", ApiKey: goodKey},
 	)
@@ -134,8 +137,9 @@ func TestChoosingTheProvider(t *testing.T) {
 	choose := func(body string) *httptest.ResponseRecorder {
 		return env.do(http.MethodPut, "/api/text-extraction/settings", body, env.admin)
 	}
-	// OpenAI can't read images here; unknown providers, the old Claude connection's name among them, are refused.
-	require.Equal(t, http.StatusBadRequest, choose(`{"providerId":"openai-1"}`).Code)
+	// DeepSeek and Ollama can't read images here; unknown providers, the old Claude connection's name among them, are refused.
+	require.Equal(t, http.StatusBadRequest, choose(`{"providerId":"deepseek-1"}`).Code)
+	require.Equal(t, http.StatusBadRequest, choose(`{"providerId":"ollama-1"}`).Code)
 	require.Equal(t, http.StatusBadRequest, choose(`{"providerId":"gone"}`).Code)
 	require.Equal(t, http.StatusBadRequest, choose(`{"providerId":"claude"}`).Code)
 	require.Equal(t, http.StatusBadRequest, choose(`{"providerId":"gemini-1","model":"`+strings.Repeat("m", 257)+`"}`).Code)
@@ -145,6 +149,12 @@ func TestChoosingTheProvider(t *testing.T) {
 	require.Equal(t, "gemini-2.5-flash", response.Model)
 	require.Equal(t, "claude-1", decode(t, choose(`{"providerId":"claude-1","model":""}`)).ProviderID)
 	require.Equal(t, "proxy-1", decode(t, choose(`{"providerId":"proxy-1"}`)).ProviderID)
+	// OpenAI has a default model; a compatible server has none, so one must be named.
+	require.Equal(t, "openai-1", decode(t, choose(`{"providerId":"openai-1"}`)).ProviderID)
+	missing := choose(`{"providerId":"compatible-1","model":" "}`)
+	require.Equal(t, http.StatusBadRequest, missing.Code)
+	require.Contains(t, missing.Body.String(), "choose a model")
+	require.Equal(t, "claude-haiku-latest", decode(t, choose(`{"providerId":"compatible-1","model":"claude-haiku-latest"}`)).Model)
 
 	// The answer carries the choice and nothing of the provider.
 	recorder := env.do(http.MethodGet, "/api/text-extraction/settings", "", env.admin)

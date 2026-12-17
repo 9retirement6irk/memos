@@ -6,20 +6,30 @@ import { showErrorToast } from "@/lib/toast";
 import { useTranslate } from "@/utils/i18n";
 import SettingGroup from "./SettingGroup";
 
-/** The model a Gemini provider uses for text extraction when none is set. */
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
 const OFF = "__off__";
 
-/** One of the instance's AI providers that can read images: an Anthropic or a Gemini one. */
+/** One of the instance's AI providers that can read images. */
 export interface ExtractionProvider {
   id: string;
   title: string;
-  kind: "anthropic" | "gemini";
+  kind: "anthropic" | "gemini" | "openai" | "openrouter" | "compatible";
 }
 
 /**
+ * The model each kind reads with when none is set (server/textextraction). An OpenAI-compatible
+ * server has no default: what it serves is up to whoever runs it, so a model must be named.
+ */
+const DEFAULT_MODELS: Record<ExtractionProvider["kind"], string> = {
+  anthropic: DEFAULT_CLAUDE_MODEL,
+  gemini: "gemini-2.5-flash",
+  openai: "gpt-5-mini",
+  openrouter: "openai/gpt-5-mini",
+  compatible: "",
+};
+
+/**
  * Which of the instance's AI providers reads text out of images, drawings and scanned PDFs: an
- * Anthropic (Claude) or a Gemini one from the list above. The choice lives in a settings row of
+ * Anthropic, Gemini, OpenAI, OpenRouter or OpenAI-compatible one from the list above. The choice lives in a settings row of
  * the fork's own (server/textextraction), which stock Memos ignores.
  */
 const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[] }) => {
@@ -38,6 +48,11 @@ const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[]
     setReadDrawings(Boolean(settings.readDrawings));
   }, [settings]);
 
+  const kind = providers.find((provider) => provider.id === providerId)?.kind;
+  const defaultModel = kind ? DEFAULT_MODELS[kind] : "";
+  // A provider with no default reads nothing until a model is named.
+  const needsModel = Boolean(providerId && kind) && !defaultModel && !model.trim();
+
   const choiceChanged =
     Boolean(settings) &&
     (providerId !== settings?.providerId || model.trim() !== settings?.model || readDrawings !== Boolean(settings?.readDrawings));
@@ -53,9 +68,6 @@ const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[]
     }
     return options;
   }, [providers, providerId, t]);
-
-  const kind = providers.find((provider) => provider.id === providerId)?.kind;
-  const defaultModel = kind === "anthropic" ? DEFAULT_CLAUDE_MODEL : kind === "gemini" ? DEFAULT_GEMINI_MODEL : "";
 
   const handleSaveChoice = () => {
     saveChoice.mutate({ providerId, model: model.trim(), readDrawings }, { onError: (failure) => showErrorToast(failure.message) });
@@ -97,6 +109,7 @@ const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[]
               maxLength={256}
             />
             {defaultModel && <Field.Description>{t("setting.text-extraction.model-help", { model: defaultModel })}</Field.Description>}
+            {kind === "compatible" && <Field.Description>{t("setting.text-extraction.model-required")}</Field.Description>}
           </Field.Root>
           <Field.Root>
             <div className="flex items-center justify-between gap-3">
@@ -113,7 +126,7 @@ const TextExtractionSettings = ({ providers }: { providers: ExtractionProvider[]
         </div>
         {/* Save closes the form at its end, in line with the fields, as in the transcription and text generation forms above. */}
         <div className="flex max-w-3xl items-center justify-end">
-          <Button variant="primary" disabled={!choiceChanged} loading={saveChoice.isPending} onClick={handleSaveChoice}>
+          <Button variant="primary" disabled={!choiceChanged || needsModel} loading={saveChoice.isPending} onClick={handleSaveChoice}>
             {t("common.save")}
           </Button>
         </div>

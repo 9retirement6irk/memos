@@ -1359,8 +1359,9 @@
     "text-extraction": {
       "description": "依頼されたときに、画像、描画、スキャンした PDF の文字を読み取ります。そのたびにファイルはここで選んだプロバイダーに送られます。",
       "model-help": "空欄にすると {{model}} を使います。",
+      "model-required": "OpenAI 互換のプロバイダーでは必須です。そのプロバイダーが提供する、画像を読めるモデルの名前を入力してください。",
       "off": "オフ",
-      "provider-help": "上の一覧にある Anthropic（Claude）または Gemini のプロバイダー。",
+      "provider-help": "上の一覧にある Anthropic (Claude)、Gemini、OpenAI、OpenRouter、または OpenAI 互換のプロバイダー。",
       "title": "テキスト抽出",
       "read-drawings": "保存時に手書きを読み取る",
       "read-drawings-help": "新しい手書きや変更した手書きの文字を読み取り、メモの本文の下に追加して検索で見つかるようにします。手書きはすべて、ここで選んだプロバイダーに送信されます。"

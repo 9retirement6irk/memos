@@ -1400,8 +1400,9 @@
     "text-extraction": {
       "description": "Pēc pieprasījuma nolasa tekstu attēlos, zīmējumos un skenētos PDF. Katru reizi fails tiek nosūtīts šeit izvēlētajam pakalpojumu sniedzējam.",
       "model-help": "Atstājiet tukšu, lai izmantotu {{model}}.",
+      "model-required": "Obligāts ar OpenAI saderīgam nodrošinātājam: tā piedāvāta modeļa nosaukums, kas spēj lasīt attēlus.",
       "off": "Izslēgts",
-      "provider-help": "Anthropic (Claude) vai Gemini pakalpojumu sniedzējs no augstāk esošā saraksta.",
+      "provider-help": "Anthropic (Claude), Gemini, OpenAI, OpenRouter vai ar OpenAI saderīgs nodrošinātājs no saraksta augstāk.",
       "title": "Teksta izvilkšana",
       "read-drawings": "Lasīt zīmējumus saglabājot",
       "read-drawings-help": "Rokraksts katrā jaunā vai mainītā zīmējumā tiek nolasīts un pievienots zem piezīmes teksta, kur to atrod meklēšana. Katrs zīmējums tiek nosūtīts šeit izvēlētajam pakalpojumu sniedzējam."

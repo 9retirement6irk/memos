@@ -1397,8 +1397,9 @@
     "text-extraction": {
       "description": "Loeb soovi korral teksti piltidelt, joonistustelt ja skannitud PDF-idest. Iga kord saadetakse fail siin valitud teenusepakkujale.",
       "model-help": "Jäta tühjaks, et kasutada mudelit {{model}}.",
+      "model-required": "OpenAI-ga ühilduva teenusepakkuja puhul kohustuslik: selle pakutava mudeli nimi, mis oskab pilte lugeda.",
       "off": "Väljas",
-      "provider-help": "Anthropicu (Claude) või Gemini teenusepakkuja ülaltoodud loendist.",
+      "provider-help": "Anthropicu (Claude), Gemini, OpenAI, OpenRouteri või OpenAI-ga ühilduv teenusepakkuja ülaltoodud loendist.",
       "title": "Teksti eraldamine",
       "read-drawings": "Loe joonistusi salvestamisel",
       "read-drawings-help": "Iga uue või muudetud joonistuse käekiri loetakse ja lisatakse märkme teksti alla, kust otsing selle leiab. Iga joonistus saadetakse siin valitud teenusepakkujale."

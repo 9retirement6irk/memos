@@ -1359,8 +1359,9 @@
     "text-extraction": {
       "description": "Liest den Text in Bildern, Zeichnungen und gescannten PDFs, wenn jemand darum bittet. Dabei wird die Datei jedes Mal an den hier gewählten Anbieter gesendet.",
       "model-help": "Leer lassen, um {{model}} zu verwenden.",
+      "model-required": "Für einen OpenAI-kompatiblen Anbieter erforderlich: der Name eines Modells, das er bereitstellt und das Bilder lesen kann.",
       "off": "Aus",
-      "provider-help": "Ein Anthropic- (Claude) oder Gemini-Anbieter aus der Liste oben.",
+      "provider-help": "Ein Anbieter von Anthropic (Claude), Gemini, OpenAI, OpenRouter oder ein OpenAI-kompatibler aus der Liste oben.",
       "title": "Texterkennung",
       "read-drawings": "Zeichnungen beim Speichern lesen",
       "read-drawings-help": "Die Handschrift in jeder neuen oder geänderten Zeichnung wird gelesen und unter dem Text der Notiz eingefügt, wo die Suche sie findet. Jede Zeichnung wird an den hier gewählten Anbieter gesendet."
