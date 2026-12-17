@@ -350,15 +350,15 @@ func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
 
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	present, err := s.present(kind)
+	held, err := s.present(kind)
 	if err != nil {
 		return nil, err
 	}
 	replaces := false
-	for _, extension := range present {
+	for _, extension := range held {
 		replaces = replaces || extension.ID == manifest.ID
 	}
-	if !replaces && len(present) >= maxPerKind {
+	if !replaces && len(held) >= maxPerKind {
 		return nil, invalid("there are already %d %ss; remove one first", maxPerKind, kind)
 	}
 	if err := os.MkdirAll(filepath.Join(s.root, kind), 0o755); err != nil {
