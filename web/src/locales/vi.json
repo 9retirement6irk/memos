@@ -223,24 +223,7 @@
       "image-from-device": "Ảnh từ thiết bị này",
       "image-failed": "Không thể thêm ảnh vào bản vẽ.",
       "saved-without-drawing": "Đã lưu Memo, nhưng chưa lưu bản vẽ. Hãy lưu lần nữa để thử lại.",
-      "kidpix": "Chế độ Kid Pix",
-      "kidpix-exit": "Quay lại công cụ vẽ",
-      "kidpix-sounds": "Âm thanh Kid Pix",
-      "kidpix-clear": "Xóa màu vẽ Kid Pix",
-      "kidpix-no-background": "Không có nền",
-      "kidpix-resize": "Đổi kích thước",
-      "kidpix-flip-horizontal": "Lật từ trái sang phải",
-      "kidpix-flip-vertical": "Lật từ trên xuống dưới",
-      "kidpix-font": "Phông chữ",
-      "kidpix-font-size": "Cỡ chữ",
-      "kidpix-underline": "Gạch chân",
-      "kidpix-read-aloud": "Đọc to",
-      "kidpix-voice": "Giọng đọc",
-      "kidpix-cut-free": "Hình tự do",
-      "kidpix-cut-polygon": "Đa giác",
-      "kidpix-cutter": "Khuôn cắt {{number}}",
-      "kidpix-rotate": "Xoay",
-      "kidpix-texture": "Kết cấu {{number}}",
+      "paint-mode-exit": "Quay lại công cụ vẽ",
       "pages": "Trang",
       "page": "Trang {{number}}",
       "add-page": "Thêm trang",
@@ -257,7 +240,9 @@
       "unavailable": "Đích lưu không khả dụng.",
       "saved-needs-update": "Đã lưu bản vẽ. Lưu lại Memo để áp dụng các thay đổi của bạn.",
       "changed-save-copy": "Bản gốc đã thay đổi. Hãy lưu bản sao.",
-      "bind-failed": "Bản vẽ đã được tải lên. Hãy thử thêm nó vào Memo một lần nữa."
+      "bind-failed": "Bản vẽ đã được tải lên. Hãy thử thêm nó vào Memo một lần nữa.",
+      "paint-mode-failed": "Không tải được chế độ tô màu.",
+      "paint-mode-sounds": "Âm thanh"
     },
     "audio-recorder": {
       "attachment-label": "Ghi âm",
@@ -618,10 +603,6 @@
       "theme-light": "Sáng",
       "theme-dark": "Tối",
       "theme-paper": "Giấy",
-      "theme-aero-system": "Aero · Theo hệ thống",
-      "theme-aero-light": "Aero · Sáng",
-      "theme-aero-dark": "Aero · Tối",
-      "theme-aero-paper": "Aero · Giấy",
       "sidebar-spaces-title": "Không gian trên thanh bên",
       "sidebar-spaces-description": "Chọn không gian nào hiển thị trên thanh bên. Lựa chọn được lưu trong trình duyệt này."
     },
@@ -1356,6 +1337,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Gửi lời nhắc chuỗi ngày viết nhật ký đến điện thoại của bạn qua Home Assistant của riêng bạn. Mã truy cập của bạn được giữ trên máy chủ này."
+    },
+    "extensions": {
+      "title": "Tiện ích mở rộng",
+      "description": "Thêm chủ đề hoặc plugin từ một tệp zip. Chúng được lưu cùng dữ liệu của máy chủ nên vẫn còn sau khi cập nhật. Mã của plugin chạy trong trình duyệt của mọi người, vì vậy chỉ cài plugin mà bạn tin tưởng.",
+      "theme-help": "Một bảng định kiểu cùng hình ảnh của nó. Các chủ đề của nó được thêm vào danh sách chủ đề.",
+      "plugin": "Plugin",
+      "plugin-help": "Thêm một tính năng, chẳng hạn chế độ tô màu cho bản vẽ.",
+      "none": "Chưa cài gì",
+      "upload": "Tải zip lên",
+      "replace": "Thay thế",
+      "remove": "Gỡ bỏ",
+      "installed": "Đã cài {{name}}.",
+      "removed": "Đã gỡ {{name}}."
     }
   },
   "tooltip": {

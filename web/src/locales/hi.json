@@ -223,24 +223,7 @@
       "image-from-device": "इस डिवाइस से इमेज",
       "image-failed": "इमेज को ड्रॉइंग में नहीं जोड़ा जा सका।",
       "saved-without-drawing": "Memo सहेज लिया गया, लेकिन ड्रॉइंग नहीं। फिर से कोशिश करने के लिए दोबारा सहेजें।",
-      "kidpix": "Kid Pix मोड",
-      "kidpix-exit": "ड्रॉइंग टूल पर वापस जाएँ",
-      "kidpix-sounds": "Kid Pix की आवाज़ें",
-      "kidpix-clear": "Kid Pix का रंग मिटाएँ",
-      "kidpix-no-background": "कोई पृष्ठभूमि नहीं",
-      "kidpix-resize": "आकार बदलें",
-      "kidpix-flip-horizontal": "बाएँ से दाएँ पलटें",
-      "kidpix-flip-vertical": "ऊपर से नीचे पलटें",
-      "kidpix-font": "फ़ॉन्ट",
-      "kidpix-font-size": "फ़ॉन्ट आकार",
-      "kidpix-underline": "रेखांकित",
-      "kidpix-read-aloud": "ज़ोर से पढ़ें",
-      "kidpix-voice": "आवाज़",
-      "kidpix-cut-free": "मुक्त आकार",
-      "kidpix-cut-polygon": "बहुभुज",
-      "kidpix-cutter": "कुकी कटर {{number}}",
-      "kidpix-rotate": "घुमाएँ",
-      "kidpix-texture": "बनावट {{number}}",
+      "paint-mode-exit": "ड्रॉइंग टूल पर वापस जाएँ",
       "pages": "पृष्ठ",
       "page": "पृष्ठ {{number}}",
       "add-page": "पृष्ठ जोड़ें",
@@ -257,7 +240,9 @@
       "unavailable": "गंतव्य उपलब्ध नहीं है।",
       "saved-needs-update": "आरेखण सहेजा गया. अपने परिवर्तन लागू करने के लिए Memo को फिर से सहेजें।",
       "changed-save-copy": "मूल बदल गया है। एक प्रति सहेजें।",
-      "bind-failed": "ड्राइंग अपलोड की गई. इसे Memo में पुनः जोड़ने का प्रयास करें।"
+      "bind-failed": "ड्राइंग अपलोड की गई. इसे Memo में पुनः जोड़ने का प्रयास करें।",
+      "paint-mode-failed": "पेंट मोड लोड नहीं हो सका।",
+      "paint-mode-sounds": "ध्वनियाँ"
     },
     "audio-recorder": {
       "attachment-label": "ऑडियो रिकॉर्डिंग",
@@ -618,10 +603,6 @@
       "theme-light": "लाइट",
       "theme-dark": "डार्क",
       "theme-paper": "पेपर",
-      "theme-aero-system": "Aero · सिस्टम के अनुसार",
-      "theme-aero-light": "Aero · लाइट",
-      "theme-aero-dark": "Aero · डार्क",
-      "theme-aero-paper": "Aero · पेपर",
       "sidebar-spaces-title": "साइडबार में स्पेस",
       "sidebar-spaces-description": "चुनें कि साइडबार में कौन-से स्पेस दिखें। यह चुनाव इसी ब्राउज़र में सहेजा जाता है।"
     },
@@ -1356,6 +1337,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "आपके अपने Home Assistant के ज़रिए आपकी जर्नल का स्ट्रीक रिमाइंडर आपके फ़ोन पर भेजता है। आपका एक्सेस टोकन इसी सर्वर पर रहता है।"
+    },
+    "extensions": {
+      "title": "एक्सटेंशन",
+      "description": "zip फ़ाइल से कोई थीम या प्लगइन जोड़ें। ये सर्वर के डेटा के साथ रखे जाते हैं, इसलिए अपडेट के बाद भी बने रहते हैं। प्लगइन का कोड हर किसी के ब्राउज़र में चलता है, इसलिए केवल भरोसेमंद प्लगइन ही इंस्टॉल करें।",
+      "theme-help": "एक स्टाइलशीट और उसके चित्र। इसकी थीम थीम सूची में जुड़ जाती हैं।",
+      "plugin": "प्लगइन",
+      "plugin-help": "कोई सुविधा जोड़ता है, जैसे ड्रॉइंग के लिए पेंट मोड।",
+      "none": "कुछ इंस्टॉल नहीं है",
+      "upload": "zip अपलोड करें",
+      "replace": "बदलें",
+      "remove": "हटाएँ",
+      "installed": "{{name}} इंस्टॉल हो गया।",
+      "removed": "{{name}} हटा दिया गया।"
     }
   },
   "tooltip": {

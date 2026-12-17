@@ -3,6 +3,35 @@
 Repository instructions for AI coding agents. Keep this file short, concrete, and tied to commands that actually work in this
 repo. If a fact here conflicts with source files or CI config, trust the source file and update this guide.
 
+## This Fork
+
+This repository is the fork `9retirement6irk/memos`, not upstream `usememos/memos`. Everything an agent needs to work on
+it starts here. Where this section or the files it names differ from the rest of this file, they win.
+
+Before changing anything, on a fresh `main`, also read:
+
+- `docs/fork/agent-guide.md`: the fork's rules in full, its CI, how to merge upstream, and what the fork adds.
+- `docs/fork/handoff.md`: decisions the owner has already made, known open problems, and dead ends.
+
+Always:
+
+- One draft PR per request, branched from a fresh `main`.
+- Never merge, mark a PR ready, or rewrite its description unless the owner says so. "Merge" means: mark it ready, merge
+  it, wait for the Fork Image build on `main`, then say the image is ready to pull.
+- Never push tags, create releases, or change repository settings or the Docker and release workflows.
+- Never change the database schema: no migrations, `LATEST.sql` edits or driver SQL changes. This overrides the migration
+  rule under "Working Rules" below.
+- Never log or store passwords, tokens, API keys, PINs, calendar links or Wi-Fi names: not in code, tests, logs, errors or
+  PR text. Use `example.com` in test data.
+- The repository is public. Keep secrets and the owner's personal details out of code, tests, commits, PRs and docs.
+- Never add pictures, fonts, sounds or code that someone else holds rights in. Themes and plugins that need such files
+  are extension zips kept outside the repository (`docs/fork/extensions.md`).
+- Translate every new UI string into all locales.
+- The "Fresh install and upgrade through the release image" check always fails on this fork; ignore it. Every other check
+  must pass before a merge.
+- Keep these notes current: update the guide or the handoff in the same PR as any change that makes them wrong, or that
+  the next agent would need to know.
+
 ## Project Snapshot
 
 Memos is a self-hosted note-taking app.

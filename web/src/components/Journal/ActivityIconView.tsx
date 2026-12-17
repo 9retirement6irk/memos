@@ -32,7 +32,7 @@ const ICONS: Record<ActivityIcon, LucideIcon> = {
   star: StarIcon,
 };
 
-/** An activity's icon; a Lucide icon, so the Aero themes draw it as a Vista picture. */
+/** An activity's icon; a Lucide icon, which an app theme can restyle by its class. */
 export const ActivityIconView = ({ icon, className }: { icon: ActivityIcon; className?: string }) => {
   const Icon = ICONS[icon] ?? StarIcon;
   return <Icon className={className} aria-hidden="true" />;

@@ -218,24 +218,7 @@
       "image-from-device": "Imaxe deste dispositivo",
       "image-failed": "Non se puido engadir a imaxe ao debuxo.",
       "saved-without-drawing": "Gardouse o Memo, pero non o debuxo. Volve gardar o Memo para tentalo de novo.",
-      "kidpix": "Modo Kid Pix",
-      "kidpix-exit": "Volver ás ferramentas de debuxo",
-      "kidpix-sounds": "Sons de Kid Pix",
-      "kidpix-clear": "Borrar a pintura de Kid Pix",
-      "kidpix-no-background": "Sen fondo",
-      "kidpix-resize": "Cambiar o tamaño",
-      "kidpix-flip-horizontal": "Voltear de esquerda a dereita",
-      "kidpix-flip-vertical": "Voltear de arriba a abaixo",
-      "kidpix-font": "Tipo de letra",
-      "kidpix-font-size": "Tamaño da letra",
-      "kidpix-underline": "Subliñado",
-      "kidpix-read-aloud": "Ler en voz alta",
-      "kidpix-voice": "Voz",
-      "kidpix-cut-free": "Forma libre",
-      "kidpix-cut-polygon": "Polígono",
-      "kidpix-cutter": "Molde {{number}}",
-      "kidpix-rotate": "Xirar",
-      "kidpix-texture": "Textura {{number}}",
+      "paint-mode-exit": "Volver ás ferramentas de debuxo",
       "pages": "Páxinas",
       "page": "Páxina {{number}}",
       "add-page": "Engadir páxina",
@@ -252,7 +235,9 @@
       "unavailable": "O destino non está dispoñible.",
       "saved-needs-update": "Debuxo gardado. Garda o Memo de novo para aplicar os teus cambios.",
       "changed-save-copy": "O orixinal cambiou. Garda unha copia.",
-      "bind-failed": "Debuxo cargado. Tenta engadilo ao Memo de novo."
+      "bind-failed": "Debuxo cargado. Tenta engadilo ao Memo de novo.",
+      "paint-mode-failed": "Non se puido cargar o modo de pintura.",
+      "paint-mode-sounds": "Sons"
     },
     "no-changes-detected": "Non se detectaron cambios",
     "save": "Gardar",
@@ -738,10 +723,6 @@
       "theme-light": "Claro",
       "theme-dark": "Escuro",
       "theme-paper": "Papel",
-      "theme-aero-system": "Aero · Sincronizar co sistema",
-      "theme-aero-light": "Aero · Claro",
-      "theme-aero-dark": "Aero · Escuro",
-      "theme-aero-paper": "Aero · Papel",
       "sidebar-spaces-title": "Espazos na barra lateral",
       "sidebar-spaces-description": "Escolle que espazos aparecen na barra lateral. A escolla gárdase neste navegador."
     },
@@ -1400,6 +1381,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Envía o recordatorio da racha do teu diario ao teu teléfono a través do teu propio Home Assistant. O teu token de acceso queda neste servidor."
+    },
+    "extensions": {
+      "title": "Extensións",
+      "description": "Engade un tema ou un complemento desde un ficheiro zip. Gárdanse cos datos do servidor, polo que se manteñen tras as actualizacións. O código dun complemento execútase no navegador de todos, así que instala só un no que confíes.",
+      "theme-help": "Unha folla de estilos coas súas imaxes. Os seus temas engádense á lista de temas.",
+      "plugin": "Complemento",
+      "plugin-help": "Engade unha función, como un modo de pintura para os debuxos.",
+      "none": "Nada instalado",
+      "upload": "Subir zip",
+      "replace": "Substituír",
+      "remove": "Quitar",
+      "installed": "{{name}} está instalado.",
+      "removed": "{{name}} quitouse."
     }
   },
   "tooltip": {

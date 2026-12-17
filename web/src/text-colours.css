@@ -35,31 +35,31 @@ span[data-color="pink"] {
   color: #d6336c;
 }
 
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="gray"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="gray"] {
   color: #adb5bd;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="red"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="red"] {
   color: #ff8787;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="orange"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="orange"] {
   color: #ffa94d;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="yellow"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="yellow"] {
   color: #ffd43b;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="green"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="green"] {
   color: #69db7c;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="aqua"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="aqua"] {
   color: #3bc9db;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="blue"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="blue"] {
   color: #74c0fc;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="purple"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="purple"] {
   color: #b197fc;
 }
-:where([data-theme="dark"], [data-theme="aero-dark"]) span[data-color="pink"] {
+:where([data-theme="dark"], [data-theme-dark]) span[data-color="pink"] {
   color: #f783ac;
 }
 

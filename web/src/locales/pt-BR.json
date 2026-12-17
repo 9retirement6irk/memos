@@ -223,24 +223,7 @@
       "image-from-device": "Imagem deste dispositivo",
       "image-failed": "Não foi possível adicionar a imagem ao desenho.",
       "saved-without-drawing": "O Memo foi salvo, mas o desenho não. Salve novamente para tentar de novo.",
-      "kidpix": "Modo Kid Pix",
-      "kidpix-exit": "Voltar às ferramentas de desenho",
-      "kidpix-sounds": "Sons do Kid Pix",
-      "kidpix-clear": "Apagar a tinta do Kid Pix",
-      "kidpix-no-background": "Sem fundo",
-      "kidpix-resize": "Redimensionar",
-      "kidpix-flip-horizontal": "Virar da esquerda para a direita",
-      "kidpix-flip-vertical": "Virar de cima para baixo",
-      "kidpix-font": "Fonte",
-      "kidpix-font-size": "Tamanho da fonte",
-      "kidpix-underline": "Sublinhado",
-      "kidpix-read-aloud": "Ler em voz alta",
-      "kidpix-voice": "Voz",
-      "kidpix-cut-free": "Forma livre",
-      "kidpix-cut-polygon": "Polígono",
-      "kidpix-cutter": "Cortador {{number}}",
-      "kidpix-rotate": "Girar",
-      "kidpix-texture": "Textura {{number}}",
+      "paint-mode-exit": "Voltar às ferramentas de desenho",
       "pages": "Páginas",
       "page": "Página {{number}}",
       "add-page": "Adicionar página",
@@ -257,7 +240,9 @@
       "unavailable": "O destino não está disponível.",
       "saved-needs-update": "Desenho salvo. Salve o Memo novamente para aplicar suas alterações.",
       "changed-save-copy": "O original mudou. Salve uma cópia.",
-      "bind-failed": "Desenho carregado. Tente adicioná-lo ao Memo novamente."
+      "bind-failed": "Desenho carregado. Tente adicioná-lo ao Memo novamente.",
+      "paint-mode-failed": "Não foi possível carregar o modo de pintura.",
+      "paint-mode-sounds": "Sons"
     },
     "audio-recorder": {
       "attachment-label": "Gravação de áudio",
@@ -619,10 +604,6 @@
       "theme-light": "Claro",
       "theme-dark": "Escuro",
       "theme-paper": "Papel",
-      "theme-aero-system": "Aero · Seguir o sistema",
-      "theme-aero-light": "Aero · Claro",
-      "theme-aero-dark": "Aero · Escuro",
-      "theme-aero-paper": "Aero · Papel",
       "sidebar-spaces-title": "Espaços na barra lateral",
       "sidebar-spaces-description": "Escolha quais espaços aparecem na barra lateral. A escolha fica salva neste navegador."
     },
@@ -1359,6 +1340,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Envia o lembrete de sequência do seu diário para o seu telefone pelo seu próprio Home Assistant. Seu token de acesso fica neste servidor."
+    },
+    "extensions": {
+      "title": "Extensões",
+      "description": "Adicione um tema ou um plugin a partir de um arquivo zip. Eles ficam guardados com os dados do servidor e, por isso, permanecem após as atualizações. O código de um plugin roda no navegador de todos, então instale apenas um em que você confie.",
+      "theme-help": "Uma folha de estilos com suas imagens. Seus temas entram na lista de temas.",
+      "plugin": "Plugin",
+      "plugin-help": "Adiciona um recurso, como um modo de pintura para os desenhos.",
+      "none": "Nada instalado",
+      "upload": "Enviar zip",
+      "replace": "Substituir",
+      "remove": "Remover",
+      "installed": "{{name}} foi instalado.",
+      "removed": "{{name}} foi removido."
     }
   },
   "tooltip": {

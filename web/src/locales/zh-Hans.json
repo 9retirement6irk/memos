@@ -286,24 +286,7 @@
       "image-from-device": "来自此设备的图片",
       "image-failed": "无法将图片添加到绘图中。",
       "saved-without-drawing": "Memo 已保存，但绘图未保存。请再次保存以重试。",
-      "kidpix": "Kid Pix 模式",
-      "kidpix-exit": "返回绘图工具",
-      "kidpix-sounds": "Kid Pix 音效",
-      "kidpix-clear": "擦除 Kid Pix 颜料",
-      "kidpix-no-background": "无背景",
-      "kidpix-resize": "调整大小",
-      "kidpix-flip-horizontal": "左右翻转",
-      "kidpix-flip-vertical": "上下翻转",
-      "kidpix-font": "字体",
-      "kidpix-font-size": "字号",
-      "kidpix-underline": "下划线",
-      "kidpix-read-aloud": "朗读",
-      "kidpix-voice": "语音",
-      "kidpix-cut-free": "自由形状",
-      "kidpix-cut-polygon": "多边形",
-      "kidpix-cutter": "模具 {{number}}",
-      "kidpix-rotate": "旋转",
-      "kidpix-texture": "纹理 {{number}}",
+      "paint-mode-exit": "返回绘图工具",
       "pages": "页面",
       "page": "第 {{number}} 页",
       "add-page": "添加页面",
@@ -320,7 +303,9 @@
       "unavailable": "保存位置不可用。",
       "saved-needs-update": "绘图已保存。请再次保存 Memo 以应用更改。",
       "changed-save-copy": "原图已更改。请保存副本以保留绘图。",
-      "bind-failed": "绘图已上传。请重试将它添加到 Memo。"
+      "bind-failed": "绘图已上传。请重试将它添加到 Memo。",
+      "paint-mode-failed": "无法加载绘画模式。",
+      "paint-mode-sounds": "声音"
     },
     "audio-recorder": {
       "attachment-label": "录音",
@@ -745,10 +730,6 @@
       "theme-light": "浅色",
       "theme-dark": "深色",
       "theme-paper": "纸张",
-      "theme-aero-system": "Aero · 跟随系统",
-      "theme-aero-light": "Aero · 浅色",
-      "theme-aero-dark": "Aero · 深色",
-      "theme-aero-paper": "Aero · 纸张",
       "sidebar-spaces-title": "侧边栏中的空间",
       "sidebar-spaces-description": "选择在侧边栏中列出哪些空间。此选择保存在此浏览器中。"
     },
@@ -1392,6 +1373,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "通过你自己的 Home Assistant 把日记的连续记录提醒发送到你的手机。访问令牌保存在此服务器上。"
+    },
+    "extensions": {
+      "title": "扩展",
+      "description": "从 zip 文件添加主题或插件。它们与服务器的数据保存在一起，更新后仍会保留。插件的代码会在每个人的浏览器中运行，因此只安装你信任的插件。",
+      "theme-help": "一个样式表及其图片。它的主题会加入主题列表。",
+      "plugin": "插件",
+      "plugin-help": "添加一项功能，例如绘图的绘画模式。",
+      "none": "未安装",
+      "upload": "上传 zip",
+      "replace": "替换",
+      "remove": "移除",
+      "installed": "已安装 {{name}}。",
+      "removed": "已移除 {{name}}。"
     }
   },
   "tooltip": {

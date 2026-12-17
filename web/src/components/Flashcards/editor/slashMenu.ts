@@ -101,7 +101,7 @@ const flashcardIcon = (doc: Document, id: FlashcardItemId): Element => {
   return svg;
 };
 
-/** The editor's own icon for a built-in item, with the composer's replacements (Aero), when it can give one. */
+/** The editor's own icon for a built-in item, with the composer's replacements, when it can give one. */
 const builtInIcon = (editor: Editor, id: SlashItemId): Icon | undefined =>
   (editor as unknown as { icon?: (name: string) => Icon }).icon?.(id);
 

@@ -2,7 +2,7 @@ import { apiJSON } from "./api";
 import { IMPACTS, isBuiltInImpact } from "./mood";
 import { tagSegment } from "./tags";
 
-/** The icons an activity can show; each is a Lucide icon, which the Aero themes draw as a Vista picture. */
+/** The icons an activity can show; each is a Lucide icon. */
 export const ACTIVITY_ICONS = [
   "briefcase",
   "dumbbell",

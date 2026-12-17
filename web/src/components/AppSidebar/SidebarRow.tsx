@@ -97,7 +97,7 @@ export const sidebarRowStateClasses = (state: SidebarRowState = "idle") => {
 
 /**
  * Goes on the row box so the icon slot and count rail inside it can take the row's state colour.
- * `data-current` lets app themes (themes/aero) draw the place you are.
+ * `data-current` lets app themes draw the place you are.
  */
 export const sidebarRowStateAttributes = (state: SidebarRowState) => ({
   "data-current": state === "current" ? "" : undefined,

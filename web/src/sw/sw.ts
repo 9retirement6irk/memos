@@ -42,6 +42,13 @@ const SHELL_CACHE = `${SHELL_PREFIX}${manifest.version}`;
  * while it exists, so the page's switch is the single source of truth.
  */
 const IMAGE_CACHE = "memos-images";
+/**
+ * The files of the installed theme and plugin extensions (lib/extensions), kept as they are
+ * used so a theme is there with no network. An upload changes the revision in their address;
+ * the page drops the files of old revisions.
+ */
+const EXTENSION_FILE_CACHE = "memos-extension-files";
+const EXTENSION_FILE = /^\/api\/extensions\/(theme|plugin)\/files\//;
 const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
 /** The most images kept. Beyond it the ones stored first are dropped. */
 const IMAGE_MAX_ENTRIES = 400;
@@ -177,6 +184,12 @@ worker.addEventListener("fetch", (event) => {
     event.respondWith(serveImage(event, request));
     return;
   }
+  if (EXTENSION_FILE.test(url.pathname)) {
+    // Seeking in a sound needs the server.
+    if (request.headers.has("range")) return;
+    event.respondWith(serveExtensionFile(request));
+    return;
+  }
   if (!isServerPath(url.pathname)) {
     // The few files beside the app at the root: icons and the manifest. The page asks for
     // them with a version in the query, which is not part of what was stored.
@@ -236,6 +249,22 @@ async function serveImage(event: FetchEventLike, request: Request): Promise<Resp
   if (!cached) return refresh;
   event.waitUntil(refresh.catch(() => undefined));
   return cached;
+}
+
+/** An extension file's address names its revision, so a stored one is never stale. */
+async function serveExtensionFile(request: Request): Promise<Response> {
+  const cache = await caches.open(EXTENSION_FILE_CACHE);
+  const cached = await cache.match(request.url);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.status === 200) {
+    try {
+      await cache.put(request.url, response.clone());
+    } catch {
+      // A full disk, most likely. The file is used all the same; it is only not kept.
+    }
+  }
+  return response;
 }
 
 /** Keeps the image cache bounded. Keys come back in the order they were first stored. */

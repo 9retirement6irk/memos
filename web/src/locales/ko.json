@@ -223,24 +223,7 @@
       "image-from-device": "이 기기의 이미지",
       "image-failed": "이미지를 그림에 추가할 수 없습니다.",
       "saved-without-drawing": "Memo는 저장되었지만 그림은 저장되지 않았습니다. 재시도하려면 다시 저장하세요.",
-      "kidpix": "Kid Pix 모드",
-      "kidpix-exit": "그리기 도구로 돌아가기",
-      "kidpix-sounds": "Kid Pix 소리",
-      "kidpix-clear": "Kid Pix 물감 지우기",
-      "kidpix-no-background": "배경 없음",
-      "kidpix-resize": "크기 조절",
-      "kidpix-flip-horizontal": "좌우로 뒤집기",
-      "kidpix-flip-vertical": "상하로 뒤집기",
-      "kidpix-font": "글꼴",
-      "kidpix-font-size": "글꼴 크기",
-      "kidpix-underline": "밑줄",
-      "kidpix-read-aloud": "소리 내어 읽기",
-      "kidpix-voice": "음성",
-      "kidpix-cut-free": "자유형",
-      "kidpix-cut-polygon": "다각형",
-      "kidpix-cutter": "모양 틀 {{number}}",
-      "kidpix-rotate": "회전",
-      "kidpix-texture": "질감 {{number}}",
+      "paint-mode-exit": "그리기 도구로 돌아가기",
       "pages": "페이지",
       "page": "{{number}}페이지",
       "add-page": "페이지 추가",
@@ -257,7 +240,9 @@
       "unavailable": "저장 위치를 사용할 수 없습니다.",
       "saved-needs-update": "그림이 저장되었습니다. 변경 사항을 적용하려면 Memo를 다시 저장하세요.",
       "changed-save-copy": "원본이 변경되었습니다. 사본을 저장하세요.",
-      "bind-failed": "그림이 업로드되었습니다. Memo에 다시 추가해 보세요."
+      "bind-failed": "그림이 업로드되었습니다. Memo에 다시 추가해 보세요.",
+      "paint-mode-failed": "페인트 모드를 불러올 수 없습니다.",
+      "paint-mode-sounds": "소리"
     },
     "audio-recorder": {
       "attachment-label": "오디오 녹음",
@@ -618,10 +603,6 @@
       "theme-light": "라이트",
       "theme-dark": "다크",
       "theme-paper": "페이퍼",
-      "theme-aero-system": "Aero · 시스템 설정과 동기화",
-      "theme-aero-light": "Aero · 라이트",
-      "theme-aero-dark": "Aero · 다크",
-      "theme-aero-paper": "Aero · 페이퍼",
       "sidebar-spaces-title": "사이드바의 공간",
       "sidebar-spaces-description": "사이드바에 표시할 공간을 선택하세요. 선택은 이 브라우저에 저장됩니다."
     },
@@ -1356,6 +1337,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "내 Home Assistant를 통해 저널 연속 기록 알림을 휴대폰으로 보냅니다. 액세스 토큰은 이 서버에 보관됩니다."
+    },
+    "extensions": {
+      "title": "확장",
+      "description": "zip 파일에서 테마나 플러그인을 추가합니다. 서버 데이터와 함께 보관되므로 업데이트 후에도 유지됩니다. 플러그인의 코드는 모든 사용자의 브라우저에서 실행되므로 신뢰할 수 있는 것만 설치하세요.",
+      "theme-help": "스타일시트와 그 그림입니다. 테마가 테마 목록에 추가됩니다.",
+      "plugin": "플러그인",
+      "plugin-help": "그림용 페인트 모드 같은 기능을 추가합니다.",
+      "none": "설치된 항목 없음",
+      "upload": "zip 업로드",
+      "replace": "교체",
+      "remove": "제거",
+      "installed": "{{name}}이(가) 설치되었습니다.",
+      "removed": "{{name}}이(가) 제거되었습니다."
     }
   },
   "tooltip": {

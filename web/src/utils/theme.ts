@@ -4,106 +4,174 @@ import type { Translations } from "@/utils/i18n";
 // Types and Constants
 // ============================================================================
 
+/** The themes built into the app. */
+const BUILT_IN_THEMES = ["system", "default", "default-dark", "paper"] as const;
+type BuiltInTheme = (typeof BUILT_IN_THEMES)[number];
+
 /**
  * The saved preference: the account setting `theme` and localStorage keep these values.
- * The `aero` family is this build's Windows Vista look (themes/aero); `aero-system` follows the OS
- * between Aero Light and Aero Dark the way `system` does between Light and Dark.
+ * Besides the built-in ones it can be a theme of the installed theme extension
+ * (lib/extensions.ts). A value this instance has no theme for shows as the fallback and is
+ * left saved, so it comes back when its extension does.
  */
-const VALID_THEMES = ["system", "default", "default-dark", "paper", "aero-system", "aero", "aero-dark", "aero-paper"] as const;
-
-export type Theme = (typeof VALID_THEMES)[number];
-export type ResolvedTheme = Exclude<Theme, "system" | "aero-system">;
+export type Theme = BuiltInTheme | (string & {});
+/** A theme that is not "follow the system": what is actually drawn. */
+export type ResolvedTheme = Theme;
 
 /**
- * The `data-theme` value on <html>: `light` and `dark` are @usememos/ui's themes, `paper` is memos' own,
- * and the `aero-*` values are the Aero themes.
+ * The `data-theme` value on <html>: `light` and `dark` are @usememos/ui's themes, `paper` is
+ * memos' own, and a theme extension names its own.
  */
-export type Appearance = "light" | "dark" | "paper" | "aero-light" | "aero-dark" | "aero-paper";
+export type Appearance = "light" | "dark" | "paper" | (string & {});
+
+/** One theme of the installed theme extension, as its manifest lists it. */
+export interface ExtensionTheme {
+  /** The saved preference. */
+  value: string;
+  /** The `data-theme` value its stylesheet styles. Not set on an entry that follows the system. */
+  appearance?: string;
+  /** Whether it is a dark theme: the app's dark-only styles then apply too. */
+  dark?: boolean;
+  /** The browser chrome's color on phones. */
+  themeColor?: string;
+  /** Set on an entry that follows the OS scheme: the values of the two themes it switches between. */
+  system?: { light: string; dark: string };
+  /** Its name by locale; `en` is the fallback. */
+  labels: Record<string, string>;
+  /** Whether the sign-in page offers it. */
+  signIn?: boolean;
+}
 
 export interface ThemeOption {
   value: string;
-  labelKey: Translations;
+  /** A built-in theme's name. */
+  labelKey?: Translations;
+  /** An extension theme's name, by locale. */
+  labels?: Record<string, string>;
 }
 
 const STORAGE_KEY = "memos-theme";
 
-const APPEARANCES: Record<ResolvedTheme, Appearance> = {
+const APPEARANCES: Record<Exclude<BuiltInTheme, "system">, Appearance> = {
   default: "light",
   "default-dark": "dark",
   paper: "paper",
-  aero: "aero-light",
-  "aero-dark": "aero-dark",
-  "aero-paper": "aero-paper",
 };
 
 /** Each theme's canvas, for the browser chrome on phones; the values in index.html match. */
-const THEME_COLORS: Record<Appearance, string> = {
+const THEME_COLORS: Record<string, string> = {
   light: "#faf9f5",
   dark: "#0f0f0f",
   paper: "#f5ede4",
-  // The Aero themes color the browser chrome like their window caption bars.
-  "aero-light": "#165caa",
-  "aero-dark": "#0b1726",
-  "aero-paper": "#7a4a1c",
 };
 
-export const THEME_OPTIONS: ThemeOption[] = [
+const BUILT_IN_OPTIONS: ThemeOption[] = [
   { value: "system", labelKey: "setting.preference.theme-system" },
   { value: "default", labelKey: "setting.preference.theme-light" },
   { value: "default-dark", labelKey: "setting.preference.theme-dark" },
   { value: "paper", labelKey: "setting.preference.theme-paper" },
-  { value: "aero-system", labelKey: "setting.preference.theme-aero-system" },
-  { value: "aero", labelKey: "setting.preference.theme-aero-light" },
-  { value: "aero-dark", labelKey: "setting.preference.theme-aero-dark" },
-  { value: "aero-paper", labelKey: "setting.preference.theme-aero-paper" },
 ];
+
+// ============================================================================
+// Extension Themes
+// ============================================================================
+
+let extensionThemes: ExtensionTheme[] = [];
+let themeOptions: ThemeOption[] = BUILT_IN_OPTIONS;
+const themeListeners = new Set<() => void>();
+/** The account's theme as last asked for, to apply again when the extension themes change. */
+let lastUserTheme: string | undefined;
+
+const isBuiltIn = (theme: string): theme is BuiltInTheme => (BUILT_IN_THEMES as readonly string[]).includes(theme);
+
+const extensionTheme = (theme: string): ExtensionTheme | undefined => extensionThemes.find((entry) => entry.value === theme);
+
+/** The extension themes that can be drawn: an entry that follows the system needs both of its themes. */
+const usable = (entries: ExtensionTheme[]): ExtensionTheme[] => {
+  const drawn = new Set(
+    entries.filter((entry) => !entry.system && entry.appearance && !isBuiltIn(entry.value)).map((entry) => entry.value),
+  );
+  return entries.filter((entry) =>
+    entry.system ? !isBuiltIn(entry.value) && drawn.has(entry.system.light) && drawn.has(entry.system.dark) : drawn.has(entry.value),
+  );
+};
+
+/**
+ * Sets the themes of the installed theme extension (none when there is no extension) and
+ * applies the preference again, since it may name one of them.
+ */
+export const setExtensionThemes = (entries: ExtensionTheme[]): void => {
+  extensionThemes = usable(entries);
+  themeOptions = [...BUILT_IN_OPTIONS, ...extensionThemes.map((entry) => ({ value: entry.value, labels: entry.labels }))];
+  if (typeof document !== "undefined") {
+    loadTheme(getThemeWithFallback(lastUserTheme), { remember: false });
+  }
+  for (const listener of themeListeners) listener();
+};
+
+/** Calls `listener` when the list of themes changes. */
+export const subscribeThemes = (listener: () => void): (() => void) => {
+  themeListeners.add(listener);
+  return () => themeListeners.delete(listener);
+};
+
+/** Every theme that can be chosen: the built-in ones, then the extension's. The same array until the list changes. */
+export const getThemeOptions = (): ThemeOption[] => themeOptions;
+
+/** The extension's themes, as its manifest lists them. */
+export const getExtensionThemes = (): ExtensionTheme[] => extensionThemes;
+
+/** A theme's name in `language`, falling back to the language without its region, then English. */
+export const themeLabel = (option: ThemeOption, t: (key: Translations) => string, language: string): string => {
+  if (option.labelKey) return t(option.labelKey);
+  const labels = option.labels ?? {};
+  return labels[language] ?? labels[language.split("-")[0]] ?? labels.en ?? option.value;
+};
 
 // ============================================================================
 // Theme Validation and Detection
 // ============================================================================
 
+/** Whether this instance has the theme: a built-in one or one of the extension's. */
+export const isKnownTheme = (theme: string | undefined): theme is Theme =>
+  Boolean(theme) && (isBuiltIn(theme as string) || Boolean(extensionTheme(theme as string)));
+
 /**
  * Validates and normalizes a theme string to a valid theme.
  * Falls back to "default" (Light) for unknown values.
  */
-const validateTheme = (theme: string): Theme => {
-  return VALID_THEMES.includes(theme as Theme) ? (theme as Theme) : "default";
-};
+const validateTheme = (theme: string): Theme => (isKnownTheme(theme) ? theme : "default");
 
-/** Whether a preference follows the OS color scheme: `system` and `aero-system`. */
-export const isSystemTheme = (theme: Theme): theme is "system" | "aero-system" => theme === "system" || theme === "aero-system";
+/** Whether a preference follows the OS color scheme: `system`, or an extension theme that does. */
+export const isSystemTheme = (theme: Theme): boolean => theme === "system" || Boolean(extensionTheme(theme)?.system);
+
+const prefersDark = (): boolean => typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
 
 /**
- * Detects the system's preferred color scheme within a theme family.
- * @returns "default-dark" or "default" for `system`; "aero-dark" or "aero" for `aero-system`
+ * Detects the system's preferred color scheme.
+ * @returns "default-dark" or "default"
  */
-export const getSystemTheme = (theme: "system" | "aero-system" = "system"): ResolvedTheme => {
-  const dark = typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
-  if (theme === "aero-system") {
-    return dark ? "aero-dark" : "aero";
-  }
-  return dark ? "default-dark" : "default";
-};
+export const getSystemTheme = (): ResolvedTheme => (prefersDark() ? "default-dark" : "default");
 
 /**
- * Resolves `system` and `aero-system` to the actual theme based on OS preference.
+ * Resolves a theme that follows the OS to the actual theme based on the OS preference.
  * Other themes are returned as-is after validation.
  */
 export const resolveTheme = (theme: string): ResolvedTheme => {
   const validTheme = validateTheme(theme);
-  return isSystemTheme(validTheme) ? getSystemTheme(validTheme) : validTheme;
+  if (validTheme === "system") return getSystemTheme();
+  const family = extensionTheme(validTheme)?.system;
+  return family ? (prefersDark() ? family.dark : family.light) : validTheme;
 };
 
 /** The `data-theme` value a resolved theme selects. */
-const toAppearance = (theme: ResolvedTheme): Appearance => APPEARANCES[theme];
+const toAppearance = (theme: ResolvedTheme): Appearance =>
+  isBuiltIn(theme) && theme !== "system" ? APPEARANCES[theme] : (extensionTheme(theme)?.appearance ?? "light");
 
-export const isDarkTheme = (theme: ResolvedTheme): boolean => {
-  const appearance = toAppearance(theme);
-  return appearance === "dark" || appearance === "aero-dark";
-};
+export const isDarkTheme = (theme: ResolvedTheme): boolean => toAppearance(theme) === "dark" || Boolean(extensionTheme(theme)?.dark);
 
-/** Whether a resolved theme is one of the Aero themes. */
-export const isAeroTheme = (theme: ResolvedTheme): boolean => toAppearance(theme).startsWith("aero-");
+const themeColor = (theme: ResolvedTheme): string =>
+  extensionTheme(theme)?.themeColor ?? THEME_COLORS[toAppearance(theme)] ?? (isDarkTheme(theme) ? THEME_COLORS.dark : THEME_COLORS.light);
 
 // ============================================================================
 // LocalStorage Helpers
@@ -111,12 +179,12 @@ export const isAeroTheme = (theme: ResolvedTheme): boolean => toAppearance(theme
 
 /**
  * Safely reads the theme from localStorage.
- * @returns The stored theme, or null if not found or unavailable
+ * @returns The stored theme, or null if not found, unavailable or not one this instance has
  */
 const getStoredTheme = (): Theme | null => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored && VALID_THEMES.includes(stored as Theme) ? (stored as Theme) : null;
+    return stored && isKnownTheme(stored) ? stored : null;
   } catch {
     return null;
   }
@@ -153,9 +221,10 @@ export const getInitialTheme = (): Theme => {
  * 3. System preference
  */
 export const getThemeWithFallback = (userTheme?: string): Theme => {
+  lastUserTheme = userTheme;
   // Priority 1: User setting
-  if (userTheme && VALID_THEMES.includes(userTheme as Theme)) {
-    return userTheme as Theme;
+  if (isKnownTheme(userTheme)) {
+    return userTheme;
   }
 
   // Priority 2: localStorage
@@ -175,12 +244,14 @@ export const getThemeWithFallback = (userTheme?: string): Theme => {
 /**
  * Sets the data-theme attribute on the document element. The stylesheets select the
  * tokens and the `color-scheme` from it, and popups portaled to <body> inherit them.
+ * `data-theme-dark` marks an extension's dark theme, for the app's dark-only styles.
  */
-const setThemeAttribute = (appearance: Appearance): void => {
+const setThemeAttribute = (appearance: Appearance, dark: boolean): void => {
   const root = document.documentElement;
-  if (root.getAttribute("data-theme") === appearance) return;
+  if (root.getAttribute("data-theme") === appearance && root.hasAttribute("data-theme-dark") === dark) return;
   root.classList.add("memos-theme-changing");
   root.setAttribute("data-theme", appearance);
+  root.toggleAttribute("data-theme-dark", dark);
   // Commit every surface and text color together before restoring interaction transitions.
   void root.offsetHeight;
   root.classList.remove("memos-theme-changing");
@@ -195,17 +266,17 @@ const updateThemeColorMeta = (theme: Theme): void => {
   const darkMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"][media*="dark"]');
 
   if (isSystemTheme(theme)) {
-    const family = theme === "aero-system" ? (["aero-light", "aero-dark"] as const) : (["light", "dark"] as const);
+    const family = extensionTheme(theme)?.system ?? { light: "default", dark: "default-dark" };
     if (lightMeta) {
-      lightMeta.content = THEME_COLORS[family[0]];
+      lightMeta.content = themeColor(family.light);
     }
     if (darkMeta) {
-      darkMeta.content = THEME_COLORS[family[1]];
+      darkMeta.content = themeColor(family.dark);
     }
     return;
   }
 
-  const color = THEME_COLORS[toAppearance(resolveTheme(theme))];
+  const color = themeColor(resolveTheme(theme));
   if (lightMeta) {
     lightMeta.content = color;
   }
@@ -225,15 +296,18 @@ const updateThemeColorMeta = (theme: Theme): void => {
  * 2. Resolves "system" to actual theme
  * 3. Sets data-theme attribute
  * 4. Updates browser native UI colors
- * 5. Persists to localStorage
+ * 5. Persists to localStorage, unless `remember` is false: a fallback shown in place of a
+ *    theme this instance doesn't have (yet) must not replace the saved choice
  */
-export const loadTheme = (themeName: string): void => {
+export const loadTheme = (themeName: string, { remember = true }: { remember?: boolean } = {}): void => {
   const validTheme = validateTheme(themeName);
   const resolvedTheme = resolveTheme(validTheme);
 
-  setThemeAttribute(toAppearance(resolvedTheme));
+  setThemeAttribute(toAppearance(resolvedTheme), isDarkTheme(resolvedTheme) && toAppearance(resolvedTheme) !== "dark");
   updateThemeColorMeta(validTheme);
-  setStoredTheme(validTheme); // Store original theme preference (not resolved)
+  if (remember) {
+    setStoredTheme(validTheme); // Store original theme preference (not resolved)
+  }
 };
 
 /**
@@ -241,8 +315,7 @@ export const loadTheme = (themeName: string): void => {
  * Uses only localStorage and system preference (no user settings yet).
  */
 export const applyThemeEarly = (): void => {
-  const theme = getInitialTheme();
-  loadTheme(theme);
+  loadTheme(getInitialTheme(), { remember: false });
 };
 
 // ============================================================================

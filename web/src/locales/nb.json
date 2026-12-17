@@ -218,24 +218,7 @@
       "image-from-device": "Bilde fra denne enheten",
       "image-failed": "Kunne ikke legge bildet til i tegningen.",
       "saved-without-drawing": "Memo er lagret, men tegningen er ikke det. Lagre på nytt for å prøve igjen.",
-      "kidpix": "Kid Pix-modus",
-      "kidpix-exit": "Tilbake til tegneverktøy",
-      "kidpix-sounds": "Kid Pix-lyder",
-      "kidpix-clear": "Slett Kid Pix-malingen",
-      "kidpix-no-background": "Ingen bakgrunn",
-      "kidpix-resize": "Endre størrelse",
-      "kidpix-flip-horizontal": "Vend fra venstre mot høyre",
-      "kidpix-flip-vertical": "Vend fra topp til bunn",
-      "kidpix-font": "Skrift",
-      "kidpix-font-size": "Skriftstørrelse",
-      "kidpix-underline": "Understreking",
-      "kidpix-read-aloud": "Les høyt",
-      "kidpix-voice": "Stemme",
-      "kidpix-cut-free": "Fri form",
-      "kidpix-cut-polygon": "Mangekant",
-      "kidpix-cutter": "Utstikker {{number}}",
-      "kidpix-rotate": "Roter",
-      "kidpix-texture": "Tekstur {{number}}",
+      "paint-mode-exit": "Tilbake til tegneverktøy",
       "pages": "Sider",
       "page": "Side {{number}}",
       "add-page": "Legg til side",
@@ -252,7 +235,9 @@
       "unavailable": "Målet er utilgjengelig.",
       "saved-needs-update": "Tegningen er lagret. Lagre Memo igjen for å bruke endringene dine.",
       "changed-save-copy": "Originalen er endret. Lagre en kopi.",
-      "bind-failed": "Tegning lastet opp. Prøv å legge den til Memo igjen."
+      "bind-failed": "Tegning lastet opp. Prøv å legge den til Memo igjen.",
+      "paint-mode-failed": "Malemodusen kunne ikke lastes inn.",
+      "paint-mode-sounds": "Lyder"
     },
     "no-changes-detected": "Ingen endringer oppdaget",
     "save": "Lagre",
@@ -738,10 +723,6 @@
       "theme-light": "Lyst",
       "theme-dark": "Mørkt",
       "theme-paper": "Papir",
-      "theme-aero-system": "Aero · Følg systemet",
-      "theme-aero-light": "Aero · Lyst",
-      "theme-aero-dark": "Aero · Mørkt",
-      "theme-aero-paper": "Aero · Papir",
       "sidebar-spaces-title": "Rom i sidepanelet",
       "sidebar-spaces-description": "Velg hvilke rom som vises i sidepanelet. Valget lagres i denne nettleseren."
     },
@@ -1400,6 +1381,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Sender dagbokens rekke-påminnelse til telefonen din via din egen Home Assistant. Tilgangstokenet ditt blir på denne serveren."
+    },
+    "extensions": {
+      "title": "Utvidelser",
+      "description": "Legg til et tema eller et programtillegg fra en zip-fil. De lagres sammen med serverens data, så de blir værende etter oppdateringer. Koden til et programtillegg kjører i nettleseren til alle, så installer bare et du stoler på.",
+      "theme-help": "Et stilark med bildene sine. Temaene legges til i temalisten.",
+      "plugin": "Programtillegg",
+      "plugin-help": "Legger til en funksjon, for eksempel en malemodus for tegninger.",
+      "none": "Ingenting installert",
+      "upload": "Last opp zip",
+      "replace": "Erstatt",
+      "remove": "Fjern",
+      "installed": "{{name}} er installert.",
+      "removed": "{{name}} ble fjernet."
     }
   },
   "tooltip": {

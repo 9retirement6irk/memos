@@ -11,6 +11,7 @@ import {
   SettingsIcon,
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, matchPath, useLocation } from "react-router-dom";
 import { ScopePanelRowIcon } from "@/components/AppSidebar/SidebarRow";
 import { SCOPE_PANEL_ICON_CLASSES, SCOPE_PANEL_ROW_CLASSES, SCOPE_PANEL_STACK_CLASSES } from "@/components/AppSidebar/sidebar-layout";
@@ -19,6 +20,7 @@ import { cacheService } from "@/components/MemoEditor/edit/services/cacheService
 import { useAppSidebar } from "@/contexts/AppSidebarContext";
 import { useAuth } from "@/contexts/AuthContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
+import { useThemeOptions } from "@/hooks/useExtensions";
 import { useOutboxItems } from "@/hooks/useOutbox";
 import { useSignOut } from "@/hooks/useSignOut";
 import { useUnreadInbox } from "@/hooks/useUnreadInbox";
@@ -28,7 +30,7 @@ import { getOutboxItems, loadOutbox } from "@/lib/offline/outbox";
 import { cn } from "@/lib/utils";
 import { Routes } from "@/router";
 import { getLocaleDisplayName, getLocaleWithFallback, loadLocale, useTranslate } from "@/utils/i18n";
-import { getThemeWithFallback, loadTheme, THEME_OPTIONS } from "@/utils/theme";
+import { getThemeWithFallback, loadTheme, themeLabel } from "@/utils/theme";
 
 interface PreferenceSubmenuProps {
   icon: LucideIcon;
@@ -76,6 +78,8 @@ const LOCALE_OPTIONS = locales.map((locale) => ({ value: locale, label: getLocal
 /** Theme and language apply at once: saved to the account when signed in, otherwise kept in this browser. */
 const UserPreferenceMenu = () => {
   const t = useTranslate();
+  const { i18n } = useTranslation();
+  const themeOptions = useThemeOptions();
   const currentUser = useCurrentUser();
   const { userGeneralSetting, refetchSettings } = useAuth();
   const { mutate: updateUserGeneralSetting } = useUpdateUserGeneralSetting(currentUser?.name);
@@ -106,7 +110,7 @@ const UserPreferenceMenu = () => {
         icon={PaletteIcon}
         label={t("setting.preference.theme")}
         value={currentTheme}
-        options={THEME_OPTIONS.map((option) => ({ value: option.value, label: t(option.labelKey) }))}
+        options={themeOptions.map((option) => ({ value: option.value, label: themeLabel(option, t, i18n.language) }))}
         onChange={handleThemeChange}
       />
       <PreferenceSubmenu

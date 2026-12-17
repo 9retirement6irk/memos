@@ -218,24 +218,7 @@
       "image-from-device": "Kép erről az eszközről",
       "image-failed": "Nem sikerült hozzáadni a képet a rajzhoz.",
       "saved-without-drawing": "A Memo mentve, de a rajz nem. Mentse újra az újrapróbálkozáshoz.",
-      "kidpix": "Kid Pix mód",
-      "kidpix-exit": "Vissza a rajzeszközökhöz",
-      "kidpix-sounds": "Kid Pix hangok",
-      "kidpix-clear": "Kid Pix festék törlése",
-      "kidpix-no-background": "Nincs háttér",
-      "kidpix-resize": "Átméretezés",
-      "kidpix-flip-horizontal": "Tükrözés balról jobbra",
-      "kidpix-flip-vertical": "Tükrözés fentről lefelé",
-      "kidpix-font": "Betűtípus",
-      "kidpix-font-size": "Betűméret",
-      "kidpix-underline": "Aláhúzott",
-      "kidpix-read-aloud": "Felolvasás",
-      "kidpix-voice": "Hang",
-      "kidpix-cut-free": "Szabad forma",
-      "kidpix-cut-polygon": "Sokszög",
-      "kidpix-cutter": "Kiszúró {{number}}",
-      "kidpix-rotate": "Forgatás",
-      "kidpix-texture": "Textúra {{number}}",
+      "paint-mode-exit": "Vissza a rajzeszközökhöz",
       "pages": "Oldalak",
       "page": "{{number}}. oldal",
       "add-page": "Oldal hozzáadása",
@@ -252,7 +235,9 @@
       "unavailable": "A cél nem érhető el.",
       "saved-needs-update": "A rajz mentve. A módosítások alkalmazásához mentse újra a Memo-et.",
       "changed-save-copy": "Az eredeti megváltozott. Mentsen másolatot.",
-      "bind-failed": "A rajz feltöltve. Próbálja újra hozzáadni a Memo-hez."
+      "bind-failed": "A rajz feltöltve. Próbálja újra hozzáadni a Memo-hez.",
+      "paint-mode-failed": "A festő módot nem sikerült betölteni.",
+      "paint-mode-sounds": "Hangok"
     },
     "no-changes-detected": "Nincs változás",
     "save": "Mentés",
@@ -738,10 +723,6 @@
       "theme-light": "Világos",
       "theme-dark": "Sötét",
       "theme-paper": "Papír",
-      "theme-aero-system": "Aero · Rendszerbeállítás követése",
-      "theme-aero-light": "Aero · Világos",
-      "theme-aero-dark": "Aero · Sötét",
-      "theme-aero-paper": "Aero · Papír",
       "sidebar-spaces-title": "Terek az oldalsávban",
       "sidebar-spaces-description": "Válaszd ki, mely terek jelenjenek meg az oldalsávban. A választást ez a böngésző őrzi meg."
     },
@@ -1400,6 +1381,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "A naplód sorozat-emlékeztetőjét a saját Home Assistantodon keresztül küldi a telefonodra. A hozzáférési tokened ezen a szerveren marad."
+    },
+    "extensions": {
+      "title": "Bővítmények",
+      "description": "Adj hozzá témát vagy beépülőt zip-fájlból. A kiszolgáló adatai mellett tárolódnak, így a frissítések után is megmaradnak. A beépülő kódja mindenki böngészőjében fut, ezért csak megbízhatót telepíts.",
+      "theme-help": "Egy stíluslap a képeivel. A témái bekerülnek a témák listájába.",
+      "plugin": "Beépülő",
+      "plugin-help": "Új funkciót ad, például festő módot a rajzokhoz.",
+      "none": "Nincs telepítve semmi",
+      "upload": "Zip feltöltése",
+      "replace": "Csere",
+      "remove": "Eltávolítás",
+      "installed": "{{name}} telepítve.",
+      "removed": "{{name}} eltávolítva."
     }
   },
   "tooltip": {

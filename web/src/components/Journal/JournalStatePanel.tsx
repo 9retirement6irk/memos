@@ -37,7 +37,7 @@ import { useTranslate } from "@/utils/i18n";
 import { ActivityIconView } from "./ActivityIconView";
 import { MoodFace, moodColor } from "./MoodFace";
 
-/** An icon for each thing a feeling can be because of. Lucide icons, so Aero draws Vista pictures. */
+/** An icon for each thing a feeling can be because of. Lucide icons, which an app theme can restyle by class. */
 export const IMPACT_ICONS: Record<Impact, LucideIcon> = {
   community: LandmarkIcon,
   "current-events": NewspaperIcon,

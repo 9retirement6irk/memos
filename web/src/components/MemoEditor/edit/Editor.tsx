@@ -2,9 +2,9 @@ import type { EditorMode, Editor as MarkdownEditorInstance } from "@usememos/edi
 import { forwardRef, useImperativeHandle, useLayoutEffect, useMemo, useRef } from "react";
 import { flashcardCards } from "@/components/Flashcards/editor/cardView";
 import { memoSlashMenu } from "@/components/Flashcards/editor/slashMenu";
-import { useIsAero } from "@/hooks/useAppearance";
+import { useActiveTheme } from "@/hooks/useActiveTheme";
 import { useTagCounts } from "@/hooks/useUserQueries";
-import { aeroEditorIcons } from "@/lib/aero-editor-icons";
+import { themeEditorIcons } from "@/lib/extensions/editor-icons";
 import { memoEditorLabels } from "@/lib/memo-markdown";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
@@ -123,10 +123,11 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
     [],
   );
 
-  // Aero themes swap the toolbar's icons for Vista pictures. The editor reads icons once,
-  // so switching between Aero and another theme recreates it; the draft is kept by `value`.
-  const isAero = useIsAero();
-  const icons = useMemo(() => (isAero ? aeroEditorIcons() : undefined), [isAero]);
+  // A theme can draw the toolbar's icons itself. The editor reads icons once, so switching to
+  // or from such a theme recreates it; the draft is kept by `value`.
+  const themedIcons = useActiveTheme()?.manifest.editorIcons;
+  const iconSet = themedIcons?.join(" ") ?? "";
+  const icons = useMemo(() => (iconSet ? themeEditorIcons(iconSet.split(" ")) : undefined), [iconSet]);
 
   return (
     <div
@@ -136,7 +137,7 @@ const Editor = forwardRef(function Editor(props: EditorProps, ref: React.Forward
     >
       <div className={cn("memo-editor-scroller w-full text-base leading-6", isFocusMode && "min-h-0 flex-auto")}>
         <MemoMarkdown
-          key={isAero ? "aero" : "standard"}
+          key={iconSet || "standard"}
           editorRef={editorRef}
           value={value}
           editable

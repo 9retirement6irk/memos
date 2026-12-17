@@ -338,24 +338,7 @@
       "image-from-device": "এই ডিভাইস থেকে ছবি",
       "image-failed": "ড্রয়িংয়ে ছবিটি যোগ করা যায়নি।",
       "saved-without-drawing": "Memo-টি সংরক্ষিত হয়েছে, কিন্তু ড্রয়িংটি হয়নি। আবার চেষ্টা করতে আরেকবার সংরক্ষণ করুন।",
-      "kidpix": "Kid Pix মোড",
-      "kidpix-exit": "আঁকার টুলে ফিরে যান",
-      "kidpix-sounds": "Kid Pix-এর শব্দ",
-      "kidpix-clear": "Kid Pix-এর রং মুছে ফেলুন",
-      "kidpix-no-background": "কোনো পটভূমি নেই",
-      "kidpix-resize": "আকার বদলান",
-      "kidpix-flip-horizontal": "বাঁ থেকে ডানে উল্টান",
-      "kidpix-flip-vertical": "ওপর থেকে নিচে উল্টান",
-      "kidpix-font": "ফন্ট",
-      "kidpix-font-size": "ফন্টের আকার",
-      "kidpix-underline": "আন্ডারলাইন",
-      "kidpix-read-aloud": "জোরে পড়ে শোনান",
-      "kidpix-voice": "কণ্ঠস্বর",
-      "kidpix-cut-free": "মুক্ত আকার",
-      "kidpix-cut-polygon": "বহুভুজ",
-      "kidpix-cutter": "কুকি কাটার {{number}}",
-      "kidpix-rotate": "ঘোরান",
-      "kidpix-texture": "টেক্সচার {{number}}",
+      "paint-mode-exit": "আঁকার টুলে ফিরে যান",
       "pages": "পৃষ্ঠা",
       "page": "পৃষ্ঠা {{number}}",
       "add-page": "পৃষ্ঠা যোগ করুন",
@@ -372,7 +355,9 @@
       "unavailable": "গন্তব্য পাওয়া যাচ্ছে না।",
       "saved-needs-update": "অঙ্কন সংরক্ষিত। আপনার পরিবর্তনগুলি প্রয়োগ করতে আবার Memo সংরক্ষণ করুন।",
       "changed-save-copy": "মূল ফাইলটি বদলে গেছে। আপনার ড্রয়িং রাখতে একটি কপি সংরক্ষণ করুন।",
-      "bind-failed": "অঙ্কন আপলোড করা হয়েছে। এটি আবার Memo এ যোগ করার চেষ্টা করুন।"
+      "bind-failed": "অঙ্কন আপলোড করা হয়েছে। এটি আবার Memo এ যোগ করার চেষ্টা করুন।",
+      "paint-mode-failed": "পেইন্ট মোড লোড করা যায়নি।",
+      "paint-mode-sounds": "শব্দ"
     },
     "new-memo": "নতুন Memo",
     "no-changes-detected": "কোনো পরিবর্তন পাওয়া যায়নি",
@@ -1119,10 +1104,6 @@
       "theme-light": "হালকা",
       "theme-dark": "গাঢ়",
       "theme-paper": "কাগজ",
-      "theme-aero-system": "Aero · সিস্টেমের সঙ্গে মিলিয়ে",
-      "theme-aero-light": "Aero · হালকা",
-      "theme-aero-dark": "Aero · গাঢ়",
-      "theme-aero-paper": "Aero · কাগজ",
       "sidebar-spaces-title": "সাইডবারে স্পেস",
       "sidebar-spaces-description": "সাইডবারে কোন কোন স্পেস দেখানো হবে তা বেছে নিন। এই ব্রাউজারে রাখা হয়।"
     },
@@ -1533,6 +1514,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "আপনার নিজের Home Assistant-এর মাধ্যমে জার্নালের ধারাবাহিকতার অনুস্মারক আপনার ফোনে পাঠায়। আপনার অ্যাক্সেস টোকেন এই সার্ভারেই থাকে।"
+    },
+    "extensions": {
+      "title": "এক্সটেনশন",
+      "description": "একটি zip ফাইল থেকে থিম বা প্লাগইন যোগ করুন। এগুলো সার্ভারের ডেটার সঙ্গে রাখা হয়, তাই আপডেটের পরেও থাকে। প্লাগইনের কোড সবার ব্রাউজারে চলে, তাই কেবল বিশ্বস্ত প্লাগইনই ইনস্টল করুন।",
+      "theme-help": "একটি স্টাইলশিট ও তার ছবি। এর থিমগুলো থিমের তালিকায় যোগ হয়।",
+      "plugin": "প্লাগইন",
+      "plugin-help": "একটি ফিচার যোগ করে, যেমন আঁকার জন্য পেইন্ট মোড।",
+      "none": "কিছু ইনস্টল করা নেই",
+      "upload": "zip আপলোড করুন",
+      "replace": "প্রতিস্থাপন",
+      "remove": "সরান",
+      "installed": "{{name}} ইনস্টল হয়েছে।",
+      "removed": "{{name}} সরানো হয়েছে।"
     }
   },
   "space": {

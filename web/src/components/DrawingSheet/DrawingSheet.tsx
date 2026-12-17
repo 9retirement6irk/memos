@@ -11,6 +11,7 @@ import {
   MousePointer2Icon,
   MoveUpRightIcon,
   NotebookTextIcon,
+  PaintbrushIcon,
   PencilIcon,
   Redo2Icon,
   SquareIcon,
@@ -20,18 +21,11 @@ import {
   VolumeXIcon,
   XIcon,
 } from "lucide-react";
-import {
-  type ClipboardEvent,
-  type ComponentProps,
-  lazy,
-  type ReactElement,
-  Suspense,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from "react";
+import { type ClipboardEvent, type ComponentProps, type ReactElement, Suspense, useEffect, useEffectEvent, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import ImmichPickerDialog from "@/components/ImmichPicker/ImmichPickerDialog";
+import { useExtensions } from "@/hooks/useExtensions";
 import { useImmichConnection } from "@/hooks/useImmichQueries";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import { showErrorToast } from "@/lib/toast";
@@ -40,11 +34,10 @@ import { type Translations, useTranslate } from "@/utils/i18n";
 import { primaryModifierGlyph } from "@/utils/platform";
 import { DrawingDialogPopup, FloatingAction, FloatingBar, FloatingRow } from "./DrawingFrame";
 import { DrawingActionError, type DrawingContent } from "./drawing";
-import kidPixToolsUrl from "./kidpix/assets/tools.png";
-import type { KidPixHandle, KidPixView } from "./kidpix/KidPixLayer";
 import { PageTabs } from "./PageTabs";
 import { linkAt, type SheetLink, TAP_SLOP } from "./pageLinks";
 import { type DrawingPage, type DrawingPagesResult, newPageKey } from "./pages";
+import { type PaintModeHandle, type PaintModeView, paintMode } from "./paintMode";
 import { findPaperElement, loadPaper, PAPERS, type PaperId } from "./paper/papers";
 import { DRAWING_HUES, DRAWING_PAPER, useCanvasTheme } from "./useCanvasTheme";
 import { useCanvasZoom, ZoomMenu } from "./ZoomMenu";
@@ -63,14 +56,8 @@ const TOOLS: { name: ToolName; label: Translations; shortcut: string; icon: Reac
 // One stable list, so the canvas does not reset its tools on every render.
 const TOOL_NAMES = TOOLS.map((tool) => tool.name);
 
-/** Kid Pix mode and its art load on first use, not with the sheet. */
-const KidPixLayer = lazy(() => import("./kidpix/KidPixLayer"));
-
-/** Below this height the tube and tray do not fit; Kid Pix mode uses its one-panel chrome, as on a phone. */
-const KIDPIX_FULL_CHROME_HEIGHT = 620;
-
 /** The canvas shrinks any picture over 1440 px a side, and one over 80% of the view. */
-const KIDPIX_TILE_LIMIT = 1440;
+const PAINT_TILE_LIMIT = 1440;
 
 /** Screen px between photos added together, so none hides the one before it. */
 const PHOTO_CASCADE = 32;
@@ -126,6 +113,13 @@ const initialPageState = (page: DrawingPage): PageState | undefined =>
  * read when it is first shown, and its canvas stays mounted (hidden) after that, so its undo
  * history survives a switch. Done exports only the pages that changed.
  */
+/** Shown in place of a paint mode whose plugin could not be loaded: says so once and leaves the mode. */
+const PaintModeFailed = ({ onFail }: { onFail: () => void }) => {
+  const fail = useEffectEvent(onFail);
+  useEffect(() => fail(), []);
+  return null;
+};
+
 const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onDone, onClose, pageLinks }: DrawingSheetProps) => {
   const t = useTranslate();
   const isWide = useMediaQuery("sm");
@@ -160,16 +154,20 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   // Drawing on a page waits for its background picture, so no stroke can land before it and be marked saved with it.
   const [preparing, setPreparing] = useState<ReadonlySet<string>>(() => new Set());
   const isPreparing = preparing.has(activeKey);
-  // Kid Pix mode: a paint layer over the drawing, added to it as a picture when the mode ends.
-  const kidPixRef = useRef<KidPixHandle | null>(null);
-  const [kidPix, setKidPix] = useState<KidPixView | null>(null);
-  const [kidPixSounds, setKidPixSounds] = useState(true);
-  const [isLeavingKidPix, setIsLeavingKidPix] = useState(false);
+  // A paint mode, when an extension provides one: a layer over the drawing, added to it as pictures when the mode ends.
+  const { language } = useTranslation().i18n;
+  // Re-renders when an admin installs or removes the plugin.
+  useExtensions();
+  const paint = paintMode(language);
+  const paintRef = useRef<PaintModeHandle | null>(null);
+  const [painting, setPainting] = useState<PaintModeView | null>(null);
+  const [paintSounds, setPaintSounds] = useState(true);
+  const [isLeavingPaint, setIsLeavingPaint] = useState(false);
   // Photos from Immich, offered only to a user who has connected it in Settings.
   const { data: immichConnection } = useImmichConnection();
   const immichAvailable = Boolean(immichConnection?.configured);
   const [immichOpen, setImmichOpen] = useState(false);
-  const kidPixCompact = !isWide || (kidPix !== null && kidPix.height < KIDPIX_FULL_CHROME_HEIGHT);
+  const paintCompact = !isWide || (painting !== null && painting.height < (paint?.fullHeight ?? 0));
   const title = t("editor.insert-menu.drawing");
   const actionLabel = commitLabel ?? (mode === "edit" ? "common.save" : "common.add");
   const currentColor = color ?? ink;
@@ -256,7 +254,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   }, []);
 
   const showPage = (key: string) => {
-    if (key === activeRef.current || kidPix) return;
+    if (key === activeRef.current || painting) return;
     // Text still being typed stays on its page; a selection there must not take the next page's style.
     const leaving = activeCanvas();
     leaving?.commitText();
@@ -300,7 +298,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     const shown = surfaceRef.current?.querySelector<HTMLElement>("[data-drawing-page='shown']");
     const canvas = activeCanvas();
     const pageLinksShown = links[activeRef.current];
-    if (!shown || !canvas || !pageLinksShown || kidPix) return undefined;
+    if (!shown || !canvas || !pageLinksShown || painting) return undefined;
     const box = shown.getBoundingClientRect();
     return linkAt(canvas, pageLinksShown, event.clientX - box.left, event.clientY - box.top);
   });
@@ -345,7 +343,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   // A new page goes right after the one on show, on the same paper, as in a notebook. The paper
   // goes in as the page's starting picture, so a page left blank is still dropped at Done.
   const addPage = () => {
-    if (kidPix) return;
+    if (painting) return;
     const key = newPageKey();
     // Read now: the update runs after showPage below has made the new page the one on show.
     const after = activeRef.current;
@@ -378,7 +376,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   const choosePaper = async (id: PaperId | null) => {
     const key = activeRef.current;
     const canvas = activeCanvas();
-    if (!canvas || kidPix || preparing.has(key)) return;
+    if (!canvas || painting || preparing.has(key)) return;
     canvas.commitText();
     const wasEmpty = canvas.isEmpty();
     setPreparing((current) => new Set(current).add(key));
@@ -428,9 +426,9 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     setWidth(strokeWidth);
   };
 
-  // In Kid Pix mode a picture goes onto the paint layer, in a frame to move, resize and flip.
-  const addKidPixPictures = (files: File[]) => {
-    kidPixRef.current
+  // In a paint mode a picture goes onto the paint layer.
+  const addPaintPictures = (files: File[]) => {
+    paintRef.current
       ?.addPictures(files)
       .then((failed) => {
         if (failed > 0) showErrorToast(t("editor.drawing.image-failed"));
@@ -440,8 +438,8 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
 
   const insertImages = (files: File[]) => {
     const images = files.filter((candidate) => candidate.type.startsWith("image/"));
-    if (kidPix) {
-      if (images.length > 0) addKidPixPictures(images);
+    if (painting) {
+      if (images.length > 0) addPaintPictures(images);
       return;
     }
     for (const file of files.filter((candidate) => candidate.type.startsWith("image/"))) {
@@ -457,8 +455,8 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
    * they can be moved as one or spread apart.
    */
   const insertPhotos = async (files: File[]) => {
-    if (kidPix) {
-      addKidPixPictures(files);
+    if (painting) {
+      addPaintPictures(files);
       return;
     }
     const canvas = activeCanvas();
@@ -484,7 +482,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     syncHistory();
   };
 
-  const enterKidPix = () => {
+  const enterPaint = () => {
     const canvas = activeCanvas();
     const surface = surfaceRef.current;
     if (!canvas || !surface || isPreparing) return;
@@ -493,24 +491,24 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     canvas.setSelection([]);
     // One layer pixel is one drawing px; zoomed out, the layer would be larger than the screen.
     if (canvas.getViewport().zoom < 1) canvas.zoomTo(1);
-    setKidPix({ ...canvas.getViewport(), width: surface.clientWidth, height: surface.clientHeight });
+    setPainting({ ...canvas.getViewport(), width: surface.clientWidth, height: surface.clientHeight });
   };
 
   /**
-   * Lifts the Kid Pix paint off its layer and adds it to the drawing, where it painted. The
+   * Lifts the paint off its layer and adds it to the drawing, where it painted. The
    * canvas places a picture by its center, at its own pixel size unless it is over 80% of the
    * view, so the paint goes in as tiles small enough to keep their size, grouped as one.
    */
-  const addKidPixPaint = async () => {
+  const addPaintToDrawing = async () => {
     const canvas = activeCanvas();
-    const layer = kidPixRef.current;
-    if (!canvas || !layer || !kidPix) return;
-    const maxSide = Math.max(64, Math.min(KIDPIX_TILE_LIMIT, Math.floor((0.8 * Math.min(kidPix.width, kidPix.height)) / kidPix.zoom)));
+    const layer = paintRef.current;
+    if (!canvas || !layer || !painting) return;
+    const maxSide = Math.max(64, Math.min(PAINT_TILE_LIMIT, Math.floor((0.8 * Math.min(painting.width, painting.height)) / painting.zoom)));
     const ids: string[] = [];
     // In the layer's order: each tile overlaps the ones before it, and must be drawn over them.
     for (const tile of await layer.takeTiles(maxSide)) {
       const id = await canvas.insertImage(tile.blob, {
-        at: [tile.x + tile.width / 2 - kidPix.scrollX, tile.y + tile.height / 2 - kidPix.scrollY],
+        at: [tile.x + tile.width / 2 - painting.scrollX, tile.y + tile.height / 2 - painting.scrollY],
       });
       if (id) ids.push(id);
     }
@@ -520,32 +518,32 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     }
   };
 
-  const leaveKidPix = async () => {
-    if (isLeavingKidPix) return;
-    setIsLeavingKidPix(true);
+  const leavePaint = async () => {
+    if (isLeavingPaint) return;
+    setIsLeavingPaint(true);
     try {
-      await addKidPixPaint();
-      setKidPix(null);
+      await addPaintToDrawing();
+      setPainting(null);
       syncHistory();
     } catch (error) {
       console.error(error);
       // The mode stays open with the paint on it, to try again.
       showErrorToast(t("editor.drawing.image-failed"));
     } finally {
-      setIsLeavingKidPix(false);
+      setIsLeavingPaint(false);
     }
   };
 
   // The drawing surface inserts pasted pictures itself; a paste anywhere else on the sheet lands there too.
   const handlePaste = (event: ClipboardEvent) => {
-    // In Kid Pix mode the paint layer has the keys, and a pasted picture belongs to it wherever the paste lands.
-    if (!kidPix && surfaceRef.current?.contains(event.target as Node)) return;
+    // In a paint mode the paint layer has the keys, and a pasted picture belongs to it wherever the paste lands.
+    if (!painting && surfaceRef.current?.contains(event.target as Node)) return;
     insertImages(Array.from(event.clipboardData.files));
   };
 
   // Cancel, Escape and the system back gesture all ask first when any page has changes.
   const requestClose = () => {
-    if (Array.from(canvases.current.values()).some((canvas) => canvas.isDirty()) || kidPixRef.current?.hasPaint()) {
+    if (Array.from(canvases.current.values()).some((canvas) => canvas.isDirty()) || paintRef.current?.hasPaint()) {
       setDiscardOpen(true);
       return;
     }
@@ -553,15 +551,15 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   };
 
   const handleDone = async () => {
-    if (isExporting || preparing.size > 0 || isLeavingKidPix) return;
+    if (isExporting || preparing.size > 0 || isLeavingPaint) return;
     // Text still being typed is part of its drawing.
     for (const canvas of canvases.current.values()) canvas.commitText();
     setIsExporting(true);
     try {
-      // Paint still on the Kid Pix layer is part of the drawing.
-      if (kidPix) {
-        await addKidPixPaint();
-        setKidPix(null);
+      // Paint still on the layer is part of the drawing.
+      if (painting) {
+        await addPaintToDrawing();
+        setPainting(null);
       }
       // A page never shown, or shown and left as it was, keeps its file. An added page left blank is dropped.
       const changed = pages.flatMap((page) => {
@@ -779,23 +777,23 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
       {paperControl}
     </>
   );
-  // The Wacky Brush button from the Kid Pix tube, so the way in looks like where it leads.
-  const kidPixIcon = (
-    <span aria-hidden className="mu-icon block overflow-hidden rounded-mu-sm">
-      <span
-        className="block h-[60px] w-[58px] origin-top-left scale-[0.3]"
-        style={{ backgroundImage: `url(${kidPixToolsUrl})`, backgroundPosition: "-2px -62px" }}
-      />
-    </span>
+  const paintIcon = paint?.iconUrl ? (
+    <span aria-hidden className="mu-icon block rounded-mu-sm bg-cover bg-center" style={{ backgroundImage: `url(${paint.iconUrl})` }} />
+  ) : (
+    <PaintbrushIcon />
   );
-  const kidPixEnter = (
-    <IconAction size={size} label={t("editor.drawing.kidpix")} icon={kidPixIcon} disabled={isPreparing} onClick={enterKidPix} />
-  );
-  const kidPixControls = (
+  const paintEnter = <IconAction size={size} label={paint?.name ?? ""} icon={paintIcon} disabled={isPreparing} onClick={enterPaint} />;
+  const paintControls = (
     <>
       {isWide ? (
-        <Button variant="ghost" size={size} loading={isLeavingKidPix} loadingLabel={t("editor.drawing.kidpix-exit")} onClick={leaveKidPix}>
-          {t("editor.drawing.kidpix-exit")}
+        <Button
+          variant="ghost"
+          size={size}
+          loading={isLeavingPaint}
+          loadingLabel={t("editor.drawing.paint-mode-exit")}
+          onClick={leavePaint}
+        >
+          {t("editor.drawing.paint-mode-exit")}
         </Button>
       ) : (
         // A phone's top row has no room for the words beside Cancel, the picture button and Done.
@@ -805,32 +803,34 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
               <Button
                 variant="ghost"
                 size={size}
-                aria-label={t("editor.drawing.kidpix-exit")}
+                aria-label={t("editor.drawing.paint-mode-exit")}
                 icon={<PencilIcon />}
-                loading={isLeavingKidPix}
-                loadingLabel={t("editor.drawing.kidpix-exit")}
-                onClick={leaveKidPix}
+                loading={isLeavingPaint}
+                loadingLabel={t("editor.drawing.paint-mode-exit")}
+                onClick={leavePaint}
               />
             }
           />
-          <Tooltip.Popup>{t("editor.drawing.kidpix-exit")}</Tooltip.Popup>
+          <Tooltip.Popup>{t("editor.drawing.paint-mode-exit")}</Tooltip.Popup>
         </Tooltip.Root>
       )}
       {imageControl}
-      <Tooltip.Root>
-        <Tooltip.Trigger
-          render={
-            <Toggle
-              size={size}
-              aria-label={t("editor.drawing.kidpix-sounds")}
-              icon={kidPixSounds ? <Volume2Icon /> : <VolumeXIcon />}
-              pressed={kidPixSounds}
-              onPressedChange={setKidPixSounds}
-            />
-          }
-        />
-        <Tooltip.Popup>{t("editor.drawing.kidpix-sounds")}</Tooltip.Popup>
-      </Tooltip.Root>
+      {paint?.sounds && (
+        <Tooltip.Root>
+          <Tooltip.Trigger
+            render={
+              <Toggle
+                size={size}
+                aria-label={t("editor.drawing.paint-mode-sounds")}
+                icon={paintSounds ? <Volume2Icon /> : <VolumeXIcon />}
+                pressed={paintSounds}
+                onPressedChange={setPaintSounds}
+              />
+            }
+          />
+          <Tooltip.Popup>{t("editor.drawing.paint-mode-sounds")}</Tooltip.Popup>
+        </Tooltip.Root>
+      )}
     </>
   );
   const cancelButton = <IconAction size={size} label={t("common.close")} icon={<XIcon />} disabled={isExporting} onClick={requestClose} />;
@@ -945,61 +945,38 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
             )}
           </div>
 
-          {kidPix && (
-            <Suspense fallback={null}>
-              <KidPixLayer
-                ref={kidPixRef}
-                view={kidPix}
-                paper={theme.paper ?? DRAWING_PAPER}
-                muted={!kidPixSounds}
-                compact={kidPixCompact}
-                // Only the page on show is under the paint; hidden pages keep their canvases too.
-                backdropSources={() => Array.from(surfaceRef.current?.querySelectorAll("[data-drawing-page='shown'] canvas") ?? [])}
-                labels={{
-                  tools: t("editor.drawing.tools"),
-                  color: t("editor.drawing.color"),
-                  undo: t("editor.drawing.undo"),
-                  clear: t("editor.drawing.kidpix-clear"),
-                  previous: t("common.previous"),
-                  next: t("common.next"),
-                  noBackground: t("editor.drawing.kidpix-no-background"),
-                  resize: t("editor.drawing.kidpix-resize"),
-                  flipHorizontal: t("editor.drawing.kidpix-flip-horizontal"),
-                  flipVertical: t("editor.drawing.kidpix-flip-vertical"),
-                  size: t("editor.drawing.width"),
-                  sizes: [t("editor.drawing.width-thin"), t("editor.drawing.width-medium"), t("editor.drawing.width-thick")],
-                  eraserTips: [t("editor.drawing.tool-ellipse"), t("editor.drawing.tool-rectangle")],
-                  cutFree: t("editor.drawing.kidpix-cut-free"),
-                  cutPolygon: t("editor.drawing.kidpix-cut-polygon"),
-                  cutter: (number) => t("editor.drawing.kidpix-cutter", { number }),
-                  noTexture: t("editor.drawing.paper-plain"),
-                  texture: (number) => t("editor.drawing.kidpix-texture", { number }),
-                  rotate: t("editor.drawing.kidpix-rotate"),
-                  cancel: t("common.cancel"),
-                  ok: t("common.confirm"),
-                  font: t("editor.drawing.kidpix-font"),
-                  fontSize: t("editor.drawing.kidpix-font-size"),
-                  bold: t("editor.format.bold"),
-                  italic: t("editor.format.italic"),
-                  underline: t("editor.drawing.kidpix-underline"),
-                  aligns: [
-                    t("editor.blocks.image-align-left"),
-                    t("editor.blocks.image-align-center"),
-                    t("editor.blocks.image-align-right"),
-                  ],
-                  readAloud: t("editor.drawing.kidpix-read-aloud"),
-                  voice: t("editor.drawing.kidpix-voice"),
-                }}
-              />
-            </Suspense>
+          {painting && paint && (
+            <ErrorBoundary
+              fallback={
+                <PaintModeFailed
+                  onFail={() => {
+                    showErrorToast(t("editor.drawing.paint-mode-failed"));
+                    setPainting(null);
+                  }}
+                />
+              }
+            >
+              <Suspense fallback={null}>
+                <paint.Layer
+                  ref={paintRef}
+                  view={painting}
+                  paper={theme.paper ?? DRAWING_PAPER}
+                  muted={!paintSounds}
+                  compact={paintCompact}
+                  // Only the page on show is under the paint; hidden pages keep their canvases too.
+                  backdropSources={() => Array.from(surfaceRef.current?.querySelectorAll("[data-drawing-page='shown'] canvas") ?? [])}
+                  language={language}
+                />
+              </Suspense>
+            </ErrorBoundary>
           )}
 
-          {kidPix ? (
-            // Cancel and Done stay memos' own; past the tube when the full chrome is up. Cancel
-            // gets a bar here: a Kid Pix background would swallow a bare ghost button.
-            <FloatingRow edge="top" className={cn(!kidPixCompact && "left-[148px]")}>
+          {painting ? (
+            // Cancel and Done stay memos' own, past the mode's side controls when they are up. Cancel
+            // gets a bar here: the mode's own background would swallow a bare ghost button.
+            <FloatingRow edge="top" style={!paintCompact && paint?.sideWidth ? { left: paint.sideWidth } : undefined}>
               <FloatingBar>{cancelButton}</FloatingBar>
-              <FloatingBar>{kidPixControls}</FloatingBar>
+              <FloatingBar>{paintControls}</FloatingBar>
               <FloatingAction>{doneButton}</FloatingAction>
             </FloatingRow>
           ) : isWide ? (
@@ -1013,13 +990,17 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
                 {historyControls}
                 <Divider />
                 {viewControls}
-                <Divider />
-                {kidPixEnter}
+                {paint && (
+                  <>
+                    <Divider />
+                    {paintEnter}
+                  </>
+                )}
               </FloatingBar>
               <FloatingAction>{doneButton}</FloatingAction>
             </FloatingRow>
           ) : null}
-          {!kidPix && isWide && (
+          {!painting && isWide && (
             <>
               <FloatingRow edge="bottom" className="justify-start">
                 <FloatingAction>{zoomMenu}</FloatingAction>
@@ -1027,7 +1008,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
               <FloatingRow edge="bottom">{pageTabs}</FloatingRow>
             </>
           )}
-          {!kidPix && !isWide && (
+          {!painting && !isWide && (
             <>
               <FloatingRow edge="top">
                 <FloatingAction>{cancelButton}</FloatingAction>
@@ -1046,11 +1027,11 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
                   {styleControl}
                 </FloatingBar>
               </FloatingRow>
-              {/* The zoom, the pages and the way into Kid Pix mode sit above the tools: neither phone bar has room for them. */}
+              {/* The zoom, the pages and the way into a paint mode sit above the tools: neither phone bar has room for them. */}
               <FloatingRow edge="bottom" className="bottom-[calc(72px+env(safe-area-inset-bottom))] items-center justify-between">
                 <FloatingAction>{zoomMenu}</FloatingAction>
                 {pageTabs}
-                <FloatingBar>{kidPixEnter}</FloatingBar>
+                {paint && <FloatingBar>{paintEnter}</FloatingBar>}
               </FloatingRow>
             </>
           )}

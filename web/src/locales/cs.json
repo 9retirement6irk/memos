@@ -218,24 +218,7 @@
       "image-from-device": "Obrázek z tohoto zařízení",
       "image-failed": "Obrázek se nepodařilo přidat do kresby.",
       "saved-without-drawing": "Memo je uložena, ale kresba ne. Pro nový pokus uložte znovu.",
-      "kidpix": "Režim Kid Pix",
-      "kidpix-exit": "Zpět na nástroje kreslení",
-      "kidpix-sounds": "Zvuky Kid Pix",
-      "kidpix-clear": "Smazat malbu Kid Pix",
-      "kidpix-no-background": "Bez pozadí",
-      "kidpix-resize": "Změnit velikost",
-      "kidpix-flip-horizontal": "Překlopit zleva doprava",
-      "kidpix-flip-vertical": "Překlopit shora dolů",
-      "kidpix-font": "Písmo",
-      "kidpix-font-size": "Velikost písma",
-      "kidpix-underline": "Podtržení",
-      "kidpix-read-aloud": "Přečíst nahlas",
-      "kidpix-voice": "Hlas",
-      "kidpix-cut-free": "Volný tvar",
-      "kidpix-cut-polygon": "Mnohoúhelník",
-      "kidpix-cutter": "Vykrajovátko {{number}}",
-      "kidpix-rotate": "Otočit",
-      "kidpix-texture": "Textura {{number}}",
+      "paint-mode-exit": "Zpět na nástroje kreslení",
       "pages": "Stránky",
       "page": "Stránka {{number}}",
       "add-page": "Přidat stránku",
@@ -252,7 +235,9 @@
       "unavailable": "Cíl není dostupný.",
       "saved-needs-update": "Nákres uložen. Chcete-li změny použít, znovu uložte Memo.",
       "changed-save-copy": "Originál se změnil. Uložte kopii.",
-      "bind-failed": "Nákres nahrán. Zkuste jej přidat do Memo znovu."
+      "bind-failed": "Nákres nahrán. Zkuste jej přidat do Memo znovu.",
+      "paint-mode-failed": "Režim malování se nepodařilo načíst.",
+      "paint-mode-sounds": "Zvuky"
     },
     "no-changes-detected": "Nebyly zjištěny žádné změny",
     "save": "Uložit",
@@ -740,10 +725,6 @@
       "theme-light": "Světlý",
       "theme-dark": "Tmavý",
       "theme-paper": "Papír",
-      "theme-aero-system": "Aero · Podle systému",
-      "theme-aero-light": "Aero · Světlý",
-      "theme-aero-dark": "Aero · Tmavý",
-      "theme-aero-paper": "Aero · Papír",
       "sidebar-spaces-title": "Prostory v postranním panelu",
       "sidebar-spaces-description": "Vyberte, které prostory se zobrazí v postranním panelu. Volba se ukládá v tomto prohlížeči."
     },
@@ -1406,6 +1387,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Posílá připomenutí série vašeho deníku do telefonu přes váš vlastní Home Assistant. Přístupový token zůstává na tomto serveru."
+    },
+    "extensions": {
+      "title": "Rozšíření",
+      "description": "Přidejte motiv nebo zásuvný modul ze souboru zip. Ukládají se k datům serveru, takže zůstanou i po aktualizacích. Kód zásuvného modulu běží v prohlížeči každého uživatele, instalujte proto jen takový, kterému důvěřujete.",
+      "theme-help": "Šablona stylů a její obrázky. Její motivy se přidají do seznamu motivů.",
+      "plugin": "Zásuvný modul",
+      "plugin-help": "Přidá funkci, například režim malování pro kresby.",
+      "none": "Nic není nainstalováno",
+      "upload": "Nahrát zip",
+      "replace": "Nahradit",
+      "remove": "Odebrat",
+      "installed": "{{name}} je nainstalováno.",
+      "removed": "{{name}} bylo odebráno."
     }
   },
   "tooltip": {

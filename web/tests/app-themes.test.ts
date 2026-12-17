@@ -4,7 +4,7 @@ import { themeTokens } from "@usememos/ui";
 import { describe, expect, it } from "vitest";
 
 // memos' app themes: each is one rule in its own file that must set every theme token.
-const THEMES = ["paper", "aero-light", "aero-dark", "aero-paper"];
+const THEMES = ["paper"];
 
 // Read from disk: Vitest replaces CSS imports, `?raw` included, with empty strings.
 const readTheme = (name: string): string => readFileSync(resolve(import.meta.dirname, `../src/themes/${name}.css`), "utf8");

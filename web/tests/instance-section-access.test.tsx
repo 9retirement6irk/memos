@@ -79,6 +79,8 @@ describe("<InstanceSection> access setting", () => {
       "common.basic",
       "setting.instance.access-title",
       "setting.system.custom-code-title",
+      // The fork's extensions save on their own, below the form's Save.
+      "setting.extensions.title",
     ]);
 
     const weekStartDay = screen.getByText("setting.instance.week-start-day");

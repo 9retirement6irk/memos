@@ -223,24 +223,7 @@
       "image-from-device": "Gambar dari perangkat ini",
       "image-failed": "Tidak dapat menambahkan gambar ke sketsa.",
       "saved-without-drawing": "Memo tersimpan, tetapi sketsa belum. Simpan lagi untuk mencoba ulang.",
-      "kidpix": "Mode Kid Pix",
-      "kidpix-exit": "Kembali ke alat gambar",
-      "kidpix-sounds": "Suara Kid Pix",
-      "kidpix-clear": "Hapus cat Kid Pix",
-      "kidpix-no-background": "Tanpa latar belakang",
-      "kidpix-resize": "Ubah ukuran",
-      "kidpix-flip-horizontal": "Balik dari kiri ke kanan",
-      "kidpix-flip-vertical": "Balik dari atas ke bawah",
-      "kidpix-font": "Fon",
-      "kidpix-font-size": "Ukuran fon",
-      "kidpix-underline": "Garis bawah",
-      "kidpix-read-aloud": "Bacakan",
-      "kidpix-voice": "Suara",
-      "kidpix-cut-free": "Bentuk bebas",
-      "kidpix-cut-polygon": "Poligon",
-      "kidpix-cutter": "Cetakan {{number}}",
-      "kidpix-rotate": "Putar",
-      "kidpix-texture": "Tekstur {{number}}",
+      "paint-mode-exit": "Kembali ke alat gambar",
       "pages": "Halaman",
       "page": "Halaman {{number}}",
       "add-page": "Tambah halaman",
@@ -257,7 +240,9 @@
       "unavailable": "Tujuan tidak tersedia.",
       "saved-needs-update": "Gambar disimpan. Simpan Memo lagi untuk menerapkan perubahan Anda.",
       "changed-save-copy": "Gambar asli berubah. Simpan salinan.",
-      "bind-failed": "Gambar diunggah. Coba tambahkan ke Memo lagi."
+      "bind-failed": "Gambar diunggah. Coba tambahkan ke Memo lagi.",
+      "paint-mode-failed": "Mode cat tidak dapat dimuat.",
+      "paint-mode-sounds": "Suara"
     },
     "audio-recorder": {
       "attachment-label": "Rekaman audio",
@@ -618,10 +603,6 @@
       "theme-light": "Terang",
       "theme-dark": "Gelap",
       "theme-paper": "Kertas",
-      "theme-aero-system": "Aero · Ikuti sistem",
-      "theme-aero-light": "Aero · Terang",
-      "theme-aero-dark": "Aero · Gelap",
-      "theme-aero-paper": "Aero · Kertas",
       "sidebar-spaces-title": "Ruang di bilah sisi",
       "sidebar-spaces-description": "Pilih ruang mana yang ditampilkan di bilah sisi. Pilihan ini disimpan di browser ini."
     },
@@ -1356,6 +1337,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Mengirim pengingat rangkaian jurnal Anda ke ponsel melalui Home Assistant milik Anda. Token akses Anda tetap di server ini."
+    },
+    "extensions": {
+      "title": "Ekstensi",
+      "description": "Tambahkan tema atau plugin dari berkas zip. Keduanya disimpan bersama data server, sehingga tetap ada setelah pembaruan. Kode plugin berjalan di peramban semua orang, jadi pasang hanya yang Anda percayai.",
+      "theme-help": "Lembar gaya beserta gambarnya. Temanya masuk ke daftar tema.",
+      "plugin": "Plugin",
+      "plugin-help": "Menambahkan fitur, misalnya mode cat untuk gambar.",
+      "none": "Belum ada yang terpasang",
+      "upload": "Unggah zip",
+      "replace": "Ganti",
+      "remove": "Hapus",
+      "installed": "{{name}} terpasang.",
+      "removed": "{{name}} dihapus."
     }
   },
   "tooltip": {

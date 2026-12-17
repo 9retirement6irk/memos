@@ -312,24 +312,7 @@
       "image-from-device": "來自此裝置的圖片",
       "image-failed": "無法將圖片加入繪圖。",
       "saved-without-drawing": "Memo 已儲存，但繪圖尚未儲存。請再次儲存以重試。",
-      "kidpix": "Kid Pix 模式",
-      "kidpix-exit": "返回繪圖工具",
-      "kidpix-sounds": "Kid Pix 音效",
-      "kidpix-clear": "擦除 Kid Pix 顏料",
-      "kidpix-no-background": "無背景",
-      "kidpix-resize": "調整大小",
-      "kidpix-flip-horizontal": "左右翻轉",
-      "kidpix-flip-vertical": "上下翻轉",
-      "kidpix-font": "字型",
-      "kidpix-font-size": "字型大小",
-      "kidpix-underline": "底線",
-      "kidpix-read-aloud": "朗讀",
-      "kidpix-voice": "語音",
-      "kidpix-cut-free": "自由形狀",
-      "kidpix-cut-polygon": "多邊形",
-      "kidpix-cutter": "模具 {{number}}",
-      "kidpix-rotate": "旋轉",
-      "kidpix-texture": "紋理 {{number}}",
+      "paint-mode-exit": "返回繪圖工具",
       "pages": "頁面",
       "page": "第 {{number}} 頁",
       "add-page": "新增頁面",
@@ -346,7 +329,9 @@
       "unavailable": "儲存位置無法使用。",
       "saved-needs-update": "繪圖已儲存。請再次儲存 Memo 以套用變更。",
       "changed-save-copy": "原圖已變更。請儲存副本以保留繪圖。",
-      "bind-failed": "繪圖已上傳，請再試一次，將它加入 Memo。"
+      "bind-failed": "繪圖已上傳，請再試一次，將它加入 Memo。",
+      "paint-mode-failed": "無法載入繪畫模式。",
+      "paint-mode-sounds": "音效"
     },
     "new-memo": "新增 Memo",
     "no-changes-detected": "未發現變更",
@@ -943,10 +928,6 @@
       "theme-light": "淺色",
       "theme-dark": "深色",
       "theme-paper": "紙張",
-      "theme-aero-system": "Aero · 跟隨系統",
-      "theme-aero-light": "Aero · 淺色",
-      "theme-aero-dark": "Aero · 深色",
-      "theme-aero-paper": "Aero · 紙張",
       "sidebar-spaces-title": "側邊欄中的空間",
       "sidebar-spaces-description": "選擇在側邊欄中列出哪些空間。此選擇儲存在此瀏覽器中。"
     },
@@ -1479,6 +1460,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "透過你自己的 Home Assistant 把日記的連續紀錄提醒傳送到你的手機。存取權杖保存在此伺服器上。"
+    },
+    "extensions": {
+      "title": "擴充功能",
+      "description": "從 zip 檔案新增主題或外掛。它們與伺服器的資料存放在一起，更新後仍會保留。外掛的程式碼會在每個人的瀏覽器中執行，因此只安裝你信任的外掛。",
+      "theme-help": "一個樣式表及其圖片。它的主題會加入主題清單。",
+      "plugin": "外掛",
+      "plugin-help": "新增一項功能，例如繪圖的繪畫模式。",
+      "none": "尚未安裝",
+      "upload": "上傳 zip",
+      "replace": "取代",
+      "remove": "移除",
+      "installed": "已安裝 {{name}}。",
+      "removed": "已移除 {{name}}。"
     }
   },
   "space": {

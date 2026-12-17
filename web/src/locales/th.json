@@ -223,24 +223,7 @@
       "image-from-device": "รูปภาพจากอุปกรณ์นี้",
       "image-failed": "ไม่สามารถเพิ่มรูปภาพลงในภาพวาดได้",
       "saved-without-drawing": "Memo ถูกบันทึกแล้ว แต่ภาพวาดยังไม่ได้บันทึก บันทึกอีกครั้งเพื่อลองใหม่",
-      "kidpix": "โหมด Kid Pix",
-      "kidpix-exit": "กลับไปที่เครื่องมือวาด",
-      "kidpix-sounds": "เสียงของ Kid Pix",
-      "kidpix-clear": "ลบสีของ Kid Pix",
-      "kidpix-no-background": "ไม่มีพื้นหลัง",
-      "kidpix-resize": "ปรับขนาด",
-      "kidpix-flip-horizontal": "พลิกจากซ้ายไปขวา",
-      "kidpix-flip-vertical": "พลิกจากบนลงล่าง",
-      "kidpix-font": "แบบอักษร",
-      "kidpix-font-size": "ขนาดแบบอักษร",
-      "kidpix-underline": "ขีดเส้นใต้",
-      "kidpix-read-aloud": "อ่านออกเสียง",
-      "kidpix-voice": "เสียง",
-      "kidpix-cut-free": "รูปทรงอิสระ",
-      "kidpix-cut-polygon": "รูปหลายเหลี่ยม",
-      "kidpix-cutter": "แม่พิมพ์ตัด {{number}}",
-      "kidpix-rotate": "หมุน",
-      "kidpix-texture": "พื้นผิว {{number}}",
+      "paint-mode-exit": "กลับไปที่เครื่องมือวาด",
       "pages": "หน้า",
       "page": "หน้า {{number}}",
       "add-page": "เพิ่มหน้า",
@@ -257,7 +240,9 @@
       "unavailable": "ไม่สามารถใช้ปลายทางได้",
       "saved-needs-update": "บันทึกภาพวาดแล้ว บันทึก Memo อีกครั้งเพื่อใช้การเปลี่ยนแปลงของคุณ",
       "changed-save-copy": "ต้นฉบับเปลี่ยนไปแล้ว โปรดบันทึกสำเนา",
-      "bind-failed": "อัปโหลดภาพวาดแล้ว ลองเพิ่มลงใน Memo อีกครั้ง"
+      "bind-failed": "อัปโหลดภาพวาดแล้ว ลองเพิ่มลงใน Memo อีกครั้ง",
+      "paint-mode-failed": "โหลดโหมดระบายสีไม่ได้",
+      "paint-mode-sounds": "เสียง"
     },
     "audio-recorder": {
       "attachment-label": "การบันทึกเสียง",
@@ -618,10 +603,6 @@
       "theme-light": "สว่าง",
       "theme-dark": "มืด",
       "theme-paper": "กระดาษ",
-      "theme-aero-system": "Aero · ตามระบบ",
-      "theme-aero-light": "Aero · สว่าง",
-      "theme-aero-dark": "Aero · มืด",
-      "theme-aero-paper": "Aero · กระดาษ",
       "sidebar-spaces-title": "พื้นที่ในแถบด้านข้าง",
       "sidebar-spaces-description": "เลือกพื้นที่ที่จะแสดงในแถบด้านข้าง ตัวเลือกนี้เก็บไว้ในเบราว์เซอร์นี้"
     },
@@ -1356,6 +1337,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "ส่งการเตือนความต่อเนื่องของบันทึกประจำวันไปยังโทรศัพท์ของคุณผ่าน Home Assistant ของคุณเอง โทเค็นการเข้าถึงของคุณจะอยู่บนเซิร์ฟเวอร์นี้"
+    },
+    "extensions": {
+      "title": "ส่วนขยาย",
+      "description": "เพิ่มธีมหรือปลั๊กอินจากไฟล์ zip ไฟล์เหล่านี้เก็บไว้กับข้อมูลของเซิร์ฟเวอร์ จึงยังอยู่หลังการอัปเดต โค้ดของปลั๊กอินทำงานในเบราว์เซอร์ของทุกคน จึงควรติดตั้งเฉพาะปลั๊กอินที่คุณไว้ใจ",
+      "theme-help": "สไตล์ชีตพร้อมรูปภาพ ธีมของมันจะถูกเพิ่มในรายการธีม",
+      "plugin": "ปลั๊กอิน",
+      "plugin-help": "เพิ่มความสามารถ เช่น โหมดระบายสีสำหรับภาพวาด",
+      "none": "ยังไม่ได้ติดตั้ง",
+      "upload": "อัปโหลด zip",
+      "replace": "แทนที่",
+      "remove": "นำออก",
+      "installed": "ติดตั้ง {{name}} แล้ว",
+      "removed": "นำ {{name}} ออกแล้ว"
     }
   },
   "tooltip": {

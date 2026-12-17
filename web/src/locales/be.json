@@ -338,24 +338,7 @@
       "image-from-device": "Відарыс з гэтай прылады",
       "image-failed": "Не ўдалося дадаць выяву ў малюнак.",
       "saved-without-drawing": "Memo захаваны, а малюнак — не. Захавайце яшчэ раз, каб паўтарыць.",
-      "kidpix": "Рэжым Kid Pix",
-      "kidpix-exit": "Назад да інструментаў малявання",
-      "kidpix-sounds": "Гукі Kid Pix",
-      "kidpix-clear": "Сцерці фарбу Kid Pix",
-      "kidpix-no-background": "Без фону",
-      "kidpix-resize": "Змяніць памер",
-      "kidpix-flip-horizontal": "Адлюстраваць злева направа",
-      "kidpix-flip-vertical": "Адлюстраваць зверху ўніз",
-      "kidpix-font": "Шрыфт",
-      "kidpix-font-size": "Памер шрыфту",
-      "kidpix-underline": "Падкрэсліванне",
-      "kidpix-read-aloud": "Прачытаць уголас",
-      "kidpix-voice": "Голас",
-      "kidpix-cut-free": "Адвольная форма",
-      "kidpix-cut-polygon": "Шматкутнік",
-      "kidpix-cutter": "Формачка {{number}}",
-      "kidpix-rotate": "Павярнуць",
-      "kidpix-texture": "Тэкстура {{number}}",
+      "paint-mode-exit": "Назад да інструментаў малявання",
       "pages": "Старонкі",
       "page": "Старонка {{number}}",
       "add-page": "Дадаць старонку",
@@ -372,7 +355,9 @@
       "unavailable": "Месца прызначэння недаступнае.",
       "saved-needs-update": "Малюнак захаваны. Захавайце Memo яшчэ раз, каб ужыць змены.",
       "changed-save-copy": "Арыгінал змяніўся. Захавайце копію, каб не страціць свой малюнак.",
-      "bind-failed": "Малюнак запампаваны. Паспрабуйце зноў дадаць яго да Memo."
+      "bind-failed": "Малюнак запампаваны. Паспрабуйце зноў дадаць яго да Memo.",
+      "paint-mode-failed": "Не ўдалося загрузіць рэжым малявання фарбамі.",
+      "paint-mode-sounds": "Гукі"
     },
     "new-memo": "Новы Memo",
     "no-changes-detected": "Змяненняў не выяўлена",
@@ -1125,10 +1110,6 @@
       "theme-light": "Светлая",
       "theme-dark": "Цёмная",
       "theme-paper": "Папяровая",
-      "theme-aero-system": "Aero · Як у сістэме",
-      "theme-aero-light": "Aero · Светлая",
-      "theme-aero-dark": "Aero · Цёмная",
-      "theme-aero-paper": "Aero · Папера",
       "sidebar-spaces-title": "Прасторы на бакавой панэлі",
       "sidebar-spaces-description": "Выберыце, якія прасторы паказваць на бакавой панэлі. Захоўваецца ў гэтым браўзеры."
     },
@@ -1541,6 +1522,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Адпраўляе напамін пра серыю дзённіка на ваш тэлефон праз ваш уласны Home Assistant. Ваш токен доступу застаецца на гэтым серверы."
+    },
+    "extensions": {
+      "title": "Пашырэнні",
+      "description": "Дадайце тэму або плагін з zip-файла. Яны захоўваюцца разам з данымі сервера, таму застаюцца пасля абнаўленняў. Код плагіна выконваецца ў браўзеры кожнага карыстальніка, таму ўсталёўвайце толькі той, якому давяраеце.",
+      "theme-help": "Табліца стыляў з яе выявамі. Яе тэмы дадаюцца ў спіс тэм.",
+      "plugin": "Плагін",
+      "plugin-help": "Дадае функцыю, напрыклад рэжым малявання фарбамі.",
+      "none": "Нічога не ўсталявана",
+      "upload": "Загрузіць zip",
+      "replace": "Замяніць",
+      "remove": "Выдаліць",
+      "installed": "{{name}}: усталявана.",
+      "removed": "{{name}}: выдалена."
     }
   },
   "space": {

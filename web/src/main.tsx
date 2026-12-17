@@ -16,6 +16,7 @@ import { useImageRetryOnReconnect } from "@/hooks/useImageRetryOnReconnect";
 import { useLiveMemoRefresh } from "@/hooks/useLiveMemoRefresh";
 import { useOutboxRuntime } from "@/hooks/useOutbox";
 import { useTokenRefreshOnFocus } from "@/hooks/useTokenRefreshOnFocus";
+import { initExtensions, refreshExtensions } from "@/lib/extensions";
 import { getReachability, onReachable, startReachabilityMonitor } from "@/lib/offline/reachability";
 import { syncImageCache, trimViews } from "@/lib/offline/reading-copy";
 import { registerServiceWorker } from "@/lib/offline/register-sw";
@@ -24,6 +25,10 @@ import { toast } from "@/lib/toast";
 import router from "./router";
 import { applyLocaleEarly, useTranslate } from "./utils/i18n";
 import { applyThemeEarly } from "./utils/theme";
+
+// The theme extension saved on this device comes first: the saved theme may be one of its.
+initExtensions();
+void refreshExtensions();
 
 // Apply theme and locale early to prevent flash
 applyThemeEarly();

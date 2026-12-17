@@ -304,24 +304,7 @@
       "image-from-device": "תמונה מהמכשיר הזה",
       "image-failed": "לא ניתן היה להוסיף את התמונה לציור.",
       "saved-without-drawing": "ה־Memo נשמר, אבל הציור לא. שמרו שוב כדי לנסות מחדש.",
-      "kidpix": "מצב Kid Pix",
-      "kidpix-exit": "חזרה לכלי הציור",
-      "kidpix-sounds": "צלילי Kid Pix",
-      "kidpix-clear": "מחיקת הצבע של Kid Pix",
-      "kidpix-no-background": "ללא רקע",
-      "kidpix-resize": "שינוי גודל",
-      "kidpix-flip-horizontal": "היפוך משמאל לימין",
-      "kidpix-flip-vertical": "היפוך מלמעלה למטה",
-      "kidpix-font": "גופן",
-      "kidpix-font-size": "גודל גופן",
-      "kidpix-underline": "קו תחתון",
-      "kidpix-read-aloud": "הקראה בקול",
-      "kidpix-voice": "קול",
-      "kidpix-cut-free": "צורה חופשית",
-      "kidpix-cut-polygon": "מצולע",
-      "kidpix-cutter": "חותכן {{number}}",
-      "kidpix-rotate": "סיבוב",
-      "kidpix-texture": "מרקם {{number}}",
+      "paint-mode-exit": "חזרה לכלי הציור",
       "pages": "עמודים",
       "page": "עמוד {{number}}",
       "add-page": "הוספת עמוד",
@@ -338,7 +321,9 @@
       "unavailable": "היעד אינו זמין.",
       "saved-needs-update": "הציור נשמר. שמור את ה-Memo שוב כדי להחיל את השינויים שלך.",
       "changed-save-copy": "המקור השתנה. שמרו עותק.",
-      "bind-failed": "הציור הועלה. נסה להוסיף אותו שוב ל-Memo."
+      "bind-failed": "הציור הועלה. נסה להוסיף אותו שוב ל-Memo.",
+      "paint-mode-failed": "לא ניתן היה לטעון את מצב הצביעה.",
+      "paint-mode-sounds": "צלילים"
     },
     "no-changes-detected": "לא זוהו שינויים",
     "save": "שמור",
@@ -937,10 +922,6 @@
       "theme-light": "בהיר",
       "theme-dark": "כהה",
       "theme-paper": "נייר",
-      "theme-aero-system": "Aero · סנכרון עם המערכת",
-      "theme-aero-light": "Aero · בהיר",
-      "theme-aero-dark": "Aero · כהה",
-      "theme-aero-paper": "Aero · נייר",
       "sidebar-spaces-title": "מרחבים בסרגל הצד",
       "sidebar-spaces-description": "בחרו אילו מרחבים יוצגו בסרגל הצד. הבחירה נשמרת בדפדפן זה."
     },
@@ -1474,6 +1455,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "שולח את תזכורת הרצף של היומן שלך לטלפון דרך ה-Home Assistant שלך. אסימון הגישה שלך נשאר בשרת הזה."
+    },
+    "extensions": {
+      "title": "הרחבות",
+      "description": "הוסיפו ערכת נושא או תוסף מקובץ zip. הם נשמרים עם נתוני השרת ולכן נשארים גם אחרי עדכונים. הקוד של תוסף רץ בדפדפן של כולם, לכן התקינו רק תוסף שאתם סומכים עליו.",
+      "theme-help": "גיליון סגנונות עם התמונות שלו. ערכות הנושא שלו מצטרפות לרשימת ערכות הנושא.",
+      "plugin": "תוסף",
+      "plugin-help": "מוסיף יכולת, למשל מצב צביעה לציורים.",
+      "none": "לא מותקן דבר",
+      "upload": "העלאת zip",
+      "replace": "החלפה",
+      "remove": "הסרה",
+      "installed": "{{name}} הותקן.",
+      "removed": "{{name}} הוסר."
     }
   },
   "tooltip": {

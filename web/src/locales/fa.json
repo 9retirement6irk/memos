@@ -223,24 +223,7 @@
       "image-from-device": "تصویر از این دستگاه",
       "image-failed": "افزودن تصویر به نقاشی ممکن نشد.",
       "saved-without-drawing": "Memo ذخیره شد، اما نقاشی ذخیره نشد. برای تلاش مجدد، دوباره ذخیره کنید.",
-      "kidpix": "حالت Kid Pix",
-      "kidpix-exit": "بازگشت به ابزارهای نقاشی",
-      "kidpix-sounds": "صداهای Kid Pix",
-      "kidpix-clear": "پاک کردن رنگ Kid Pix",
-      "kidpix-no-background": "بدون پس‌زمینه",
-      "kidpix-resize": "تغییر اندازه",
-      "kidpix-flip-horizontal": "وارونه کردن از چپ به راست",
-      "kidpix-flip-vertical": "وارونه کردن از بالا به پایین",
-      "kidpix-font": "قلم",
-      "kidpix-font-size": "اندازه قلم",
-      "kidpix-underline": "زیرخط",
-      "kidpix-read-aloud": "بلندخوانی",
-      "kidpix-voice": "صدا",
-      "kidpix-cut-free": "شکل آزاد",
-      "kidpix-cut-polygon": "چندضلعی",
-      "kidpix-cutter": "قالب {{number}}",
-      "kidpix-rotate": "چرخش",
-      "kidpix-texture": "بافت {{number}}",
+      "paint-mode-exit": "بازگشت به ابزارهای نقاشی",
       "pages": "صفحه‌ها",
       "page": "صفحهٔ {{number}}",
       "add-page": "افزودن صفحه",
@@ -257,7 +240,9 @@
       "unavailable": "مقصد در دسترس نیست.",
       "saved-needs-update": "طراحی ذخیره شد. برای اعمال تغییرات خود Memo را دوباره ذخیره کنید.",
       "changed-save-copy": "نسخه اصلی تغییر کرده است. یک نسخه ذخیره کنید.",
-      "bind-failed": "طراحی آپلود شد. دوباره آن را به Memo اضافه کنید."
+      "bind-failed": "طراحی آپلود شد. دوباره آن را به Memo اضافه کنید.",
+      "paint-mode-failed": "حالت نقاشی بارگیری نشد.",
+      "paint-mode-sounds": "صداها"
     },
     "audio-recorder": {
       "attachment-label": "ضبط صدا",
@@ -618,10 +603,6 @@
       "theme-light": "روشن",
       "theme-dark": "تیره",
       "theme-paper": "کاغذی",
-      "theme-aero-system": "Aero · همگام با سیستم",
-      "theme-aero-light": "Aero · روشن",
-      "theme-aero-dark": "Aero · تیره",
-      "theme-aero-paper": "Aero · کاغذی",
       "sidebar-spaces-title": "فضاها در نوار کناری",
       "sidebar-spaces-description": "انتخاب کنید کدام فضاها در نوار کناری نمایش داده شوند. این انتخاب در همین مرورگر نگه داشته می‌شود."
     },
@@ -1356,6 +1337,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "یادآور زنجیرهٔ دفتر روزانه‌تان را از طریق Home Assistant خودتان به تلفنتان می‌فرستد. توکن دسترسی شما روی همین سرور می‌ماند."
+    },
+    "extensions": {
+      "title": "افزونه‌ها",
+      "description": "یک پوسته یا افزونه را از یک فایل zip اضافه کنید. آن‌ها کنار داده‌های سرور نگه داشته می‌شوند و پس از به‌روزرسانی‌ها باقی می‌مانند. کد افزونه در مرورگر همه اجرا می‌شود، پس فقط افزونه‌ای را نصب کنید که به آن اعتماد دارید.",
+      "theme-help": "یک شیوه‌نامه همراه با تصویرهایش. پوسته‌های آن به فهرست پوسته‌ها اضافه می‌شوند.",
+      "plugin": "افزونه",
+      "plugin-help": "یک قابلیت اضافه می‌کند، مانند حالت نقاشی برای طراحی‌ها.",
+      "none": "چیزی نصب نشده است",
+      "upload": "بارگذاری zip",
+      "replace": "جایگزینی",
+      "remove": "حذف",
+      "installed": "{{name}} نصب شد.",
+      "removed": "{{name}} حذف شد."
     }
   },
   "tooltip": {

@@ -233,24 +233,7 @@
       "image-from-device": "Obraz z tego urządzenia",
       "image-failed": "Nie udało się dodać obrazu do rysunku.",
       "saved-without-drawing": "Memo zostało zapisana, ale rysunek nie. Zapisz ponownie, aby spróbować jeszcze raz.",
-      "kidpix": "Tryb Kid Pix",
-      "kidpix-exit": "Wróć do narzędzi rysowania",
-      "kidpix-sounds": "Dźwięki Kid Pix",
-      "kidpix-clear": "Wymaż farbę Kid Pix",
-      "kidpix-no-background": "Bez tła",
-      "kidpix-resize": "Zmień rozmiar",
-      "kidpix-flip-horizontal": "Odwróć od lewej do prawej",
-      "kidpix-flip-vertical": "Odwróć z góry na dół",
-      "kidpix-font": "Czcionka",
-      "kidpix-font-size": "Rozmiar czcionki",
-      "kidpix-underline": "Podkreślenie",
-      "kidpix-read-aloud": "Czytaj na głos",
-      "kidpix-voice": "Głos",
-      "kidpix-cut-free": "Dowolny kształt",
-      "kidpix-cut-polygon": "Wielokąt",
-      "kidpix-cutter": "Foremka {{number}}",
-      "kidpix-rotate": "Obróć",
-      "kidpix-texture": "Tekstura {{number}}",
+      "paint-mode-exit": "Wróć do narzędzi rysowania",
       "pages": "Strony",
       "page": "Strona {{number}}",
       "add-page": "Dodaj stronę",
@@ -267,7 +250,9 @@
       "unavailable": "Miejsce docelowe jest niedostępne.",
       "saved-needs-update": "Rysunek został zapisany. Zapisz ponownie Memo, aby zastosować zmiany.",
       "changed-save-copy": "Oryginał się zmienił. Zapisz kopię.",
-      "bind-failed": "Rysunek przesłany. Spróbuj ponownie dodać go do Memo."
+      "bind-failed": "Rysunek przesłany. Spróbuj ponownie dodać go do Memo.",
+      "paint-mode-failed": "Nie udało się wczytać trybu malowania.",
+      "paint-mode-sounds": "Dźwięki"
     },
     "no-changes-detected": "Brak wykrytych zmian",
     "save": "Zapisz",
@@ -740,10 +725,6 @@
       "theme-light": "Jasny",
       "theme-dark": "Ciemny",
       "theme-paper": "Papier",
-      "theme-aero-system": "Aero · Zgodnie z systemem",
-      "theme-aero-light": "Aero · Jasny",
-      "theme-aero-dark": "Aero · Ciemny",
-      "theme-aero-paper": "Aero · Papier",
       "sidebar-spaces-title": "Przestrzenie na pasku bocznym",
       "sidebar-spaces-description": "Wybierz, które przestrzenie są widoczne na pasku bocznym. Wybór jest zapisywany w tej przeglądarce."
     },
@@ -1406,6 +1387,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Wysyła przypomnienie o serii Twojego dziennika na telefon przez Twój własny Home Assistant. Twój token dostępu zostaje na tym serwerze."
+    },
+    "extensions": {
+      "title": "Rozszerzenia",
+      "description": "Dodaj motyw lub wtyczkę z pliku zip. Są przechowywane razem z danymi serwera, więc zostają po aktualizacjach. Kod wtyczki działa w przeglądarce każdego użytkownika, dlatego instaluj tylko taką, której ufasz.",
+      "theme-help": "Arkusz stylów wraz z obrazkami. Jego motywy trafiają na listę motywów.",
+      "plugin": "Wtyczka",
+      "plugin-help": "Dodaje funkcję, na przykład tryb malowania dla rysunków.",
+      "none": "Nic nie zainstalowano",
+      "upload": "Prześlij zip",
+      "replace": "Zastąp",
+      "remove": "Usuń",
+      "installed": "Zainstalowano {{name}}.",
+      "removed": "Usunięto {{name}}."
     }
   },
   "tooltip": {

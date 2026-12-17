@@ -218,24 +218,7 @@
       "image-from-device": "Slika s ovog uređaja",
       "image-failed": "Sliku nije moguće dodati u crtež.",
       "saved-without-drawing": "Memo je spremljen, ali crtež nije. Sačuvajte ponovno za novi pokušaj.",
-      "kidpix": "Način Kid Pix",
-      "kidpix-exit": "Natrag na alate za crtanje",
-      "kidpix-sounds": "Zvukovi Kid Pixa",
-      "kidpix-clear": "Izbriši boju Kid Pixa",
-      "kidpix-no-background": "Bez pozadine",
-      "kidpix-resize": "Promijeni veličinu",
-      "kidpix-flip-horizontal": "Okreni slijeva nadesno",
-      "kidpix-flip-vertical": "Okreni odozgo prema dolje",
-      "kidpix-font": "Font",
-      "kidpix-font-size": "Veličina fonta",
-      "kidpix-underline": "Podcrtano",
-      "kidpix-read-aloud": "Čitaj naglas",
-      "kidpix-voice": "Glas",
-      "kidpix-cut-free": "Slobodni oblik",
-      "kidpix-cut-polygon": "Mnogokut",
-      "kidpix-cutter": "Kalup {{number}}",
-      "kidpix-rotate": "Zakreni",
-      "kidpix-texture": "Tekstura {{number}}",
+      "paint-mode-exit": "Natrag na alate za crtanje",
       "pages": "Stranice",
       "page": "Stranica {{number}}",
       "add-page": "Dodaj stranicu",
@@ -252,7 +235,9 @@
       "unavailable": "Odredište nije dostupno.",
       "saved-needs-update": "Crtež spremljen. Ponovno spremite Memo da biste primijenili svoje promjene.",
       "changed-save-copy": "Izvornik je promijenjen. Spremite kopiju.",
-      "bind-failed": "Crtež je učitan. Pokušajte ga ponovno dodati u Memo."
+      "bind-failed": "Crtež je učitan. Pokušajte ga ponovno dodati u Memo.",
+      "paint-mode-failed": "Način slikanja nije se mogao učitati.",
+      "paint-mode-sounds": "Zvukovi"
     },
     "no-changes-detected": "Nema promjena",
     "save": "Sačuvaj",
@@ -739,10 +724,6 @@
       "theme-light": "Svijetla",
       "theme-dark": "Tamna",
       "theme-paper": "Papir",
-      "theme-aero-system": "Aero · Prema sustavu",
-      "theme-aero-light": "Aero · Svijetla",
-      "theme-aero-dark": "Aero · Tamna",
-      "theme-aero-paper": "Aero · Papir",
       "sidebar-spaces-title": "Prostori u bočnoj traci",
       "sidebar-spaces-description": "Odaberite koji se prostori prikazuju u bočnoj traci. Odabir se sprema u ovom pregledniku."
     },
@@ -1403,6 +1384,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Šalje podsjetnik za niz vašeg dnevnika na vaš telefon putem vašeg Home Assistanta. Vaš pristupni token ostaje na ovom poslužitelju."
+    },
+    "extensions": {
+      "title": "Proširenja",
+      "description": "Dodajte temu ili dodatak iz zip datoteke. Čuvaju se uz podatke poslužitelja pa ostaju i nakon ažuriranja. Kôd dodatka izvršava se u pregledniku svih korisnika, zato instalirajte samo onaj kojem vjerujete.",
+      "theme-help": "Stilska datoteka sa svojim slikama. Njezine teme dodaju se na popis tema.",
+      "plugin": "Dodatak",
+      "plugin-help": "Dodaje značajku, primjerice način slikanja za crteže.",
+      "none": "Ništa nije instalirano",
+      "upload": "Prenesi zip",
+      "replace": "Zamijeni",
+      "remove": "Ukloni",
+      "installed": "{{name}} je instalirano.",
+      "removed": "{{name}} je uklonjeno."
     }
   },
   "tooltip": {

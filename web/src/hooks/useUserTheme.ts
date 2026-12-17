@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { getThemeWithFallback, isSystemTheme, loadTheme, setupSystemThemeListener } from "@/utils/theme";
+import { getThemeWithFallback, isKnownTheme, isSystemTheme, loadTheme, setupSystemThemeListener } from "@/utils/theme";
 
 /**
  * Hook that reactively applies user theme preference.
@@ -15,7 +15,8 @@ export const useUserTheme = () => {
       return;
     }
     const theme = getThemeWithFallback(userGeneralSetting.theme);
-    loadTheme(theme);
+    // A fallback shown for a theme this instance doesn't have (yet) is not remembered in its place.
+    loadTheme(theme, { remember: !userGeneralSetting.theme || isKnownTheme(userGeneralSetting.theme) });
   }, [userGeneralSetting?.theme]);
 
   // Read the latest preference on each change, including local-only guest choices.
@@ -23,7 +24,7 @@ export const useUserTheme = () => {
     return setupSystemThemeListener(() => {
       const theme = getThemeWithFallback(userGeneralSetting?.theme);
       if (isSystemTheme(theme)) {
-        loadTheme(theme);
+        loadTheme(theme, { remember: false });
       }
     });
   }, [userGeneralSetting?.theme]);
