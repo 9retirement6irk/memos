@@ -54,13 +54,14 @@ var (
 	errNotFound    = &httphandler.Error{Code: http.StatusNotFound, Message: "not found"}
 )
 
-// admin returns the signed-in admin. It needs a Bearer token, so another site
-// can't make a signed-in browser change extensions with the session cookie alone.
+// admin returns the admin the request's Bearer token belongs to. The session
+// cookie is never consulted, not even beside a Bearer token that is refused, so
+// another site can't make a signed-in browser change extensions.
 func (s *Service) admin(r *http.Request) (*store.User, error) {
 	if auth.ExtractBearerToken(r.Header.Get("Authorization")) == "" {
 		return nil, errNotSignedIn
 	}
-	user, err := s.authenticator.AuthenticateToUser(r.Context(), r.Header.Get("Authorization"), r.Header.Get("Cookie"))
+	user, err := s.authenticator.AuthenticateToUser(r.Context(), r.Header.Get("Authorization"), "")
 	if err != nil || user == nil {
 		return nil, errNotSignedIn
 	}

@@ -10,7 +10,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	storepb "github.com/usememos/memos/proto/gen/store"
 	"github.com/usememos/memos/server/auth"
 	"github.com/usememos/memos/store"
 	teststore "github.com/usememos/memos/store/test"
@@ -22,6 +24,8 @@ type testEnv struct {
 	mux   *http.ServeMux
 	admin string
 	user  string
+	// adminSession is a valid session cookie of the admin's.
+	adminSession string
 }
 
 func newTestEnv(ctx context.Context, t *testing.T) *testEnv {
@@ -37,7 +41,20 @@ func newTestEnv(ctx context.Context, t *testing.T) *testEnv {
 	}
 	mux := http.NewServeMux()
 	NewService(testStore, testSecret, t.TempDir()).RegisterRoutes(mux)
-	return &testEnv{mux: mux, admin: token("admin", store.RoleAdmin), user: token("will", store.RoleUser)}
+	env := &testEnv{mux: mux, admin: token("admin", store.RoleAdmin), user: token("will", store.RoleUser)}
+
+	adminName := "admin"
+	admin, err := testStore.GetUser(ctx, &store.FindUser{Username: &adminName})
+	require.NoError(t, err)
+	refreshToken, expiresAt, err := auth.GenerateRefreshToken(admin.ID, "session-1", []byte(testSecret))
+	require.NoError(t, err)
+	require.NoError(t, testStore.AddUserRefreshToken(ctx, admin.ID, &storepb.RefreshTokensUserSetting_RefreshToken{
+		TokenId:   "session-1",
+		ExpiresAt: timestamppb.New(expiresAt),
+		CreatedAt: timestamppb.Now(),
+	}))
+	env.adminSession = auth.RefreshTokenCookieName + "=" + refreshToken
+	return env
 }
 
 func (e *testEnv) do(method, path string, body []byte, token string) *httptest.ResponseRecorder {
@@ -79,12 +96,28 @@ func TestOnlyAdminsChangeExtensions(t *testing.T) {
 	require.Equal(t, http.StatusForbidden, env.do(http.MethodDelete, "/api/extensions/theme", nil, env.user).Code)
 	require.Empty(t, listed(t, env))
 
-	// The session cookie alone is not enough.
-	request := httptest.NewRequest(http.MethodPut, "/api/extensions/theme", bytes.NewReader(body))
-	request.Header.Set("Cookie", "memos.access-token="+env.admin)
-	recorder := httptest.NewRecorder()
-	env.mux.ServeHTTP(recorder, request)
-	require.Equal(t, http.StatusUnauthorized, recorder.Code)
+	// An admin's session cookie is not enough: not alone, not beside a Bearer
+	// token that is refused, and not beside another user's token.
+	for _, authorization := range []string{"", "Bearer not-a-token", "Bearer " + env.user} {
+		for _, method := range []string{http.MethodPut, http.MethodDelete} {
+			request := httptest.NewRequest(method, "/api/extensions/theme", bytes.NewReader(body))
+			request.Header.Set("Cookie", env.adminSession)
+			if authorization != "" {
+				request.Header.Set("Authorization", authorization)
+			}
+			recorder := httptest.NewRecorder()
+			env.mux.ServeHTTP(recorder, request)
+			require.NotEqual(t, http.StatusOK, recorder.Code, authorization)
+			require.NotEqual(t, http.StatusNoContent, recorder.Code, authorization)
+			require.Contains(t, []int{http.StatusUnauthorized, http.StatusForbidden}, recorder.Code, authorization)
+		}
+	}
+	require.Empty(t, listed(t, env))
+
+	// An expired or forged token is no token.
+	forged, _, err := auth.GenerateAccessTokenV2(1, "admin", string(store.RoleAdmin), string(store.Normal), "hash", []byte("another-secret"))
+	require.NoError(t, err)
+	require.Equal(t, http.StatusUnauthorized, env.do(http.MethodPut, "/api/extensions/theme", body, forged).Code)
 	require.Empty(t, listed(t, env))
 }
 
