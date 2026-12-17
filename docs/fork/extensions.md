@@ -116,7 +116,7 @@ So these must stay as they are, or GZreader's Kid Pix tab stops working (it answ
 - The Kid Pix plugin keeps the id `kidpix` and the folder `library/sticker-svg/` with its `index.json` (`version`, `categories[].slug`, `name`, `items[].name`, `file`, `width`, `height`).
 - Files are sent as they are in the zip: an `.svgz` file is not unzipped or compressed again on the way.
 
-Until December 2026 the same files were at `/kidpix/sticker-svg/` in the web app. A GZreader from before 2026.12.17 still asks there and gets a 404.
+Until December 2026 the same files were at `/kidpix/sticker-svg/` in the web app. An older GZreader still asks there and gets a 404; the fix is GZreader pull request #744.
 
 ## Adding a hook
 
