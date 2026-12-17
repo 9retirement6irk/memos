@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import AuthFooter from "@/components/AuthFooter";
 import ExtensionsSettings from "@/components/Settings/ExtensionsSettings";
 import { useThemeAppIcons } from "@/hooks/useThemeAppIcons";
-import { installExtensions, samplePlugin, sampleTheme } from "./helpers/extensions";
+import { installExtensions, otherTheme, samplePlugin, sampleTheme } from "./helpers/extensions";
 
 const mocks = vi.hoisted(() => ({ upload: vi.fn(), remove: vi.fn(), toast: vi.fn(), error: vi.fn() }));
 
@@ -96,14 +96,17 @@ describe("a theme's app icons", () => {
 describe("Settings → System → Extensions", () => {
   const slot = (kind: string) => document.querySelector(`[data-extension-slot="${kind}"]`) as HTMLElement;
 
-  it("shows what is installed in each slot", () => {
-    installExtensions(sampleTheme);
+  it("lists what is installed of each kind", () => {
+    installExtensions(sampleTheme, otherTheme);
     render(<ExtensionsSettings />);
-    expect(slot("theme").querySelector("[data-extension-installed]")).toHaveTextContent("Sample 1.0.0");
+    expect(Array.from(slot("theme").querySelectorAll("[data-extension]")).map((row) => row.textContent)).toEqual([
+      "Sample 1.0.0setting.extensions.remove",
+      "Other 0.1.0setting.extensions.remove",
+    ]);
     expect(slot("plugin").querySelector("[data-extension-installed]")).toHaveTextContent("setting.extensions.none");
-    // An empty slot can only be filled; a full one can be replaced or emptied.
+    // Each kind has one button to upload, and each extension one to remove it.
     expect(slot("plugin").querySelectorAll("button")).toHaveLength(1);
-    expect(slot("theme").querySelectorAll("button")).toHaveLength(2);
+    expect(slot("theme").querySelectorAll("button")).toHaveLength(3);
   });
 
   it("uploads the chosen zip into the slot it was chosen for", async () => {
@@ -123,12 +126,20 @@ describe("Settings → System → Extensions", () => {
     expect(mocks.toast).not.toHaveBeenCalled();
   });
 
+  it("removes the one theme asked for, by its id", async () => {
+    mocks.remove.mockResolvedValue(undefined);
+    installExtensions(sampleTheme, otherTheme);
+    render(<ExtensionsSettings />);
+    fireEvent.click(screen.getByRole("button", { name: "setting.extensions.remove: Other 0.1.0" }));
+    await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith("theme", "other"));
+  });
+
   it("removes an extension", async () => {
     mocks.remove.mockResolvedValue(undefined);
     installExtensions(samplePlugin);
     render(<ExtensionsSettings />);
-    fireEvent.click(screen.getByRole("button", { name: "setting.extensions.remove" }));
-    await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith("plugin"));
+    fireEvent.click(screen.getByRole("button", { name: "setting.extensions.remove: Sample Paint 2.0.0" }));
+    await waitFor(() => expect(mocks.remove).toHaveBeenCalledWith("plugin", "sample-paint"));
     await waitFor(() =>
       expect(mocks.toast).toHaveBeenCalledWith({ title: "setting.extensions.removed:Sample Paint 2.0.0", type: "success" }),
     );

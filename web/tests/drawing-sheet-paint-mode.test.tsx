@@ -227,4 +227,20 @@ describe("DrawingSheet in a plugin's paint mode", () => {
 
     await waitFor(() => expect(layerProps?.muted).toBe(true));
   });
+
+  it("offers a way into each plugin's mode, and opens the one chosen", async () => {
+    const second = {
+      ...paintPlugin,
+      revision: "rev7",
+      manifest: { ...paintPlugin.manifest, id: "second", paintMode: { labels: { en: "Second" }, sideWidth: 30 } },
+    };
+    installExtensions(paintPlugin, second);
+    render(<DrawingSheet mode="new" pages={[{ key: "p1" }]} initialPage="p1" onDone={vi.fn()} onClose={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Paint" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Second" }));
+    await screen.findByTestId("paint-layer");
+    // The second mode's own room on the left, and no sound switch: it makes no sounds.
+    expect(screen.getByRole("button", { name: "common.close" }).closest<HTMLElement>("[style]")?.style.left).toBe("30px");
+    expect(screen.queryByRole("button", { name: "editor.drawing.paint-mode-sounds" })).toBeNull();
+  });
 });

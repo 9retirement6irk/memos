@@ -12,15 +12,16 @@ interface SlotProps {
   help: string;
 }
 
-/** One slot: what is in it, and the buttons to upload a zip over it or empty it. */
+/** One kind of extension: the ones installed, each with its Remove, and the button to upload another. */
 const ExtensionSlot = ({ kind, label, help }: SlotProps) => {
   const t = useTranslate();
-  const installed = useExtensions()[kind];
+  const extensions = useExtensions();
+  const installed = kind === "theme" ? extensions.themes : extensions.plugins;
   const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState<"upload" | "remove" | null>(null);
-  const name = installed ? `${installed.manifest.name} ${installed.manifest.version}` : "";
+  /** What is under way: "upload", or the id of the one being removed. */
+  const [busy, setBusy] = useState<string | null>(null);
 
-  const run = async (action: "upload" | "remove", work: () => Promise<void>, done: string) => {
+  const run = async (action: string, work: () => Promise<void>, done: string) => {
     setBusy(action);
     try {
       await work();
@@ -38,47 +39,74 @@ const ExtensionSlot = ({ kind, label, help }: SlotProps) => {
   };
 
   return (
-    <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between" data-extension-slot={kind}>
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <span className="mu-label text-mu-text">{label}</span>
-        <span className="mu-caption text-mu-text-secondary">{help}</span>
-        <span className="mu-body truncate text-mu-text" data-extension-installed>
-          {installed ? name : t("setting.extensions.none")}
-        </span>
-      </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <input
-          ref={input}
-          type="file"
-          accept=".zip,application/zip"
-          hidden
-          aria-label={`${label}: ${t("setting.extensions.upload")}`}
-          onChange={(event) => {
-            handleFile(event.target.files?.[0]);
-            // The same file can be chosen again after a fix.
-            event.target.value = "";
-          }}
-        />
-        {installed && (
-          <Button
-            variant="ghost"
-            disabled={busy !== null}
-            loading={busy === "remove"}
-            onClick={() => void run("remove", () => removeExtension(kind), t("setting.extensions.removed", { name }))}
-          >
-            {t("setting.extensions.remove")}
+    <div className="flex min-w-0 flex-col gap-2" data-extension-slot={kind}>
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="mu-label text-mu-text">{label}</span>
+          <span className="mu-caption text-mu-text-secondary">{help}</span>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <input
+            ref={input}
+            type="file"
+            accept=".zip,application/zip"
+            hidden
+            aria-label={`${label}: ${t("setting.extensions.upload")}`}
+            onChange={(event) => {
+              handleFile(event.target.files?.[0]);
+              // The same file can be chosen again after a fix.
+              event.target.value = "";
+            }}
+          />
+          {/* A zip with the id of one already here takes its place; any other is added. */}
+          <Button variant="neutral" disabled={busy !== null} loading={busy === "upload"} onClick={() => input.current?.click()}>
+            {t("setting.extensions.upload")}
           </Button>
-        )}
-        <Button disabled={busy !== null} loading={busy === "upload"} onClick={() => input.current?.click()}>
-          {installed ? t("setting.extensions.replace") : t("setting.extensions.upload")}
-        </Button>
+        </div>
       </div>
+      {installed.length === 0 ? (
+        <span className="mu-body text-mu-text-secondary" data-extension-installed>
+          {t("setting.extensions.none")}
+        </span>
+      ) : (
+        <ul className="flex min-w-0 flex-col gap-1">
+          {installed.map((extension) => {
+            const name = `${extension.manifest.name} ${extension.manifest.version}`;
+            return (
+              <li
+                key={extension.manifest.id}
+                className="flex min-w-0 items-center justify-between gap-2"
+                data-extension={extension.manifest.id}
+              >
+                <span className="mu-body truncate text-mu-text" data-extension-installed>
+                  {name}
+                </span>
+                <Button
+                  variant="ghost"
+                  aria-label={`${t("setting.extensions.remove")}: ${name}`}
+                  disabled={busy !== null}
+                  loading={busy === extension.manifest.id}
+                  onClick={() =>
+                    void run(
+                      extension.manifest.id,
+                      () => removeExtension(kind, extension.manifest.id),
+                      t("setting.extensions.removed", { name }),
+                    )
+                  }
+                >
+                  {t("setting.extensions.remove")}
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 };
 
 /**
- * The instance's extensions: one theme and one plugin, each uploaded as a zip
+ * The instance's extensions: themes and plugins, each uploaded as a zip
  * (docs/fork/extensions.md). The server keeps them with its data, outside the database, so
  * they stay through updates; see server/extensions.
  */

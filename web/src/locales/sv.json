@@ -1390,7 +1390,6 @@
       "plugin-help": "Lägger till en funktion, till exempel ett målarläge för teckningar.",
       "none": "Inget installerat",
       "upload": "Ladda upp zip",
-      "replace": "Ersätt",
       "remove": "Ta bort",
       "installed": "{{name}} har installerats.",
       "removed": "{{name}} har tagits bort."

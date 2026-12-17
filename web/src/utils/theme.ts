@@ -87,7 +87,10 @@ const isBuiltIn = (theme: string): theme is BuiltInTheme => (BUILT_IN_THEMES as 
 const extensionTheme = (theme: string): ExtensionTheme | undefined => extensionThemes.find((entry) => entry.value === theme);
 
 /** The extension themes that can be drawn: an entry that follows the system needs both of its themes. */
-const usable = (entries: ExtensionTheme[]): ExtensionTheme[] => {
+const usable = (all: ExtensionTheme[]): ExtensionTheme[] => {
+  // With several theme extensions, a value belongs to the first that names it.
+  const seen = new Set<string>();
+  const entries = all.filter((entry) => !seen.has(entry.value) && Boolean(seen.add(entry.value)));
   const drawn = new Set(
     entries.filter((entry) => !entry.system && entry.appearance && !isBuiltIn(entry.value)).map((entry) => entry.value),
   );
@@ -97,7 +100,7 @@ const usable = (entries: ExtensionTheme[]): ExtensionTheme[] => {
 };
 
 /**
- * Sets the themes of the installed theme extension (none when there is no extension) and
+ * Sets the themes of the installed theme extensions (none when there is no extension) and
  * applies the preference again, since it may name one of them.
  */
 export const setExtensionThemes = (entries: ExtensionTheme[]): void => {

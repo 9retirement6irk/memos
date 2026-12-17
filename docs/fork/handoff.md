@@ -14,6 +14,7 @@ Don't reopen these without being asked.
 - **Speech conversion is not Memos' job.** Memos sends recordings to the transcription server untouched; converting formats belongs to a proxy in front of that server. (December 2026)
 - **Aero and Kid Pix are not in this repository.** They are a theme zip and a plugin zip, uploaded in Settings → System → Extensions and built from the owner's private repositories. Don't bring their files, or any other third-party pictures, fonts or sounds, back into the repository. (December 2026)
 - **Extensions live in the data folder, not the database.** A zip is unpacked under `<data>/extensions`; the list is read from the files. (December 2026)
+- **GZreader reads the extension routes without signing in** (the list, then the Kid Pix plugin's files by `kind` and `revision`). Keep `GET /api/extensions`, each entry's `kind`, `revision` and `manifest.id`, and the files address as they are. (December 2026)
 
 ## Known open problems
 

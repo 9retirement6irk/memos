@@ -2,7 +2,8 @@ import { apiRequest } from "@/lib/journal/api";
 import { type ExtensionTheme, setExtensionThemes } from "@/utils/theme";
 
 /**
- * Extensions: one theme and one plugin an admin uploads as zip files in Settings → System.
+ * Extensions: the themes and plugins an admin uploads as zip files in Settings → System. An
+ * instance can hold several of each; a zip replaces the one with the same id.
  * The server (server/extensions) keeps them as files in its data folder and serves them under
  * an address that changes with every upload. docs/fork/extensions.md describes the zips.
  *
@@ -67,14 +68,17 @@ export interface InstalledExtension<M = ThemeManifest | PluginManifest> {
 }
 
 export interface Extensions {
-  theme?: InstalledExtension<ThemeManifest>;
-  plugin?: InstalledExtension<PluginManifest>;
+  themes: InstalledExtension<ThemeManifest>[];
+  plugins: InstalledExtension<PluginManifest>[];
 }
+
+const NONE: Extensions = { themes: [], plugins: [] };
 
 const CACHE_KEY = "memos-extensions";
 /** The service worker keeps extension files here, so a theme is there offline too (sw/sw.ts). */
 export const EXTENSION_FILE_CACHE = "memos-extension-files";
-const STYLESHEET_ID = "memos-extension-theme";
+/** Marks the <link> of a theme's stylesheet. */
+const STYLESHEET_MARK = "data-extension-theme";
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const isText = (value: unknown): value is string => typeof value === "string" && value.length > 0;
@@ -107,12 +111,15 @@ const pathsOf = (value: unknown): ThemeAppIcons | undefined => {
 
 /** Reads what the server (or the saved copy) says is installed, keeping only what is well formed. */
 export const parseExtensions = (value: unknown): Extensions => {
-  const result: Extensions = {};
+  const result: Extensions = { themes: [], plugins: [] };
+  const taken = new Set<string>();
   const list = isRecord(value) && Array.isArray(value.extensions) ? value.extensions : [];
   for (const item of list) {
     if (!isRecord(item) || !isText(item.revision) || !isRecord(item.manifest)) continue;
     const manifest = item.manifest;
     if (!isText(manifest.id) || !isText(manifest.name) || !isText(manifest.version)) continue;
+    // One of each id for a kind; the server keeps to that, and a saved copy is held to it too.
+    if (taken.has(`${String(item.kind)}:${manifest.id}`)) continue;
     const base = {
       revision: item.revision,
       size: Number(item.size) || 0,
@@ -122,7 +129,8 @@ export const parseExtensions = (value: unknown): Extensions => {
     const named = { id: manifest.id, name: manifest.name, version: manifest.version };
     if (item.kind === "theme" && manifest.kind === "theme" && isText(manifest.stylesheet)) {
       const themes = (Array.isArray(manifest.themes) ? manifest.themes : []).map(themeOf).filter((theme) => theme !== undefined);
-      result.theme = {
+      taken.add(`theme:${manifest.id}`);
+      result.themes.push({
         ...base,
         kind: "theme",
         manifest: {
@@ -134,10 +142,11 @@ export const parseExtensions = (value: unknown): Extensions => {
           editorIcons: Array.isArray(manifest.editorIcons) ? manifest.editorIcons.filter(isText) : undefined,
           appIcons: pathsOf(manifest.appIcons),
         },
-      };
+      });
     } else if (item.kind === "plugin" && manifest.kind === "plugin" && isText(manifest.script)) {
       const paint = manifest.paintMode;
-      result.plugin = {
+      taken.add(`plugin:${manifest.id}`);
+      result.plugins.push({
         ...base,
         kind: "plugin",
         manifest: {
@@ -154,14 +163,14 @@ export const parseExtensions = (value: unknown): Extensions => {
               }
             : undefined,
         },
-      };
+      });
     }
   }
   return result;
 };
 
 /** The same shape the server answers with, for the saved copy. */
-const toList = (extensions: Extensions) => ({ extensions: [extensions.theme, extensions.plugin].filter(Boolean) });
+const toList = (extensions: Extensions) => ({ extensions: [...extensions.themes, ...extensions.plugins] });
 
 /** The address of a file inside an installed extension. */
 export const extensionFileUrl = (extension: Pick<InstalledExtension, "kind" | "revision">, path: string): string =>
@@ -171,39 +180,41 @@ const readSaved = (): Extensions => {
   try {
     return parseExtensions(JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null"));
   } catch {
-    return {};
+    return NONE;
   }
 };
 
-let current: Extensions = {};
+let current: Extensions = NONE;
 let signature = "";
 const listeners = new Set<() => void>();
 
-/** Links the theme's stylesheet. Its rules only match under its own `data-theme` values. */
-const linkStylesheet = (theme: Extensions["theme"]): void => {
+/**
+ * Links every theme's stylesheet, in the order the themes were installed. Each one's rules only
+ * match under its own `data-theme` values.
+ */
+const linkStylesheets = (themes: Extensions["themes"]): void => {
   if (typeof document === "undefined") return;
-  const href = theme ? extensionFileUrl(theme, theme.manifest.stylesheet) : undefined;
-  let link = document.getElementById(STYLESHEET_ID) as HTMLLinkElement | null;
-  if (!href) {
-    link?.remove();
-    return;
-  }
-  if (link?.getAttribute("href") === href) return;
-  if (!link) {
-    link = document.createElement("link");
-    link.id = STYLESHEET_ID;
+  const wanted = themes.map((theme) => extensionFileUrl(theme, theme.manifest.stylesheet));
+  const links = Array.from(document.head.querySelectorAll<HTMLLinkElement>(`link[${STYLESHEET_MARK}]`));
+  if (links.length === wanted.length && links.every((link, index) => link.getAttribute("href") === wanted[index])) return;
+  for (const link of links) link.remove();
+  // First in <head>: where the app's own stylesheet and a theme tie, the app's rule stands,
+  // as it would for a theme built into the app's stylesheet ahead of the app's own rules.
+  const fragment = document.createDocumentFragment();
+  for (const href of wanted) {
+    const link = document.createElement("link");
     link.rel = "stylesheet";
-    // First in <head>: where the app's own stylesheet and the theme tie, the app's rule stands,
-    // as it would for a theme built into the app's stylesheet ahead of the app's own rules.
-    document.head.prepend(link);
+    link.setAttribute(STYLESHEET_MARK, "");
+    link.href = href;
+    fragment.appendChild(link);
   }
-  link.href = href;
+  document.head.prepend(fragment);
 };
 
 /** Drops the files of revisions that are no longer installed from the offline copy. */
 const pruneFileCache = async (extensions: Extensions): Promise<void> => {
   if (typeof caches === "undefined") return;
-  const keep = [extensions.theme, extensions.plugin].filter((item) => item !== undefined).map((item) => extensionFileUrl(item, ""));
+  const keep = [...extensions.themes, ...extensions.plugins].map((item) => extensionFileUrl(item, ""));
   try {
     const cache = await caches.open(EXTENSION_FILE_CACHE);
     for (const request of await cache.keys()) {
@@ -228,8 +239,9 @@ const apply = (next: Extensions, save: boolean): void => {
     }
     void pruneFileCache(next);
   }
-  linkStylesheet(next.theme);
-  setExtensionThemes(next.theme?.manifest.themes ?? []);
+  linkStylesheets(next.themes);
+  // A theme value belongs to the first theme that names it.
+  setExtensionThemes(next.themes.flatMap((theme) => theme.manifest.themes));
   for (const listener of listeners) listener();
 };
 
@@ -260,14 +272,14 @@ export const refreshExtensions = async (): Promise<Extensions> => {
   return current;
 };
 
-/** Uploads a zip into a slot, replacing what was there. Admins only. */
+/** Uploads a zip. It replaces the extension of that kind with the same id, or joins the others. Admins only. */
 export const uploadExtension = async (kind: ExtensionKind, file: Blob): Promise<void> => {
   await apiRequest(`/api/extensions/${kind}`, { method: "PUT", body: file, headers: { "Content-Type": "application/zip" } });
   await refreshExtensions();
 };
 
-/** Empties a slot. Admins only. */
-export const removeExtension = async (kind: ExtensionKind): Promise<void> => {
-  await apiRequest(`/api/extensions/${kind}`, { method: "DELETE" });
+/** Removes one extension. Admins only. */
+export const removeExtension = async (kind: ExtensionKind, id: string): Promise<void> => {
+  await apiRequest(`/api/extensions/${kind}/${encodeURIComponent(id)}`, { method: "DELETE" });
   await refreshExtensions();
 };

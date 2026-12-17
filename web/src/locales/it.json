@@ -1393,7 +1393,6 @@
       "plugin-help": "Aggiunge una funzione, ad esempio una modalità pittura per i disegni.",
       "none": "Nessuna installata",
       "upload": "Carica zip",
-      "replace": "Sostituisci",
       "remove": "Rimuovi",
       "installed": "{{name}} è installato.",
       "removed": "{{name}} è stato rimosso."

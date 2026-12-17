@@ -1431,7 +1431,6 @@
       "plugin-help": "Adaugă o funcție, de exemplu un mod de pictură pentru desene.",
       "none": "Nimic instalat",
       "upload": "Încarcă zip",
-      "replace": "Înlocuiește",
       "remove": "Elimină",
       "installed": "{{name}} este instalat.",
       "removed": "{{name}} a fost eliminat."

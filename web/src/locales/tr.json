@@ -1452,7 +1452,6 @@
       "plugin-help": "Çizimler için boyama modu gibi bir özellik ekler.",
       "none": "Kurulu bir şey yok",
       "upload": "Zip yükle",
-      "replace": "Değiştir",
       "remove": "Kaldır",
       "installed": "{{name}} kuruldu.",
       "removed": "{{name}} kaldırıldı."
