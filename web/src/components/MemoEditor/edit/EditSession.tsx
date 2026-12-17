@@ -408,6 +408,7 @@ export const EditSession: React.FC<EditSessionProps> = ({
         onSave={handleSave}
         onCancel={onCancel && !onFocusModeExit ? handleCancel : undefined}
         memoName={memoName}
+        creator={memo?.creator}
         parentMemoName={parentMemoName}
         space={editorSpace}
         canChooseSpace={canChooseSpace}

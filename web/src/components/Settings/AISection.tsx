@@ -98,6 +98,19 @@ const canServe = (types: AIProviderTypeInfo[], provider: LocalAIProvider, kind: 
 const speaksAnthropic = (type: InstanceSetting_AIProviderType) =>
   type === InstanceSetting_AIProviderType.ANTHROPIC || type === InstanceSetting_AIProviderType.ANTHROPIC_COMPATIBLE;
 
+const usesFixedASR = (type?: InstanceSetting_AIProviderType) => type === InstanceSetting_AIProviderType.DEEPSEEK;
+
+const deepSeekAudio = {
+  accept: "audio/wav,audio/x-wav,audio/ogg,audio/webm,video/webm,.wav,.ogg,.opus,.webm",
+  hint: (
+    <>
+      DeepSeek ASR · ≤ 120 s · ≤ 8 MiB
+      <br />
+      Ogg Opus · PCM WAV (16-bit) · WebM Opus → WAV (16 kHz, 1 ch)
+    </>
+  ),
+};
+
 /** The path of a base URL as written, which is what the server reads: `URL` would resolve its dot segments. */
 const urlPath = (url: string) => /^[^:/?#]+:\/\/[^/?#]*([^?#]*)/.exec(url)?.[1].replace(/\/+$/, "") ?? "";
 
@@ -206,7 +219,13 @@ const AISection = () => {
       }),
     [providers],
   );
-  const [transcription, setTranscription] = useState<LocalTranscription>(() => toLocalTranscription(originalSetting.transcription));
+  const savedTranscriptionProvider = providers.find((provider) => provider.id === originalSetting.transcription?.providerId);
+  const originalTranscription = useMemo(() => {
+    const saved = toLocalTranscription(originalSetting.transcription);
+    // The fixed ASR model is never an editable model ID for another provider.
+    return usesFixedASR(savedTranscriptionProvider?.type) ? { ...saved, model: "" } : saved;
+  }, [originalSetting.transcription, savedTranscriptionProvider?.type]);
+  const [transcription, setTranscription] = useState(originalTranscription);
   const [editingProvider, setEditingProvider] = useState<LocalAIProvider | undefined>();
   const [deleteTarget, setDeleteTarget] = useState<LocalAIProvider | undefined>();
   const [providerError, setProviderError] = useState<string>();
@@ -218,24 +237,20 @@ const AISection = () => {
   // changes — not on every originalSetting identity change. This prevents
   // provider-side saves (which keep transcription unchanged on the server) from
   // wiping an in-progress transcription draft.
-  const lastSyncedTranscription = useRef<LocalTranscription>(toLocalTranscription(originalSetting.transcription));
+  const lastSyncedTranscription = useRef(originalTranscription);
   useEffect(() => {
-    const next = toLocalTranscription(originalSetting.transcription);
-    if (!isEqual(lastSyncedTranscription.current, next)) {
-      setTranscription(next);
-      lastSyncedTranscription.current = next;
+    if (!isEqual(lastSyncedTranscription.current, originalTranscription)) {
+      setTranscription(originalTranscription);
+      lastSyncedTranscription.current = originalTranscription;
     }
-  }, [originalSetting.transcription]);
+  }, [originalTranscription]);
 
-  const originalTranscription = useMemo(() => toLocalTranscription(originalSetting.transcription), [originalSetting.transcription]);
-  const transcriptionHasChanges = !isEqual(transcription, originalTranscription);
-
-  const transcriptionProviderRef = useMemo(
-    () => providers.find((provider) => provider.id === transcription.providerId),
-    [providers, transcription.providerId],
-  );
-
-  const savedTranscriptionProvider = providers.find((provider) => provider.id === originalSetting.transcription?.providerId);
+  const transcriptionProviderRef = providers.find((provider) => provider.id === transcription.providerId);
+  // Keep hidden fields in the draft so switching back restores them. Only send DeepSeek's fixed settings on save.
+  const fixedASR = usesFixedASR(transcriptionProviderRef?.type);
+  const transcriptionHasChanges = fixedASR
+    ? transcription.providerId !== originalTranscription.providerId
+    : !isEqual(transcription, originalTranscription);
 
   // The AI setting is replaced whole. Each section saves its own change on top of what is stored for
   // the other two, so an unsaved draft elsewhere on the page is never committed along with it.
@@ -326,7 +341,7 @@ const AISection = () => {
 
   // Saving transcription needs a model; the field says so.
   const hasTranscriptionModel = () => {
-    if (!transcription.providerId || transcription.model.trim()) return true;
+    if (!transcription.providerId || fixedASR || transcription.model.trim()) return true;
     transcriptionErrors.set("model", t("setting.ai.model-required"));
     transcriptionModelRef.current?.focus();
     return false;
@@ -334,8 +349,9 @@ const AISection = () => {
 
   const handleSaveTranscription = async () => {
     if (!hasTranscriptionModel()) return;
+    const config = fixedASR ? { providerId: transcription.providerId, model: "asr", language: "", prompt: "" } : transcription;
     await persistAISetting("Update transcription", "transcription", {
-      transcription: transcription.providerId ? toTranscriptionConfig(transcription) : null,
+      transcription: transcription.providerId ? toTranscriptionConfig(config) : null,
     });
   };
 
@@ -497,11 +513,13 @@ const AISection = () => {
         open={tryingTranscription}
         onOpenChange={setTryingTranscription}
         source={`${savedTranscriptionProvider?.title ?? ""} · ${originalSetting.transcription?.model ?? ""}`}
+        audioFormats={usesFixedASR(savedTranscriptionProvider?.type) ? deepSeekAudio : undefined}
         unsaved={transcriptionHasChanges}
       />
 
       <AIProviderDialog
         provider={editingProvider}
+        usedForTranscription={editingProvider?.id === originalTranscription.providerId || editingProvider?.id === transcription.providerId}
         saving={savingSection === "providers"}
         error={providerError}
         onOpenChange={(open) => {
@@ -1048,8 +1066,8 @@ const TranscriptionForm = ({
         onChange={(providerId) => update({ providerId })}
       />
 
-      {/* The options belong to a provider, so they appear with one instead of sitting disabled. */}
-      {transcription.providerId && (
+      {usesFixedASR(referencedProvider?.type) && <p className="mu-caption text-mu-text-secondary">{deepSeekAudio.hint}</p>}
+      {transcription.providerId && !usesFixedASR(referencedProvider?.type) && (
         <>
           <ModelField
             provider={referencedProvider}
@@ -1100,6 +1118,7 @@ const TranscriptionForm = ({
 
 interface AIProviderDialogProps {
   provider?: LocalAIProvider;
+  usedForTranscription: boolean;
   saving: boolean;
   /** Why the last save was refused, such as a rejected key. */
   error?: string;
@@ -1109,7 +1128,7 @@ interface AIProviderDialogProps {
   onSave: (provider: LocalAIProvider) => void;
 }
 
-const AIProviderDialog = ({ provider, saving, error, onOpenChange, onChange, onSave }: AIProviderDialogProps) => {
+const AIProviderDialog = ({ provider, usedForTranscription, saving, error, onOpenChange, onChange, onSave }: AIProviderDialogProps) => {
   const t = useTranslate();
   const providerTypeLabel = useProviderTypeLabel();
   const providerTypes = useAIProviderTypes();
@@ -1297,13 +1316,17 @@ const AIProviderDialog = ({ provider, saving, error, onOpenChange, onChange, onS
                 <Select.Popup>
                   {providerTypes.map((info, index) => {
                     const previous = providerTypes[index - 1];
+                    // Only the transcription form can switch between a configurable model and DeepSeek's fixed ASR.
+                    const changesASR = usesFixedASR(provider?.type) !== usesFixedASR(info.type);
                     // Cloud services, then servers the administrator runs, then compatible APIs.
                     // A compatible type is the one with no default endpoint.
                     const startsGroup = previous && (previous.local !== info.local || !previous.defaultEndpoint !== !info.defaultEndpoint);
                     return (
                       <Fragment key={info.type}>
                         {startsGroup && <Select.Separator />}
-                        <Select.Item value={String(info.type)}>{providerTypeLabel(info.type)}</Select.Item>
+                        <Select.Item value={String(info.type)} disabled={usedForTranscription && changesASR}>
+                          {providerTypeLabel(info.type)}
+                        </Select.Item>
                       </Fragment>
                     );
                   })}

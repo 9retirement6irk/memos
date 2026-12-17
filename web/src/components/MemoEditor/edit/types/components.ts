@@ -90,6 +90,7 @@ export interface EditorToolbarProps {
   onSave: () => void;
   onCancel?: () => void;
   memoName?: string;
+  creator?: string;
   /** Set when the editor composes a comment on this memo; picks the commit verb. */
   parentMemoName?: string;
   /** The Space that owns the memo being created or edited, if any. */
@@ -158,6 +159,7 @@ export interface InsertMenuProps {
 
 export interface AudienceMenuProps {
   value: Visibility;
+  creator?: string;
   onChange: (visibility: Visibility) => void;
   /** The memo's actual placement; independent of the ambient collection scope. */
   space?: string;
