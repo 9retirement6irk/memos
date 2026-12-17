@@ -1395,6 +1395,7 @@
       "plugin-help": "Voegt een functie toe, zoals een verfmodus voor tekeningen.",
       "none": "Niets geïnstalleerd",
       "upload": "Zip uploaden",
+      "update": "Bijwerken",
       "remove": "Verwijderen",
       "installed": "{{name}} is geïnstalleerd.",
       "removed": "{{name}} is verwijderd."

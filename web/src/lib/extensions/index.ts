@@ -272,9 +272,14 @@ export const refreshExtensions = async (): Promise<Extensions> => {
   return current;
 };
 
-/** Uploads a zip. It replaces the extension of that kind with the same id, or joins the others. Admins only. */
-export const uploadExtension = async (kind: ExtensionKind, file: Blob): Promise<void> => {
-  await apiRequest(`/api/extensions/${kind}`, { method: "PUT", body: file, headers: { "Content-Type": "application/zip" } });
+/**
+ * Uploads a zip. It replaces the extension of that kind with the same id, or joins the others.
+ * With `id` it is an update of that one, and the server refuses a zip that is some other
+ * extension's. Admins only.
+ */
+export const uploadExtension = async (kind: ExtensionKind, file: Blob, id?: string): Promise<void> => {
+  const path = id ? `/api/extensions/${kind}/${encodeURIComponent(id)}` : `/api/extensions/${kind}`;
+  await apiRequest(path, { method: "PUT", body: file, headers: { "Content-Type": "application/zip" } });
   await refreshExtensions();
 };
 

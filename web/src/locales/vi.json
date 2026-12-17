@@ -1351,6 +1351,7 @@
       "plugin-help": "Thêm một tính năng, chẳng hạn chế độ tô màu cho bản vẽ.",
       "none": "Chưa cài gì",
       "upload": "Tải zip lên",
+      "update": "Cập nhật",
       "remove": "Gỡ bỏ",
       "installed": "Đã cài {{name}}.",
       "removed": "Đã gỡ {{name}}."

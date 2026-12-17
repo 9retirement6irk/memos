@@ -1395,6 +1395,7 @@
       "plugin-help": "描画用のペイントモードなどの機能を追加します。",
       "none": "インストールされていません",
       "upload": "zip をアップロード",
+      "update": "更新",
       "remove": "削除",
       "installed": "{{name}} をインストールしました。",
       "removed": "{{name}} を削除しました。"

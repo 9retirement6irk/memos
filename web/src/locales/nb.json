@@ -1395,6 +1395,7 @@
       "plugin-help": "Legger til en funksjon, for eksempel en malemodus for tegninger.",
       "none": "Ingenting installert",
       "upload": "Last opp zip",
+      "update": "Oppdater",
       "remove": "Fjern",
       "installed": "{{name}} er installert.",
       "removed": "{{name}} ble fjernet."

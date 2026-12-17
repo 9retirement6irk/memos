@@ -1398,6 +1398,7 @@
       "plugin-help": "Afegeix una funció, com ara un mode de pintura per als dibuixos.",
       "none": "No n'hi ha cap d'instal·lat",
       "upload": "Puja un zip",
+      "update": "Actualitza",
       "remove": "Elimina",
       "installed": "{{name}} s'ha instal·lat.",
       "removed": "{{name}} s'ha eliminat."

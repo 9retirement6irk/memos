@@ -1469,6 +1469,7 @@
       "plugin-help": "מוסיף יכולת, למשל מצב צביעה לציורים.",
       "none": "לא מותקן דבר",
       "upload": "העלאת zip",
+      "update": "עדכון",
       "remove": "הסרה",
       "installed": "{{name}} הותקן.",
       "removed": "{{name}} הוסר."

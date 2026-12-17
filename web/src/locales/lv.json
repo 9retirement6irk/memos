@@ -1436,6 +1436,7 @@
       "plugin-help": "Pievieno funkciju, piemēram, gleznošanas režīmu zīmējumiem.",
       "none": "Nekas nav instalēts",
       "upload": "Augšupielādēt zip",
+      "update": "Atjaunināt",
       "remove": "Noņemt",
       "installed": "{{name}} ir instalēts.",
       "removed": "{{name}} tika noņemts."

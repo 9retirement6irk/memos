@@ -1474,6 +1474,7 @@
       "plugin-help": "新增一項功能，例如繪圖的繪畫模式。",
       "none": "尚未安裝",
       "upload": "上傳 zip",
+      "update": "更新",
       "remove": "移除",
       "installed": "已安裝 {{name}}。",
       "removed": "已移除 {{name}}。"

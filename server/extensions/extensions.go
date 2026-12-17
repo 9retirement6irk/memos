@@ -45,6 +45,8 @@ func NewService(store *store.Store, secret, dataDir string) *Service {
 func (s *Service) RegisterRoutes(mux *http.ServeMux) {
 	mux.Handle("GET /api/extensions", httphandler.Func(s.list))
 	mux.Handle("PUT /api/extensions/{kind}", httphandler.Func(s.upload))
+	// An update of one extension: the zip must have that id.
+	mux.Handle("PUT /api/extensions/{kind}/{id}", httphandler.Func(s.upload))
 	mux.Handle("DELETE /api/extensions/{kind}/{id}", httphandler.Func(s.remove))
 	mux.Handle("GET /api/extensions/{kind}/files/{revision}/{path...}", httphandler.Func(s.file))
 }
@@ -98,7 +100,11 @@ func (s *Service) upload(w http.ResponseWriter, r *http.Request) error {
 	if !ValidKind(kind) {
 		return errNotFound
 	}
-	installed, err := s.storage.InstallFrom(kind, http.MaxBytesReader(w, r.Body, maxUploadBytes+1), maxUploadBytes)
+	id := r.PathValue("id")
+	if id != "" && !validID(id) {
+		return errNotFound
+	}
+	installed, err := s.storage.InstallFrom(kind, id, http.MaxBytesReader(w, r.Body, maxUploadBytes+1), maxUploadBytes)
 	if err != nil {
 		refused := &InvalidError{}
 		if errors.As(err, &refused) {

@@ -170,6 +170,34 @@ func TestUploadServeAndRemove(t *testing.T) {
 	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, base+"theme.css", nil, "").Code)
 }
 
+func TestUpdateOne(t *testing.T) {
+	ctx := context.Background()
+	env := newTestEnv(ctx, t)
+	require.Equal(t, http.StatusOK, env.do(http.MethodPut, "/api/extensions/theme", themeZip(t), env.admin).Code)
+	first := listed(t, env)[0].Revision
+
+	// Another theme's zip is not an update of this one, and is not added by mistake.
+	other, err := os.ReadFile(writeZip(t, map[string]string{"manifest.json": otherManifest, "other.css": "o{}"}))
+	require.NoError(t, err)
+	refused := env.do(http.MethodPut, "/api/extensions/theme/sample", other, env.admin)
+	require.Equal(t, http.StatusBadRequest, refused.Code)
+	require.Contains(t, refused.Body.String(), "other")
+	require.Len(t, listed(t, env), 1)
+	require.Equal(t, first, listed(t, env)[0].Revision)
+
+	// Its own newer zip takes its place.
+	newer, err := os.ReadFile(writeZip(t, map[string]string{"manifest.json": themeManifest, "theme.css": "b{}"}))
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, env.do(http.MethodPut, "/api/extensions/theme/sample", newer, env.admin).Code)
+	after := listed(t, env)
+	require.Len(t, after, 1)
+	require.NotEqual(t, first, after[0].Revision)
+
+	// Updating needs an admin, like uploading.
+	require.Equal(t, http.StatusUnauthorized, env.do(http.MethodPut, "/api/extensions/theme/sample", newer, "").Code)
+	require.Equal(t, http.StatusForbidden, env.do(http.MethodPut, "/api/extensions/theme/sample", newer, env.user).Code)
+}
+
 func TestUploadRefusals(t *testing.T) {
 	ctx := context.Background()
 	env := newTestEnv(ctx, t)

@@ -1433,6 +1433,7 @@
       "plugin-help": "Lisää ominaisuuden, esimerkiksi piirrosten maalaustilan.",
       "none": "Mitään ei ole asennettu",
       "upload": "Lähetä zip",
+      "update": "Päivitä",
       "remove": "Poista",
       "installed": "{{name}} on asennettu.",
       "removed": "{{name}} poistettiin."

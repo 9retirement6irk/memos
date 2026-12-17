@@ -1395,6 +1395,7 @@
       "plugin-help": "Engade unha función, como un modo de pintura para os debuxos.",
       "none": "Nada instalado",
       "upload": "Subir zip",
+      "update": "Actualizar",
       "remove": "Quitar",
       "installed": "{{name}} está instalado.",
       "removed": "{{name}} quitouse."
