@@ -101,6 +101,23 @@ plugin.js
   - `Layer` is a React component. It gets `view`, `paper`, `muted`, `compact`, `backdropSources` and `language`, and its `ref` must give `hasPaint()`, `takeTiles(maxSide)` and `addPictures(files)`. The types are in `paintMode.ts`.
   - The plugin carries its own strings: the app tells it the `language` and translates nothing for it.
 
+## What GZreader reads
+
+[GZreader](https://github.com/9retirement6irk/GZreader), the e-reader app, puts Kid Pix stickers on a drawing. It has no browser, so it does not load the plugin: it fetches the sticker pictures straight from these routes, without signing in.
+
+1. `GET /api/extensions`, where it looks for the entry with `kind: "plugin"` and `manifest.id: "kidpix"` and takes its `revision`.
+2. `GET /api/extensions/plugin/files/{revision}/library/sticker-svg/index.json`, the list of categories and pictures.
+3. `GET /api/extensions/plugin/files/{revision}/library/sticker-svg/{slug}/{n}.svgz`, one gzipped SVG for each sticker.
+
+So these must stay as they are, or GZreader's Kid Pix tab stops working (it answers with the HTTP code it got):
+
+- `GET /api/extensions` and the files route stay readable without signing in.
+- An entry keeps `kind`, `revision` and `manifest.id`. A revision holds only letters, digits, `-`, `_` and `.`.
+- The Kid Pix plugin keeps the id `kidpix` and the folder `library/sticker-svg/` with its `index.json` (`version`, `categories[].slug`, `name`, `items[].name`, `file`, `width`, `height`).
+- Files are sent as they are in the zip: an `.svgz` file is not unzipped or compressed again on the way.
+
+Until December 2026 the same files were at `/kidpix/sticker-svg/` in the web app. A GZreader from before 2026.12.17 still asks there and gets a 404.
+
 ## Adding a hook
 
 A plugin can only provide what the app has a slot for; today that is the paint mode. To let plugins provide something else, add the slot to the app (a typed entry in `PluginExports`, read where the feature lives), describe it here, and keep the app working with no plugin installed. Raise `apiVersion` when what the app hands over or expects back changes incompatibly.
