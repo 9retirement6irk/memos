@@ -1,6 +1,6 @@
 # Working on this fork (9retirement6irk/memos)
 
-Instructions for any agent changing the fork. Read the repository's own `AGENTS.md` first: it covers the codebase, its layering rules and its commands. This guide adds what is specific to the fork and to how its owner wants work done. If this guide disagrees with the code or the CI config, trust those and fix the guide.
+Instructions for any agent changing the fork. Read the repository's own `AGENTS.md` first: its "This Fork" section holds the standing rules in short, and the rest covers the codebase, its layering rules and its commands. This guide gives those rules in full and adds what is specific to the fork and to how its owner wants work done. A project or tool that sends an agent here needs to say only "read `AGENTS.md`". If this guide disagrees with the code or the CI config, trust those and fix the guide.
 
 This guide and the notes beside it are how agents keep each other in sync. See "Keeping these notes current" at the end.
 
