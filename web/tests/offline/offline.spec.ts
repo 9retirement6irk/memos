@@ -235,8 +235,7 @@ test("signs up, and the app installs itself for use with no network", async () =
   expect(manifest).toBeTruthy();
   const precache: string[] = JSON.parse(manifest![1]);
   const bytes = precache.reduce((sum, url) => sum + statSync(resolve(SW_FILE, "..", url.slice(1))).size, 0);
-  // Upstream's budget is 4.25 MiB. The fork adds about 0.75 MiB that a first start does use (the
-  // Aero theme's pictures and styles, and its features in the main bundle) and keeps its large
+  // Upstream's budget is 4.25 MiB. The fork adds its features to the main bundle and keeps its large
   // on-demand features out of the precache (vite/service-worker.mts), so its budget is 5.5 MiB.
   expect(bytes).toBeLessThan(5.5 * 1024 * 1024);
   expect(precache).toContain("/index.html");

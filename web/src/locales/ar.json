@@ -223,24 +223,7 @@
       "image-from-device": "صورة من هذا الجهاز",
       "image-failed": "تعذرت إضافة الصورة إلى الرسم.",
       "saved-without-drawing": "تم حفظ Memo، لكن لم يتم حفظ الرسم. احفظ مرة أخرى لإعادة المحاولة.",
-      "kidpix": "وضع Kid Pix",
-      "kidpix-exit": "العودة إلى أدوات الرسم",
-      "kidpix-sounds": "أصوات Kid Pix",
-      "kidpix-clear": "مسح طلاء Kid Pix",
-      "kidpix-no-background": "بدون خلفية",
-      "kidpix-resize": "تغيير الحجم",
-      "kidpix-flip-horizontal": "قلب من اليسار إلى اليمين",
-      "kidpix-flip-vertical": "قلب من الأعلى إلى الأسفل",
-      "kidpix-font": "الخط",
-      "kidpix-font-size": "حجم الخط",
-      "kidpix-underline": "تسطير",
-      "kidpix-read-aloud": "قراءة بصوت عالٍ",
-      "kidpix-voice": "الصوت",
-      "kidpix-cut-free": "شكل حر",
-      "kidpix-cut-polygon": "مضلع",
-      "kidpix-cutter": "قطّاعة {{number}}",
-      "kidpix-rotate": "تدوير",
-      "kidpix-texture": "نسيج {{number}}",
+      "paint-mode-exit": "العودة إلى أدوات الرسم",
       "pages": "الصفحات",
       "page": "الصفحة {{number}}",
       "add-page": "إضافة صفحة",
@@ -257,7 +240,9 @@
       "unavailable": "الوجهة غير متاحة.",
       "saved-needs-update": "تم حفظ الرسم. احفظ Memo مرة أخرى لتطبيق التغييرات.",
       "changed-save-copy": "تغيّر الأصل. احفظ نسخة.",
-      "bind-failed": "تم تحميل الرسم. حاول إضافته إلى Memo مرة أخرى."
+      "bind-failed": "تم تحميل الرسم. حاول إضافته إلى Memo مرة أخرى.",
+      "paint-mode-failed": "تعذّر تحميل وضع التلوين.",
+      "paint-mode-sounds": "الأصوات"
     },
     "audio-recorder": {
       "attachment-label": "تسجيل صوتي",
@@ -620,10 +605,6 @@
       "theme-light": "فاتح",
       "theme-dark": "داكن",
       "theme-paper": "ورقي",
-      "theme-aero-system": "Aero · مطابقة النظام",
-      "theme-aero-light": "Aero · فاتح",
-      "theme-aero-dark": "Aero · داكن",
-      "theme-aero-paper": "Aero · ورقي",
       "sidebar-spaces-title": "المساحات في الشريط الجانبي",
       "sidebar-spaces-description": "اختر المساحات التي تظهر في الشريط الجانبي. يُحفظ هذا الاختيار في هذا المتصفح."
     },
@@ -1366,6 +1347,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "يرسل تذكير سلسلة يومياتك إلى هاتفك عبر Home Assistant الخاص بك. يبقى رمز الوصول على هذا الخادم."
+    },
+    "extensions": {
+      "title": "الإضافات",
+      "description": "أضف سمة أو إضافة برمجية من ملف zip. تُحفظ مع بيانات الخادم، فتبقى بعد التحديثات. تعمل شيفرة الإضافة البرمجية في متصفح كل مستخدم، فلا تثبّت إلا ما تثق به.",
+      "theme-help": "ورقة أنماط مع صورها. تنضم سماتها إلى قائمة السمات.",
+      "plugin": "إضافة برمجية",
+      "plugin-help": "تضيف ميزة، مثل وضع تلوين للرسومات.",
+      "none": "لا شيء مثبّت",
+      "upload": "رفع ملف zip",
+      "replace": "استبدال",
+      "remove": "إزالة",
+      "installed": "تم تثبيت {{name}}.",
+      "removed": "تمت إزالة {{name}}."
     }
   },
   "tooltip": {

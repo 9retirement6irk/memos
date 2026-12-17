@@ -41,8 +41,7 @@ import { estimateMemoCardHeight } from "./memoCardHeight";
 export const getMemoKey = (memo: Memo) => memo.name;
 
 // Columns never stretch past this, so 2 columns on a wide monitor stay readable and the
-// grid centers in the leftover space instead of filling it. The Aero window sizes itself to the
-// same width (AppWindow.tsx); Full width lifts both.
+// grid centers in the leftover space instead of filling it. Full width lifts it.
 export const MAX_COLUMN_WIDTH = 420;
 
 /** Memos still loading: skeleton cards in the shape of the memos about to appear. */

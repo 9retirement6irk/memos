@@ -267,24 +267,7 @@
       "image-from-device": "Bu cihazdan görsel",
       "image-failed": "Görsel çizime eklenemedi.",
       "saved-without-drawing": "Memo kaydedildi ama çizim kaydedilemedi. Tekrar denemek için yeniden kaydet.",
-      "kidpix": "Kid Pix modu",
-      "kidpix-exit": "Çizim araçlarına dön",
-      "kidpix-sounds": "Kid Pix sesleri",
-      "kidpix-clear": "Kid Pix boyasını sil",
-      "kidpix-no-background": "Arka plan yok",
-      "kidpix-resize": "Yeniden boyutlandır",
-      "kidpix-flip-horizontal": "Soldan sağa çevir",
-      "kidpix-flip-vertical": "Yukarıdan aşağıya çevir",
-      "kidpix-font": "Yazı tipi",
-      "kidpix-font-size": "Yazı tipi boyutu",
-      "kidpix-underline": "Altı çizili",
-      "kidpix-read-aloud": "Sesli oku",
-      "kidpix-voice": "Ses",
-      "kidpix-cut-free": "Serbest biçim",
-      "kidpix-cut-polygon": "Çokgen",
-      "kidpix-cutter": "Kalıp {{number}}",
-      "kidpix-rotate": "Döndür",
-      "kidpix-texture": "Doku {{number}}",
+      "paint-mode-exit": "Çizim araçlarına dön",
       "pages": "Sayfalar",
       "page": "Sayfa {{number}}",
       "add-page": "Sayfa ekle",
@@ -301,7 +284,9 @@
       "unavailable": "Hedef kullanılamıyor.",
       "saved-needs-update": "Çizim kaydedildi. Değişikliklerinizi uygulamak için Memo’yu tekrar kaydedin.",
       "changed-save-copy": "Orijinal değişti. Bir kopya kaydedin.",
-      "bind-failed": "Çizim yüklendi. Tekrar Memo'e eklemeyi deneyin."
+      "bind-failed": "Çizim yüklendi. Tekrar Memo'e eklemeyi deneyin.",
+      "paint-mode-failed": "Boyama modu yüklenemedi.",
+      "paint-mode-sounds": "Sesler"
     },
     "new-memo": "Yeni Memo",
     "no-changes-detected": "Herhangi bir değişiklik yok",
@@ -920,10 +905,6 @@
       "theme-light": "Açık",
       "theme-dark": "Koyu",
       "theme-paper": "Kâğıt",
-      "theme-aero-system": "Aero · Sistemle eşitle",
-      "theme-aero-light": "Aero · Açık",
-      "theme-aero-dark": "Aero · Koyu",
-      "theme-aero-paper": "Aero · Kâğıt",
       "sidebar-spaces-title": "Kenar çubuğundaki alanlar",
       "sidebar-spaces-description": "Kenar çubuğunda hangi alanların listeleneceğini seçin. Seçim bu tarayıcıda saklanır."
     },
@@ -1460,6 +1441,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Günlüğünüzün seri hatırlatmasını kendi Home Assistant'ınız üzerinden telefonunuza gönderir. Erişim belirteciniz bu sunucuda kalır."
+    },
+    "extensions": {
+      "title": "Uzantılar",
+      "description": "Bir zip dosyasından tema veya eklenti ekleyin. Sunucunun verileriyle birlikte saklanırlar, bu yüzden güncellemelerden sonra da kalırlar. Eklentinin kodu herkesin tarayıcısında çalışır; yalnızca güvendiğiniz bir eklentiyi kurun.",
+      "theme-help": "Bir stil sayfası ve resimleri. Temaları tema listesine eklenir.",
+      "plugin": "Eklenti",
+      "plugin-help": "Çizimler için boyama modu gibi bir özellik ekler.",
+      "none": "Kurulu bir şey yok",
+      "upload": "Zip yükle",
+      "replace": "Değiştir",
+      "remove": "Kaldır",
+      "installed": "{{name}} kuruldu.",
+      "removed": "{{name}} kaldırıldı."
     }
   },
   "space": {

@@ -256,24 +256,7 @@
       "image-from-device": "Pilt sellest seadmest",
       "image-failed": "Pilti ei õnnestunud joonistusele lisada.",
       "saved-without-drawing": "Memo on salvestatud, kuid joonistus mitte. Salvestage veel kord, et uuesti proovida.",
-      "kidpix": "Kid Pixi režiim",
-      "kidpix-exit": "Tagasi joonistustööriistade juurde",
-      "kidpix-sounds": "Kid Pixi helid",
-      "kidpix-clear": "Kustuta Kid Pixi värv",
-      "kidpix-no-background": "Taustata",
-      "kidpix-resize": "Muuda suurust",
-      "kidpix-flip-horizontal": "Pööra vasakult paremale",
-      "kidpix-flip-vertical": "Pööra ülevalt alla",
-      "kidpix-font": "Font",
-      "kidpix-font-size": "Fondi suurus",
-      "kidpix-underline": "Allajoonitud",
-      "kidpix-read-aloud": "Loe ette",
-      "kidpix-voice": "Hääl",
-      "kidpix-cut-free": "Vabakuju",
-      "kidpix-cut-polygon": "Hulknurk",
-      "kidpix-cutter": "Vorm {{number}}",
-      "kidpix-rotate": "Pööra",
-      "kidpix-texture": "Tekstuur {{number}}",
+      "paint-mode-exit": "Tagasi joonistustööriistade juurde",
       "pages": "Leheküljed",
       "page": "Lehekülg {{number}}",
       "add-page": "Lisa lehekülg",
@@ -290,7 +273,9 @@
       "unavailable": "Sihtkoht pole saadaval.",
       "saved-needs-update": "Joonis salvestatud. Muudatuste rakendamiseks salvestage Memo uuesti.",
       "changed-save-copy": "Algne fail on muutunud. Salvesta koopia.",
-      "bind-failed": "Joonis on üles laaditud. Proovige see uuesti Memo-i lisada."
+      "bind-failed": "Joonis on üles laaditud. Proovige see uuesti Memo-i lisada.",
+      "paint-mode-failed": "Maalimisrežiimi ei õnnestunud laadida.",
+      "paint-mode-sounds": "Helid"
     },
     "no-changes-detected": "Muudatusi ei tuvastatud",
     "save": "Salvesta",
@@ -900,10 +885,6 @@
       "theme-light": "Hele",
       "theme-dark": "Tume",
       "theme-paper": "Paber",
-      "theme-aero-system": "Aero · Süsteemi järgi",
-      "theme-aero-light": "Aero · Hele",
-      "theme-aero-dark": "Aero · Tume",
-      "theme-aero-paper": "Aero · Paber",
       "sidebar-spaces-title": "Ruumid külgribal",
       "sidebar-spaces-description": "Vali, millised ruumid külgribal kuvatakse. Valik salvestatakse selles brauseris."
     },
@@ -1436,6 +1417,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Saadab teie päeviku seeria meeldetuletuse teie telefoni teie enda Home Assistanti kaudu. Teie juurdepääsutõend jääb sellesse serverisse."
+    },
+    "extensions": {
+      "title": "Laiendused",
+      "description": "Lisa zip-failist teema või plugin. Neid hoitakse serveri andmete juures, nii et need jäävad uuenduste järel alles. Plugina kood töötab kõigi brauseris, seega paigalda ainult selline, mida usaldad.",
+      "theme-help": "Stiilileht koos piltidega. Selle teemad lisanduvad teemade loendisse.",
+      "plugin": "Plugin",
+      "plugin-help": "Lisab funktsiooni, näiteks joonistuste maalimisrežiimi.",
+      "none": "Midagi pole paigaldatud",
+      "upload": "Laadi zip üles",
+      "replace": "Asenda",
+      "remove": "Eemalda",
+      "installed": "{{name}} on paigaldatud.",
+      "removed": "{{name}} eemaldati."
     }
   },
   "tooltip": {

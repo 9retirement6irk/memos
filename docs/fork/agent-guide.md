@@ -13,11 +13,7 @@ This guide and the notes beside it are how agents keep each other in sync. See "
   - That workflow lives in its own file so upstream syncs never conflict with it.
 - **Release tags:** never push tags. A `YY.MM.N` tag starts upstream's Release workflow.
 - **README:** the root `README.md` describes the fork's features for visitors. When a PR adds or changes a user-facing feature, update its section there in the same PR.
-- **Third-party assets:** these files belong to their owners and are credited under "Third-party assets" in the README:
-  - The Windows Vista pictures (`web/src/themes/aero/**/*.png`) belong to Microsoft.
-  - The Kid Pix files (`web/public/kidpix/`, `web/src/components/DrawingSheet/kidpix/assets/`) belong to The Software MacKiev Company.
-
-  Credit any new third-party file there in the same PR. Ask the owner before adding assets from a new owner.
+- **No third-party assets:** this repository holds only the fork's own files and upstream's. Pictures, fonts, sounds or code that belong to someone else do not go in it, whatever they are for. They go in an extension zip (see "Extensions" below), which lives outside the repository. Ask the owner before adding a file that someone else holds rights in.
 - **Companion app:** [GZreader](https://github.com/9retirement6irk/GZreader), an e-reader app, reads and writes this server through its API: memos, drawings (it replaces a drawing's attachment in place) and journal entries. Keep the API and the stored formats it relies on working; say so in the PR when a change could affect it.
 
 ## How the owner wants work done
@@ -106,49 +102,28 @@ When the Upstream Sync workflow fails, or hasn't run:
 
 1. `git fetch upstream main`, branch `sync/upstream-<date>` from a fresh `main`, and `git merge --no-ff upstream/main`.
 2. **Locale files** conflict wholesale when both sides touched them. Don't settle them by hand: merge each file key by key from the merge base, the fork and upstream. Keep the fork's keys, take upstream's additions, changes and removals, and stop on any key both sides changed.
-3. **Code conflicts:** check them out with `--conflict=diff3` to see the base. Keep both sides' intent. When upstream moves or rewrites a component the fork extends (the editor has been the usual place), move the fork's additions into the new structure and keep the fork's styling hooks, such as `data-memo-editor` for the Aero themes.
+3. **Code conflicts:** check them out with `--conflict=diff3` to see the base. Keep both sides' intent. When upstream moves or rewrites a component the fork extends (the editor has been the usual place), move the fork's additions into the new structure and keep the fork's styling hooks, such as `data-memo-editor`, which theme zips style.
 4. **Names upstream removes** may still be used by fork-only files that didn't conflict. Run `pnpm lint` (it type-checks) to find them.
 5. **When upstream fixes something the fork had already fixed,** prefer upstream's fix and drop the fork's, keeping only what upstream's doesn't cover. That shrinks the next conflict.
 6. Keep the fork's own files and sections: the "This Fork" section of `AGENTS.md`, the root `README.md`, `docs/fork/` and `.github/workflows/fork-image.yml`.
 7. Run lint, the build and the whole web suite; update the tests the merge broke.
-8. In the PR, list what upstream changed for a reader who doesn't follow upstream, how each conflict was settled, any migration, and what wasn't verified. Upstream's new screens get no Aero theme pass in a sync; say so.
+8. In the PR, list what upstream changed for a reader who doesn't follow upstream, how each conflict was settled, any migration, and what wasn't verified. Upstream's new screens are not checked against installed themes in a sync; say so.
 
 ## What the fork adds to stock Memos
 
 Know these before changing nearby code. The README's "What this fork adds" describes them for users.
 
-- **Aero themes** (Aero light and dark, Aero paper) in `web/src/themes/aero`.
-  - Vista-style icons are mapped onto Lucide icons by class (`svg.lucide:is(.lucide-…)`) in `aero.css`. Map a new toolbar or menu icon there.
-  - `tests/aero-icon-table.test.tsx` fails if the table names a class no lucide icon draws (lucide renames icons) or a picture that isn't bundled.
-  - Square avatars sit inside `user-frame.png`.
-  - lightningcss dropped `translate` once, so the switch thumb uses `--switch-w`.
-- **Connections, per user,** under Settings → Connections (`components/Settings/ConnectionsSection.tsx`): Immich, Dawarich, Mealie and Home Assistant, each a tab. The server keeps each key or token and never returns it.
-- **Shared outbound HTTP safety:** `internal/safehttp`. Any server code that calls a user-configured address must use it.
-  - It skips blocked addresses (loopback, link-local, cloud metadata) in DNS answers.
-  - It follows same-host redirects only.
-  - `Explain` turns failures into plain sentences.
-- **Immich** (`server/immich`, `internal/immich`, `web/src/components/ImmichPicker`): the photo picker in the ＋ menu.
-- **Dawarich** (`internal/dawarich`, `server/dawarich`): points, visits and tracks only. Never decode its Wi-Fi or device fields. The ＋ menu's "Route from Dawarich" draws a route PNG (`lib/routeImage.ts`) over OpenStreetMap tiles the user can turn off.
-- **Mealie** (`internal/mealie`, `server/mealie`): a recipe added to a memo as a recipe card picture.
-- **Home Assistant** (`internal/homeassistant`):
-  - Streak reminders (`server/journal/reminders.go`): a background job checks every minute and sends at most one reminder a day.
-  - Scent cards (`server/journal/scents.go`, `lib/scentCard.ts`): a picture of the day's fragrances, from entities the user names or the server detects.
-- **Journaling mode** (`components/MemoEditor/edit/journal`, `server/journal`, `lib/journal`).
-  - It turns on in the journal Space chosen in Settings → Journal. The ＋ menu has a toggle.
-  - An entry is an ordinary memo: a date heading, a quoted prompt, the text, then one last line of tags.
-    - Tags: `#mood/…`, `#felt/…`, `#impact/…`, `#did/…`, `#goals/…` for each goal met, and `#weather/<sky>/<temperature><f|c>`. Every prefix can be changed in Settings → Journal.
-    - Entries from before goals and weather were tags hold a checklist and a weather line. They are left as text: don't rewrite them and don't draw them as chips.
-  - The State of mind panel (`components/Journal/JournalStatePanel.tsx`) draws those tags as chips and hides the tag line (`MemoEditor/view/journalTagLines.ts`). The memo's Markdown is never changed to do it.
-  - Causes and activities are lists the user edits. A cause or activity of their own is tagged with its name; one removed later still shows on old entries by its tag.
-  - Keep the format readable by stock Memos. Don't add storage that only the fork understands.
-  - Moods follow Apple's State of Mind (`lib/journal/mood.ts`).
-  - Other parts: photo suggestions from Immich; weather from Open-Meteo and place names from Nominatim, both called from the browser; the side panel (streak, On This Day, mood month and trend); the journal Space's own view (`useJournalSpaceView`).
+- **Extensions** (`server/extensions`, `web/src/lib/extensions`): one theme and one plugin an admin uploads as zip files, kept in the server's data folder. [`extensions.md`](extensions.md) has the zip format, the routes and the app's hooks.
+  - The Aero themes and Kid Pix mode were part of the app until December 2026. They are extension zips now, built from the owner's private repositories; nothing of theirs is in this repository.
+  - The app keeps theme hooks with no look of their own: `components/AppFrame.tsx` (a window around each page), `lib/extensions/editor-icons.ts` (empty toolbar icon slots), `hooks/useThemeAppIcons.ts` (the app's icons) and the styling attributes (`data-app-sidebar`, `data-memo-card`, `data-memo-editor`, `data-column-grid`, `data-calendar-date`, `data-current`, `data-pinned-mark`). A theme zip styles them. Renaming or removing one breaks installed themes: say so in the PR.
+  - A new toolbar or menu icon gets no picture from a theme until the theme maps it. Themes match Lucide icons by class (`svg.lucide:is(.lucide-…)`), so say in the PR when one is added or renamed.
+  - The app works with no extension installed. Test new hooks both ways.
 - **Drawings:**
   - A memo's drawings are pages, with tabs in the sheet and the viewer (`DrawingSheet/pages.ts`).
   - Notebook papers are inserted as a locked background image (`DrawingSheet/paper/`).
   - Immich photos can be inserted.
   - The viewer redraws a drawing from the scene embedded in its PNG. Anything that reads the PNG's pixels (text reading, stock Memos, other apps) sees only what was rasterised, which can differ.
-  - **Kid Pix mode** (`web/src/components/DrawingSheet/kidpix`) includes stamps, stickers and backgrounds from the original library files in `web/public/kidpix`, fetched one category at a time. The comparison with the original is in `docs/fork/kidpix/`.
+  - **Paint modes:** `DrawingSheet/paintMode.ts` is the slot a plugin fills with its own paint tools. The sheet owns entering and leaving, Cancel, Done and the sound switch; the plugin owns the layer.
 - **Inline PDFs** in memos, with writing on their pages (`MemoMetadata/Attachment/Pdf*.tsx`). A page's writing is an attachment named `<file>.pdf.p<page>.canvas.png`.
 - **Reading text from files** (`server/textextraction`): an AI provider reads images, drawings and scanned PDFs.
   - On request from a file's menu, or, when an admin turns it on, by itself: a background job reads each new or changed drawing a few minutes after it was last saved and puts the text in the memo as that drawing's `<details>` block, replacing the older one. It works for a drawing saved by anything, GZreader included.
@@ -176,6 +151,6 @@ These files are the shared memory of everyone who works on the fork. Chat histor
 
 - **`docs/fork/agent-guide.md`** (this file): rules and how the fork is built. Change it in the same PR as the change that makes it wrong.
 - **`docs/fork/handoff.md`:** decisions the owner has made, known open problems, and things tried that didn't work. Add an entry when you learn one; remove an entry when it is settled.
-- **`docs/fork/kidpix/`:** the comparison of Kid Pix mode with the original program.
+- **`docs/fork/extensions.md`:** the extension zips' format, the server's routes and the app's hooks. Change it in the same PR as a change to any of them.
 - Write for a reader who has none of your context. State facts and where they came from; leave out how the conversation went.
 - These files are public. Everything under "Secrets and personal details" applies to them.

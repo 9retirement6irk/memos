@@ -256,24 +256,7 @@
       "image-from-device": "Vaizdas iš šio įrenginio",
       "image-failed": "Nepavyko pridėti vaizdo prie piešinio.",
       "saved-without-drawing": "Memo išsaugota, bet piešinys – ne. Išsaugokite dar kartą, kad bandytumėte iš naujo.",
-      "kidpix": "Kid Pix režimas",
-      "kidpix-exit": "Grįžti prie piešimo įrankių",
-      "kidpix-sounds": "Kid Pix garsai",
-      "kidpix-clear": "Ištrinti Kid Pix dažus",
-      "kidpix-no-background": "Be fono",
-      "kidpix-resize": "Keisti dydį",
-      "kidpix-flip-horizontal": "Apversti iš kairės į dešinę",
-      "kidpix-flip-vertical": "Apversti iš viršaus į apačią",
-      "kidpix-font": "Šriftas",
-      "kidpix-font-size": "Šrifto dydis",
-      "kidpix-underline": "Pabraukimas",
-      "kidpix-read-aloud": "Skaityti balsu",
-      "kidpix-voice": "Balsas",
-      "kidpix-cut-free": "Laisva forma",
-      "kidpix-cut-polygon": "Daugiakampis",
-      "kidpix-cutter": "Formelė {{number}}",
-      "kidpix-rotate": "Pasukti",
-      "kidpix-texture": "Tekstūra {{number}}",
+      "paint-mode-exit": "Grįžti prie piešimo įrankių",
       "pages": "Puslapiai",
       "page": "{{number}} puslapis",
       "add-page": "Pridėti puslapį",
@@ -290,7 +273,9 @@
       "unavailable": "Paskirties vieta nepasiekiama.",
       "saved-needs-update": "Piešinys išsaugotas. Dar kartą išsaugokite Memo, kad pritaikytumėte pakeitimus.",
       "changed-save-copy": "Originalas pasikeitė. Išsaugokite kopiją.",
-      "bind-failed": "Brėžinys įkeltas. Pabandykite dar kartą pridėti jį prie Memo."
+      "bind-failed": "Brėžinys įkeltas. Pabandykite dar kartą pridėti jį prie Memo.",
+      "paint-mode-failed": "Nepavyko įkelti tapymo režimo.",
+      "paint-mode-sounds": "Garsai"
     },
     "no-changes-detected": "Pakeitimų neaptikta",
     "save": "Išsaugoti",
@@ -904,10 +889,6 @@
       "theme-light": "Šviesi",
       "theme-dark": "Tamsi",
       "theme-paper": "Popierius",
-      "theme-aero-system": "Aero · Pagal sistemą",
-      "theme-aero-light": "Aero · Šviesi",
-      "theme-aero-dark": "Aero · Tamsi",
-      "theme-aero-paper": "Aero · Popierius",
       "sidebar-spaces-title": "Erdvės šoninėje juostoje",
       "sidebar-spaces-description": "Pasirinkite, kurios erdvės rodomos šoninėje juostoje. Pasirinkimas saugomas šioje naršyklėje."
     },
@@ -1442,6 +1423,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Siunčia jūsų dienoraščio serijos priminimą į telefoną per jūsų pačių Home Assistant. Prieigos raktas lieka šiame serveryje."
+    },
+    "extensions": {
+      "title": "Plėtiniai",
+      "description": "Pridėkite temą arba papildinį iš zip failo. Jie laikomi kartu su serverio duomenimis, todėl išlieka po atnaujinimų. Papildinio kodas vykdomas kiekvieno naršyklėje, todėl diekite tik tą, kuriuo pasitikite.",
+      "theme-help": "Stilių failas su paveikslėliais. Jo temos įtraukiamos į temų sąrašą.",
+      "plugin": "Papildinys",
+      "plugin-help": "Prideda funkciją, pavyzdžiui, tapymo režimą piešiniams.",
+      "none": "Nieko neįdiegta",
+      "upload": "Įkelti zip",
+      "replace": "Pakeisti",
+      "remove": "Pašalinti",
+      "installed": "{{name}} įdiegta.",
+      "removed": "{{name}} pašalinta."
     }
   },
   "tooltip": {

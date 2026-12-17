@@ -223,24 +223,7 @@
       "image-from-device": "या डिव्हाइसवरील प्रतिमा",
       "image-failed": "प्रतिमा रेखाचित्रात जोडता आली नाही.",
       "saved-without-drawing": "Memo जतन केला, पण रेखाचित्र जतन झाले नाही. पुन्हा प्रयत्नासाठी परत जतन करा।",
-      "kidpix": "Kid Pix मोड",
-      "kidpix-exit": "रेखाचित्र साधनांकडे परत जा",
-      "kidpix-sounds": "Kid Pix चे आवाज",
-      "kidpix-clear": "Kid Pix चा रंग पुसा",
-      "kidpix-no-background": "पार्श्वभूमी नाही",
-      "kidpix-resize": "आकार बदला",
-      "kidpix-flip-horizontal": "डावीकडून उजवीकडे उलटा",
-      "kidpix-flip-vertical": "वरून खाली उलटा",
-      "kidpix-font": "फॉन्ट",
-      "kidpix-font-size": "फॉन्टचा आकार",
-      "kidpix-underline": "अधोरेखित",
-      "kidpix-read-aloud": "मोठ्याने वाचा",
-      "kidpix-voice": "आवाज",
-      "kidpix-cut-free": "मुक्त आकार",
-      "kidpix-cut-polygon": "बहुभुज",
-      "kidpix-cutter": "कुकी कटर {{number}}",
-      "kidpix-rotate": "फिरवा",
-      "kidpix-texture": "पोत {{number}}",
+      "paint-mode-exit": "रेखाचित्र साधनांकडे परत जा",
       "pages": "पृष्ठे",
       "page": "पृष्ठ {{number}}",
       "add-page": "पृष्ठ जोडा",
@@ -257,7 +240,9 @@
       "unavailable": "गंतव्य उपलब्ध नाही.",
       "saved-needs-update": "रेखाचित्र जतन केले. तुमचे बदल लागू करण्यासाठी Memo पुन्हा सेव्ह करा।",
       "changed-save-copy": "मूळ बदलले आहे. एक प्रत जतन करा.",
-      "bind-failed": "रेखाचित्र अपलोड केले. ते पुन्हा Memo मध्ये जोडण्याचा प्रयत्न करा।"
+      "bind-failed": "रेखाचित्र अपलोड केले. ते पुन्हा Memo मध्ये जोडण्याचा प्रयत्न करा।",
+      "paint-mode-failed": "पेंट मोड लोड करता आला नाही.",
+      "paint-mode-sounds": "आवाज"
     },
     "audio-recorder": {
       "attachment-label": "ऑडिओ रेकॉर्डिंग",
@@ -616,10 +601,6 @@
       "theme-light": "लाइट",
       "theme-dark": "डार्क",
       "theme-paper": "पेपर",
-      "theme-aero-system": "Aero · सिस्टमनुसार",
-      "theme-aero-light": "Aero · लाइट",
-      "theme-aero-dark": "Aero · डार्क",
-      "theme-aero-paper": "Aero · पेपर",
       "sidebar-spaces-title": "साइडबारमधील स्पेसेस",
       "sidebar-spaces-description": "साइडबारमध्ये कोणते स्पेसेस दिसावेत ते निवडा. ही निवड याच ब्राउझरमध्ये जतन होते."
     },
@@ -1354,6 +1335,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "तुमच्या स्वतःच्या Home Assistant द्वारे तुमच्या जर्नलची सलगतेची आठवण तुमच्या फोनवर पाठवते. तुमचा अ‍ॅक्सेस टोकन याच सर्व्हरवर राहतो."
+    },
+    "extensions": {
+      "title": "एक्स्टेंशन",
+      "description": "zip फाइलमधून थीम किंवा प्लगइन जोडा. ते सर्व्हरच्या डेटासोबत ठेवले जातात, त्यामुळे अपडेटनंतरही राहतात. प्लगइनचा कोड प्रत्येकाच्या ब्राउझरमध्ये चालतो, म्हणून फक्त विश्वासार्ह प्लगइनच इन्स्टॉल करा.",
+      "theme-help": "एक स्टाइलशीट आणि तिची चित्रे. तिच्या थीम थीमच्या यादीत जोडल्या जातात.",
+      "plugin": "प्लगइन",
+      "plugin-help": "एखादे वैशिष्ट्य जोडते, जसे चित्रांसाठी पेंट मोड.",
+      "none": "काहीही इन्स्टॉल केलेले नाही",
+      "upload": "zip अपलोड करा",
+      "replace": "बदला",
+      "remove": "काढा",
+      "installed": "{{name}} इन्स्टॉल झाले.",
+      "removed": "{{name}} काढले गेले."
     }
   },
   "tooltip": {

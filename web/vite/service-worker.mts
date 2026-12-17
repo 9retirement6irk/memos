@@ -20,11 +20,11 @@ const MANIFEST_PLACEHOLDER = "__MEMOS_SW_MANIFEST__";
  */
 /**
  * The fork's large features that load only when used, kept out of the precache the same way:
- * the HEIC converter (libheif, about 3 MB, only for a HEIC upload outside Safari), pdf.js (only
- * for a memo with a PDF) and Kid Pix mode in the drawing sheet. Each is stored the first time it
- * is used, so it works offline from then on.
+ * the HEIC converter (libheif, about 3 MB, only for a HEIC upload outside Safari) and pdf.js
+ * (only for a memo with a PDF). Each is stored the first time it is used, so it works offline
+ * from then on.
  */
-const FORK_ON_DEMAND_CHUNKS = ["heic-to", "pdf", "KidPixLayer"];
+const FORK_ON_DEMAND_CHUNKS = ["heic-to", "pdf"];
 
 const ON_DEMAND_CHUNKS = ["positron", "maplibre-gl-worker", "BasemapLayer", "leaflet-vendor", "katex", ...FORK_ON_DEMAND_CHUNKS];
 

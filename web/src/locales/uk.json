@@ -218,24 +218,7 @@
       "image-from-device": "Зображення з цього пристрою",
       "image-failed": "Не вдалося додати зображення до малюнка.",
       "saved-without-drawing": "Memo збережено, а малюнок — ні. Збережіть ще раз, щоб повторити спробу.",
-      "kidpix": "Режим Kid Pix",
-      "kidpix-exit": "Повернутися до інструментів малювання",
-      "kidpix-sounds": "Звуки Kid Pix",
-      "kidpix-clear": "Стерти фарбу Kid Pix",
-      "kidpix-no-background": "Без тла",
-      "kidpix-resize": "Змінити розмір",
-      "kidpix-flip-horizontal": "Віддзеркалити зліва направо",
-      "kidpix-flip-vertical": "Віддзеркалити згори донизу",
-      "kidpix-font": "Шрифт",
-      "kidpix-font-size": "Розмір шрифту",
-      "kidpix-underline": "Підкреслення",
-      "kidpix-read-aloud": "Прочитати вголос",
-      "kidpix-voice": "Голос",
-      "kidpix-cut-free": "Довільна форма",
-      "kidpix-cut-polygon": "Багатокутник",
-      "kidpix-cutter": "Формочка {{number}}",
-      "kidpix-rotate": "Повернути",
-      "kidpix-texture": "Текстура {{number}}",
+      "paint-mode-exit": "Повернутися до інструментів малювання",
       "pages": "Сторінки",
       "page": "Сторінка {{number}}",
       "add-page": "Додати сторінку",
@@ -252,7 +235,9 @@
       "unavailable": "Місце збереження недоступне.",
       "saved-needs-update": "Малюнок збережено. Збережіть Memo ще раз, щоб застосувати зміни.",
       "changed-save-copy": "Оригінал змінився. Збережіть копію.",
-      "bind-failed": "Малюнок завантажено. Спробуйте знову додати його до Memo."
+      "bind-failed": "Малюнок завантажено. Спробуйте знову додати його до Memo.",
+      "paint-mode-failed": "Не вдалося завантажити режим малювання.",
+      "paint-mode-sounds": "Звуки"
     },
     "no-changes-detected": "Змін не виявлено",
     "save": "Зберегти",
@@ -738,10 +723,6 @@
       "theme-light": "Світла",
       "theme-dark": "Темна",
       "theme-paper": "Папір",
-      "theme-aero-system": "Aero · Як у системі",
-      "theme-aero-light": "Aero · Світла",
-      "theme-aero-dark": "Aero · Темна",
-      "theme-aero-paper": "Aero · Папір",
       "sidebar-spaces-title": "Простори на бічній панелі",
       "sidebar-spaces-description": "Виберіть, які простори показувати на бічній панелі. Вибір зберігається в цьому браузері."
     },
@@ -1404,6 +1385,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Надсилає нагадування про серію записів щоденника на ваш телефон через ваш власний Home Assistant. Токен доступу залишається на цьому сервері."
+    },
+    "extensions": {
+      "title": "Розширення",
+      "description": "Додайте тему або плагін із zip-файлу. Вони зберігаються разом із даними сервера, тож залишаються після оновлень. Код плагіна виконується в браузері кожного користувача, тому встановлюйте лише той, якому довіряєте.",
+      "theme-help": "Таблиця стилів із її зображеннями. Її теми додаються до списку тем.",
+      "plugin": "Плагін",
+      "plugin-help": "Додає функцію, наприклад режим малювання фарбами.",
+      "none": "Нічого не встановлено",
+      "upload": "Завантажити zip",
+      "replace": "Замінити",
+      "remove": "Вилучити",
+      "installed": "{{name}}: встановлено.",
+      "removed": "{{name}}: вилучено."
     }
   },
   "tooltip": {

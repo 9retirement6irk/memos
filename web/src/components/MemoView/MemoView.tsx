@@ -227,7 +227,7 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
       )}
       ref={cardRef}
       tabIndex={readonly ? -1 : 0}
-      // Styling hooks for app themes (themes/aero): every memo card, whether it shows as pinned, and
+      // Styling hooks for app themes: every memo card, whether it shows as pinned, and
       // whether it's open on its own page.
       data-memo-card
       data-pinned={showPinned && memoData.pinned ? "" : undefined}

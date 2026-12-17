@@ -256,24 +256,7 @@
       "image-from-device": "Imagine de pe acest dispozitiv",
       "image-failed": "Imaginea nu a putut fi adăugată la desen.",
       "saved-without-drawing": "Memo a fost salvată, dar desenul nu. Salvați din nou pentru a reîncerca.",
-      "kidpix": "Modul Kid Pix",
-      "kidpix-exit": "Înapoi la instrumentele de desen",
-      "kidpix-sounds": "Sunete Kid Pix",
-      "kidpix-clear": "Șterge vopseaua Kid Pix",
-      "kidpix-no-background": "Fără fundal",
-      "kidpix-resize": "Redimensionează",
-      "kidpix-flip-horizontal": "Întoarce de la stânga la dreapta",
-      "kidpix-flip-vertical": "Întoarce de sus în jos",
-      "kidpix-font": "Font",
-      "kidpix-font-size": "Dimensiunea fontului",
-      "kidpix-underline": "Subliniat",
-      "kidpix-read-aloud": "Citește cu voce tare",
-      "kidpix-voice": "Voce",
-      "kidpix-cut-free": "Formă liberă",
-      "kidpix-cut-polygon": "Poligon",
-      "kidpix-cutter": "Formă de decupat {{number}}",
-      "kidpix-rotate": "Rotește",
-      "kidpix-texture": "Textură {{number}}",
+      "paint-mode-exit": "Înapoi la instrumentele de desen",
       "pages": "Pagini",
       "page": "Pagina {{number}}",
       "add-page": "Adăugați o pagină",
@@ -290,7 +273,9 @@
       "unavailable": "Destinația nu este disponibilă.",
       "saved-needs-update": "Desenul a fost salvat. Salvați Memo din nou pentru a aplica modificările.",
       "changed-save-copy": "Originalul s-a schimbat. Salvează o copie.",
-      "bind-failed": "Desenul a fost încărcat. Încercați să îl adăugați din nou la Memo."
+      "bind-failed": "Desenul a fost încărcat. Încercați să îl adăugați din nou la Memo.",
+      "paint-mode-failed": "Modul de pictură nu a putut fi încărcat.",
+      "paint-mode-sounds": "Sunete"
     },
     "no-changes-detected": "Nu au fost detectate modificări",
     "save": "Salva",
@@ -902,10 +887,6 @@
       "theme-light": "Luminos",
       "theme-dark": "Întunecat",
       "theme-paper": "Hârtie",
-      "theme-aero-system": "Aero · Sincronizare cu sistemul",
-      "theme-aero-light": "Aero · Luminos",
-      "theme-aero-dark": "Aero · Întunecat",
-      "theme-aero-paper": "Aero · Hârtie",
       "sidebar-spaces-title": "Spații în bara laterală",
       "sidebar-spaces-description": "Alege ce spații apar în bara laterală. Alegerea se păstrează în acest browser."
     },
@@ -1439,6 +1420,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Trimite mementoul de serie al jurnalului tău pe telefon prin propriul tău Home Assistant. Tokenul tău de acces rămâne pe acest server."
+    },
+    "extensions": {
+      "title": "Extensii",
+      "description": "Adaugă o temă sau un plugin dintr-un fișier zip. Sunt păstrate împreună cu datele serverului, așa că rămân după actualizări. Codul unui plugin rulează în browserul tuturor, deci instalează doar unul în care ai încredere.",
+      "theme-help": "O foaie de stil cu imaginile ei. Temele ei se adaugă în lista de teme.",
+      "plugin": "Plugin",
+      "plugin-help": "Adaugă o funcție, de exemplu un mod de pictură pentru desene.",
+      "none": "Nimic instalat",
+      "upload": "Încarcă zip",
+      "replace": "Înlocuiește",
+      "remove": "Elimină",
+      "installed": "{{name}} este instalat.",
+      "removed": "{{name}} a fost eliminat."
     }
   },
   "tooltip": {

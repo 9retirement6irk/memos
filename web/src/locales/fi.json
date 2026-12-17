@@ -256,24 +256,7 @@
       "image-from-device": "Kuva tältä laitteelta",
       "image-failed": "Kuvan lisääminen piirrokseen epäonnistui.",
       "saved-without-drawing": "Memo on tallennettu, mutta piirrosta ei. Tallenna uudelleen yrittääksesi uudestaan.",
-      "kidpix": "Kid Pix -tila",
-      "kidpix-exit": "Takaisin piirtotyökaluihin",
-      "kidpix-sounds": "Kid Pix -äänet",
-      "kidpix-clear": "Pyyhi Kid Pix -maali",
-      "kidpix-no-background": "Ei taustaa",
-      "kidpix-resize": "Muuta kokoa",
-      "kidpix-flip-horizontal": "Käännä vasemmalta oikealle",
-      "kidpix-flip-vertical": "Käännä ylhäältä alas",
-      "kidpix-font": "Fontti",
-      "kidpix-font-size": "Fonttikoko",
-      "kidpix-underline": "Alleviivaus",
-      "kidpix-read-aloud": "Lue ääneen",
-      "kidpix-voice": "Ääni",
-      "kidpix-cut-free": "Vapaa muoto",
-      "kidpix-cut-polygon": "Monikulmio",
-      "kidpix-cutter": "Muotti {{number}}",
-      "kidpix-rotate": "Kierrä",
-      "kidpix-texture": "Tekstuuri {{number}}",
+      "paint-mode-exit": "Takaisin piirtotyökaluihin",
       "pages": "Sivut",
       "page": "Sivu {{number}}",
       "add-page": "Lisää sivu",
@@ -290,7 +273,9 @@
       "unavailable": "Kohde ei ole käytettävissä.",
       "saved-needs-update": "Piirustus tallennettu. Tallenna Memo uudelleen ottaaksesi muutokset käyttöön.",
       "changed-save-copy": "Alkuperäinen on muuttunut. Tallenna kopio.",
-      "bind-failed": "Piirustus ladattu. Yritä lisätä se Memo:ään uudelleen."
+      "bind-failed": "Piirustus ladattu. Yritä lisätä se Memo:ään uudelleen.",
+      "paint-mode-failed": "Maalaustilaa ei voitu ladata.",
+      "paint-mode-sounds": "Äänet"
     },
     "no-changes-detected": "Muutoksia ei havaittu",
     "save": "Tallentaa",
@@ -900,10 +885,6 @@
       "theme-light": "Vaalea",
       "theme-dark": "Tumma",
       "theme-paper": "Paperi",
-      "theme-aero-system": "Aero · Järjestelmän mukaan",
-      "theme-aero-light": "Aero · Vaalea",
-      "theme-aero-dark": "Aero · Tumma",
-      "theme-aero-paper": "Aero · Paperi",
       "sidebar-spaces-title": "Tilat sivupalkissa",
       "sidebar-spaces-description": "Valitse, mitkä tilat näkyvät sivupalkissa. Valinta tallennetaan tähän selaimeen."
     },
@@ -1436,6 +1417,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Lähettää päiväkirjasi putkimuistutuksen puhelimeesi oman Home Assistantisi kautta. Käyttöoikeustunnuksesi pysyy tällä palvelimella."
+    },
+    "extensions": {
+      "title": "Laajennukset",
+      "description": "Lisää teema tai liitännäinen zip-tiedostosta. Ne säilytetään palvelimen tietojen yhteydessä, joten ne säilyvät päivityksissä. Liitännäisen koodi suoritetaan jokaisen selaimessa, joten asenna vain sellainen, johon luotat.",
+      "theme-help": "Tyylitiedosto kuvineen. Sen teemat lisätään teemaluetteloon.",
+      "plugin": "Liitännäinen",
+      "plugin-help": "Lisää ominaisuuden, esimerkiksi piirrosten maalaustilan.",
+      "none": "Mitään ei ole asennettu",
+      "upload": "Lähetä zip",
+      "replace": "Korvaa",
+      "remove": "Poista",
+      "installed": "{{name}} on asennettu.",
+      "removed": "{{name}} poistettiin."
     }
   },
   "tooltip": {

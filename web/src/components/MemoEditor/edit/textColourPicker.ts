@@ -38,13 +38,13 @@ const toolbarSide = (editor: Editor, toolbar: HTMLElement, doc: Document): "abov
   return range && toolbar.getBoundingClientRect().top < range.top ? "above" : "below";
 };
 
-/** The button's icon, made like the toolbar's own: a Vista picture slot under Aero, else a Lucide-style SVG. */
+/** The button's icon, made like the toolbar's own: a slot a theme draws in, else a Lucide-style SVG. */
 const iconLike = (toolbar: HTMLElement): Element | null => {
   const model = toolbar.querySelector(".mbe-tool-bold .mbe-icon, .mbe-tool .mbe-icon");
   if (!model) return null;
   const icon = model.cloneNode(false) as Element;
-  if (icon instanceof HTMLElement && icon.dataset.aeroIcon) {
-    icon.dataset.aeroIcon = "textColour";
+  if (icon instanceof HTMLElement && icon.dataset.themeIcon) {
+    icon.dataset.themeIcon = "textColour";
     return icon;
   }
   if (icon.namespaceURI === SVG) {

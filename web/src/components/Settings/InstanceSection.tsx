@@ -19,6 +19,7 @@ import {
 } from "@/types/proto/api/instance_service_pb";
 import { useTranslate } from "@/utils/i18n";
 import UpdateCustomizedProfileDialog from "../UpdateCustomizedProfileDialog";
+import ExtensionsSettings from "./ExtensionsSettings";
 import ManagedByConfigurationChip from "./ManagedByConfigurationChip";
 import SettingGroup from "./SettingGroup";
 import { SettingCodeEditor, SettingList, SettingListItem } from "./SettingList";
@@ -261,6 +262,9 @@ const InstanceSection = () => {
           {t("common.save")}
         </Button>
       </div>
+
+      {/* Saved as soon as a file is chosen, so it sits below the form's own Save. */}
+      <ExtensionsSettings />
 
       <UpdateCustomizedProfileDialog
         open={customizeDialog.isOpen}

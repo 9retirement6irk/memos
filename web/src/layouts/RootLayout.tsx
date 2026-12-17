@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { useEffect, useRef } from "react";
 import { Navigate, Outlet, useLocation, useSearchParams } from "react-router-dom";
+import AppFrame from "@/components/AppFrame";
 import AppSidebar, {
   MobileAppHeader,
   MobileAppSidebar,
@@ -9,7 +10,6 @@ import AppSidebar, {
   SidebarResizeHandle,
   useSidebarWidth,
 } from "@/components/AppSidebar";
-import AppWindow from "@/components/AppWindow";
 import { AppSidebarProvider } from "@/contexts/AppSidebarContext";
 import { GlobalMemoEditorProvider } from "@/contexts/GlobalMemoEditorContext";
 import { useInstance } from "@/contexts/InstanceContext";
@@ -112,9 +112,9 @@ const RootLayoutContent = () => {
         >
           <MobileAppHeader />
           {profile.demo && <DemoBanner />}
-          <AppWindow>
+          <AppFrame>
             <Outlet />
-          </AppWindow>
+          </AppFrame>
         </main>
         <QuickFindDialog />
       </GlobalMemoEditorProvider>

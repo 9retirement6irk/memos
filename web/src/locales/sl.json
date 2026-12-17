@@ -218,24 +218,7 @@
       "image-from-device": "Slika s te naprave",
       "image-failed": "Slike ni bilo mogoče dodati risbi.",
       "saved-without-drawing": "Memo je shranjena, risba pa ne. Za ponoven poskus znova shranite.",
-      "kidpix": "Način Kid Pix",
-      "kidpix-exit": "Nazaj na orodja za risanje",
-      "kidpix-sounds": "Zvoki Kid Pix",
-      "kidpix-clear": "Izbriši barvo Kid Pix",
-      "kidpix-no-background": "Brez ozadja",
-      "kidpix-resize": "Spremeni velikost",
-      "kidpix-flip-horizontal": "Zrcali od leve proti desni",
-      "kidpix-flip-vertical": "Zrcali od zgoraj navzdol",
-      "kidpix-font": "Pisava",
-      "kidpix-font-size": "Velikost pisave",
-      "kidpix-underline": "Podčrtano",
-      "kidpix-read-aloud": "Preberi na glas",
-      "kidpix-voice": "Glas",
-      "kidpix-cut-free": "Prosta oblika",
-      "kidpix-cut-polygon": "Mnogokotnik",
-      "kidpix-cutter": "Modelček {{number}}",
-      "kidpix-rotate": "Zavrti",
-      "kidpix-texture": "Tekstura {{number}}",
+      "paint-mode-exit": "Nazaj na orodja za risanje",
       "pages": "Strani",
       "page": "Stran {{number}}",
       "add-page": "Dodaj stran",
@@ -252,7 +235,9 @@
       "unavailable": "Cilj ni na voljo.",
       "saved-needs-update": "Risba shranjena. Ponovno shranite Memo, da uveljavite svoje spremembe.",
       "changed-save-copy": "Izvirnik se je spremenil. Shranite kopijo.",
-      "bind-failed": "Risba je naložena. Poskusite ga znova dodati v Memo."
+      "bind-failed": "Risba je naložena. Poskusite ga znova dodati v Memo.",
+      "paint-mode-failed": "Načina slikanja ni bilo mogoče naložiti.",
+      "paint-mode-sounds": "Zvoki"
     },
     "no-changes-detected": "Ni zaznanih sprememb",
     "save": "Shrani",
@@ -738,10 +723,6 @@
       "theme-light": "Svetla",
       "theme-dark": "Temna",
       "theme-paper": "Papir",
-      "theme-aero-system": "Aero · Sledi sistemu",
-      "theme-aero-light": "Aero · Svetla",
-      "theme-aero-dark": "Aero · Temna",
-      "theme-aero-paper": "Aero · Papir",
       "sidebar-spaces-title": "Prostori v stranski vrstici",
       "sidebar-spaces-description": "Izberite, kateri prostori so prikazani v stranski vrstici. Izbira se shrani v tem brskalniku."
     },
@@ -1404,6 +1385,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Pošlje opomnik za niz vašega dnevnika na telefon prek vašega lastnega Home Assistanta. Vaš dostopni žeton ostane na tem strežniku."
+    },
+    "extensions": {
+      "title": "Razširitve",
+      "description": "Dodajte temo ali vtičnik iz datoteke zip. Shranjeni so skupaj s podatki strežnika, zato ostanejo tudi po posodobitvah. Koda vtičnika se izvaja v brskalniku vseh uporabnikov, zato namestite le takega, ki mu zaupate.",
+      "theme-help": "Slogovna datoteka s svojimi slikami. Njene teme se dodajo na seznam tem.",
+      "plugin": "Vtičnik",
+      "plugin-help": "Doda funkcijo, na primer način slikanja za risbe.",
+      "none": "Nič ni nameščeno",
+      "upload": "Naloži zip",
+      "replace": "Zamenjaj",
+      "remove": "Odstrani",
+      "installed": "{{name}} je nameščeno.",
+      "removed": "{{name}} je odstranjeno."
     }
   },
   "tooltip": {

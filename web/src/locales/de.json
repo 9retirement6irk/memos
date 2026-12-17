@@ -218,24 +218,7 @@
       "image-from-device": "Bild von diesem Gerät",
       "image-failed": "Das Bild konnte der Zeichnung nicht hinzugefügt werden.",
       "saved-without-drawing": "Das Memo wurde gespeichert, die Zeichnung jedoch nicht. Speichern Sie erneut, um es noch einmal zu versuchen.",
-      "kidpix": "Kid-Pix-Modus",
-      "kidpix-exit": "Zurück zu den Zeichenwerkzeugen",
-      "kidpix-sounds": "Kid-Pix-Töne",
-      "kidpix-clear": "Kid-Pix-Farbe löschen",
-      "kidpix-no-background": "Kein Hintergrund",
-      "kidpix-resize": "Größe ändern",
-      "kidpix-flip-horizontal": "Von links nach rechts spiegeln",
-      "kidpix-flip-vertical": "Von oben nach unten spiegeln",
-      "kidpix-font": "Schriftart",
-      "kidpix-font-size": "Schriftgröße",
-      "kidpix-underline": "Unterstrichen",
-      "kidpix-read-aloud": "Vorlesen",
-      "kidpix-voice": "Stimme",
-      "kidpix-cut-free": "Freihand",
-      "kidpix-cut-polygon": "Vieleck",
-      "kidpix-cutter": "Ausstechform {{number}}",
-      "kidpix-rotate": "Drehen",
-      "kidpix-texture": "Textur {{number}}",
+      "paint-mode-exit": "Zurück zu den Zeichenwerkzeugen",
       "pages": "Seiten",
       "page": "Seite {{number}}",
       "add-page": "Seite hinzufügen",
@@ -252,7 +235,9 @@
       "unavailable": "Das Ziel ist nicht verfügbar.",
       "saved-needs-update": "Zeichnung gespeichert. Speichern Sie das Memo erneut, um die Änderungen zu übernehmen.",
       "changed-save-copy": "Das Original wurde geändert. Eine Kopie speichern.",
-      "bind-failed": "Zeichnung hochgeladen. Versuchen Sie erneut, sie dem Memo hinzuzufügen."
+      "bind-failed": "Zeichnung hochgeladen. Versuchen Sie erneut, sie dem Memo hinzuzufügen.",
+      "paint-mode-failed": "Der Malmodus konnte nicht geladen werden.",
+      "paint-mode-sounds": "Töne"
     },
     "no-changes-detected": "Keine Änderungen erkannt",
     "save": "Speichern",
@@ -736,10 +721,6 @@
       "theme-light": "Hell",
       "theme-dark": "Dunkel",
       "theme-paper": "Papier",
-      "theme-aero-system": "Aero · Mit System synchronisieren",
-      "theme-aero-light": "Aero · Hell",
-      "theme-aero-dark": "Aero · Dunkel",
-      "theme-aero-paper": "Aero · Papier",
       "sidebar-spaces-title": "Bereiche in der Seitenleiste",
       "sidebar-spaces-description": "Wähle, welche Bereiche in der Seitenleiste aufgeführt werden. Die Auswahl wird in diesem Browser gespeichert."
     },
@@ -1398,6 +1379,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Sendet die Serien-Erinnerung deines Tagebuchs über dein eigenes Home Assistant an dein Telefon. Dein Zugriffstoken bleibt auf diesem Server."
+    },
+    "extensions": {
+      "title": "Erweiterungen",
+      "description": "Füge ein Design oder ein Plugin aus einer Zip-Datei hinzu. Sie werden bei den Daten des Servers gespeichert und bleiben daher nach Updates erhalten. Der Code eines Plugins läuft im Browser aller Nutzer, installiere also nur eines, dem du vertraust.",
+      "theme-help": "Ein Stylesheet mit seinen Bildern. Seine Designs erscheinen in der Designliste.",
+      "plugin": "Plugin",
+      "plugin-help": "Fügt eine Funktion hinzu, etwa einen Malmodus für Zeichnungen.",
+      "none": "Nichts installiert",
+      "upload": "Zip hochladen",
+      "replace": "Ersetzen",
+      "remove": "Entfernen",
+      "installed": "{{name}} ist installiert.",
+      "removed": "{{name}} wurde entfernt."
     }
   },
   "tooltip": {

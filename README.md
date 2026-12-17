@@ -1,8 +1,8 @@
 # Memos
 
 A personal fork of [Memos](https://github.com/usememos/memos), the self-hosted note-taking app. It
-adds Windows Vista's Aero look, a journaling mode, connections to Immich, Dawarich, Mealie and
-Home Assistant, multi-page drawings with Kid Pix mode, and inline PDFs. It stays close to
+adds a journaling mode, connections to Immich, Dawarich, Mealie and Home Assistant, multi-page
+drawings, inline PDFs, and themes and plugins you can add from zip files. It stays close to
 upstream: upstream changes come in every day, and the database is left exactly as stock Memos
 expects, so you can go back to stock Memos at any time.
 
@@ -14,22 +14,22 @@ expects, so you can go back to stock Memos at any time.
 
 ## What this fork adds
 
-### Aero themes
+### Themes and plugins from zip files
 
-Four extra themes in **Settings → Preferences → Theme**: **Aero · Light**, **Aero · Dark**,
-**Aero · Paper**, and **Aero · Sync with system**, which follows your device's light or dark mode.
+An admin can add one theme and one plugin under **Settings → System → Extensions**, each as a
+zip file.
 
-- **Windows:** a glass sidebar with a spiral binding, and each page in a Vista window. The red
-  close button signs out, and with two or more memo columns the window narrows to fit them.
-- **Memos:** sticky notes in seven colours, with tape, a curled corner and a gold star when
-  pinned. On the board they sit at slight angles; a memo opened on its own page lies straight.
-  Tags are glossy pills.
-- **Controls:** Vista buttons, fields, menus, checkboxes, switches, dialogs, toast balloons and an
-  orange calendar pad.
-- **Icons:** Vista icons in place of the usual ones, on the editor's formatting toolbar too.
-  Profile pictures are square, in the Vista user frame.
-- **App icon:** while an Aero theme is on, the browser tab, home-screen icon and installed app use
-  a Windows Journal notebook named after your instance.
+- **Theme:** a stylesheet with its pictures. Its themes join the list in **Settings →
+  Preferences → Theme**, and it can offer one on the sign-in page. A theme can also frame each
+  page in a window, draw the editor's toolbar icons and change the app's icon.
+- **Plugin:** a script that adds a feature. Today a plugin can add a paint mode to the drawing
+  sheet: its own tools over the drawing, whose paint joins the drawing when you leave the mode.
+- **Kept through updates:** the server unpacks a zip into its data folder, beside your
+  attachments, and nothing goes in the database. Uploading again replaces what was there.
+- **Trust:** a plugin's code runs in everyone's browser, so only install one you trust.
+
+This repository ships no theme and no plugin of its own.
+[`docs/fork/extensions.md`](docs/fork/extensions.md) describes how to make one.
 
 ### Journaling mode
 
@@ -138,25 +138,9 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
   in a saved memo's image preview draws over it in red; the original stays and the markup is added
   right after it.
 - **Notebook paper:** draw on college-ruled, wide-ruled, Gregg-ruled, graph or dot-grid paper.
-- **Kid Pix mode:** a second set of tools in the style of Kid Pix Deluxe 4, with its art, fonts and
-  sounds:
-  - tools: the Wacky Brush, Spray Can, Electric Mixer and dynamite
-  - the Pencil's shapes: straight line, curve, rectangle, oval and polygon, empty or filled
-  - three Fill Buckets: Solid (the color in hand, plain or through a one-color pattern), Blend and
-    Pattern
-  - scissors: cut out part of the picture freehand, as a polygon, oval or rectangle, or with one of ten
-    cookie cutters, then move it, throw it away, or duplicate and paste it
-  - stickers and text boxes that stay loose, to move, resize, flip or retype, until you flatten them
-    or paint: paint goes on top of them
-  - rubber stamps in three sizes, and the Stamp Editor to change one a pixel at a time
-  - Kid Pix's color picker with its Eye Dropper, and twenty paper textures for chalk, crayon and marker
-  - the question-mark help, narrated, and the Idea Machine's 572 picture starters
-  - your own pictures, from the device or from Immich, placed the same way and painted over
-  - text in any of Kid Pix's 22 fonts, with size, bold, italic, underline and alignment, and Read Aloud
-  - over 2,000 rubber stamps, over 900 stickers and 180 backgrounds
-  - Undo Guy
-
-  What you paint is added to the drawing when you leave the mode.
+- **Paint modes:** a plugin can add its own set of paint tools to the sheet (see
+  [Themes and plugins from zip files](#themes-and-plugins-from-zip-files)). What you paint is
+  added to the drawing when you leave the mode.
 
 - **GZreader's writing tools:** a drawing made on a Kindle with
   [GZreader](https://github.com/9retirement6irk/GZreader) looks in the viewer and the drawing
@@ -405,41 +389,9 @@ belong in [this repository's issues](../../issues), not upstream's.
 ## License
 
 Memos is open source under the [MIT License](LICENSE). This fork's own code is under the same
-license, and so are the files made for it: the notebook paper backgrounds in
-`web/src/components/DrawingSheet/paper/` and the hand-drawn SVGs in `web/src/themes/aero/`
-(the check marks and the window caption buttons).
+license, and so are the files made for it, such as the notebook paper backgrounds in
+`web/src/components/DrawingSheet/paper/`.
 
 HEIC photos are decoded with [heic-to](https://github.com/hoppergee/heic-to), a build of
 [libheif](https://github.com/strukturag/libheif), under the LGPL-3.0. It is an unmodified npm
 dependency, bundled into its own file that the app loads only when it needs it.
-
-### Third-party assets
-
-The MIT License does not cover the files below. They belong to their owners, who keep all
-rights in them, and they are not licensed for reuse. They are here for a personal,
-non-commercial project. This fork is not affiliated with, sponsored or endorsed by Microsoft
-or The Software MacKiev Company.
-
-**Windows Vista icons and pictures:** © Microsoft Corporation.
-
-- Files: the PNGs in `web/src/themes/aero/icons/`, `aero/toolbar/`, `aero/ui/` and `aero/app/`.
-  The Aero themes use them.
-- The files in `icons/` are named after the Windows resource each was taken from: `imageres_3.png`
-  is icon 3 in `imageres.dll`.
-  Some were taken from the [windows-ui-assets](https://github.com/bartekl1/windows-ui-assets)
-  collection, whose MIT license covers its own text, not the pictures.
-- Windows and Windows Vista are trademarks of the Microsoft group of companies.
-
-**Kid Pix:** art, fonts and sounds from *Kid Pix Deluxe 4* (Riverdeep / The Learning Company, 2004).
-
-- Kid Pix was created by Craig Hickman and first published by Brøderbund. The Software
-  MacKiev Company now owns it and publishes current versions at [mackiev.com](https://www.mackiev.com/kidpix/).
-- Files: `web/public/kidpix/` (stamps, stickers, backgrounds and spray art) and
-  `web/src/components/DrawingSheet/kidpix/assets/` (the interface art, the eight fonts and the
-  sounds).
-- The tables generated into `kidpix/data.ts` and `kidpix/library.ts` were read from the same
-  disc. The Kid Pix mode code around them is this fork's own.
-- Kid Pix is a trademark of its owner.
-
-If you hold rights in any of these files and want them removed, please
-[open an issue](../../issues/new) and they will be taken out.

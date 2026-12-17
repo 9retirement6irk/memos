@@ -218,24 +218,7 @@
       "image-from-device": "Afbeelding van dit apparaat",
       "image-failed": "Kan de afbeelding niet aan de tekening toevoegen.",
       "saved-without-drawing": "De Memo is opgeslagen, maar de tekening niet. Sla opnieuw op om het nog eens te proberen.",
-      "kidpix": "Kid Pix-modus",
-      "kidpix-exit": "Terug naar tekengereedschappen",
-      "kidpix-sounds": "Kid Pix-geluiden",
-      "kidpix-clear": "Kid Pix-verf wissen",
-      "kidpix-no-background": "Geen achtergrond",
-      "kidpix-resize": "Formaat wijzigen",
-      "kidpix-flip-horizontal": "Van links naar rechts spiegelen",
-      "kidpix-flip-vertical": "Van boven naar beneden spiegelen",
-      "kidpix-font": "Lettertype",
-      "kidpix-font-size": "Lettergrootte",
-      "kidpix-underline": "Onderstrepen",
-      "kidpix-read-aloud": "Voorlezen",
-      "kidpix-voice": "Stem",
-      "kidpix-cut-free": "Vrije vorm",
-      "kidpix-cut-polygon": "Veelhoek",
-      "kidpix-cutter": "Uitsteekvorm {{number}}",
-      "kidpix-rotate": "Draaien",
-      "kidpix-texture": "Textuur {{number}}",
+      "paint-mode-exit": "Terug naar tekengereedschappen",
       "pages": "Pagina's",
       "page": "Pagina {{number}}",
       "add-page": "Pagina toevoegen",
@@ -252,7 +235,9 @@
       "unavailable": "De bestemming is niet beschikbaar.",
       "saved-needs-update": "Tekening opgeslagen. Sla de Memo opnieuw op om uw wijzigingen toe te passen.",
       "changed-save-copy": "Het origineel is gewijzigd. Sla een kopie op.",
-      "bind-failed": "Tekening geüpload. Probeer het opnieuw toe te voegen aan de Memo."
+      "bind-failed": "Tekening geüpload. Probeer het opnieuw toe te voegen aan de Memo.",
+      "paint-mode-failed": "De verfmodus kon niet worden geladen.",
+      "paint-mode-sounds": "Geluiden"
     },
     "no-changes-detected": "Geen wijzigingen gedetecteerd",
     "save": "Opslaan",
@@ -736,10 +721,6 @@
       "theme-light": "Licht",
       "theme-dark": "Donker",
       "theme-paper": "Papier",
-      "theme-aero-system": "Aero · Systeem volgen",
-      "theme-aero-light": "Aero · Licht",
-      "theme-aero-dark": "Aero · Donker",
-      "theme-aero-paper": "Aero · Papier",
       "sidebar-spaces-title": "Ruimtes in de zijbalk",
       "sidebar-spaces-description": "Kies welke ruimtes in de zijbalk staan. De keuze wordt in deze browser bewaard."
     },
@@ -1398,6 +1379,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Stuurt de reeksherinnering van je dagboek naar je telefoon via je eigen Home Assistant. Je toegangstoken blijft op deze server."
+    },
+    "extensions": {
+      "title": "Extensies",
+      "description": "Voeg een thema of een plug-in toe vanuit een zip-bestand. Ze worden bij de gegevens van de server bewaard en blijven dus na updates staan. De code van een plug-in draait in ieders browser, installeer er dus alleen een die je vertrouwt.",
+      "theme-help": "Een stylesheet met bijbehorende afbeeldingen. De thema's komen in de themalijst.",
+      "plugin": "Plug-in",
+      "plugin-help": "Voegt een functie toe, zoals een verfmodus voor tekeningen.",
+      "none": "Niets geïnstalleerd",
+      "upload": "Zip uploaden",
+      "replace": "Vervangen",
+      "remove": "Verwijderen",
+      "installed": "{{name}} is geïnstalleerd.",
+      "removed": "{{name}} is verwijderd."
     }
   },
   "tooltip": {

@@ -1,23 +1,29 @@
 import { Toggle, ToggleGroup, Tooltip } from "@usememos/ui";
-import { AppWindowMacIcon, MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import { MonitorIcon, MoonIcon, PaintbrushIcon, SunIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useThemeOptions } from "@/hooks/useExtensions";
 import { cn } from "@/lib/utils";
 import type { Translations } from "@/utils/i18n";
 import { loadLocale, useTranslate } from "@/utils/i18n";
-import { getInitialTheme, loadTheme, type Theme } from "@/utils/theme";
+import { getExtensionThemes, getInitialTheme, loadTheme, type Theme, themeLabel } from "@/utils/theme";
 import { LocalePickerButton } from "./LocalePicker";
 
 const THEMES: { value: Theme; icon: React.ReactElement; labelKey: Translations }[] = [
   { value: "system", icon: <MonitorIcon />, labelKey: "setting.preference.theme-system-short" },
   { value: "default", icon: <SunIcon />, labelKey: "setting.preference.theme-light" },
   { value: "default-dark", icon: <MoonIcon />, labelKey: "setting.preference.theme-dark" },
-  // One button for the Aero family: it follows the system; the other Aero variants are in Preferences.
-  { value: "aero-system", icon: <AppWindowMacIcon />, labelKey: "setting.preference.theme-aero-system" },
 ];
 
-/** The toggle that stands for a saved theme: any Aero variant lights the Aero button. */
-const toggleValue = (theme: Theme): Theme => (theme.startsWith("aero") ? "aero-system" : theme);
+/**
+ * The toggle that stands for a saved theme. A theme extension gets a button for each of its
+ * themes marked for the sign-in page; its other themes light the first of those.
+ */
+const toggleValue = (theme: Theme): Theme => {
+  const added = getExtensionThemes();
+  if (!added.some((entry) => entry.value === theme)) return theme;
+  return added.find((entry) => entry.value === theme && entry.signIn)?.value ?? added.find((entry) => entry.signIn)?.value ?? theme;
+};
 
 interface Props {
   className?: string;
@@ -27,7 +33,16 @@ interface Props {
 const AuthFooter = ({ className }: Props) => {
   const t = useTranslate();
   const { i18n } = useTranslation();
-  const [theme, setTheme] = useState<Theme>(getInitialTheme());
+  // Re-renders when the theme extension's themes arrive.
+  useThemeOptions();
+  const [chosen, setTheme] = useState<Theme>();
+  const theme = chosen ?? getInitialTheme();
+  const themes = [
+    ...THEMES.map(({ value, icon, labelKey }) => ({ value, icon, label: t(labelKey) })),
+    ...getExtensionThemes()
+      .filter((entry) => entry.signIn)
+      .map((entry) => ({ value: entry.value, icon: <PaintbrushIcon />, label: themeLabel(entry, t, i18n.language) })),
+  ];
 
   const handleThemeChange = (next: Theme) => {
     loadTheme(next);
@@ -47,10 +62,10 @@ const AuthFooter = ({ className }: Props) => {
         // One theme always stays chosen: pressing the chosen item again keeps it.
         onValueChange={([next]) => next && handleThemeChange(next as Theme)}
       >
-        {THEMES.map(({ value, icon, labelKey }) => (
+        {themes.map(({ value, icon, label }) => (
           <Tooltip.Root key={value}>
-            <Tooltip.Trigger render={<Toggle value={value} icon={icon} aria-label={t(labelKey)} />} />
-            <Tooltip.Popup>{t(labelKey)}</Tooltip.Popup>
+            <Tooltip.Trigger render={<Toggle value={value} icon={icon} aria-label={label} />} />
+            <Tooltip.Popup>{label}</Tooltip.Popup>
           </Tooltip.Root>
         ))}
       </ToggleGroup>

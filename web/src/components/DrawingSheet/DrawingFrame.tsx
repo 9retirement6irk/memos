@@ -1,5 +1,5 @@
 import { Dialog } from "@usememos/ui";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import useMediaQuery from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
@@ -28,8 +28,19 @@ export const DrawingDialogPopup = ({ label, children }: { label: string; childre
  * A row of floating bars along the paper's top or bottom edge, clear of a phone's safe areas.
  * Only the bars take pointer events; the paper between them stays drawable.
  */
-export const FloatingRow = ({ edge, className, children }: { edge: "top" | "bottom"; className?: string; children: ReactNode }) => (
+export const FloatingRow = ({
+  edge,
+  className,
+  style,
+  children,
+}: {
+  edge: "top" | "bottom";
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) => (
   <div
+    style={style}
     className={cn(
       "pointer-events-none absolute inset-x-3 flex gap-2",
       edge === "top"
