@@ -241,7 +241,7 @@ export const CalendarDayCell = memo(
         tabIndex={tabIndex}
         aria-label={getTooltipText(count, dateLabel, t, timeBasis)}
         aria-current={day.isSelected ? "page" : undefined}
-        // Styling hooks for app themes (themes/aero): days of other months, today and activity.
+        // Styling hooks for app themes: days of other months, today and activity.
         data-outside-month={day.isCurrentMonth ? undefined : ""}
         data-today={day.isToday ? "" : undefined}
         data-level={day.isCurrentMonth ? level : undefined}

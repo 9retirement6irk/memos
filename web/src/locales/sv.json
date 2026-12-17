@@ -218,24 +218,7 @@
       "image-from-device": "Bild från den här enheten",
       "image-failed": "Det gick inte att lägga till bilden i teckningen.",
       "saved-without-drawing": "Memo har sparats, men inte teckningen. Spara igen för att försöka på nytt.",
-      "kidpix": "Kid Pix-läge",
-      "kidpix-exit": "Tillbaka till ritverktygen",
-      "kidpix-sounds": "Kid Pix-ljud",
-      "kidpix-clear": "Radera Kid Pix-färgen",
-      "kidpix-no-background": "Ingen bakgrund",
-      "kidpix-resize": "Ändra storlek",
-      "kidpix-flip-horizontal": "Vänd från vänster till höger",
-      "kidpix-flip-vertical": "Vänd uppifrån och ned",
-      "kidpix-font": "Typsnitt",
-      "kidpix-font-size": "Teckenstorlek",
-      "kidpix-underline": "Understrykning",
-      "kidpix-read-aloud": "Läs upp",
-      "kidpix-voice": "Röst",
-      "kidpix-cut-free": "Fri form",
-      "kidpix-cut-polygon": "Polygon",
-      "kidpix-cutter": "Utstickare {{number}}",
-      "kidpix-rotate": "Rotera",
-      "kidpix-texture": "Textur {{number}}",
+      "paint-mode-exit": "Tillbaka till ritverktygen",
       "pages": "Sidor",
       "page": "Sida {{number}}",
       "add-page": "Lägg till sida",
@@ -252,7 +235,9 @@
       "unavailable": "Målet är inte tillgängligt.",
       "saved-needs-update": "Ritningen sparad. Spara Memo igen för att tillämpa dina ändringar.",
       "changed-save-copy": "Originalet har ändrats. Spara en kopia.",
-      "bind-failed": "Ritningen har laddats upp. Försök att lägga till den i Memo igen."
+      "bind-failed": "Ritningen har laddats upp. Försök att lägga till den i Memo igen.",
+      "paint-mode-failed": "Målarläget kunde inte läsas in.",
+      "paint-mode-sounds": "Ljud"
     },
     "no-changes-detected": "Inga ändringar upptäckta",
     "save": "Spara",
@@ -736,10 +721,6 @@
       "theme-light": "Ljust",
       "theme-dark": "Mörkt",
       "theme-paper": "Papper",
-      "theme-aero-system": "Aero · Följ systemet",
-      "theme-aero-light": "Aero · Ljust",
-      "theme-aero-dark": "Aero · Mörkt",
-      "theme-aero-paper": "Aero · Papper",
       "sidebar-spaces-title": "Utrymmen i sidofältet",
       "sidebar-spaces-description": "Välj vilka utrymmen som visas i sidofältet. Valet sparas i den här webbläsaren."
     },
@@ -1398,6 +1379,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Skickar din dagboks svitpåminnelse till din telefon via din egen Home Assistant. Din åtkomsttoken stannar på den här servern."
+    },
+    "extensions": {
+      "title": "Tillägg",
+      "description": "Lägg till ett tema eller en insticksmodul från en zip-fil. De sparas tillsammans med serverns data och finns därför kvar efter uppdateringar. En insticksmoduls kod körs i allas webbläsare, så installera bara en som du litar på.",
+      "theme-help": "En stilmall med sina bilder. Dess teman läggs till i temalistan.",
+      "plugin": "Insticksmodul",
+      "plugin-help": "Lägger till en funktion, till exempel ett målarläge för teckningar.",
+      "none": "Inget installerat",
+      "upload": "Ladda upp zip",
+      "replace": "Ersätt",
+      "remove": "Ta bort",
+      "installed": "{{name}} har installerats.",
+      "removed": "{{name}} har tagits bort."
     }
   },
   "tooltip": {

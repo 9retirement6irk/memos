@@ -14,6 +14,3 @@ const read = () => (document.documentElement.getAttribute("data-theme") ?? "ligh
  * useResolvedTheme it needs no signed-in user and changes the moment a theme is picked.
  */
 export const useAppearance = (): Appearance => useSyncExternalStore(subscribe, read, () => "light");
-
-/** Whether one of the Aero themes is on the page. */
-export const useIsAero = (): boolean => useAppearance().startsWith("aero-");

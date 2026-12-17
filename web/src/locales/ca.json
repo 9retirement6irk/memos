@@ -218,24 +218,7 @@
       "image-from-device": "Imatge d'aquest dispositiu",
       "image-failed": "No s'ha pogut afegir la imatge al dibuix.",
       "saved-without-drawing": "S’ha desat el Memo, però no el dibuix. Torneu a desar el Memo per tornar-ho a provar.",
-      "kidpix": "Mode Kid Pix",
-      "kidpix-exit": "Torna a les eines de dibuix",
-      "kidpix-sounds": "Sons de Kid Pix",
-      "kidpix-clear": "Esborra la pintura de Kid Pix",
-      "kidpix-no-background": "Sense fons",
-      "kidpix-resize": "Canvia la mida",
-      "kidpix-flip-horizontal": "Gira d'esquerra a dreta",
-      "kidpix-flip-vertical": "Gira de dalt a baix",
-      "kidpix-font": "Lletra",
-      "kidpix-font-size": "Mida de la lletra",
-      "kidpix-underline": "Subratllat",
-      "kidpix-read-aloud": "Llegeix en veu alta",
-      "kidpix-voice": "Veu",
-      "kidpix-cut-free": "Forma lliure",
-      "kidpix-cut-polygon": "Polígon",
-      "kidpix-cutter": "Motlle {{number}}",
-      "kidpix-rotate": "Gira",
-      "kidpix-texture": "Textura {{number}}",
+      "paint-mode-exit": "Torna a les eines de dibuix",
       "pages": "Pàgines",
       "page": "Pàgina {{number}}",
       "add-page": "Afegeix una pàgina",
@@ -252,7 +235,9 @@
       "unavailable": "La destinació no està disponible.",
       "saved-needs-update": "S'ha guardat el dibuix. Torneu a desar el Memo per aplicar els vostres canvis.",
       "changed-save-copy": "L’original ha canviat. Desa una còpia.",
-      "bind-failed": "S'ha penjat el dibuix. Proveu d'afegir-lo al Memo de nou."
+      "bind-failed": "S'ha penjat el dibuix. Proveu d'afegir-lo al Memo de nou.",
+      "paint-mode-failed": "No s'ha pogut carregar el mode de pintura.",
+      "paint-mode-sounds": "Sons"
     },
     "no-changes-detected": "No s'han detectat canvis",
     "save": "Guarda",
@@ -737,10 +722,6 @@
       "theme-light": "Clar",
       "theme-dark": "Fosc",
       "theme-paper": "Paper",
-      "theme-aero-system": "Aero · Segueix el sistema",
-      "theme-aero-light": "Aero · Clar",
-      "theme-aero-dark": "Aero · Fosc",
-      "theme-aero-paper": "Aero · Paper",
       "sidebar-spaces-title": "Espais a la barra lateral",
       "sidebar-spaces-description": "Trieu quins espais es mostren a la barra lateral. La tria es desa en aquest navegador."
     },
@@ -1401,6 +1382,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Envia el recordatori de la ratxa del teu diari al telèfon a través del teu Home Assistant. El teu testimoni d'accés es queda en aquest servidor."
+    },
+    "extensions": {
+      "title": "Extensions",
+      "description": "Afegiu un tema o un connector des d'un fitxer zip. Es desen amb les dades del servidor, de manera que es mantenen després de les actualitzacions. El codi d'un connector s'executa al navegador de tothom; instal·leu-ne només un de confiança.",
+      "theme-help": "Un full d'estils amb les seves imatges. Els seus temes s'afegeixen a la llista de temes.",
+      "plugin": "Connector",
+      "plugin-help": "Afegeix una funció, com ara un mode de pintura per als dibuixos.",
+      "none": "No n'hi ha cap d'instal·lat",
+      "upload": "Puja un zip",
+      "replace": "Substitueix",
+      "remove": "Elimina",
+      "installed": "{{name}} s'ha instal·lat.",
+      "removed": "{{name}} s'ha eliminat."
     }
   },
   "tooltip": {

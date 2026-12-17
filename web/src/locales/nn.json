@@ -326,24 +326,7 @@
       "image-from-device": "Bilete frå denne eininga",
       "image-failed": "Kunne ikkje leggje biletet til i teikninga.",
       "saved-without-drawing": "Memo er lagra, men teikninga er ikkje det. Lagre på nytt for å prøve igjen.",
-      "kidpix": "Kid Pix-modus",
-      "kidpix-exit": "Tilbake til teikneverktøy",
-      "kidpix-sounds": "Kid Pix-lydar",
-      "kidpix-clear": "Slett Kid Pix-målinga",
-      "kidpix-no-background": "Ingen bakgrunn",
-      "kidpix-resize": "Endre storleik",
-      "kidpix-flip-horizontal": "Vend frå venstre mot høgre",
-      "kidpix-flip-vertical": "Vend frå topp til botn",
-      "kidpix-font": "Skrift",
-      "kidpix-font-size": "Skriftstorleik",
-      "kidpix-underline": "Understreking",
-      "kidpix-read-aloud": "Les høgt",
-      "kidpix-voice": "Stemme",
-      "kidpix-cut-free": "Fri form",
-      "kidpix-cut-polygon": "Mangekant",
-      "kidpix-cutter": "Utstikkar {{number}}",
-      "kidpix-rotate": "Roter",
-      "kidpix-texture": "Tekstur {{number}}",
+      "paint-mode-exit": "Tilbake til teikneverktøy",
       "pages": "Sider",
       "page": "Side {{number}}",
       "add-page": "Legg til side",
@@ -360,7 +343,9 @@
       "unavailable": "Målet er utilgjengeleg.",
       "saved-needs-update": "Teikninga er lagra. Lagre Memo-et på nytt for å ta i bruk endringane.",
       "changed-save-copy": "Originalen er endra. Lagre ein kopi.",
-      "bind-failed": "Teikninga er lasta opp. Prøv å leggje henne til i Memo-et på nytt."
+      "bind-failed": "Teikninga er lasta opp. Prøv å leggje henne til i Memo-et på nytt.",
+      "paint-mode-failed": "Målemodusen kunne ikkje lastast inn.",
+      "paint-mode-sounds": "Lydar"
     },
     "new-memo": "Nytt Memo",
     "no-changes-detected": "Ingen endringar funne",
@@ -1154,10 +1139,6 @@
       "theme-light": "Lyst",
       "theme-dark": "Mørkt",
       "theme-paper": "Papir",
-      "theme-aero-system": "Aero · Følg systemet",
-      "theme-aero-light": "Aero · Lyst",
-      "theme-aero-dark": "Aero · Mørkt",
-      "theme-aero-paper": "Aero · Papir",
       "sidebar-spaces-title": "Rom i sidepanelet",
       "sidebar-spaces-description": "Vel kva rom som blir viste i sidepanelet. Valet blir lagra i denne nettlesaren."
     },
@@ -1531,6 +1512,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Sender rekkje-påminninga for dagboka di til telefonen din via din eigen Home Assistant. Tilgangstokenet ditt blir verande på denne tenaren."
+    },
+    "extensions": {
+      "title": "Utvidingar",
+      "description": "Legg til eit tema eller eit programtillegg frå ei zip-fil. Dei blir lagra saman med dataa til tenaren, så dei blir verande etter oppdateringar. Koden til eit programtillegg køyrer i nettlesaren til alle, så installer berre eit du stolar på.",
+      "theme-help": "Eit stilark med bileta sine. Temaa blir lagde til i temalista.",
+      "plugin": "Programtillegg",
+      "plugin-help": "Legg til ein funksjon, til dømes ein målemodus for teikningar.",
+      "none": "Ingenting installert",
+      "upload": "Last opp zip",
+      "replace": "Byt ut",
+      "remove": "Fjern",
+      "installed": "{{name}} er installert.",
+      "removed": "{{name}} vart fjerna."
     }
   },
   "space": {

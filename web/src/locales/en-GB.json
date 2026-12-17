@@ -218,24 +218,7 @@
       "image-from-device": "Image from this device",
       "image-failed": "Couldn't add the image to the drawing.",
       "saved-without-drawing": "The memo is saved, but the drawing isn't. Save again to retry.",
-      "kidpix": "Kid Pix mode",
-      "kidpix-exit": "Back to drawing tools",
-      "kidpix-sounds": "Kid Pix sounds",
-      "kidpix-clear": "Erase the Kid Pix paint",
-      "kidpix-no-background": "No background",
-      "kidpix-resize": "Resize",
-      "kidpix-flip-horizontal": "Flip left to right",
-      "kidpix-flip-vertical": "Flip top to bottom",
-      "kidpix-font": "Font",
-      "kidpix-font-size": "Font size",
-      "kidpix-underline": "Underline",
-      "kidpix-read-aloud": "Read aloud",
-      "kidpix-voice": "Voice",
-      "kidpix-cut-free": "Free-form",
-      "kidpix-cut-polygon": "Polygon",
-      "kidpix-cutter": "Cookie cutter {{number}}",
-      "kidpix-rotate": "Rotate",
-      "kidpix-texture": "Texture {{number}}",
+      "paint-mode-exit": "Back to drawing tools",
       "pages": "Pages",
       "page": "Page {{number}}",
       "add-page": "Add page",
@@ -252,7 +235,9 @@
       "unavailable": "The destination is unavailable.",
       "saved-needs-update": "Drawing saved. Save the memo again to apply the changes.",
       "changed-save-copy": "The original changed. Save a copy to keep your drawing.",
-      "bind-failed": "Drawing uploaded. Try adding it to the memo again."
+      "bind-failed": "Drawing uploaded. Try adding it to the memo again.",
+      "paint-mode-failed": "The paint mode could not be loaded.",
+      "paint-mode-sounds": "Sounds"
     },
     "no-changes-detected": "No changes detected",
     "save": "Save",
@@ -736,10 +721,6 @@
       "theme-light": "Light",
       "theme-dark": "Dark",
       "theme-paper": "Paper",
-      "theme-aero-system": "Aero · Sync with system",
-      "theme-aero-light": "Aero · Light",
-      "theme-aero-dark": "Aero · Dark",
-      "theme-aero-paper": "Aero · Paper",
       "sidebar-spaces-title": "Spaces in the sidebar",
       "sidebar-spaces-description": "Choose which Spaces are listed in the sidebar. Kept in this browser."
     },
@@ -1398,6 +1379,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Sends your journal's streak reminder to your phone through your own Home Assistant. Your access token stays on this server."
+    },
+    "extensions": {
+      "title": "Extensions",
+      "description": "Add a theme or a plugin from a zip file. They are kept with the server's data, so they stay through updates. A plugin's code runs in everyone's browser, so only install one you trust.",
+      "theme-help": "A stylesheet and its pictures. Its themes join the theme list.",
+      "plugin": "Plugin",
+      "plugin-help": "Adds a feature, such as a paint mode for drawings.",
+      "none": "None installed",
+      "upload": "Upload zip",
+      "replace": "Replace",
+      "remove": "Remove",
+      "installed": "{{name}} is installed.",
+      "removed": "{{name}} was removed."
     }
   },
   "tooltip": {

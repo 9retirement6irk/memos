@@ -24,6 +24,8 @@ Always:
 - Never log or store passwords, tokens, API keys, PINs, calendar links or Wi-Fi names: not in code, tests, logs, errors or
   PR text. Use `example.com` in test data.
 - The repository is public. Keep secrets and the owner's personal details out of code, tests, commits, PRs and docs.
+- Never add pictures, fonts, sounds or code that someone else holds rights in. Themes and plugins that need such files
+  are extension zips kept outside the repository (`docs/fork/extensions.md`).
 - Translate every new UI string into all locales.
 - The "Fresh install and upgrade through the release image" check always fails on this fork; ignore it. Every other check
   must pass before a merge.

@@ -1,0 +1,134 @@
+package extensions
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/usememos/memos/server/auth"
+	"github.com/usememos/memos/store"
+	teststore "github.com/usememos/memos/store/test"
+)
+
+const testSecret = "test-secret"
+
+type testEnv struct {
+	mux   *http.ServeMux
+	admin string
+	user  string
+}
+
+func newTestEnv(ctx context.Context, t *testing.T) *testEnv {
+	t.Helper()
+	testStore := teststore.NewTestingStore(ctx, t)
+	t.Cleanup(func() { testStore.Close() })
+	token := func(username string, role store.Role) string {
+		user, err := testStore.CreateUser(ctx, &store.User{Username: username, Role: role, Email: username + "@example.com", PasswordHash: "hash"})
+		require.NoError(t, err)
+		token, _, err := auth.GenerateAccessTokenV2(user.ID, user.Username, string(user.Role), string(user.RowStatus), user.PasswordHash, []byte(testSecret))
+		require.NoError(t, err)
+		return token
+	}
+	mux := http.NewServeMux()
+	NewService(testStore, testSecret, t.TempDir()).RegisterRoutes(mux)
+	return &testEnv{mux: mux, admin: token("admin", store.RoleAdmin), user: token("will", store.RoleUser)}
+}
+
+func (e *testEnv) do(method, path string, body []byte, token string) *httptest.ResponseRecorder {
+	request := httptest.NewRequest(method, path, bytes.NewReader(body))
+	if token != "" {
+		request.Header.Set("Authorization", "Bearer "+token)
+	}
+	recorder := httptest.NewRecorder()
+	e.mux.ServeHTTP(recorder, request)
+	return recorder
+}
+
+func themeZip(t *testing.T) []byte {
+	t.Helper()
+	body, err := os.ReadFile(writeZip(t, map[string]string{
+		"manifest.json": themeManifest,
+		"theme.css":     "a{}",
+		"page.html":     "<script>1</script>",
+	}))
+	require.NoError(t, err)
+	return body
+}
+
+func listed(t *testing.T, env *testEnv) []*Installed {
+	t.Helper()
+	recorder := env.do(http.MethodGet, "/api/extensions", nil, "")
+	require.Equal(t, http.StatusOK, recorder.Code, recorder.Body.String())
+	response := ListResponse{}
+	require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &response))
+	return response.Extensions
+}
+
+func TestOnlyAdminsChangeExtensions(t *testing.T) {
+	ctx := context.Background()
+	env := newTestEnv(ctx, t)
+	body := themeZip(t)
+	require.Equal(t, http.StatusUnauthorized, env.do(http.MethodPut, "/api/extensions/theme", body, "").Code)
+	require.Equal(t, http.StatusForbidden, env.do(http.MethodPut, "/api/extensions/theme", body, env.user).Code)
+	require.Equal(t, http.StatusForbidden, env.do(http.MethodDelete, "/api/extensions/theme", nil, env.user).Code)
+	require.Empty(t, listed(t, env))
+
+	// The session cookie alone is not enough.
+	request := httptest.NewRequest(http.MethodPut, "/api/extensions/theme", bytes.NewReader(body))
+	request.Header.Set("Cookie", "memos.access-token="+env.admin)
+	recorder := httptest.NewRecorder()
+	env.mux.ServeHTTP(recorder, request)
+	require.Equal(t, http.StatusUnauthorized, recorder.Code)
+	require.Empty(t, listed(t, env))
+}
+
+func TestUploadServeAndRemove(t *testing.T) {
+	ctx := context.Background()
+	env := newTestEnv(ctx, t)
+	uploaded := env.do(http.MethodPut, "/api/extensions/theme", themeZip(t), env.admin)
+	require.Equal(t, http.StatusOK, uploaded.Code, uploaded.Body.String())
+
+	// Anyone can read the list and the files: the sign-in page is themed too.
+	extensions := listed(t, env)
+	require.Len(t, extensions, 1)
+	require.Equal(t, KindTheme, extensions[0].Kind)
+	base := "/api/extensions/theme/files/" + extensions[0].Revision + "/"
+
+	stylesheet := env.do(http.MethodGet, base+"theme.css", nil, "")
+	require.Equal(t, http.StatusOK, stylesheet.Code)
+	require.Equal(t, "a{}", stylesheet.Body.String())
+	require.Equal(t, "text/css; charset=utf-8", stylesheet.Header().Get("Content-Type"))
+	require.Equal(t, "nosniff", stylesheet.Header().Get("X-Content-Type-Options"))
+	require.Contains(t, stylesheet.Header().Get("Cache-Control"), "immutable")
+
+	// A page in the zip is never served as a page.
+	page := env.do(http.MethodGet, base+"page.html", nil, "")
+	require.Equal(t, http.StatusOK, page.Code)
+	require.Equal(t, "application/octet-stream", page.Header().Get("Content-Type"))
+
+	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, base+"missing.css", nil, "").Code)
+	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, "/api/extensions/theme/files/0000000000000000/theme.css", nil, "").Code)
+	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, "/api/extensions/plugin/files/"+extensions[0].Revision+"/theme.css", nil, "").Code)
+
+	require.Equal(t, http.StatusNoContent, env.do(http.MethodDelete, "/api/extensions/theme", nil, env.admin).Code)
+	require.Empty(t, listed(t, env))
+	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, base+"theme.css", nil, "").Code)
+}
+
+func TestUploadRefusals(t *testing.T) {
+	ctx := context.Background()
+	env := newTestEnv(ctx, t)
+	// A theme zip does not go in the plugin slot, and the answer says why.
+	wrongSlot := env.do(http.MethodPut, "/api/extensions/plugin", themeZip(t), env.admin)
+	require.Equal(t, http.StatusBadRequest, wrongSlot.Code)
+	require.Contains(t, wrongSlot.Body.String(), "theme")
+	require.Equal(t, http.StatusBadRequest, env.do(http.MethodPut, "/api/extensions/theme", []byte("not a zip"), env.admin).Code)
+	require.Equal(t, http.StatusNotFound, env.do(http.MethodPut, "/api/extensions/other", themeZip(t), env.admin).Code)
+	require.Empty(t, listed(t, env))
+}

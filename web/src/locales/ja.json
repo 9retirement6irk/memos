@@ -223,24 +223,7 @@
       "image-from-device": "このデバイスの画像",
       "image-failed": "画像を描画に追加できませんでした。",
       "saved-without-drawing": "Memoは保存されましたが、描画は保存されていません。再試行するには、もう一度保存してください。",
-      "kidpix": "Kid Pix モード",
-      "kidpix-exit": "描画ツールに戻る",
-      "kidpix-sounds": "Kid Pix の効果音",
-      "kidpix-clear": "Kid Pix の絵の具を消す",
-      "kidpix-no-background": "背景なし",
-      "kidpix-resize": "サイズを変更",
-      "kidpix-flip-horizontal": "左右に反転",
-      "kidpix-flip-vertical": "上下に反転",
-      "kidpix-font": "フォント",
-      "kidpix-font-size": "フォントサイズ",
-      "kidpix-underline": "下線",
-      "kidpix-read-aloud": "読み上げ",
-      "kidpix-voice": "声",
-      "kidpix-cut-free": "フリーフォーム",
-      "kidpix-cut-polygon": "多角形",
-      "kidpix-cutter": "型抜き {{number}}",
-      "kidpix-rotate": "回転",
-      "kidpix-texture": "テクスチャ {{number}}",
+      "paint-mode-exit": "描画ツールに戻る",
       "pages": "ページ",
       "page": "{{number}} ページ",
       "add-page": "ページを追加",
@@ -257,7 +240,9 @@
       "unavailable": "保存先を利用できません。",
       "saved-needs-update": "図を保存しました。変更を反映するには、Memoをもう一度保存してください。",
       "changed-save-copy": "元の画像が変更されました。コピーを保存してください。",
-      "bind-failed": "図をアップロードしました。もう一度Memoに追加してください。"
+      "bind-failed": "図をアップロードしました。もう一度Memoに追加してください。",
+      "paint-mode-failed": "ペイントモードを読み込めませんでした。",
+      "paint-mode-sounds": "サウンド"
     },
     "audio-recorder": {
       "attachment-label": "音声録音",
@@ -736,10 +721,6 @@
       "theme-light": "ライト",
       "theme-dark": "ダーク",
       "theme-paper": "ペーパー",
-      "theme-aero-system": "Aero · システムに合わせる",
-      "theme-aero-light": "Aero · ライト",
-      "theme-aero-dark": "Aero · ダーク",
-      "theme-aero-paper": "Aero · ペーパー",
       "sidebar-spaces-title": "サイドバーのスペース",
       "sidebar-spaces-description": "サイドバーに表示するスペースを選びます。この選択はこのブラウザーに保存されます。"
     },
@@ -1398,6 +1379,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "自分の Home Assistant を通じて、ジャーナルの連続記録リマインダーをスマートフォンに送ります。アクセストークンはこのサーバーに保存されます。"
+    },
+    "extensions": {
+      "title": "拡張機能",
+      "description": "zip ファイルからテーマやプラグインを追加します。サーバーのデータと一緒に保存されるため、アップデート後も残ります。プラグインのコードは全員のブラウザーで実行されるため、信頼できるものだけをインストールしてください。",
+      "theme-help": "スタイルシートとその画像です。テーマはテーマの一覧に追加されます。",
+      "plugin": "プラグイン",
+      "plugin-help": "描画用のペイントモードなどの機能を追加します。",
+      "none": "インストールされていません",
+      "upload": "zip をアップロード",
+      "replace": "置き換え",
+      "remove": "削除",
+      "installed": "{{name}} をインストールしました。",
+      "removed": "{{name}} を削除しました。"
     }
   },
   "tooltip": {

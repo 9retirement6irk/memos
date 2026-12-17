@@ -256,24 +256,7 @@
       "image-from-device": "Billede fra denne enhed",
       "image-failed": "Billedet kunne ikke føjes til tegningen.",
       "saved-without-drawing": "Memo er gemt, men det er tegningen ikke. Gem igen for at prøve en gang til.",
-      "kidpix": "Kid Pix-tilstand",
-      "kidpix-exit": "Tilbage til tegneværktøjer",
-      "kidpix-sounds": "Kid Pix-lyde",
-      "kidpix-clear": "Slet Kid Pix-malingen",
-      "kidpix-no-background": "Ingen baggrund",
-      "kidpix-resize": "Tilpas størrelse",
-      "kidpix-flip-horizontal": "Vend fra venstre mod højre",
-      "kidpix-flip-vertical": "Vend fra top til bund",
-      "kidpix-font": "Skrifttype",
-      "kidpix-font-size": "Skriftstørrelse",
-      "kidpix-underline": "Understregning",
-      "kidpix-read-aloud": "Læs højt",
-      "kidpix-voice": "Stemme",
-      "kidpix-cut-free": "Fri form",
-      "kidpix-cut-polygon": "Polygon",
-      "kidpix-cutter": "Udstikker {{number}}",
-      "kidpix-rotate": "Rotér",
-      "kidpix-texture": "Tekstur {{number}}",
+      "paint-mode-exit": "Tilbage til tegneværktøjer",
       "pages": "Sider",
       "page": "Side {{number}}",
       "add-page": "Tilføj side",
@@ -290,7 +273,9 @@
       "unavailable": "Destinationen er ikke tilgængelig.",
       "saved-needs-update": "Tegningen er gemt. Gem Memo igen for at anvende dine ændringer.",
       "changed-save-copy": "Originalen er ændret. Gem en kopi.",
-      "bind-failed": "Tegning uploadet. Prøv at tilføje det til Memo igen."
+      "bind-failed": "Tegning uploadet. Prøv at tilføje det til Memo igen.",
+      "paint-mode-failed": "Maletilstanden kunne ikke indlæses.",
+      "paint-mode-sounds": "Lyde"
     },
     "no-changes-detected": "Ingen ændringer registreret",
     "save": "Spare",
@@ -900,10 +885,6 @@
       "theme-light": "Lyst",
       "theme-dark": "Mørkt",
       "theme-paper": "Papir",
-      "theme-aero-system": "Aero · Følg systemet",
-      "theme-aero-light": "Aero · Lyst",
-      "theme-aero-dark": "Aero · Mørkt",
-      "theme-aero-paper": "Aero · Papir",
       "sidebar-spaces-title": "Rum i sidepanelet",
       "sidebar-spaces-description": "Vælg, hvilke rum der vises i sidepanelet. Valget gemmes i denne browser."
     },
@@ -1436,6 +1417,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Sender din dagbogs stime-påmindelse til din telefon via din egen Home Assistant. Dit adgangstoken bliver på denne server."
+    },
+    "extensions": {
+      "title": "Udvidelser",
+      "description": "Tilføj et tema eller et plugin fra en zip-fil. De gemmes sammen med serverens data, så de bliver der efter opdateringer. Et plugins kode kører i alles browser, så installer kun et, du stoler på.",
+      "theme-help": "Et stylesheet med dets billeder. Dets temaer kommer med på temalisten.",
+      "plugin": "Plugin",
+      "plugin-help": "Tilføjer en funktion, f.eks. en maletilstand til tegninger.",
+      "none": "Intet installeret",
+      "upload": "Upload zip",
+      "replace": "Erstat",
+      "remove": "Fjern",
+      "installed": "{{name}} er installeret.",
+      "removed": "{{name}} blev fjernet."
     }
   },
   "tooltip": {

@@ -21,6 +21,7 @@ import (
 	storepb "github.com/usememos/memos/proto/gen/store"
 	"github.com/usememos/memos/server/api"
 	"github.com/usememos/memos/server/dawarich"
+	"github.com/usememos/memos/server/extensions"
 	"github.com/usememos/memos/server/fileserver"
 	"github.com/usememos/memos/server/frontend"
 	"github.com/usememos/memos/server/immich"
@@ -143,6 +144,8 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	apiService.RegisterFlashcardRoutes(mux)
 	// Each user's journal settings and Home Assistant streak reminder.
 	journal.NewService(s.Store, s.Secret).RegisterRoutes(mux)
+	// The theme and the plugin an admin uploaded, kept as files in the data directory.
+	extensions.NewService(s.Store, s.Secret, profile.Data).RegisterRoutes(mux)
 	// Preserve unclean-path routing without ServeMux's automatic redirects.
 	fallback := frontendService.Handler(apiHandler)
 	router := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

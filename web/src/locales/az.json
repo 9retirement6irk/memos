@@ -338,24 +338,7 @@
       "image-from-device": "Bu cihazdan şəkil",
       "image-failed": "Şəkli rəsmə əlavə etmək mümkün olmadı.",
       "saved-without-drawing": "Memo yadda saxlanıldı, amma rəsm saxlanılmadı. Yenidən cəhd etmək üçün təkrar yadda saxlayın.",
-      "kidpix": "Kid Pix rejimi",
-      "kidpix-exit": "Rəsm alətlərinə qayıt",
-      "kidpix-sounds": "Kid Pix səsləri",
-      "kidpix-clear": "Kid Pix boyasını sil",
-      "kidpix-no-background": "Fon yoxdur",
-      "kidpix-resize": "Ölçüsünü dəyiş",
-      "kidpix-flip-horizontal": "Soldan sağa çevir",
-      "kidpix-flip-vertical": "Yuxarıdan aşağı çevir",
-      "kidpix-font": "Şrift",
-      "kidpix-font-size": "Şrift ölçüsü",
-      "kidpix-underline": "Altdan xətt",
-      "kidpix-read-aloud": "Səsli oxu",
-      "kidpix-voice": "Səs",
-      "kidpix-cut-free": "Sərbəst forma",
-      "kidpix-cut-polygon": "Çoxbucaqlı",
-      "kidpix-cutter": "Qəlib {{number}}",
-      "kidpix-rotate": "Döndər",
-      "kidpix-texture": "Tekstura {{number}}",
+      "paint-mode-exit": "Rəsm alətlərinə qayıt",
       "pages": "Səhifələr",
       "page": "Səhifə {{number}}",
       "add-page": "Səhifə əlavə et",
@@ -372,7 +355,9 @@
       "unavailable": "Təyinat əlçatan deyil.",
       "saved-needs-update": "Rəsm yadda saxlanıldı. Dəyişikliklərinizi tətbiq etmək üçün Memo-i yenidən yadda saxlayın.",
       "changed-save-copy": "Orijinal dəyişib. Surətini saxlayın.",
-      "bind-failed": "Rəsm yükləndi. Onu yenidən Memo-ə əlavə etməyə cəhd edin."
+      "bind-failed": "Rəsm yükləndi. Onu yenidən Memo-ə əlavə etməyə cəhd edin.",
+      "paint-mode-failed": "Boyama rejimi yüklənə bilmədi.",
+      "paint-mode-sounds": "Səslər"
     },
     "new-memo": "Yeni Memo",
     "no-changes-detected": "Dəyişiklik aşkarlanmadı",
@@ -1117,10 +1102,6 @@
       "theme-light": "Açıq",
       "theme-dark": "Tünd",
       "theme-paper": "Kağız",
-      "theme-aero-system": "Aero · Sistemlə sinxronlaşdır",
-      "theme-aero-light": "Aero · Açıq",
-      "theme-aero-dark": "Aero · Tünd",
-      "theme-aero-paper": "Aero · Kağız",
       "sidebar-spaces-title": "Yan paneldəki sahələr",
       "sidebar-spaces-description": "Yan paneldə hansı sahələrin göstəriləcəyini seçin. Seçim bu brauzerdə saxlanılır."
     },
@@ -1531,6 +1512,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Gündəliyinizin ardıcıllıq xatırlatmasını öz Home Assistant-ınız vasitəsilə telefonunuza göndərir. Giriş tokeniniz bu serverdə qalır."
+    },
+    "extensions": {
+      "title": "Genişləndirmələr",
+      "description": "Zip faylından mövzu və ya plagin əlavə edin. Onlar serverin məlumatları ilə birlikdə saxlanılır, buna görə yeniləmələrdən sonra da qalır. Plaginin kodu hər kəsin brauzerində işləyir, ona görə yalnız etibar etdiyinizi quraşdırın.",
+      "theme-help": "Üslub cədvəli və onun şəkilləri. Mövzuları mövzu siyahısına əlavə olunur.",
+      "plugin": "Plagin",
+      "plugin-help": "Rəsmlər üçün boyama rejimi kimi bir funksiya əlavə edir.",
+      "none": "Heç nə quraşdırılmayıb",
+      "upload": "Zip yüklə",
+      "replace": "Əvəz et",
+      "remove": "Sil",
+      "installed": "{{name}} quraşdırıldı.",
+      "removed": "{{name}} silindi."
     }
   },
   "space": {

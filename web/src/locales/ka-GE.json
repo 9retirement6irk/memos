@@ -218,24 +218,7 @@
       "image-from-device": "სურათი ამ მოწყობილობიდან",
       "image-failed": "სურათის ნახატში დამატება ვერ მოხერხდა.",
       "saved-without-drawing": "Memo შენახულია, ნახატი კი — არა. ხელახლა საცდელად ისევ შეინახეთ.",
-      "kidpix": "Kid Pix რეჟიმი",
-      "kidpix-exit": "ხატვის ხელსაწყოებზე დაბრუნება",
-      "kidpix-sounds": "Kid Pix-ის ხმები",
-      "kidpix-clear": "Kid Pix-ის საღებავის წაშლა",
-      "kidpix-no-background": "ფონის გარეშე",
-      "kidpix-resize": "ზომის შეცვლა",
-      "kidpix-flip-horizontal": "ამობრუნება მარცხნიდან მარჯვნივ",
-      "kidpix-flip-vertical": "ამობრუნება ზემოდან ქვემოთ",
-      "kidpix-font": "შრიფტი",
-      "kidpix-font-size": "შრიფტის ზომა",
-      "kidpix-underline": "ხაზგასმა",
-      "kidpix-read-aloud": "ხმამაღლა წაკითხვა",
-      "kidpix-voice": "ხმა",
-      "kidpix-cut-free": "თავისუფალი ფორმა",
-      "kidpix-cut-polygon": "მრავალკუთხედი",
-      "kidpix-cutter": "ფორმა {{number}}",
-      "kidpix-rotate": "შებრუნება",
-      "kidpix-texture": "ტექსტურა {{number}}",
+      "paint-mode-exit": "ხატვის ხელსაწყოებზე დაბრუნება",
       "pages": "გვერდები",
       "page": "გვერდი {{number}}",
       "add-page": "გვერდის დამატება",
@@ -252,7 +235,9 @@
       "unavailable": "დანიშნულება მიუწვდომელია.",
       "saved-needs-update": "ნახატი შენახულია. შეინახეთ Memo ისევ თქვენი ცვლილებების გამოსაყენებლად.",
       "changed-save-copy": "ორიგინალი შეიცვალა. შეინახეთ ასლი.",
-      "bind-failed": "ნახატი აიტვირთა. სცადეთ ისევ Memo-ში დამატება."
+      "bind-failed": "ნახატი აიტვირთა. სცადეთ ისევ Memo-ში დამატება.",
+      "paint-mode-failed": "ხატვის რეჟიმი ვერ ჩაიტვირთა.",
+      "paint-mode-sounds": "ხმები"
     },
     "no-changes-detected": "ცვლილებები არ აღმოჩენილა",
     "save": "შენახვა",
@@ -736,10 +721,6 @@
       "theme-light": "ღია",
       "theme-dark": "მუქი",
       "theme-paper": "ქაღალდი",
-      "theme-aero-system": "Aero · სისტემასთან სინქრონიზაცია",
-      "theme-aero-light": "Aero · ღია",
-      "theme-aero-dark": "Aero · მუქი",
-      "theme-aero-paper": "Aero · ქაღალდი",
       "sidebar-spaces-title": "სივრცეები გვერდით პანელში",
       "sidebar-spaces-description": "აირჩიეთ, რომელი სივრცეები გამოჩნდეს გვერდით პანელში. არჩევანი ამ ბრაუზერში ინახება."
     },
@@ -1398,6 +1379,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "თქვენი დღიურის სერიის შეხსენებას თქვენს ტელეფონზე აგზავნის თქვენივე Home Assistant-ის მეშვეობით. წვდომის ტოკენი ამ სერვერზე რჩება."
+    },
+    "extensions": {
+      "title": "გაფართოებები",
+      "description": "დაამატეთ თემა ან მოდული zip ფაილიდან. ისინი ინახება სერვერის მონაცემებთან ერთად, ამიტომ განახლებების შემდეგაც რჩება. მოდულის კოდი ყველას ბრაუზერში ეშვება, ამიტომ დააყენეთ მხოლოდ ის, რომელსაც ენდობით.",
+      "theme-help": "სტილების ფაილი თავისი სურათებით. მისი თემები ემატება თემების სიას.",
+      "plugin": "მოდული",
+      "plugin-help": "ამატებს ფუნქციას, მაგალითად ნახატებისთვის ხატვის რეჟიმს.",
+      "none": "არაფერია დაყენებული",
+      "upload": "zip-ის ატვირთვა",
+      "replace": "ჩანაცვლება",
+      "remove": "წაშლა",
+      "installed": "{{name}} დაყენებულია.",
+      "removed": "{{name}} წაიშალა."
     }
   },
   "tooltip": {

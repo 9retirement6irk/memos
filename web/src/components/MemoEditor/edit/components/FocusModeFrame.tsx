@@ -35,7 +35,7 @@ interface FrameProps {
   expanded: boolean;
   hosted: boolean;
   onCollapse: () => void;
-  /** Marks the element that carries the frame's look with data-memo-editor, the styling hook for app themes (themes/aero). */
+  /** Marks the element that carries the frame's look with data-memo-editor, the styling hook for app themes. */
   themed?: boolean;
 }
 

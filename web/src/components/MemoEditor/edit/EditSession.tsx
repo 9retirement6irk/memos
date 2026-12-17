@@ -435,7 +435,7 @@ export const EditSession: React.FC<EditSessionProps> = ({
 
       <FocusModeFrame
         ref={editorContainerRef}
-        // Styling hook for app themes (themes/aero): a composer or editor with its own frame.
+        // Styling hook for app themes: a composer or editor with its own frame.
         themed={!frameless || isFocusMode}
         footer={footer}
         hosted={Boolean(onFocusModeExit)}

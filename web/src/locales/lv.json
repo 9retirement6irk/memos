@@ -256,24 +256,7 @@
       "image-from-device": "Attēls no šīs ierīces",
       "image-failed": "Neizdevās pievienot attēlu zīmējumam.",
       "saved-without-drawing": "Memo ir saglabāta, bet zīmējums nav. Saglabājiet vēlreiz, lai mēģinātu atkārtoti.",
-      "kidpix": "Kid Pix režīms",
-      "kidpix-exit": "Atpakaļ pie zīmēšanas rīkiem",
-      "kidpix-sounds": "Kid Pix skaņas",
-      "kidpix-clear": "Dzēst Kid Pix krāsu",
-      "kidpix-no-background": "Bez fona",
-      "kidpix-resize": "Mainīt izmēru",
-      "kidpix-flip-horizontal": "Apvērst no kreisās uz labo",
-      "kidpix-flip-vertical": "Apvērst no augšas uz leju",
-      "kidpix-font": "Fonts",
-      "kidpix-font-size": "Fonta izmērs",
-      "kidpix-underline": "Pasvītrojums",
-      "kidpix-read-aloud": "Lasīt skaļi",
-      "kidpix-voice": "Balss",
-      "kidpix-cut-free": "Brīva forma",
-      "kidpix-cut-polygon": "Daudzstūris",
-      "kidpix-cutter": "Formiņa {{number}}",
-      "kidpix-rotate": "Pagriezt",
-      "kidpix-texture": "Tekstūra {{number}}",
+      "paint-mode-exit": "Atpakaļ pie zīmēšanas rīkiem",
       "pages": "Lapas",
       "page": "{{number}}. lapa",
       "add-page": "Pievienot lapu",
@@ -290,7 +273,9 @@
       "unavailable": "Galamērķis nav pieejams.",
       "saved-needs-update": "Zīmējums saglabāts. Vēlreiz saglabājiet Memo, lai lietotu izmaiņas.",
       "changed-save-copy": "Oriģināls ir mainījies. Saglabājiet kopiju.",
-      "bind-failed": "Zīmējums ir augšupielādēts. Mēģiniet to vēlreiz pievienot Memo."
+      "bind-failed": "Zīmējums ir augšupielādēts. Mēģiniet to vēlreiz pievienot Memo.",
+      "paint-mode-failed": "Gleznošanas režīmu neizdevās ielādēt.",
+      "paint-mode-sounds": "Skaņas"
     },
     "no-changes-detected": "Izmaiņas nav konstatētas",
     "save": "Saglabāt",
@@ -902,10 +887,6 @@
       "theme-light": "Gaišs",
       "theme-dark": "Tumšs",
       "theme-paper": "Papīrs",
-      "theme-aero-system": "Aero · Sinhronizēt ar sistēmu",
-      "theme-aero-light": "Aero · Gaišs",
-      "theme-aero-dark": "Aero · Tumšs",
-      "theme-aero-paper": "Aero · Papīrs",
       "sidebar-spaces-title": "Telpas sānjoslā",
       "sidebar-spaces-description": "Izvēlieties, kuras telpas rādīt sānjoslā. Izvēle tiek saglabāta šajā pārlūkā."
     },
@@ -1439,6 +1420,19 @@
     "home-assistant": {
       "label": "Home Assistant",
       "description": "Nosūta jūsu dienasgrāmatas sērijas atgādinājumu uz tālruni caur jūsu pašu Home Assistant. Piekļuves pilnvara paliek šajā serverī."
+    },
+    "extensions": {
+      "title": "Paplašinājumi",
+      "description": "Pievienojiet motīvu vai spraudni no zip faila. Tie tiek glabāti kopā ar servera datiem, tāpēc saglabājas pēc atjauninājumiem. Spraudņa kods darbojas ikviena pārlūkā, tāpēc instalējiet tikai tādu, kuram uzticaties.",
+      "theme-help": "Stilu lapa ar tās attēliem. Tās motīvi tiek pievienoti motīvu sarakstam.",
+      "plugin": "Spraudnis",
+      "plugin-help": "Pievieno funkciju, piemēram, gleznošanas režīmu zīmējumiem.",
+      "none": "Nekas nav instalēts",
+      "upload": "Augšupielādēt zip",
+      "replace": "Aizstāt",
+      "remove": "Noņemt",
+      "installed": "{{name}} ir instalēts.",
+      "removed": "{{name}} tika noņemts."
     }
   },
   "tooltip": {
