@@ -1,5 +1,3 @@
-import { Button } from "@usememos/ui";
-import { EyeIcon } from "lucide-react";
 import { useMemo } from "react";
 import ClampedSection from "@/components/ClampedSection";
 import FlashcardDeckView from "@/components/Flashcards/FlashcardDeckView";
@@ -14,8 +12,6 @@ import { useJournalSettings } from "@/hooks/useJournalQueries";
 import { flashcardDeck } from "@/lib/flashcards";
 import { journalState } from "@/lib/journal/state";
 import { isPdfMarkup } from "@/lib/pdfMarkup";
-import { cn } from "@/lib/utils";
-import { useTranslate } from "@/utils/i18n";
 import { filterInlineManagedAttachments } from "@/utils/managed-attachment";
 import { isCreatorOrInstanceAdmin } from "@/utils/user";
 import { MemoReactionListView } from "../../MemoReactionListView";
@@ -24,17 +20,8 @@ import { useMemoTranscription } from "../hooks/useMemoTranscription";
 import { useMemoViewContext } from "../MemoViewContext";
 import type { MemoBodyProps } from "../types";
 import { CreatorDisplay } from "./MemoHeader";
-
-const BlurOverlay: React.FC<{ onClick?: () => void }> = ({ onClick }) => {
-  const t = useTranslate();
-  return (
-    <div className="absolute inset-0 z-10 flex items-center justify-center">
-      <Button type="button" variant="neutral" size="sm" onClick={onClick} icon={<EyeIcon />}>
-        {t("memo.click-to-show-sensitive-content")}
-      </Button>
-    </div>
-  );
-};
+import SpoilerOverlay from "./SpoilerOverlay";
+import "./MemoBody.css";
 
 const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   const {
@@ -42,15 +29,13 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
     creator,
     currentUser,
     parentPage,
-    showBlurredContent,
-    blurred,
+    blur,
     readonly,
     isEditing,
     openEditor,
     closeEditor,
     onEditorFocusModeChange,
     openPreview,
-    toggleBlurVisibility,
   } = useMemoViewContext();
 
   const { handleMemoContentClick, handleMemoContentDoubleClick } = useMemoHandlers({
@@ -107,59 +92,51 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
 
   return (
     <div className="w-full flex flex-col justify-start items-start gap-2">
-      <div data-slot="memo-body" className="relative w-full">
-        <div
-          className={cn(
-            "w-full flex flex-col justify-start items-start gap-2",
-            blurred && !showBlurredContent && "blur-lg transition-all duration-200",
-          )}
-        >
-          {/* Compact bounds the whole body — attachments included — behind one Show more.
+      <div data-slot="memo-body" inert={blur.hidden} className="w-full flex flex-col justify-start items-start gap-2">
+        {/* Compact bounds the whole body — attachments included — behind one Show more.
               Reactions stay outside so they never hide under the fade. */}
-          <ClampedSection enabled={Boolean(compact)}>
-            {/* A memo of attachments alone has no text: an empty editor would still take a line and a gap. */}
-            {hasText && (!deck || deck.rest !== "") && (
-              <MemoEditor
-                name={memo.name}
-                parentPage={parentPage}
-                compact={Boolean(compact)}
-                journalTags={state?.shownTags}
-                // The view's own attachments: on a share link's page their links carry the share token.
-                attachments={memo.attachments}
-                content={deck?.rest}
-                onClick={handleMemoContentClick}
-                onDoubleClick={handleMemoContentDoubleClick}
-              />
-            )}
-            {deck && <FlashcardDeckView memoName={memo.name} cards={deck.cards} />}
-            {state && <JournalStatePanel state={state} onTagClick={navigateToTag} />}
-            <AttachmentGallery
-              visual={visual}
-              onImagePreview={openPreview}
-              drawings={{ memo, canEdit: !readonly && isCreatorOrInstanceAdmin(memo, currentUser) }}
-            />
-            {pdfs.map((attachment) => (
-              <PdfAttachment
-                key={attachment.name}
-                attachment={attachment}
-                memoName={memo.name}
-                memo={memo}
-                canEdit={!readonly && isCreatorOrInstanceAdmin(memo, currentUser)}
-              />
-            ))}
-            <MemoMetadataRows
-              audio={audio}
-              docs={otherDocs}
-              relations={referencedMemos}
-              currentMemoName={memo.name}
+        <ClampedSection enabled={Boolean(compact)}>
+          {/* A memo of attachments alone has no text: an empty editor would still take a line and a gap. */}
+          {hasText && (!deck || deck.rest !== "") && (
+            <MemoEditor
+              name={memo.name}
               parentPage={parentPage}
-              location={memo.location}
-              transcription={canTranscribe ? transcription : undefined}
+              compact={Boolean(compact)}
+              journalTags={state?.shownTags}
+              // The view's own attachments: on a share link's page their links carry the share token.
+              attachments={memo.attachments}
+              content={deck?.rest}
+              onClick={handleMemoContentClick}
+              onDoubleClick={handleMemoContentDoubleClick}
             />
-          </ClampedSection>
-        </div>
-
-        {blurred && !showBlurredContent && <BlurOverlay onClick={toggleBlurVisibility} />}
+          )}
+          {deck && <FlashcardDeckView memoName={memo.name} cards={deck.cards} />}
+          {state && <JournalStatePanel state={state} onTagClick={navigateToTag} />}
+          <AttachmentGallery
+            visual={visual}
+            onImagePreview={openPreview}
+            drawings={{ memo, canEdit: !readonly && isCreatorOrInstanceAdmin(memo, currentUser) }}
+          />
+          {pdfs.map((attachment) => (
+            <PdfAttachment
+              key={attachment.name}
+              attachment={attachment}
+              memoName={memo.name}
+              memo={memo}
+              canEdit={!readonly && isCreatorOrInstanceAdmin(memo, currentUser)}
+            />
+          ))}
+          <MemoMetadataRows
+            audio={audio}
+            docs={otherDocs}
+            relations={referencedMemos}
+            currentMemoName={memo.name}
+            parentPage={parentPage}
+            location={memo.location}
+            transcription={canTranscribe ? transcription : undefined}
+          />
+          {blur.hidden && <SpoilerOverlay />}
+        </ClampedSection>
       </div>
 
       <MemoReactionListView memo={memo} reactions={memo.reactions} />

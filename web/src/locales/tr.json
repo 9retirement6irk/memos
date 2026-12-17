@@ -9,6 +9,7 @@
     "tile-error": "Harita yüklenemedi, ancak Memo’lar yine de erişebilirsin.",
     "empty": "Henüz konumlu bir Memo’lar yok",
     "empty-hint": "Burada görmek için bir Memo konum ekle.",
+    "locations-hidden": "Bulanıklaştırma ayarları bu konumları gizliyor",
     "no-results": "Eşleşen Memo’lar yok",
     "no-results-hint": "Filtreleri temizlemeyi dene.",
     "clear-filters": "Filtreleri temizle",
@@ -36,7 +37,6 @@
     "web-clipper": "Memos Web Clipper"
   },
   "auth": {
-    "admin-sign-in": "Yönetici girişi",
     "back-to-sign-in": "Giriş ekranına dön",
     "callback-failed-title": "Giriş tamamlanamadı",
     "continue-with": "{{provider}} ile devam et",
@@ -49,6 +49,7 @@
     "new-password": "Yeni şifre",
     "repeat-new-password": "Yeni şifreyi tekrar gir",
     "setup-description": "Bu sunucu için yönetici hesabını oluştur.",
+    "setup-sso-description": "Parolayla giriş devre dışı. Örnek yapılandırmasında bir yönetici hesabı oluşturun ve yöneticinin SSO kimliğini bu hesaba bağlayın.",
     "setup-title": "Sunucunu kur",
     "show-password": "Şifreyi göster",
     "sign-in-tip": "Zaten hesabın var mı?",
@@ -484,7 +485,7 @@
     "parent-unavailable": "Üst Memo ulaşılamıyor",
     "parent-unavailable-description": "Silinmiş olabilir ya da artık erişim iznin kalmamış olabilir.",
     "moved": "Memo taşındı",
-    "click-to-show-sensitive-content": "Hassas içeriği görmek için tıkla",
+    "show-content": "İçeriği göster",
     "comment": {
       "self": "Yorumlar",
       "write-a-comment": "Bir yorum yaz",
@@ -554,6 +555,7 @@
     "audience": {
       "heading": "Kimler görebilir?",
       "private": "Yalnızca ben",
+      "author-only": "Yalnızca yazar",
       "space": "Alan üyeleri",
       "protected": "Oturum açmış kullanıcılar",
       "public": "Herkes"
@@ -715,6 +717,8 @@
     "instance": {
       "disallow-change-nickname": "Görünen ad değiştirmeyi kapat",
       "disallow-change-username": "Kullanıcı adı değiştirmeyi kapat",
+      "disallow-password-auth-title": "Parolayla giriş devre dışı bırakılsın mı?",
+      "disallow-password-auth-warning": "Yöneticiler dahil herkesin bir kimlik sağlayıcısı üzerinden giriş yapması gerekecek. Erişiminizi kaybetmemek için hesabınızın çalışan bir sağlayıcıya bağlı olduğundan emin olun.",
       "disallow-password-auth": "Şifreyle girişi kapat",
       "disallow-user-registration": "Yeni kullanıcı kaydını kapat",
       "monday": "Pazartesi",
@@ -1234,19 +1238,21 @@
     },
     "tags": {
       "label": "Etiketler",
-      "title": "Etiket kuralları",
-      "description": "Hesabınızda etiket renklerini ayarlayın veya eşleşen Memo’ları bulanıklaştırın. Desen, etiket adının tamamıyla eşleşmelidir.",
+      "blurred-memos": "Bulanıklaştırılmış Memos",
+      "blur-empty": "Bir etiket eklediğinizde bu etikete sahip Memos bulanıklaşır. İçeriği görmek için göz simgesine basın.",
+      "tag-colors": "Etiket renkleri",
+      "colors-empty": "Memos içinde daha kolay fark etmek için etikete bir renk verin.",
+      "add-tag": "Etiket ekle",
+      "remove-blur": "Bulanıklığı kaldır",
+      "inherited": "{{rule}} kuralıyla zaten bulanıklaştırıldı",
+      "includes-children": "Alt etiketler dahil",
+      "tag-name": "Etiket adı",
+      "description": "Bu değişiklikleri yalnızca siz görürsünüz.",
       "background-color": "Arka plan rengi",
       "blur-content": "İçeriği bulanıklaştır",
-      "no-tags-configured": "Henüz tanımlanmış bir etiket kuralı yok.",
-      "tag-name-placeholder": "ör. iş veya proje/.*",
+      "blur-inheritance": "Bulanıklaştırma alt etiketler için de geçerlidir.",
       "tag-already-exists": "Bu etiket zaten mevcut.",
-      "tag-pattern-hint": "Etiket adı veya düzenli ifade kalıbı (ör. proje/.* tüm proje/ etiketleriyle eşleşir)",
-      "invalid-regex": "Geçersiz veya güvensiz düzenli ifade kalıbı.",
-      "add-rule": "Kural ekle",
-      "configured-rules": "Tanımlı kurallar",
       "default-color": "Varsayılan",
-      "matching-rule": "Tam eşleşen regex",
       "used-count": "Eşleşen Memo’lar ({{count}})"
     },
     "ai": {

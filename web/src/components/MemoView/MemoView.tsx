@@ -15,13 +15,12 @@ import {
 import { useLocation } from "react-router-dom";
 import { useColumnGridUntrapped } from "@/components/ColumnGrid/ColumnGridContext";
 import { SelectedMemoNamesContext, useMemoSelection } from "@/components/PagedMemoList/MemoSelectionContext";
-import { useAuth } from "@/contexts/AuthContext";
+import { useMemoBlur } from "@/contexts/MemoBlurContext";
 import { useResolvedUser } from "@/contexts/MentionResolutionContext";
 import { useCanManageMemo } from "@/hooks/useCanManageMemo";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { usePendingMemo } from "@/hooks/useOutbox";
 import { getMemoLabel } from "@/lib/memo-label";
-import { isMemoBlurred } from "@/lib/tag";
 import { cn } from "@/lib/utils";
 import { State } from "@/types/proto/api/common_pb";
 import { useTranslate } from "@/utils/i18n";
@@ -57,7 +56,6 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
   const [cardWidth, setCardWidth] = useState(0);
 
   const currentUser = useCurrentUser();
-  const { userTagsSetting } = useAuth();
   const creator = useResolvedUser(memoData.creator, { enabled: Boolean(showCreator || props.shareImageDialogOpen) });
   const isArchived = memoData.state === State.ARCHIVED;
   // The outbox offers a local edit by its own action while the memo is waiting.
@@ -81,21 +79,8 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
     memoName: memoData.name,
   });
 
-  // Blur content when any tag has blur_content enabled in the current user's tag settings.
-  // The detail page controls the reveal so the sidebar outline can follow it.
-  const [localShowBlurredContent, setLocalShowBlurredContent] = useState(false);
-  const blurControlled = props.showBlurredContent !== undefined;
-  const showBlurredContent = props.showBlurredContent ?? localShowBlurredContent;
-  const onShowBlurredContentChange = props.onShowBlurredContentChange;
-  const blurred = isMemoBlurred(memoData, userTagsSetting);
-  const toggleBlurVisibility = useCallback(() => {
-    const next = !showBlurredContent;
-    if (!blurControlled) {
-      setLocalShowBlurredContent(next);
-    }
-    onShowBlurredContentChange?.(next);
-  }, [blurControlled, onShowBlurredContentChange, showBlurredContent]);
-
+  const thread = memoData.parent && isMemoDetailPath(location.pathname, memoData.parent) ? memoData.parent : undefined;
+  const blur = useMemoBlur(memoData, { thread });
   const { previewState, openPreview, setPreviewOpen } = useImagePreview();
 
   const focusMountedEditor = useCallback(() => {
@@ -192,13 +177,11 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
       isArchived,
       readonly,
       pending,
-      showBlurredContent,
-      blurred,
+      blur,
       isEditing,
       openEditor,
       closeEditor,
       onEditorFocusModeChange: handleFocusModeChange,
-      toggleBlurVisibility,
       openPreview,
     }),
     [
@@ -210,13 +193,11 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
       isArchived,
       readonly,
       pending,
-      showBlurredContent,
-      blurred,
+      blur,
       isEditing,
       openEditor,
       closeEditor,
       handleFocusModeChange,
-      toggleBlurVisibility,
       openPreview,
     ],
   );
@@ -289,7 +270,9 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
           <div inert={selecting} className={cn(selecting && !selectable && "opacity-60")}>
             {content}
           </div>
-          {selecting && selectable && <SelectionButton disabled={selection.busy} onClick={() => selection.toggle(memoData.name)} />}
+          {selecting && selectable && (
+            <SelectionButton cardRef={cardRef} disabled={selection.busy} onClick={() => selection.toggle(memoData.name)} />
+          )}
         </div>
       ) : hasStrip ? (
         <div className="w-full mb-2">{content}</div>
@@ -300,13 +283,35 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
   );
 });
 
-function SelectionButton({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
+function SelectionButton({
+  cardRef,
+  disabled,
+  onClick,
+}: {
+  cardRef: React.RefObject<HTMLElement | null>;
+  disabled: boolean;
+  onClick: () => void;
+}) {
   const t = useTranslate();
-  const { memo, blurred } = useMemoViewContext();
+  const { memo, blur } = useMemoViewContext();
   const selected = useContext(SelectedMemoNamesContext)?.has(memo.name);
-  const label = blurred ? memo.name : getMemoLabel(memo, 80) || memo.name;
+  // The menu that started selection unmounts. Only its card should take focus on entry.
+  const [startedHere] = useState(selected);
+  const button = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    if (!startedHere) return;
+    const card = cardRef.current;
+    button.current?.focus({ preventScroll: true });
+    return () => {
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body) card?.focus({ preventScroll: true });
+      });
+    };
+  }, [startedHere, cardRef]);
+  const label = blur.hidden ? memo.name : getMemoLabel(memo, 80) || memo.name;
   return (
     <button
+      ref={button}
       type="button"
       aria-label={`${t("memo.batch.select")} · ${label}`}
       aria-pressed={selected}

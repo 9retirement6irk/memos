@@ -2,6 +2,7 @@ import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { useEffect } from "react";
 import { Outlet, ScrollRestoration } from "react-router-dom";
 import { useInstance } from "./contexts/InstanceContext";
+import { MemoBlurProvider } from "./contexts/MemoBlurContext";
 import { TimelineViewProvider } from "./contexts/ViewContext";
 import { useJournalSpaceView } from "./hooks/useJournalQueries";
 import useNavigateTo from "./hooks/useNavigateTo";
@@ -80,7 +81,9 @@ const App = () => {
   return (
     <DirectionProvider direction={direction}>
       <TimelineViewProvider spaceView={journalView}>
-        <Outlet />
+        <MemoBlurProvider>
+          <Outlet />
+        </MemoBlurProvider>
       </TimelineViewProvider>
       <ScrollRestoration />
       {/* Reads the handwriting in saved drawings into their memos, when an admin turned that on. */}

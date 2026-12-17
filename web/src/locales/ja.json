@@ -13,7 +13,6 @@
     "web-clipper": "Memos Web Clipper"
   },
   "auth": {
-    "admin-sign-in": "管理者サインイン",
     "back-to-sign-in": "サインインに戻る",
     "callback-failed-title": "サインインを完了できませんでした",
     "continue-with": "{{provider}}で続行",
@@ -26,6 +25,7 @@
     "new-password": "新しいパスワード",
     "repeat-new-password": "新しいパスワードを再入力",
     "setup-description": "このインスタンスの管理者アカウントを作成します。",
+    "setup-sso-description": "パスワードでのサインインは無効です。インスタンスの構成ファイルで管理者アカウントを作成し、SSO ID を紐付けてください。",
     "setup-title": "インスタンスをセットアップ",
     "show-password": "パスワードを表示",
     "sign-in-tip": "すでにアカウントを持っていますか?",
@@ -448,7 +448,7 @@
     "no-matching-memos": "一致するMemoはありません",
     "clear-filters": "フィルターをクリア",
     "pinned": "ピン留め済み",
-    "click-to-show-sensitive-content": "クリックしてセンシティブな内容を表示",
+    "show-content": "内容を表示",
     "comment": {
       "self": "コメント",
       "write-a-comment": "コメントを書く",
@@ -515,6 +515,7 @@
     "audience": {
       "heading": "誰が閲覧できますか？",
       "private": "自分のみ",
+      "author-only": "作成者のみ",
       "space": "スペースのメンバー",
       "protected": "サインイン中のユーザー",
       "public": "すべての人"
@@ -653,6 +654,8 @@
     "instance": {
       "disallow-change-nickname": "ニックネーム変更を禁止",
       "disallow-change-username": "ユーザーネーム変更を禁止",
+      "disallow-password-auth-title": "パスワードでのサインインを無効にしますか？",
+      "disallow-password-auth-warning": "管理者を含むすべてのユーザーが ID プロバイダー経由でサインインする必要があります。アクセスできなくなるのを防ぐため、利用可能なプロバイダーにアカウントが連携されていることを確認してください。",
       "disallow-password-auth": "パスワード認証を禁止",
       "disallow-user-registration": "ユーザー登録を禁止",
       "monday": "月曜日",
@@ -1050,19 +1053,21 @@
     },
     "tags": {
       "label": "タグ",
-      "title": "タグメタデータ",
-      "description": "自分のアカウントでタグの色を指定したり、該当するMemoにぼかしをかけたりできます。パターンはタグ名全体に一致する必要があります。",
+      "blurred-memos": "ぼかした Memos",
+      "blur-empty": "追加したタグが付いた Memos はぼかして表示されます。目のアイコンを押すと内容を確認できます。",
+      "tag-colors": "タグの色",
+      "colors-empty": "タグに色を付けると、Memos の中で見つけやすくなります。",
+      "add-tag": "タグを追加",
+      "remove-blur": "ぼかしを解除",
+      "inherited": "{{rule}} によりぼかし適用済み",
+      "includes-children": "子タグを含む",
+      "tag-name": "タグ名",
+      "description": "変更内容は自分にだけ表示されます。",
       "background-color": "背景色",
       "blur-content": "内容をぼかす",
-      "no-tags-configured": "タグメタデータが設定されていません。",
-      "tag-name-placeholder": "例: work または project/.*",
+      "blur-inheritance": "ぼかしは子タグにも適用されます。",
       "tag-already-exists": "タグはすでに存在します。",
-      "tag-pattern-hint": "タグ名または正規表現パターン（例: project/.* はすべての project/ タグに一致）",
-      "invalid-regex": "無効または安全でない正規表現パターンです。",
-      "add-rule": "ルールの追加",
-      "configured-rules": "設定されたルール",
       "default-color": "デフォルト",
-      "matching-rule": "アンカー付き正規表現",
       "used-count": "該当するMemo（{{count}}）"
     },
     "ai": {
@@ -1513,6 +1518,7 @@
     "tile-error": "地図を読み込めませんでした。Memoは引き続きご利用いただけます。",
     "empty": "位置情報が登録されたMemoはありません",
     "empty-hint": "Memoに位置情報を追加すると、ここに表示されます。",
+    "locations-hidden": "ぼかし設定により、これらの位置情報は非表示です",
     "no-results": "一致するMemoはありません",
     "no-results-hint": "フィルターをクリアしてみてください。",
     "clear-filters": "フィルターをクリア",
