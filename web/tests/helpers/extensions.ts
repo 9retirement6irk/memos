@@ -51,3 +51,20 @@ export const installExtensions = (...extensions: unknown[]) => {
   localStorage.setItem("memos-extensions", JSON.stringify({ extensions }));
   initExtensions();
 };
+
+/** A second theme extension, with one theme and no hooks. */
+export const otherTheme = {
+  kind: "theme",
+  revision: "rev9",
+  size: 5,
+  files: 2,
+  installedTs: 2,
+  manifest: {
+    kind: "theme",
+    id: "other",
+    name: "Other",
+    version: "0.1.0",
+    stylesheet: "other.css",
+    themes: [{ value: "other", appearance: "other-look", labels: { en: "Other" } }],
+  },
+};

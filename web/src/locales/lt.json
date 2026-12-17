@@ -1439,7 +1439,6 @@
       "plugin-help": "Prideda funkciją, pavyzdžiui, tapymo režimą piešiniams.",
       "none": "Nieko neįdiegta",
       "upload": "Įkelti zip",
-      "replace": "Pakeisti",
       "remove": "Pašalinti",
       "installed": "{{name}} įdiegta.",
       "removed": "{{name}} pašalinta."

@@ -8,9 +8,9 @@ import { loadPlugin } from "@/lib/extensions/plugin";
  * entering and leaving, Cancel and Done, and inserting pictures; the extension owns everything
  * drawn on the layer, its strings and its sounds.
  *
- * No paint mode is built in. `paintMode()` hands the sheet the one the installed plugin
- * (lib/extensions) provides: its manifest's `paintMode` describes the button, and its script,
- * loaded when the mode is first entered, gives the layer. Without one the sheet shows no way in.
+ * No paint mode is built in. `paintModes()` hands the sheet the ones the installed plugins
+ * (lib/extensions) provide: a plugin's manifest describes its button under `paintMode`, and its
+ * script, loaded when the mode is first entered, gives the layer. With none the sheet shows no way in.
  */
 
 /** Where the drawing's view stood when the mode was entered; one layer px is one drawing px. */
@@ -55,6 +55,8 @@ export interface PaintModeLayerProps {
 }
 
 export interface PaintMode {
+  /** The id of the plugin that provides it. */
+  id: string;
   /** The mode's name, as its button is labelled. */
   name: string;
   /** A small picture for its button. */
@@ -68,32 +70,42 @@ export interface PaintMode {
   Layer: ComponentType<PaintModeLayerProps>;
 }
 
-let layerOf: { revision: string; Layer: ComponentType<PaintModeLayerProps> } | undefined;
-let modeOf: { revision: string; language: string; mode: PaintMode } | undefined;
+const layers = new Map<string, ComponentType<PaintModeLayerProps>>();
+let listed: { key: string; modes: PaintMode[] } = { key: "", modes: [] };
 
-/** The installed paint mode, if any, with its name in `language`. The same object until the plugin or the language changes. */
-export const paintMode = (language = "en"): PaintMode | null => {
-  const plugin = getExtensions().plugin;
-  const described = plugin?.manifest.paintMode;
-  if (!plugin || !described) return null;
-  if (modeOf?.revision === plugin.revision && modeOf.language === language) return modeOf.mode;
-  if (layerOf?.revision !== plugin.revision) {
-    const Layer = lazy(async () => {
-      const layer = (await loadPlugin(plugin)).paintMode?.Layer;
-      if (typeof layer !== "function" && typeof layer !== "object") throw new Error("The plugin provides no paint mode layer.");
-      return { default: layer as ComponentType<PaintModeLayerProps> };
-    });
-    layerOf = { revision: plugin.revision, Layer };
-  }
-  const { labels } = described;
-  const mode: PaintMode = {
-    name: labels[language] ?? labels[language.split("-")[0]] ?? labels.en ?? plugin.manifest.name,
-    iconUrl: described.icon ? extensionFileUrl(plugin, described.icon) : undefined,
-    sideWidth: described.sideWidth,
-    fullHeight: described.fullHeight,
-    sounds: described.sounds,
-    Layer: layerOf.Layer,
-  };
-  modeOf = { revision: plugin.revision, language, mode };
-  return mode;
+/**
+ * The paint modes the installed plugins provide, in the order the plugins were installed, each
+ * with its name in `language`. The same array until a plugin or the language changes.
+ */
+export const paintModes = (language = "en"): PaintMode[] => {
+  const plugins = getExtensions().plugins.filter((plugin) => plugin.manifest.paintMode);
+  const key = `${language} ${plugins.map((plugin) => plugin.revision).join(" ")}`;
+  if (listed.key === key) return listed.modes;
+  const modes = plugins.flatMap((plugin) => {
+    const described = plugin.manifest.paintMode;
+    if (!described) return [];
+    let Layer = layers.get(plugin.revision);
+    if (!Layer) {
+      Layer = lazy(async () => {
+        const layer = (await loadPlugin(plugin)).paintMode?.Layer;
+        if (typeof layer !== "function" && typeof layer !== "object") throw new Error("The plugin provides no paint mode layer.");
+        return { default: layer as ComponentType<PaintModeLayerProps> };
+      });
+      layers.set(plugin.revision, Layer);
+    }
+    const { labels } = described;
+    return [
+      {
+        id: plugin.manifest.id,
+        name: labels[language] ?? labels[language.split("-")[0]] ?? labels.en ?? plugin.manifest.name,
+        iconUrl: described.icon ? extensionFileUrl(plugin, described.icon) : undefined,
+        sideWidth: described.sideWidth,
+        fullHeight: described.fullHeight,
+        sounds: described.sounds,
+        Layer,
+      },
+    ];
+  });
+  listed = { key, modes };
+  return modes;
 };

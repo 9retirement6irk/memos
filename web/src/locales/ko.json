@@ -1351,7 +1351,6 @@
       "plugin-help": "그림용 페인트 모드 같은 기능을 추가합니다.",
       "none": "설치된 항목 없음",
       "upload": "zip 업로드",
-      "replace": "교체",
       "remove": "제거",
       "installed": "{{name}}이(가) 설치되었습니다.",
       "removed": "{{name}}이(가) 제거되었습니다."

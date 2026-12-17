@@ -1,5 +1,6 @@
-// Package extensions serves /api/extensions: one theme and one plugin an
-// admin uploads as zip files.
+// Package extensions serves /api/extensions: the themes and plugins an admin
+// uploads as zip files. An instance can hold several of each; a zip replaces
+// the one with the same id.
 //
 // A theme is a stylesheet with its pictures; a plugin is a script the app
 // loads when the feature it provides is used. Each zip has a manifest.json at
@@ -44,7 +45,7 @@ func NewService(store *store.Store, secret, dataDir string) *Service {
 func (s *Service) RegisterRoutes(mux *http.ServeMux) {
 	mux.Handle("GET /api/extensions", httphandler.Func(s.list))
 	mux.Handle("PUT /api/extensions/{kind}", httphandler.Func(s.upload))
-	mux.Handle("DELETE /api/extensions/{kind}", httphandler.Func(s.remove))
+	mux.Handle("DELETE /api/extensions/{kind}/{id}", httphandler.Func(s.remove))
 	mux.Handle("GET /api/extensions/{kind}/files/{revision}/{path...}", httphandler.Func(s.file))
 }
 
@@ -79,13 +80,11 @@ type ListResponse struct {
 func (s *Service) list(w http.ResponseWriter, _ *http.Request) error {
 	response := ListResponse{Extensions: []*Installed{}}
 	for _, kind := range []string{KindTheme, KindPlugin} {
-		installed, err := s.storage.Get(kind)
+		installed, err := s.storage.List(kind)
 		if err != nil {
 			return &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to read the extensions", Cause: err}
 		}
-		if installed != nil {
-			response.Extensions = append(response.Extensions, installed)
-		}
+		response.Extensions = append(response.Extensions, installed...)
 	}
 	w.Header().Set("Cache-Control", "no-store")
 	return httphandler.JSON(w, http.StatusOK, response)
@@ -118,7 +117,7 @@ func (s *Service) remove(w http.ResponseWriter, r *http.Request) error {
 	if !ValidKind(kind) {
 		return errNotFound
 	}
-	if err := s.storage.Remove(kind); err != nil {
+	if err := s.storage.Remove(kind, r.PathValue("id")); err != nil {
 		return &httphandler.Error{Code: http.StatusInternalServerError, Message: "failed to remove the extension", Cause: err}
 	}
 	w.WriteHeader(http.StatusNoContent)

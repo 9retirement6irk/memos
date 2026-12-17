@@ -1529,7 +1529,6 @@
       "plugin-help": "Adds a feature, such as a paint mode for drawings.",
       "none": "None installed",
       "upload": "Upload zip",
-      "replace": "Replace",
       "remove": "Remove",
       "installed": "{{name}} is installed.",
       "removed": "{{name}} was removed."

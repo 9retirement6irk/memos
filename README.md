@@ -16,7 +16,7 @@ expects, so you can go back to stock Memos at any time.
 
 ### Themes and plugins from zip files
 
-An admin can add one theme and one plugin under **Settings → System → Extensions**, each as a
+An admin can add themes and plugins under **Settings → System → Extensions**, each as a
 zip file.
 
 - **Theme:** a stylesheet with its pictures. Its themes join the list in **Settings →
@@ -25,7 +25,8 @@ zip file.
 - **Plugin:** a script that adds a feature. Today a plugin can add a paint mode to the drawing
   sheet: its own tools over the drawing, whose paint joins the drawing when you leave the mode.
 - **Kept through updates:** the server unpacks a zip into its data folder, beside your
-  attachments, and nothing goes in the database. Uploading again replaces what was there.
+  attachments, and nothing goes in the database. Uploading a newer zip of one already there
+  replaces it; any other is added beside it.
 - **Trust:** a plugin's code runs in everyone's browser, so only install one you trust.
 
 This repository ships no theme and no plugin of its own.

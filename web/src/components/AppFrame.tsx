@@ -5,10 +5,9 @@ import { columnCountForWidth, GRID_GAP } from "@/components/ColumnGrid";
 import { MAX_COLUMN_WIDTH } from "@/components/PagedMemoList/PagedMemoList";
 import { useInstance } from "@/contexts/InstanceContext";
 import { useView } from "@/contexts/ViewContext";
-import { useAppearance } from "@/hooks/useAppearance";
+import { useActiveTheme } from "@/hooks/useActiveTheme";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { useDevicePreferences } from "@/hooks/useDevicePreferences";
-import { useExtensions } from "@/hooks/useExtensions";
 import { useSignOut } from "@/hooks/useSignOut";
 import { useTranslate } from "@/utils/i18n";
 
@@ -112,15 +111,13 @@ const WindowFrame = ({ children, page }: FrameProps) => {
 };
 
 /**
- * Frames the page in a window while a theme of the theme extension is on and its manifest asks
+ * Frames the page in a window while a theme of a theme extension is on and its manifest asks
  * for one (`"appFrame": true`). The frame is bare elements (`data-app-window` and its caption
  * parts) that the theme's stylesheet draws. Other themes get the page as it is, with no extra
  * element. The map fills the viewport and stays unframed.
  */
 const AppFrame = ({ children }: { children: ReactNode }) => {
-  const appearance = useAppearance();
-  const manifest = useExtensions().theme?.manifest;
-  const framed = Boolean(manifest?.appFrame) && Boolean(manifest?.themes.some((theme) => theme.appearance === appearance));
+  const framed = Boolean(useActiveTheme()?.manifest.appFrame);
   const { pathname } = useLocation();
   const page = getSidebarRouteKind(pathname);
 

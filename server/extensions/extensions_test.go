@@ -93,14 +93,14 @@ func TestOnlyAdminsChangeExtensions(t *testing.T) {
 	body := themeZip(t)
 	require.Equal(t, http.StatusUnauthorized, env.do(http.MethodPut, "/api/extensions/theme", body, "").Code)
 	require.Equal(t, http.StatusForbidden, env.do(http.MethodPut, "/api/extensions/theme", body, env.user).Code)
-	require.Equal(t, http.StatusForbidden, env.do(http.MethodDelete, "/api/extensions/theme", nil, env.user).Code)
+	require.Equal(t, http.StatusForbidden, env.do(http.MethodDelete, "/api/extensions/theme/sample", nil, env.user).Code)
 	require.Empty(t, listed(t, env))
 
 	// An admin's session cookie is not enough: not alone, not beside a Bearer
 	// token that is refused, and not beside another user's token.
 	for _, authorization := range []string{"", "Bearer not-a-token", "Bearer " + env.user} {
-		for _, method := range []string{http.MethodPut, http.MethodDelete} {
-			request := httptest.NewRequest(method, "/api/extensions/theme", bytes.NewReader(body))
+		for _, target := range [][2]string{{http.MethodPut, "/api/extensions/theme"}, {http.MethodDelete, "/api/extensions/theme/sample"}} {
+			request := httptest.NewRequest(target[0], target[1], bytes.NewReader(body))
 			request.Header.Set("Cookie", env.adminSession)
 			if authorization != "" {
 				request.Header.Set("Authorization", authorization)
@@ -149,7 +149,23 @@ func TestUploadServeAndRemove(t *testing.T) {
 	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, "/api/extensions/theme/files/0000000000000000/theme.css", nil, "").Code)
 	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, "/api/extensions/plugin/files/"+extensions[0].Revision+"/theme.css", nil, "").Code)
 
-	require.Equal(t, http.StatusNoContent, env.do(http.MethodDelete, "/api/extensions/theme", nil, env.admin).Code)
+	// A second theme sits beside the first, and each is removed by its id.
+	other, err := os.ReadFile(writeZip(t, map[string]string{"manifest.json": otherManifest, "other.css": "o{}"}))
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, env.do(http.MethodPut, "/api/extensions/theme", other, env.admin).Code)
+	both := listed(t, env)
+	require.Len(t, both, 2)
+	for _, extension := range both {
+		file := map[string]string{"sample": "theme.css", "other": "other.css"}[extension.ID]
+		require.NotEmpty(t, file, extension.ID)
+		require.Equal(t, http.StatusOK, env.do(http.MethodGet, "/api/extensions/theme/files/"+extension.Revision+"/"+file, nil, "").Code)
+	}
+
+	require.Equal(t, http.StatusNoContent, env.do(http.MethodDelete, "/api/extensions/theme/sample", nil, env.admin).Code)
+	left := listed(t, env)
+	require.Len(t, left, 1)
+	require.Equal(t, "other", left[0].ID)
+	require.Equal(t, http.StatusNoContent, env.do(http.MethodDelete, "/api/extensions/theme/other", nil, env.admin).Code)
 	require.Empty(t, listed(t, env))
 	require.Equal(t, http.StatusNotFound, env.do(http.MethodGet, base+"theme.css", nil, "").Code)
 }

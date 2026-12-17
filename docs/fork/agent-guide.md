@@ -113,7 +113,7 @@ When the Upstream Sync workflow fails, or hasn't run:
 
 Know these before changing nearby code. The README's "What this fork adds" describes them for users.
 
-- **Extensions** (`server/extensions`, `web/src/lib/extensions`): one theme and one plugin an admin uploads as zip files, kept in the server's data folder. [`extensions.md`](extensions.md) has the zip format, the routes and the app's hooks.
+- **Extensions** (`server/extensions`, `web/src/lib/extensions`): themes and plugins an admin uploads as zip files (several of each), kept in the server's data folder. [`extensions.md`](extensions.md) has the zip format, the routes and the app's hooks.
   - The Aero themes and Kid Pix mode were part of the app until December 2026. They are extension zips now, built from the owner's private repositories; nothing of theirs is in this repository.
   - The app keeps theme hooks with no look of their own: `components/AppFrame.tsx` (a window around each page), `lib/extensions/editor-icons.ts` (empty toolbar icon slots), `hooks/useThemeAppIcons.ts` (the app's icons) and the styling attributes (`data-app-sidebar`, `data-memo-card`, `data-memo-editor`, `data-column-grid`, `data-calendar-date`, `data-current`, `data-pinned-mark`). A theme zip styles them. Renaming or removing one breaks installed themes: say so in the PR.
   - A new toolbar or menu icon gets no picture from a theme until the theme maps it. Themes match Lucide icons by class (`svg.lucide:is(.lucide-…)`), so say in the PR when one is added or renamed.

@@ -26,6 +26,8 @@ export interface PluginExports {
 type Activate = (host: PluginHost) => PluginExports | Promise<PluginExports>;
 
 const loads = new Map<string, Promise<PluginExports>>();
+/** Scripts are fetched one at a time, so each finds its own `host` at `globalThis.__memosHost` as it starts. */
+let queue: Promise<unknown> = Promise.resolve();
 
 /**
  * Loads the plugin's script once per upload and runs it. The script is an ES module on this
@@ -36,11 +38,14 @@ export const loadPlugin = (plugin: InstalledExtension<PluginManifest>): Promise<
   let load = loads.get(plugin.revision);
   if (!load) {
     const host: PluginHost = { apiVersion: 1, React, jsxRuntime, baseUrl: extensionFileUrl(plugin, "") };
-    (globalThis as { __memosHost?: PluginHost }).__memosHost = host;
-    load = import(/* @vite-ignore */ extensionFileUrl(plugin, plugin.manifest.script)).then(async (module: { default?: Activate }) => {
+    const run = async (): Promise<PluginExports> => {
+      (globalThis as { __memosHost?: PluginHost }).__memosHost = host;
+      const module = (await import(/* @vite-ignore */ extensionFileUrl(plugin, plugin.manifest.script))) as { default?: Activate };
       if (typeof module.default !== "function") throw new Error("The plugin's script has no default export to run.");
       return (await module.default(host)) ?? {};
-    });
+    };
+    load = queue.then(run, run);
+    queue = load.catch(() => undefined);
     // A failed load is tried again the next time the feature is opened.
     load.catch(() => loads.delete(plugin.revision));
     loads.set(plugin.revision, load);

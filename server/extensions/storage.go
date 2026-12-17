@@ -2,6 +2,7 @@ package extensions
 
 import (
 	"archive/zip"
+	"cmp"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -10,6 +11,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -17,7 +19,7 @@ import (
 	"github.com/pkg/errors"
 )
 
-// The two slots. Each holds at most one extension.
+// The two kinds. An instance can hold several of each, one for each id.
 const (
 	KindTheme  = "theme"
 	KindPlugin = "plugin"
@@ -34,6 +36,9 @@ const (
 	maxFiles         = 20000
 	maxUnpackedBytes = 512 << 20
 	maxFieldLength   = 128
+	maxIDLength      = 64
+	// maxPerKind bounds how many themes, and how many plugins, an instance holds.
+	maxPerKind = 16
 )
 
 // Manifest is the part of manifest.json the server checks. The browser reads
@@ -50,6 +55,8 @@ type Manifest struct {
 // Installed describes the extension in a slot.
 type Installed struct {
 	Kind string `json:"kind"`
+	// ID is the manifest's id. A kind holds one extension for each id.
+	ID string `json:"id"`
 	// Revision changes with every upload. It is part of every file's address,
 	// so browsers can keep the files for good.
 	Revision    string          `json:"revision"`
@@ -68,12 +75,15 @@ func invalid(format string, args ...any) error {
 	return &InvalidError{Reason: fmt.Sprintf(format, args...)}
 }
 
-// Storage keeps extensions as plain files under the data directory:
-// extensions/<kind>/installed.json and extensions/<kind>/files/.
+// Storage keeps extensions as plain files under the data directory, a folder
+// for each: extensions/<kind>/<id>/installed.json and .../files/.
 // Nothing about them is in the database.
 type Storage struct {
 	root string
-	mu   sync.RWMutex
+	mu   sync.Mutex
+	// known is what each kind's folder was last found to hold; an install or a
+	// removal forgets it.
+	known map[string][]*Installed
 }
 
 // NewStorage keeps extensions under dataDir/extensions.
@@ -81,25 +91,114 @@ func NewStorage(dataDir string) *Storage {
 	return &Storage{root: filepath.Join(dataDir, "extensions")}
 }
 
-// ValidKind reports whether kind names a slot.
+// ValidKind reports whether kind is one of the two.
 func ValidKind(kind string) bool {
 	return kind == KindTheme || kind == KindPlugin
 }
 
-// Get returns what a slot holds, or nil when it is empty.
-func (s *Storage) Get(kind string) (*Installed, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	return s.read(kind)
+// validID reports whether id can name an extension's folder: lower-case
+// letters, digits, '-', '_' and '.', starting with a letter or a digit.
+func validID(id string) bool {
+	if id == "" || len(id) > maxIDLength || id == filesDir {
+		return false
+	}
+	for i, c := range id {
+		switch {
+		case c >= 'a' && c <= 'z', c >= '0' && c <= '9':
+		case i > 0 && (c == '-' || c == '_' || c == '.'):
+		default:
+			return false
+		}
+	}
+	return true
 }
 
-func (s *Storage) read(kind string) (*Installed, error) {
+// List returns the extensions of one kind, oldest first.
+func (s *Storage) List(kind string) ([]*Installed, error) {
 	if !ValidKind(kind) {
 		return nil, nil
 	}
-	data, err := os.ReadFile(filepath.Join(s.root, kind, installedName))
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.present(kind)
+}
+
+// present reads the kind's folder, or answers from what the last read found.
+// The caller holds the lock.
+func (s *Storage) present(kind string) ([]*Installed, error) {
+	if known, ok := s.known[kind]; ok {
+		return known, nil
+	}
+	if err := s.adopt(kind); err != nil {
+		return nil, err
+	}
+	entries, err := os.ReadDir(filepath.Join(s.root, kind))
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return nil, err
+	}
+	found := []*Installed{}
+	for _, entry := range entries {
+		if !entry.IsDir() || !validID(entry.Name()) {
+			continue
+		}
+		installed, err := readInstalled(filepath.Join(s.root, kind, entry.Name()))
+		if err != nil {
+			return nil, err
+		}
+		// A folder is only an extension if its record names it.
+		if installed != nil && installed.ID == entry.Name() {
+			found = append(found, installed)
+		}
+	}
+	slices.SortStableFunc(found, func(a, b *Installed) int {
+		if byAge := cmp.Compare(a.InstalledTs, b.InstalledTs); byAge != 0 {
+			return byAge
+		}
+		return cmp.Compare(a.ID, b.ID)
+	})
+	if s.known == nil {
+		s.known = map[string][]*Installed{}
+	}
+	s.known[kind] = found
+	return found, nil
+}
+
+// adopt moves an extension saved when each kind held only one
+// (extensions/<kind>/installed.json and files/) into a folder of its own.
+func (s *Storage) adopt(kind string) error {
+	folder := filepath.Join(s.root, kind)
+	old, err := readInstalled(folder)
+	if err != nil || old == nil {
+		return err
+	}
+	manifest := &Manifest{}
+	if err := json.Unmarshal(old.Manifest, manifest); err != nil || !validID(manifest.ID) {
+		// It cannot be given a folder; leave it where it is, unlisted.
+		return nil //nolint:nilerr // An unreadable old record is skipped, not fatal.
+	}
+	old.ID = manifest.ID
+	record, err := json.Marshal(old)
+	if err != nil {
+		return err
+	}
+	target := filepath.Join(folder, manifest.ID)
+	if err := os.MkdirAll(target, 0o755); err != nil {
+		return err
+	}
+	if err := os.Rename(filepath.Join(folder, filesDir), filepath.Join(target, filesDir)); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(target, installedName), record, 0o644); err != nil {
+		return err
+	}
+	return os.Remove(filepath.Join(folder, installedName))
+}
+
+// readInstalled reads the record in an extension's folder, or nil when there is none.
+func readInstalled(folder string) (*Installed, error) {
+	data, err := os.ReadFile(filepath.Join(folder, installedName))
 	if errors.Is(err, os.ErrNotExist) {
-		return nil, nil //nolint:nilerr // An empty slot is not an error.
+		return nil, nil //nolint:nilerr // No record: no extension here.
 	}
 	if err != nil {
 		return nil, err
@@ -111,39 +210,54 @@ func (s *Storage) read(kind string) (*Installed, error) {
 	return installed, nil
 }
 
-// Remove empties a slot.
-func (s *Storage) Remove(kind string) error {
-	if !ValidKind(kind) {
+// Remove takes one extension away. Removing one that is not there is not an error.
+func (s *Storage) Remove(kind, id string) error {
+	if !ValidKind(kind) || !validID(id) {
 		return nil
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return os.RemoveAll(filepath.Join(s.root, kind))
+	// Settle an old layout first, so the folder asked for is where it would be.
+	if _, err := s.present(kind); err != nil {
+		return err
+	}
+	delete(s.known, kind)
+	return os.RemoveAll(filepath.Join(s.root, kind, id))
 }
 
-// Open opens one file of the extension in a slot. The revision must be the
-// installed one, so an address from before an update is not found.
+// Open opens one file of the extension of this kind that has this revision.
+// A revision belongs to one upload, so an address from before an update, or
+// of an extension since removed, is not found.
 func (s *Storage) Open(kind, revision, name string) (*os.File, os.FileInfo, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	installed, err := s.read(kind)
+	if !ValidKind(kind) {
+		return nil, nil, os.ErrNotExist
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	installed, err := s.present(kind)
 	if err != nil {
 		return nil, nil, err
 	}
 	clean, ok := cleanEntryName(name)
-	if installed == nil || installed.Revision != revision || !ok || skipped(clean) {
+	if !ok || skipped(clean) {
 		return nil, nil, os.ErrNotExist
 	}
-	file, err := os.Open(filepath.Join(s.root, kind, filesDir, filepath.FromSlash(clean)))
-	if err != nil {
-		return nil, nil, err
+	for _, extension := range installed {
+		if extension.Revision != revision {
+			continue
+		}
+		file, err := os.Open(filepath.Join(s.root, kind, extension.ID, filesDir, filepath.FromSlash(clean)))
+		if err != nil {
+			return nil, nil, err
+		}
+		info, err := file.Stat()
+		if err != nil || !info.Mode().IsRegular() {
+			file.Close()
+			return nil, nil, os.ErrNotExist
+		}
+		return file, info, nil
 	}
-	info, err := file.Stat()
-	if err != nil || !info.Mode().IsRegular() {
-		file.Close()
-		return nil, nil, os.ErrNotExist
-	}
-	return file, info, nil
+	return nil, nil, os.ErrNotExist
 }
 
 // cleanEntryName returns a zip entry's name as a relative slash path, and
@@ -197,8 +311,9 @@ func (s *Storage) InstallFrom(kind string, body io.Reader, limit int64) (*Instal
 	return s.Install(kind, upload.Name())
 }
 
-// Install unpacks the zip at zipPath into a slot, replacing what was there.
-// The slot is untouched when the zip is refused.
+// Install unpacks the zip at zipPath as an extension of this kind. It
+// replaces the one with the same id, if there is one, and leaves the others
+// alone. Nothing changes when the zip is refused.
 func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
 	if !ValidKind(kind) {
 		return nil, invalid("unknown kind of extension")
@@ -228,13 +343,25 @@ func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
 	if err != nil {
 		return nil, invalid("manifest.json could not be read")
 	}
-	if err := checkManifest(kind, rawManifest, entries); err != nil {
+	manifest, err := checkManifest(kind, rawManifest, entries)
+	if err != nil {
 		return nil, err
 	}
 
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if err := os.MkdirAll(s.root, 0o755); err != nil {
+	held, err := s.present(kind)
+	if err != nil {
+		return nil, err
+	}
+	replaces := false
+	for _, extension := range held {
+		replaces = replaces || extension.ID == manifest.ID
+	}
+	if !replaces && len(held) >= maxPerKind {
+		return nil, invalid("there are already %d %ss; remove one first", maxPerKind, kind)
+	}
+	if err := os.MkdirAll(filepath.Join(s.root, kind), 0o755); err != nil {
 		return nil, err
 	}
 	incoming, err := os.MkdirTemp(s.root, kind+".incoming-")
@@ -253,6 +380,7 @@ func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
 	}
 	installed := &Installed{
 		Kind:        kind,
+		ID:          manifest.ID,
 		Revision:    revision,
 		Size:        size,
 		Files:       len(entries),
@@ -266,7 +394,8 @@ func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
 	if err := os.WriteFile(filepath.Join(incoming, installedName), record, 0o644); err != nil {
 		return nil, err
 	}
-	target := filepath.Join(s.root, kind)
+	target := filepath.Join(s.root, kind, manifest.ID)
+	delete(s.known, kind)
 	if err := os.RemoveAll(target); err != nil {
 		return nil, err
 	}
@@ -329,11 +458,18 @@ func archiveEntries(files []*zip.File) (map[string]*zip.File, error) {
 	return inner, nil
 }
 
-func checkManifest(kind string, raw []byte, entries map[string]*zip.File) error {
+func checkManifest(kind string, raw []byte, entries map[string]*zip.File) (*Manifest, error) {
 	manifest := &Manifest{}
 	if err := json.Unmarshal(raw, manifest); err != nil {
-		return invalid("manifest.json is not valid JSON")
+		return nil, invalid("manifest.json is not valid JSON")
 	}
+	if err := checkManifestFields(kind, manifest, entries); err != nil {
+		return nil, err
+	}
+	return manifest, nil
+}
+
+func checkManifestFields(kind string, manifest *Manifest, entries map[string]*zip.File) error {
 	if manifest.Kind != kind {
 		if ValidKind(manifest.Kind) {
 			return invalid("this zip is a %s; upload it as the %s", manifest.Kind, manifest.Kind)
@@ -347,6 +483,9 @@ func checkManifest(kind string, raw []byte, entries map[string]*zip.File) error 
 		if len(field[1]) > maxFieldLength {
 			return invalid("the %s in manifest.json is too long", field[0])
 		}
+	}
+	if !validID(manifest.ID) {
+		return invalid("the id in manifest.json may hold only lower-case letters, digits, '-', '_' and '.', and must start with a letter or a digit")
 	}
 	for _, field := range [][2]string{{"stylesheet", manifest.Stylesheet}, {"script", manifest.Script}} {
 		if field[1] == "" {

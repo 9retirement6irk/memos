@@ -37,7 +37,7 @@ import { DrawingActionError, type DrawingContent } from "./drawing";
 import { PageTabs } from "./PageTabs";
 import { linkAt, type SheetLink, TAP_SLOP } from "./pageLinks";
 import { type DrawingPage, type DrawingPagesResult, newPageKey } from "./pages";
-import { type PaintModeHandle, type PaintModeView, paintMode } from "./paintMode";
+import { type PaintModeHandle, type PaintModeView, paintModes } from "./paintMode";
 import { findPaperElement, loadPaper, PAPERS, type PaperId } from "./paper/papers";
 import { DRAWING_HUES, DRAWING_PAPER, useCanvasTheme } from "./useCanvasTheme";
 import { useCanvasZoom, ZoomMenu } from "./ZoomMenu";
@@ -158,7 +158,10 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   const { language } = useTranslation().i18n;
   // Re-renders when an admin installs or removes the plugin.
   useExtensions();
-  const paint = paintMode(language);
+  const paints = paintModes(language);
+  // The mode entered, while one is.
+  const [paintId, setPaintId] = useState<string | null>(null);
+  const paint = paints.find((mode) => mode.id === paintId) ?? null;
   const paintRef = useRef<PaintModeHandle | null>(null);
   const [painting, setPainting] = useState<PaintModeView | null>(null);
   const [paintSounds, setPaintSounds] = useState(true);
@@ -482,7 +485,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     syncHistory();
   };
 
-  const enterPaint = () => {
+  const enterPaint = (id: string) => {
     const canvas = activeCanvas();
     const surface = surfaceRef.current;
     if (!canvas || !surface || isPreparing) return;
@@ -491,6 +494,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     canvas.setSelection([]);
     // One layer pixel is one drawing px; zoomed out, the layer would be larger than the screen.
     if (canvas.getViewport().zoom < 1) canvas.zoomTo(1);
+    setPaintId(id);
     setPainting({ ...canvas.getViewport(), width: surface.clientWidth, height: surface.clientHeight });
   };
 
@@ -777,12 +781,27 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
       {paperControl}
     </>
   );
-  const paintIcon = paint?.iconUrl ? (
-    <span aria-hidden className="mu-icon block rounded-mu-sm bg-cover bg-center" style={{ backgroundImage: `url(${paint.iconUrl})` }} />
-  ) : (
-    <PaintbrushIcon />
-  );
-  const paintEnter = <IconAction size={size} label={paint?.name ?? ""} icon={paintIcon} disabled={isPreparing} onClick={enterPaint} />;
+  // A way into each plugin's paint mode.
+  const paintEnter = paints.map((mode) => (
+    <IconAction
+      key={mode.id}
+      size={size}
+      label={mode.name}
+      icon={
+        mode.iconUrl ? (
+          <span
+            aria-hidden
+            className="mu-icon block rounded-mu-sm bg-cover bg-center"
+            style={{ backgroundImage: `url(${mode.iconUrl})` }}
+          />
+        ) : (
+          <PaintbrushIcon />
+        )
+      }
+      disabled={isPreparing}
+      onClick={() => enterPaint(mode.id)}
+    />
+  ));
   const paintControls = (
     <>
       {isWide ? (
@@ -990,7 +1009,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
                 {historyControls}
                 <Divider />
                 {viewControls}
-                {paint && (
+                {paints.length > 0 && (
                   <>
                     <Divider />
                     {paintEnter}
@@ -1031,7 +1050,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
               <FloatingRow edge="bottom" className="bottom-[calc(72px+env(safe-area-inset-bottom))] items-center justify-between">
                 <FloatingAction>{zoomMenu}</FloatingAction>
                 {pageTabs}
-                {paint && <FloatingBar>{paintEnter}</FloatingBar>}
+                {paints.length > 0 && <FloatingBar>{paintEnter}</FloatingBar>}
               </FloatingRow>
             </>
           )}

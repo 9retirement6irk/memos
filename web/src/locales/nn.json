@@ -1529,7 +1529,6 @@
       "plugin-help": "Legg til ein funksjon, til dømes ein målemodus for teikningar.",
       "none": "Ingenting installert",
       "upload": "Last opp zip",
-      "replace": "Byt ut",
       "remove": "Fjern",
       "installed": "{{name}} er installert.",
       "removed": "{{name}} vart fjerna."

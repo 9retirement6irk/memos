@@ -1351,7 +1351,6 @@
       "plugin-help": "Menambahkan fitur, misalnya mode cat untuk gambar.",
       "none": "Belum ada yang terpasang",
       "upload": "Unggah zip",
-      "replace": "Ganti",
       "remove": "Hapus",
       "installed": "{{name}} terpasang.",
       "removed": "{{name}} dihapus."
