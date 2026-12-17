@@ -120,12 +120,12 @@ func (s *Storage) List(kind string) ([]*Installed, error) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	return s.list(kind)
+	return s.present(kind)
 }
 
-// list reads the kind's folder, or answers from what the last read found.
+// present reads the kind's folder, or answers from what the last read found.
 // The caller holds the lock.
-func (s *Storage) list(kind string) ([]*Installed, error) {
+func (s *Storage) present(kind string) ([]*Installed, error) {
 	if known, ok := s.known[kind]; ok {
 		return known, nil
 	}
@@ -218,7 +218,7 @@ func (s *Storage) Remove(kind, id string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	// Settle an old layout first, so the folder asked for is where it would be.
-	if _, err := s.list(kind); err != nil {
+	if _, err := s.present(kind); err != nil {
 		return err
 	}
 	delete(s.known, kind)
@@ -234,7 +234,7 @@ func (s *Storage) Open(kind, revision, name string) (*os.File, os.FileInfo, erro
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	installed, err := s.list(kind)
+	installed, err := s.present(kind)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -350,7 +350,7 @@ func (s *Storage) Install(kind, zipPath string) (*Installed, error) {
 
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	present, err := s.list(kind)
+	present, err := s.present(kind)
 	if err != nil {
 		return nil, err
 	}
