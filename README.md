@@ -142,6 +142,10 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
 - **Paint modes:** a plugin can add its own set of paint tools to the sheet (see
   [Themes and plugins from zip files](#themes-and-plugins-from-zip-files)). What you paint is
   added to the drawing when you leave the mode.
+- **Sounds on pages:** a sound a paint mode puts on a page (a recording, or one from its library)
+  is saved beside the drawing as an audio file named after it, such as
+  `drawing-20261218-213800.sound.webm`. It plays in the memo like a voice note and comes back
+  when you edit the drawing. A page left with no sound takes its file out of the memo.
 
 - **GZreader's writing tools:** a drawing made on a Kindle with
   [GZreader](https://github.com/9retirement6irk/GZreader) looks in the viewer and the drawing
@@ -153,7 +157,8 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
 
   The lines still move, resize and erase like any other stroke.
 
-Each page is still an ordinary `.canvas.png` attachment, so stock Memos shows every drawing.
+Each page is still an ordinary `.canvas.png` attachment, and its sound an ordinary audio file, so
+stock Memos shows every drawing and plays every sound.
 
 ### Inline PDFs
 

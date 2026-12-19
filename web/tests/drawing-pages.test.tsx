@@ -206,6 +206,41 @@ describe("DrawingSheet with pages", () => {
     expect(handleFor(pageLabel(1)).exportPng).not.toHaveBeenCalled();
   });
 
+  it("names pages saved in the same second apart", async () => {
+    const onDone = vi.fn();
+    render(
+      <DrawingSheet
+        mode="edit"
+        pages={[
+          { key: "a", content: { scene } },
+          { key: "b", content: { scene } },
+        ]}
+        initialPage="a"
+        onDone={onDone}
+        onClose={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "editor.drawing.page 2" }));
+    await screen.findByRole("img", { name: pageLabel(2) });
+    act(() => {
+      handleFor(pageLabel(1)).dirty = true;
+      handleFor(pageLabel(2)).dirty = true;
+    });
+
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 11, 18, 21, 38, 0) });
+    try {
+      fireEvent.click(screen.getByRole("button", { name: /^common\.(add|save)$/ }));
+      await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    } finally {
+      vi.useRealTimers();
+    }
+    const { files } = onDone.mock.calls[0][0] as { files: { key: string; file: File }[] };
+    expect(files.map((item) => [item.key, item.file.name])).toEqual([
+      ["a", "drawing-20261218-213800.canvas.png"],
+      ["b", "drawing-20261218-213800-2.canvas.png"],
+    ]);
+  });
+
   it("adds a page after the last page when the last page is on show", async () => {
     const onDone = vi.fn();
     render(

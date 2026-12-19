@@ -93,6 +93,11 @@ required by ownership. The editor's own save uploads pending files. An owned sav
 its attachment name and links. Input is frozen before export until the host accepts or rejects it. Retries retain acknowledged
 uploads in memory and finish the remaining bind or timestamp update; partial failures show an exception icon and tooltip.
 
+A page's sound, which a plugin's paint mode can give it, is an audio file beside its drawing, named after it
+(`DrawingSheet/sound.ts`). `useDrawing` hands the sheet each page's sound and saves it back with the page's new drawing: a
+pending sound file is swapped, a saved one is replaced through `LocalFile.replaces` (or, when someone else uploaded it, left
+alone with the new sound added after the drawing), and a page left without a sound removes its file from the draft.
+
 This first release has no Memos markup-draft UI or persistence. **Close** confirms discarding unsaved changes; it does not retain a
 recoverable markup. There is no Continue entry, no markup-dependent memo-save blocker, and no permanent More/Download/Discard menu.
 Normal states add no copy or badges to the canvas. Viewing and editing share one dialog and Canvas instance, retaining the visible content, pan and zoom across mode changes. Both modes keep a ghost X at the top left and the current action at the top right, without bordered action containers or a visible mode heading. A live zoom percentage opens the same four-action zoom menu in both modes (zoom in, zoom out, fit, reset to 100%). The trigger stays at the bottom left, above the phone tools bar and clear of the safe area. Editing adds the tools bar at the top center on desktop and at the bottom on phones. Available phone Undo/Redo actions follow X as quiet ghost icons; unavailable history actions are omitted. Returning to view focuses Edit; discarding restores the accepted scene.

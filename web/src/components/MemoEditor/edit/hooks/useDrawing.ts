@@ -3,8 +3,11 @@ import {
   type DrawingContent,
   type DrawingPage,
   type DrawingPagesResult,
+  drawingSoundFile,
   fetchDrawingFile,
+  fetchDrawingSound,
   isDrawingFilename,
+  isDrawingSoundOf,
   isNewPageKey,
   newPageKey,
   placeNewPages,
@@ -40,10 +43,37 @@ interface DraftDrawing {
   /** The page's key: the draft file's preview URL, or the saved attachment's name. */
   key: string;
   target: PageTarget;
+  /** The page's sound in the draft, saved beside its drawing under the drawing's name. */
+  sound?: DraftSound;
 }
+
+/**
+ * A drawing's sound in the draft: a new file (which may itself be waiting to upload over a saved
+ * sound), or a saved attachment with nothing waiting to upload over it.
+ */
+type DraftSound = { kind: "local"; localFile: LocalFile } | { kind: "attachment"; attachment: Attachment };
 
 /** The key a drawing holds in the draft's attachment order. */
 const orderKeyOf = (target: PageTarget): string => (target.kind === "local" ? localFileOrderKey(target.localFile) : target.attachment.name);
+
+/** The name a page's drawing has in the draft, which its sound is named after. */
+const drawingNameOf = (target: PageTarget): string => (target.kind === "local" ? target.localFile.file.name : target.attachment.filename);
+
+/** The sound saved with the drawing named `drawingName` in the draft. */
+const draftSound = (state: EditorState, drawingName: string): DraftSound | undefined => {
+  const local = state.localFiles.find((localFile) => isDrawingSoundOf(localFile.file.name, drawingName));
+  if (local) return { kind: "local", localFile: local };
+  // A saved file with an upload waiting to go over it is that upload's, under the upload's name.
+  const replaced = new Set(state.localFiles.flatMap((localFile) => (localFile.replaces ? [localFile.replaces] : [])));
+  const saved = state.metadata.attachments.find(
+    (attachment) => !attachment.externalLink && !replaced.has(attachment.name) && isDrawingSoundOf(attachment.filename, drawingName),
+  );
+  return saved ? { kind: "attachment", attachment: saved } : undefined;
+};
+
+/** Reads a page's sound for the sheet: the draft file itself, or the saved file downloaded. */
+const readDraftSound = async (sound: DraftSound | undefined, signal: AbortSignal): Promise<Blob | null> =>
+  !sound ? null : sound.kind === "local" ? sound.localFile.file : fetchDrawingSound(sound.attachment, signal);
 
 /**
  * The draft's drawings in its attachment order. A saved drawing with an edit waiting to
@@ -64,8 +94,9 @@ const draftDrawings = (state: EditorState, currentUser: User | undefined): Draft
   const fresh = state.localFiles
     .filter((localFile) => !localFile.replaces && isDrawingFilename(localFile.file.name))
     .map((localFile): DraftDrawing => ({ key: localFile.previewUrl, target: { kind: "local", localFile } }));
+  const withSounds = [...saved, ...fresh].map((drawing) => ({ ...drawing, sound: draftSound(state, drawingNameOf(drawing.target)) }));
   return sortByOrder(
-    [...saved, ...fresh],
+    withSounds,
     (drawing) => [orderKeyOf(drawing.target)],
     effectiveOrder(state.attachmentOrder, attachments, state.localFiles),
   );
@@ -81,6 +112,11 @@ const draftDrawings = (state: EditorState, currentUser: User | undefined): Draft
  * draft; a saved attachment stays, and the edit is a local file that replaces its content on
  * save (the attachment keeps its name, so links to it keep working). A new page lands in the
  * draft's order right after the page before it.
+ *
+ * A page's sound, which a paint mode may give it, is an audio file beside its drawing, named after
+ * it (DrawingSheet/sound.ts). An edited page's sound follows its drawing under the drawing's new
+ * name: swapped in the draft, uploaded over the saved sound, or added right after the drawing; a
+ * page left without a sound drops the one it had.
  */
 export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
   const t = useTranslate();
@@ -98,14 +134,15 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
 
   useEffect(() => () => request.current?.abort(), []);
 
-  const toPage = useCallback(({ key, target }: DraftDrawing, content?: DrawingContent): DrawingPage => {
+  const toPage = useCallback(({ key, target, sound }: DraftDrawing, content?: DrawingContent): DrawingPage => {
     const read = async (signal: AbortSignal) => {
       const file = target.kind === "local" ? target.localFile.file : await fetchDrawingFile(target.attachment, { signal });
       const result = await readDrawing(file);
       if (!result.scene) pictures.current.add(key);
       return result;
     };
-    return content ? { key, content } : { key, load: read };
+    const loadSound = (signal: AbortSignal) => readDraftSound(sound, signal);
+    return content ? { key, content, loadSound } : { key, load: read, loadSound };
   }, []);
 
   /** Opens the sheet on the draft's drawings, with `initial` as the page on show. */
@@ -146,12 +183,13 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
         if (controller.signal.aborted) return;
         const drawings = draftDrawings(getState(), currentUser);
         // A drawing the draft no longer lists (removed while it downloaded) still opens, as a page of its own.
-        const opened = drawings.find((drawing) => drawing.key === sourceId) ?? {
+        const opened: DraftDrawing = drawings.find((drawing) => drawing.key === sourceId) ?? {
           key: sourceId,
           target:
             source.kind === "local"
               ? { kind: "local", localFile: source.localFile }
               : { kind: "attachment", attachment: source.attachment, canReplace: canManageAttachment(source.attachment, currentUser) },
+          sound: draftSound(getState(), source.kind === "local" ? source.localFile.file.name : source.attachment.filename),
         };
         const isDrawing = isDrawingFilename(source.kind === "local" ? source.localFile.file.name : source.attachment.filename);
         // An ordinary image opened to mark up is the sheet's only page: it is not one of the draft's drawings.
@@ -179,17 +217,23 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
         let localFiles = [...state.localFiles];
         // The order keys that changed: a swapped draft file is a new preview URL.
         const renamed = new Map<string, string>();
-        // Files that join the draft as new attachments, by the page they belong after.
-        const added = new Map<string, string>();
-        for (const { key, file } of files) {
+        // Files that join the draft as new attachments, by the page they belong after: its drawing, then its sound.
+        const added = new Map<string, string[]>();
+        const addAfter = (key: string, previewUrl: string) => added.set(key, [...(added.get(key) ?? []), previewUrl]);
+        // Saved sounds a page no longer has: they leave the memo with the save.
+        const removed = new Set<string>();
+        for (const { key, file, sound } of files) {
           const localFile = toLocalFile(file);
           const target = targets.current.get(key);
           // A draft file removed from the draft while its page was open has no place to go back to.
           const gone = target?.kind === "local" && !localFiles.some((item) => item.previewUrl === target.localFile.previewUrl);
+          // The edit takes the drawing's place, and the sound that went with the drawing.
+          let inPlace = true;
           if (!target || gone || isNewPageKey(key) || pictures.current.has(key)) {
             // A new page, a drawing over a picture, or an edit whose draft file is gone: a new file.
             localFiles.push(localFile);
-            added.set(key, localFile.previewUrl);
+            addAfter(key, localFile.previewUrl);
+            inPlace = false;
           } else if (target.kind === "local") {
             // A file that is itself an edit of a saved drawing stays one, and keeps that drawing's place.
             const previous = target.localFile;
@@ -207,20 +251,51 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
             // An edit of a drawing the user may not replace (someone else uploaded it, and only
             // they or an admin may remove it): the edit joins the memo beside it.
             localFiles.push(localFile);
-            added.set(key, localFile.previewUrl);
+            addAfter(key, localFile.previewUrl);
+            inPlace = false;
+          }
+
+          // The page's sound goes with its drawing, named after the drawing's new file. A sound
+          // the sheet could not read is left as it was.
+          if (sound === undefined) continue;
+          const soundFile = sound ? toLocalFile(drawingSoundFile(sound, file.name)) : undefined;
+          // A drawing left beside the edit keeps its own sound.
+          const previous = inPlace && target ? draftSound(state, drawingNameOf(target)) : undefined;
+          if (previous?.kind === "local") {
+            const old = previous.localFile;
+            if (soundFile) {
+              // Swapped in place, still uploading over the saved sound it was to replace, if any.
+              localFiles = localFiles.map((item) =>
+                item.previewUrl === old.previewUrl ? { ...soundFile, replaces: item.replaces } : item,
+              );
+              if (!old.replaces) renamed.set(old.previewUrl, soundFile.previewUrl);
+            } else {
+              localFiles = localFiles.filter((item) => item.previewUrl !== old.previewUrl);
+              if (old.replaces) removed.add(old.replaces);
+            }
+          } else if (previous?.kind === "attachment" && canManageAttachment(previous.attachment, currentUser)) {
+            // The saved sound keeps its place and uploads the new one over it, or leaves the memo.
+            if (soundFile) localFiles.push({ ...soundFile, replaces: previous.attachment.name });
+            else removed.add(previous.attachment.name);
+          } else if (soundFile) {
+            // A first sound, or a sound only someone else may change: a new file after the drawing.
+            localFiles.push(soundFile);
+            addAfter(key, soundFile.previewUrl);
           }
         }
         dispatch(actions.setLocalFiles(localFiles));
+        if (removed.size > 0) {
+          dispatch(actions.setMetadata({ attachments: state.metadata.attachments.filter((attachment) => !removed.has(attachment.name)) }));
+        }
 
         if (added.size > 0 || (renamed.size > 0 && state.attachmentOrder.length > 0)) {
           // The sheet's pages as order keys, each added file right after the page it belongs to.
           const pageKeys = pageOrder.flatMap((key) => {
             const target = targets.current.get(key);
             const own = target && !isNewPageKey(key) ? [renamed.get(orderKeyOf(target)) ?? orderKeyOf(target)] : [];
-            const extra = added.get(key);
-            return extra ? [...own, extra] : own;
+            return [...own, ...(added.get(key) ?? [])];
           });
-          const addedKeys = new Set(added.values());
+          const addedKeys = new Set(Array.from(added.values()).flat());
           const current = effectiveOrder(state.attachmentOrder, state.metadata.attachments, state.localFiles).map(
             (key) => renamed.get(key) ?? key,
           );
@@ -229,7 +304,7 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
       }
       setSession(undefined);
     },
-    [actions, dispatch, getState, toLocalFile],
+    [actions, currentUser, dispatch, getState, toLocalFile],
   );
 
   return { session, opening, openNew, openExisting, close, done };

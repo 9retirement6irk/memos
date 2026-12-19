@@ -13,6 +13,7 @@ Don't reopen these without being asked.
 - **An unreadable page is no text.** The file reader must return nothing, never the AI's explanation. (December 2026)
 - **Speech conversion is not Memos' job.** Memos sends recordings to the transcription server untouched; converting formats belongs to a proxy in front of that server. (December 2026)
 - **Aero and Kid Pix are not in this repository.** They are a theme zip and a plugin zip, uploaded in Settings → System → Extensions and built from the owner's private repositories. Don't bring their files, or any other third-party pictures, fonts or sounds, back into the repository. (December 2026)
+- **A drawing's sound is an audio attachment beside it,** named after the drawing (`drawing-….sound.webm`), so it plays in the memo like any recording and the paint mode gets it back on Edit. A sound picked from Kid Pix's library is saved as a copy; Kid Pix's My Sounds stay with the session and are not saved anywhere. (December 2026)
 - **Extensions live in the data folder, not the database.** A zip is unpacked under `<data>/extensions`; the list is read from the files. (December 2026)
 - **GZreader reads the extension routes without signing in** (the list, then the Kid Pix plugin's files by `kind` and `revision`). Keep `GET /api/extensions`, each entry's `kind`, `revision` and `manifest.id`, and the files address as they are. (December 2026)
 
@@ -24,6 +25,7 @@ Don't reopen these without being asked.
 - **An extension upload is one request of up to 256 MB.** A reverse proxy with a smaller body limit refuses it before Memos sees it. (December 2026)
 - **Fork features still check "creator or instance admin"** (`isCreatorOrInstanceAdmin`): editing drawings, PDF markup, flashcards, transcribing a recording. Upstream now lets Space admins manage shared memos (`useCanManageMemo`); the fork's features were not opened up to them. (December 2026)
 - **Database-stored attachments:** the drawing reader notices an edit by the file's storage path and size. With attachments kept in the database there is no path, so an edit that leaves the size unchanged is missed. (December 2026)
+- **A drawing saved under a new name by another app loses its sound.** The pair is matched by name, and only this app renames the sound along with the drawing. A sound left behind stays in the memo as a recording of its own. (December 2026)
 - **Tests that fail now and then** are listed under "CI on this fork" in the guide. Nobody has found their cause.
 
 ## Dead ends

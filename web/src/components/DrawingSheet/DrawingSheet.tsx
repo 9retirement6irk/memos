@@ -39,6 +39,7 @@ import { linkAt, type SheetLink, TAP_SLOP } from "./pageLinks";
 import { type DrawingPage, type DrawingPagesResult, newPageKey } from "./pages";
 import { type PaintModeHandle, type PaintModeView, paintModes } from "./paintMode";
 import { findPaperElement, loadPaper, PAPERS, type PaperId } from "./paper/papers";
+import { uniqueDrawingFilename } from "./sound";
 import { DRAWING_HUES, DRAWING_PAPER, useCanvasTheme } from "./useCanvasTheme";
 import { useCanvasZoom, ZoomMenu } from "./ZoomMenu";
 // GZreader's pencil, fountain pen, marker, highlighter and shader draw as on the Kindle, in the sheet and the viewer.
@@ -85,10 +86,17 @@ export interface DrawingSheetProps {
   commitLabel?: Translations;
   /**
    * The finished drawings: each page that changed, and each added page drawn on, as a PNG with
-   * its scene embedded, named `drawing-YYYYMMDD-HHMMSS.canvas.png`, with the sheet's page order.
+   * its scene embedded, named `drawing-YYYYMMDD-HHMMSS.canvas.png` (pages saved in the same second
+   * numbered from `-2`), with the sheet's page order.
    * A promise keeps Done busy until it settles; a rejection keeps the sheet open to retry.
    */
   onDone: (result: DrawingPagesResult) => void | Promise<void>;
+  /**
+   * The host keeps a sound with each page (`DrawingPage.loadSound`, `sound.ts`): a paint mode is
+   * handed the page's sound and may change it, and Done brings each changed page's sound back
+   * with its drawing. Without it a paint mode's sounds are not saved.
+   */
+  sounds?: boolean;
   onClose: () => void;
   /**
    * The tap targets on a page (a PDF's links, under writing on it), read when the page is first
@@ -120,7 +128,16 @@ const PaintModeFailed = ({ onFail }: { onFail: () => void }) => {
   return null;
 };
 
-const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onDone, onClose, pageLinks }: DrawingSheetProps) => {
+const DrawingSheet = ({
+  mode,
+  pages: initialPages,
+  initialPage,
+  commitLabel,
+  onDone,
+  onClose,
+  pageLinks,
+  sounds = false,
+}: DrawingSheetProps) => {
   const t = useTranslate();
   const isWide = useMediaQuery("sm");
   // Small controls on a desktop; a phone keeps the 32px ones, 44px apart, for touch.
@@ -166,6 +183,16 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   const [painting, setPainting] = useState<PaintModeView | null>(null);
   const [paintSounds, setPaintSounds] = useState(true);
   const [isLeavingPaint, setIsLeavingPaint] = useState(false);
+  // The page's sound the layer was given; undefined when there is none to save.
+  const [paintSound, setPaintSound] = useState<Blob | null | undefined>(undefined);
+  // The page's sound is being read before the mode opens.
+  const [isEnteringPaint, setIsEnteringPaint] = useState(false);
+  // With `sounds`: each page's sound as the host gave it, read when the page is first shown
+  // (undefined when it could not be read), and as a paint mode left it, for the pages it changed.
+  const soundReads = useRef(new Map<string, Promise<Blob | null | undefined>>());
+  const soundsRead = useRef(new Map<string, Blob | null | undefined>());
+  const changedSounds = useRef(new Map<string, Blob | null>());
+  const soundRequests = useRef(new AbortController());
   // Photos from Immich, offered only to a user who has connected it in Settings.
   const { data: immichConnection } = useImmichConnection();
   const immichAvailable = Boolean(immichConnection?.configured);
@@ -251,10 +278,47 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
   });
   useEffect(() => {
     const pending = loads.current;
+    const reads = soundReads.current;
+    const soundRequest = new AbortController();
+    soundRequests.current = soundRequest;
     return () => {
       for (const controller of pending.values()) controller.abort();
+      soundRequest.abort();
+      // A read cut short is read again if the sheet mounts again.
+      reads.clear();
     };
   }, []);
+
+  /** The page's sound as the host gave it, read once. Undefined when it could not be read, or the sheet keeps none. */
+  const readSound = (key: string): Promise<Blob | null | undefined> => {
+    if (!sounds) return Promise.resolve(undefined);
+    let read = soundReads.current.get(key);
+    if (!read) {
+      const { signal } = soundRequests.current;
+      const page = pages.find((item) => item.key === key);
+      read = (page?.loadSound?.(signal) ?? Promise.resolve(null)).catch((error) => {
+        if (!signal.aborted) console.error(error);
+        return undefined;
+      });
+      soundReads.current.set(key, read);
+      read.then((sound) => {
+        if (soundReads.current.get(key) === read) soundsRead.current.set(key, sound);
+      });
+    }
+    return read;
+  };
+
+  /** The page's sound now: as a paint mode left it, or as the host gave it. */
+  const soundOf = (key: string): Promise<Blob | null | undefined> =>
+    changedSounds.current.has(key) ? Promise.resolve(changedSounds.current.get(key)) : readSound(key);
+
+  /** A paint mode left the page with a sound other than the one it had. */
+  const soundChanged = (key: string) => changedSounds.current.has(key) && changedSounds.current.get(key) !== soundsRead.current.get(key);
+
+  // A page's sound is read with the page, so the paint mode opens on it at once.
+  useEffect(() => {
+    if (sounds) void readSound(activeKey);
+  });
 
   const showPage = (key: string) => {
     if (key === activeRef.current || painting) return;
@@ -485,17 +549,32 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     syncHistory();
   };
 
-  const enterPaint = (id: string) => {
+  const enterPaint = async (id: string) => {
+    if (!activeCanvas() || !surfaceRef.current || isPreparing || isEnteringPaint) return;
+    // The layer opens with the page's sound, read when the page was first shown.
+    const key = activeRef.current;
+    setIsEnteringPaint(true);
+    const sound = await soundOf(key).finally(() => setIsEnteringPaint(false));
     const canvas = activeCanvas();
     const surface = surfaceRef.current;
-    if (!canvas || !surface || isPreparing) return;
+    // Another page was shown meanwhile.
+    if (!canvas || !surface || activeRef.current !== key) return;
     // Text still being typed is part of the drawing, and handles are not part of the picture.
     canvas.commitText();
     canvas.setSelection([]);
     // One layer pixel is one drawing px; zoomed out, the layer would be larger than the screen.
     if (canvas.getViewport().zoom < 1) canvas.zoomTo(1);
+    setPaintSound(sound);
     setPaintId(id);
     setPainting({ ...canvas.getViewport(), width: surface.clientWidth, height: surface.clientHeight });
+  };
+
+  /** Takes the page's sound back from the layer, noting it when the layer changed it. */
+  const takePaintSound = async () => {
+    const layer = paintRef.current;
+    if (paintSound === undefined || !layer?.takeSound) return;
+    const sound = await layer.takeSound();
+    if (sound !== paintSound) changedSounds.current.set(activeRef.current, sound);
   };
 
   /**
@@ -526,6 +605,8 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     if (isLeavingPaint) return;
     setIsLeavingPaint(true);
     try {
+      // The sound first: when it fails, no paint has gone into the drawing yet to go in twice.
+      await takePaintSound();
       await addPaintToDrawing();
       setPainting(null);
       syncHistory();
@@ -547,7 +628,11 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
 
   // Cancel, Escape and the system back gesture all ask first when any page has changes.
   const requestClose = () => {
-    if (Array.from(canvases.current.values()).some((canvas) => canvas.isDirty()) || paintRef.current?.hasPaint()) {
+    if (
+      Array.from(canvases.current.values()).some((canvas) => canvas.isDirty()) ||
+      paintRef.current?.hasPaint() ||
+      Array.from(changedSounds.current.keys()).some(soundChanged)
+    ) {
       setDiscardOpen(true);
       return;
     }
@@ -560,30 +645,43 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
     for (const canvas of canvases.current.values()) canvas.commitText();
     setIsExporting(true);
     try {
-      // Paint still on the layer is part of the drawing.
+      // Paint still on the layer is part of the drawing, and the page's sound is the layer's.
       if (painting) {
+        await takePaintSound();
         await addPaintToDrawing();
         setPainting(null);
       }
-      // A page never shown, or shown and left as it was, keeps its file. An added page left blank is dropped.
+      // A page never shown, or shown and left as it was, keeps its file. An added page left blank
+      // is dropped, unless it was given a sound.
       const changed = pages.flatMap((page) => {
         const canvas = canvases.current.get(page.key);
-        return canvas?.isDirty() ? [{ key: page.key, canvas }] : [];
+        return canvas && (canvas.isDirty() || soundChanged(page.key)) ? [{ key: page.key, canvas }] : [];
       });
       const files: DrawingPagesResult["files"] = [];
+      const names = new Set<string>();
       for (const { key, canvas } of changed) {
         const blob = await canvas.exportPng();
-        files.push({ key, file: new File([blob], drawingFileName(), { type: "image/png" }) });
+        const name = uniqueDrawingFilename(drawingFileName(), names);
+        names.add(name);
+        const file = new File([blob], name, { type: "image/png" });
+        // The drawing is saved under a new name, so its sound goes with it, changed or not.
+        files.push(sounds ? { key, file, sound: await soundOf(key) } : { key, file });
       }
       await onDone({ order: pages.map((page) => page.key), files });
       // Only once Done went through: after a failed save, Cancel still asks before discarding.
       // The host may have closed the sheet already, and a canvas that has unmounted refuses the
       // call: nothing is left to mark, and the save did go through.
-      for (const { canvas } of changed) {
+      for (const { key, canvas } of changed) {
         try {
           canvas.markSaved();
         } catch {
           // Unmounted with the sheet.
+        }
+        if (changedSounds.current.has(key)) {
+          const sound = changedSounds.current.get(key) ?? null;
+          soundsRead.current.set(key, sound);
+          soundReads.current.set(key, Promise.resolve(sound));
+          changedSounds.current.delete(key);
         }
       }
     } catch (error) {
@@ -798,7 +896,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
           <PaintbrushIcon />
         )
       }
-      disabled={isPreparing}
+      disabled={isPreparing || isEnteringPaint}
       onClick={() => enterPaint(mode.id)}
     />
   ));
@@ -985,6 +1083,7 @@ const DrawingSheet = ({ mode, pages: initialPages, initialPage, commitLabel, onD
                   // Only the page on show is under the paint; hidden pages keep their canvases too.
                   backdropSources={() => Array.from(surfaceRef.current?.querySelectorAll("[data-drawing-page='shown'] canvas") ?? [])}
                   language={language}
+                  sound={paintSound}
                 />
               </Suspense>
             </ErrorBoundary>

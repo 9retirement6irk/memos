@@ -532,6 +532,7 @@ export const EditSession: React.FC<EditSessionProps> = ({
             initialPage={drawing.session.initialPage}
             onDone={drawing.done}
             onClose={drawing.close}
+            sounds
           />
         </Suspense>
       )}

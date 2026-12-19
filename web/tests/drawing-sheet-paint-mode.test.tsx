@@ -49,10 +49,17 @@ let layerProps: PaintModeLayerProps | null = null;
 let tiles: Awaited<ReturnType<PaintModeHandle["takeTiles"]>> = [];
 const takeTiles = vi.fn(async (_maxSide: number) => tiles);
 const addPictures = vi.fn(async (_files: readonly File[]) => 0);
+// The sound the layer leaves the page with; undefined keeps the one it was given.
+let soundTaken: Blob | null | undefined;
+const takeSound = vi.fn(async () => (soundTaken === undefined ? (layerProps?.sound ?? null) : soundTaken));
 // The plugin's script is not fetched: the sheet gets this layer in its place.
 const Layer = (props: PaintModeLayerProps & { ref?: Ref<PaintModeHandle> }) => {
   layerProps = props;
-  useImperativeHandle(props.ref, () => ({ hasPaint: () => tiles.length > 0, takeTiles, addPictures }), []);
+  useImperativeHandle(
+    props.ref,
+    () => ({ hasPaint: () => tiles.length > 0 || soundTaken !== undefined, takeTiles, addPictures, takeSound }),
+    [],
+  );
   return <div data-testid="paint-layer" />;
 };
 const loadPlugin = vi.fn(async () => ({ paintMode: { Layer } }));
@@ -86,8 +93,10 @@ beforeEach(() => {
   nextId = 0;
   layerProps = null;
   tiles = [];
+  soundTaken = undefined;
   viewport = { zoom: 2, scrollX: 30, scrollY: -10 };
   takeTiles.mockClear();
+  takeSound.mockClear();
   handle.isDirty.mockReturnValue(false);
 });
 
@@ -242,5 +251,133 @@ describe("DrawingSheet in a plugin's paint mode", () => {
     // The second mode's own room on the left, and no sound switch: it makes no sounds.
     expect(screen.getByRole("button", { name: "common.close" }).closest<HTMLElement>("[style]")?.style.left).toBe("30px");
     expect(screen.queryByRole("button", { name: "editor.drawing.paint-mode-sounds" })).toBeNull();
+  });
+});
+
+describe("DrawingSheet keeping each page's sound", () => {
+  const recorded = new Blob(["recorded"], { type: "audio/webm" });
+  const chosen = new Blob(["chosen"], { type: "audio/mp4" });
+  const done = () => fireEvent.click(screen.getByRole("button", { name: /^common\.(add|save)$/ }));
+  const leave = async () => {
+    fireEvent.click(screen.getByRole("button", { name: "editor.drawing.paint-mode-exit" }));
+    await waitFor(() => expect(screen.queryByTestId("paint-layer")).toBeNull());
+  };
+
+  it("hands the layer the page's sound, and brings a new one back with the page at Done", async () => {
+    const onDone = vi.fn();
+    const loadSound = vi.fn(async () => recorded);
+    render(<DrawingSheet mode="edit" pages={[{ key: "p1", loadSound }]} initialPage="p1" onDone={onDone} onClose={vi.fn()} sounds />);
+    await enterPaint();
+    expect(layerProps?.sound).toBe(recorded);
+
+    soundTaken = chosen;
+    done();
+
+    // A new sound is a change to the page, though nothing was drawn on it.
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    const [{ files }] = onDone.mock.calls[0];
+    expect(files).toEqual([{ key: "p1", file: expect.any(File), sound: chosen }]);
+    expect(files[0].file.name).toMatch(/^drawing-\d{8}-\d{6}\.canvas\.png$/);
+    expect(loadSound).toHaveBeenCalledTimes(1);
+  });
+
+  it("saves nothing for a sound the layer left as it was", async () => {
+    const onDone = vi.fn();
+    render(
+      <DrawingSheet
+        mode="edit"
+        pages={[{ key: "p1", loadSound: async () => recorded }]}
+        initialPage="p1"
+        onDone={onDone}
+        onClose={vi.fn()}
+        sounds
+      />,
+    );
+    await enterPaint();
+    await leave();
+    expect(takeSound).toHaveBeenCalledTimes(1);
+
+    done();
+
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    expect(onDone.mock.calls[0][0].files).toEqual([]);
+  });
+
+  it("brings an edited page's sound along, for the drawing's new name", async () => {
+    handle.isDirty.mockReturnValue(true);
+    const onDone = vi.fn();
+    render(
+      <DrawingSheet
+        mode="edit"
+        pages={[{ key: "p1", loadSound: async () => recorded }]}
+        initialPage="p1"
+        onDone={onDone}
+        onClose={vi.fn()}
+        sounds
+      />,
+    );
+
+    done();
+
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    expect(onDone.mock.calls[0][0].files).toEqual([{ key: "p1", file: expect.any(File), sound: recorded }]);
+  });
+
+  it("asks before discarding a sound that is not saved yet", async () => {
+    const onClose = vi.fn();
+    render(<DrawingSheet mode="edit" pages={[{ key: "p1" }]} initialPage="p1" onDone={vi.fn()} onClose={onClose} sounds />);
+    await enterPaint();
+    // A page without a sound is given none to change.
+    expect(layerProps?.sound).toBeNull();
+    soundTaken = chosen;
+    await leave();
+
+    fireEvent.click(screen.getByRole("button", { name: "common.close" }));
+
+    expect(onClose).not.toHaveBeenCalled();
+    expect(await screen.findByText("editor.drawing.discard-edit-title")).toBeInTheDocument();
+  });
+
+  it("leaves a sound it could not read as it was", async () => {
+    handle.isDirty.mockReturnValue(true);
+    const onDone = vi.fn();
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    render(
+      <DrawingSheet
+        mode="edit"
+        pages={[{ key: "p1", loadSound: async () => Promise.reject(new Error("offline")) }]}
+        initialPage="p1"
+        onDone={onDone}
+        onClose={vi.fn()}
+        sounds
+      />,
+    );
+    await enterPaint();
+    // The layer is told there is no sound to keep, and is not asked for one.
+    expect(layerProps?.sound).toBeUndefined();
+    await leave();
+    expect(takeSound).not.toHaveBeenCalled();
+
+    done();
+
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    expect(onDone.mock.calls[0][0].files).toEqual([{ key: "p1", file: expect.any(File), sound: undefined }]);
+    expect("sound" in onDone.mock.calls[0][0].files[0]).toBe(true);
+    error.mockRestore();
+  });
+
+  it("keeps no sound for a host that keeps none", async () => {
+    handle.isDirty.mockReturnValue(true);
+    const onDone = vi.fn();
+    render(<DrawingSheet mode="new" pages={[{ key: "p1" }]} initialPage="p1" onDone={onDone} onClose={vi.fn()} />);
+    await enterPaint();
+    expect(layerProps?.sound).toBeUndefined();
+    await leave();
+    expect(takeSound).not.toHaveBeenCalled();
+
+    done();
+
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    expect("sound" in onDone.mock.calls[0][0].files[0]).toBe(false);
   });
 });
