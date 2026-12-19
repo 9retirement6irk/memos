@@ -29,6 +29,7 @@ import {
 } from "./drawing";
 import { PageTabs } from "./PageTabs";
 import { type DrawingPage, type DrawingPagesResult, isNewPageKey, placeNewPages } from "./pages";
+import { drawingSoundFile, fetchDrawingSound, findDrawingSound } from "./sound";
 import { useCanvasTheme } from "./useCanvasTheme";
 import { useCanvasZoom, ZoomMenu } from "./ZoomMenu";
 // GZreader's pencil, fountain pen, marker, highlighter and shader draw as on the Kindle, in the sheet and the viewer.
@@ -63,7 +64,9 @@ type PageView = { status: "loading" } | { status: "failed" } | { status: "ready"
  * pages, under page tabs. Edit turns the viewer into the drawing sheet on the same pages;
  * Done replaces each changed drawing's file under the same name, adds each new page right
  * after the page before it, stamps the memo's update time and returns to viewing. An edit of
- * someone else's drawing is added to the memo beside it.
+ * someone else's drawing is added to the memo beside it. A page's sound (`sound.ts`) goes with its
+ * drawing: saved over the sound it had under the drawing's new name, added right after a new
+ * drawing, or, when the page has none any more, taken out of the memo.
  *
  * With `annotate`, the viewer is the way into marking up an ordinary image: there is nothing
  * to view first, so it opens the sheet on that image alone and closes with it.
@@ -93,6 +96,10 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
   const baselines = useRef(new Map<string, string>());
   const copies = useRef(new Set<string>());
   const [savesCopy, setSavesCopy] = useState(false);
+  // Each page's sound as the sheet read it: what an edit of the page saves over or takes out.
+  const readSounds = useRef(new Map<string, Attachment | null>());
+  // Sounds saved by an edit whose memo update failed, by page, replaced by a retry like the drawings.
+  const unlinkedSounds = useRef(new Map<string, Attachment>());
   const remember = (key: string, content: DrawingContent) => {
     if (content.scene) baselines.current.set(key, sceneContent(content.scene));
   };
@@ -192,9 +199,12 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
       throw new DrawingActionError("editor.drawing.unavailable");
     const byName = new Map(current.attachments.map((item) => [item.name, item]));
     const saved = new Map<string, Attachment>();
-    // Each new file, by the page it belongs after (itself, for a new page).
+    // Each new file, by the page it belongs after (itself, for a new page): its drawing, and its sound.
     const added = new Map<string, Attachment>();
-    for (const { key, file } of files) {
+    const addedSounds = new Map<string, Attachment>();
+    // Sounds the pages no longer have: they leave the memo.
+    const removed = new Set<string>();
+    for (const { key, file, sound } of files) {
       const over =
         isNewPageKey(key) || pictures.current.has(key)
           ? undefined
@@ -202,17 +212,43 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
       const result = await uploadPage(key, file, over);
       if (result.isNew) added.set(key, result.saved);
       else saved.set(result.saved.name, result.saved);
+
+      // The page's sound goes with its drawing, named after the drawing's new file; a drawing left
+      // beside the edit keeps its own. A sound the sheet could not read is left as it was.
+      if (sound === undefined) continue;
+      const read = readSounds.current.get(key);
+      const previous = !result.isNew && read ? byName.get(read.name) : undefined;
+      if (previous && canManageAttachment(previous, currentUser)) {
+        if (sound) {
+          const replaced = await uploadService.uploadFile({
+            file: drawingSoundFile(sound, file.name),
+            previewUrl: "",
+            replaces: previous.name,
+          });
+          saved.set(replaced.name, replaced);
+        } else {
+          removed.add(previous.name);
+        }
+      } else if (sound) {
+        const uploaded = await uploadService.uploadFile({
+          file: drawingSoundFile(sound, file.name),
+          previewUrl: "",
+          replaces: unlinkedSounds.current.get(key)?.name,
+        });
+        unlinkedSounds.current.set(key, uploaded);
+        addedSounds.set(key, uploaded);
+      }
     }
-    if (added.size > 0) {
+    if (added.size > 0 || addedSounds.size > 0 || removed.size > 0) {
       const pageNames = order.flatMap((key) => {
-        const extra = added.get(key);
         const own = isNewPageKey(key) ? [] : [key];
-        return extra ? [...own, extra.name] : own;
+        return [...own, ...[added.get(key), addedSounds.get(key)].flatMap((item) => (item ? [item.name] : []))];
       });
-      const addedNames = new Set(Array.from(added.values(), (item) => item.name));
-      const all = new Map([...current.attachments, ...added.values(), ...saved.values()].map((item) => [item.name, item]));
+      const newFiles = [...added.values(), ...addedSounds.values()];
+      const addedNames = new Set(newFiles.map((item) => item.name));
+      const all = new Map([...current.attachments, ...newFiles, ...saved.values()].map((item) => [item.name, item]));
       const names = placeNewPages(
-        current.attachments.map((item) => item.name),
+        current.attachments.map((item) => item.name).filter((name) => !removed.has(name)),
         pageNames,
         (name) => addedNames.has(name),
       );
@@ -232,6 +268,7 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
       }
     }
     unlinkedUploads.current.clear();
+    unlinkedSounds.current.clear();
     // The changed pages show their new drawings; added pages are read when they are first shown.
     const changed = await Promise.all(
       files.flatMap(({ key, file }) =>
@@ -259,8 +296,14 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
   if (isEditing && activeView?.status === "ready") {
     const sheetPages: DrawingPage[] = pages.map((item) => {
       const view = views[item.name];
+      // The page's sound in the memo, saved beside its drawing under its name.
+      const loadSound = async (signal: AbortSignal) => {
+        const sound = findDrawingSound(memo.attachments, item.filename) ?? null;
+        readSounds.current.set(item.name, sound);
+        return sound ? fetchDrawingSound(sound, signal) : null;
+      };
       return view?.status === "ready"
-        ? { key: item.name, content: view.content }
+        ? { key: item.name, content: view.content, loadSound }
         : {
             key: item.name,
             load: async (signal) => {
@@ -269,6 +312,7 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
               remember(item.name, content);
               return content;
             },
+            loadSound,
           };
     });
     return (
@@ -279,6 +323,7 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
         commitLabel={annotate || savesCopy ? "editor.drawing.save-copy" : undefined}
         onDone={saveEdit}
         onClose={annotate ? onClose : () => setIsEditing(false)}
+        sounds
       />
     );
   }

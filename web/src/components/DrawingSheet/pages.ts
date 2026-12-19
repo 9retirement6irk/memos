@@ -15,14 +15,23 @@ export interface DrawingPage {
   content?: DrawingContent;
   /** Reads the content the first time the page is shown. With neither, the page starts blank. */
   load?: (signal: AbortSignal) => Promise<DrawingContent>;
+  /**
+   * Reads the page's sound (`sound.ts`) the first time the page is shown, in a sheet that keeps
+   * sounds. Resolves to null when it has none; a page without it has none.
+   */
+  loadSound?: (signal: AbortSignal) => Promise<Blob | null>;
 }
 
 /** What Done hands the host. */
 export interface DrawingPagesResult {
   /** Every page's key in the sheet's order, added pages included. */
   order: string[];
-  /** The finished drawing of each page that changed, and of each added page drawn on. */
-  files: { key: string; file: File }[];
+  /**
+   * The finished drawing of each page that changed, and of each added page drawn on. In a sheet
+   * that keeps sounds, a new sound changes a page too, and each page brings its sound: a blob,
+   * null for none, or undefined when it could not be read (leave whatever it had as it is).
+   */
+  files: { key: string; file: File; sound?: Blob | null }[];
 }
 
 const NEW_PAGE_PREFIX = "drawing-page:new:";

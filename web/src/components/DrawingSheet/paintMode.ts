@@ -32,11 +32,18 @@ export interface PaintModeTile {
 }
 
 export interface PaintModeHandle {
+  /** The layer holds something leaving would add to the page: paint, or a sound it changed. */
   hasPaint: () => boolean;
   /** The paint as picture tiles no larger than `maxSide`, in the order they must be drawn. */
   takeTiles: (maxSide: number) => Promise<PaintModeTile[]>;
   /** Brings pictures onto the layer. Resolves to how many could not be read. */
   addPictures: (files: readonly File[]) => Promise<number>;
+  /**
+   * The page's sound as the layer leaves it: the very `sound` it was given while nothing changed
+   * it, another sound, or null for none. Asked only of a layer given a `sound`; a layer without
+   * it leaves the page's sound as it was.
+   */
+  takeSound?: () => Promise<Blob | null>;
 }
 
 export interface PaintModeLayerProps {
@@ -52,6 +59,12 @@ export interface PaintModeLayerProps {
   backdropSources: () => HTMLCanvasElement[];
   /** The interface language, for the extension's own strings. */
   language: string;
+  /**
+   * The page's sound, which plays with its drawing: a recording or sound effect, or null for none.
+   * Undefined when the host keeps no sounds with its drawings, or this one could not be read: a
+   * sound the layer makes is then not saved.
+   */
+  sound?: Blob | null;
 }
 
 export interface PaintMode {
