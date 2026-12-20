@@ -231,7 +231,7 @@ func TestCreateAttachmentCleansSavedBlobWhenStoreCreateFails(t *testing.T) {
 	persistedPostCommit, err := ts.Store.GetAttachment(ctx, &store.FindAttachment{UID: &postCommitUID})
 	require.NoError(t, err)
 	require.NotNil(t, persistedPostCommit)
-	require.Equal(t, postCommitPath, filepath.FromSlash(persistedPostCommit.Reference))
+	require.Equal(t, "assets/post-commit.txt", persistedPostCommit.Reference, "the reference is relative to the data directory")
 
 	cleanupFailurePath := filepath.Join(ts.Profile.Data, "assets", "cleanup-failure.txt")
 	t.Cleanup(func() { _ = os.Remove(cleanupFailurePath) })
@@ -874,6 +874,47 @@ func TestBatchDeleteAttachments(t *testing.T) {
 		require.Error(t, err)
 		require.Contains(t, err.Error(), "permission denied")
 	})
+}
+
+func TestDeleteAttachmentAuthorization(t *testing.T) {
+	ts := NewTestService(t)
+	defer ts.Cleanup()
+	ctx := context.Background()
+
+	admin, err := ts.CreateHostUser(ctx, "admin_delete_att")
+	require.NoError(t, err)
+	owner, err := ts.CreateRegularUser(ctx, "owner_delete_att")
+	require.NoError(t, err)
+	other, err := ts.CreateRegularUser(ctx, "other_delete_att")
+	require.NoError(t, err)
+
+	adminCtx := ts.CreateUserContext(ctx, admin.ID)
+	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
+	otherCtx := ts.CreateUserContext(ctx, other.ID)
+
+	created, err := ts.Service.CreateAttachment(ownerCtx, &apipb.CreateAttachmentRequest{
+		Attachment: &apipb.Attachment{Filename: "owner.txt", Type: "text/plain", Content: []byte("data")},
+	})
+	require.NoError(t, err)
+
+	// Non-owner regular user gets PermissionDenied, not NotFound.
+	_, err = ts.Service.DeleteAttachment(otherCtx, &apipb.DeleteAttachmentRequest{Name: created.Name})
+	require.Error(t, err)
+	require.Equal(t, codes.PermissionDenied, status.Code(err))
+
+	// Non-existent UID gets NotFound.
+	_, err = ts.Service.DeleteAttachment(adminCtx, &apipb.DeleteAttachmentRequest{Name: "attachments/nonexistent-uid"})
+	require.Error(t, err)
+	require.Equal(t, codes.NotFound, status.Code(err))
+
+	// Instance admin can delete another user's attachment.
+	_, err = ts.Service.DeleteAttachment(adminCtx, &apipb.DeleteAttachmentRequest{Name: created.Name})
+	require.NoError(t, err)
+
+	// Verify attachment is actually gone.
+	_, err = ts.Service.GetAttachment(adminCtx, &apipb.GetAttachmentRequest{Name: created.Name})
+	require.Error(t, err)
+	require.Equal(t, codes.NotFound, status.Code(err))
 }
 
 func TestBatchDeleteAttachmentsReportsPostCommitStorageCleanupFailure(t *testing.T) {
