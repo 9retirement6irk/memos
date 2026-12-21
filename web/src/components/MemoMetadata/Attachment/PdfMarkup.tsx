@@ -17,6 +17,7 @@ import { useUpdateMemo } from "@/hooks/useMemoQueries";
 import { readPageLinks } from "@/lib/pdfLinks";
 import { markupFilename, pdfMarkups, placeMarkups, renderPdfPage } from "@/lib/pdfMarkup";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
+import { State } from "@/types/proto/api/common_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { canManageAttachment, isCreatorOrInstanceAdmin } from "@/utils/user";
 
@@ -73,7 +74,12 @@ const PdfMarkup = ({ pdf, attachment, memo, initialPage, onClose }: Props) => {
     const current = await memoServiceClient.getMemo({ name: memo.name }).catch(() => {
       throw new DrawingActionError("editor.drawing.unavailable");
     });
-    if (!isCreatorOrInstanceAdmin(current, currentUser) || !current.attachments.some((item) => item.name === attachment.name)) {
+    // An archived memo is read-only until it is restored, as for its drawings (DrawingViewer).
+    if (
+      current.state === State.ARCHIVED ||
+      !isCreatorOrInstanceAdmin(current, currentUser) ||
+      !current.attachments.some((item) => item.name === attachment.name)
+    ) {
       throw new DrawingActionError("editor.drawing.unavailable");
     }
     const markups = pdfMarkups(attachment, current.attachments);

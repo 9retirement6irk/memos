@@ -31,6 +31,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
     parentPage,
     blur,
     readonly,
+    isArchived,
     isEditing,
     openEditor,
     closeEditor,
@@ -38,8 +39,11 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
     openPreview,
   } = useMemoViewContext();
 
+  // An archived memo is read-only until it is restored, even for its creator or an instance admin.
+  const bodyReadonly = readonly || isArchived;
+
   const { handleMemoContentClick, handleMemoContentDoubleClick } = useMemoHandlers({
-    readonly,
+    readonly: bodyReadonly,
     openEditor,
     openPreview,
   });
@@ -65,7 +69,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   // A recording already on the memo can be transcribed into it, by whoever may edit the memo.
   const { profile } = useInstance();
   const transcription = useMemoTranscription(memo.name);
-  const canTranscribe = Boolean(profile.aiFeatures?.transcription) && !readonly && isCreatorOrInstanceAdmin(memo, currentUser);
+  const canTranscribe = Boolean(profile.aiFeatures?.transcription) && !bodyReadonly && isCreatorOrInstanceAdmin(memo, currentUser);
   // A memo tagged #flashcards draws its cards as a deck, below the rest of its text.
   const deck = useMemo(() => flashcardDeck(memo.content, memo.tags), [memo.content, memo.tags]);
 
@@ -115,7 +119,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
           <AttachmentGallery
             visual={visual}
             onImagePreview={openPreview}
-            drawings={{ memo, canEdit: !readonly && isCreatorOrInstanceAdmin(memo, currentUser) }}
+            drawings={{ memo, canEdit: !bodyReadonly && isCreatorOrInstanceAdmin(memo, currentUser) }}
           />
           {pdfs.map((attachment) => (
             <PdfAttachment
@@ -123,7 +127,7 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
               attachment={attachment}
               memoName={memo.name}
               memo={memo}
-              canEdit={!readonly && isCreatorOrInstanceAdmin(memo, currentUser)}
+              canEdit={!bodyReadonly && isCreatorOrInstanceAdmin(memo, currentUser)}
             />
           ))}
           <MemoMetadataRows

@@ -12,6 +12,7 @@ import { useUpdateMemo } from "@/hooks/useMemoQueries";
 import { showErrorToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
+import { State } from "@/types/proto/api/common_pb";
 import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { getAttachmentUrl } from "@/utils/attachment";
 import { useTranslate } from "@/utils/i18n";
@@ -195,7 +196,8 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
       throw new DrawingActionError("editor.drawing.unavailable");
     });
     const sourceGone = annotate && !current.attachments.some((item) => item.name === initialAttachment.name);
-    if (!canEdit || !isCreatorOrInstanceAdmin(current, currentUser) || sourceGone)
+    // An archived memo is read-only until it is restored, whatever this page showed when the edit began.
+    if (!canEdit || current.state === State.ARCHIVED || !isCreatorOrInstanceAdmin(current, currentUser) || sourceGone)
       throw new DrawingActionError("editor.drawing.unavailable");
     const byName = new Map(current.attachments.map((item) => [item.name, item]));
     const saved = new Map<string, Attachment>();
