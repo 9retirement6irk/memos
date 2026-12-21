@@ -336,6 +336,7 @@ const EditingSessionBody = ({
     <EditorProvider initialEditorState={initialState}>
       <EditSession
         memo={memo}
+        initialMemo={options.memo}
         parentMemoName={parentMemoName}
         parentSpace={parentMemo?.space}
         defaultSpace={defaultSpace}

@@ -19,6 +19,7 @@ type Store struct {
 	authConfigMu   sync.Mutex
 	refreshTokenMu sync.Mutex
 	patMu          sync.Mutex
+	webhookMu      sync.Mutex
 	memoViewMu     sync.Mutex
 
 	// attachmentWatch is told of every attachment created or changed.

@@ -400,8 +400,14 @@ func (r *renderer) renderScalarComparison(field Field, op ComparisonOperator, ri
 		return renderResult{}, errors.Errorf("unsupported data type %q for field %s", field.Type, field.Name)
 	}
 
+	predicate := fmt.Sprintf("%s %s %s", columnExpr, sqlOperator(op), placeholder)
+	if op == CompareNeq {
+		return renderResult{
+			sql: nullSafeDefault(field, predicate, "TRUE"),
+		}, nil
+	}
 	return renderResult{
-		sql: nullSafe(field, fmt.Sprintf("%s %s %s", columnExpr, sqlOperator(op), placeholder)),
+		sql: nullSafe(field, predicate),
 	}, nil
 }
 
@@ -409,10 +415,16 @@ func (r *renderer) renderScalarComparison(field Field, op ComparisonOperator, ri
 // is NULL, as CEL evaluates `null == "x"` to false. Left as SQL NULL, the
 // comparison would stay NULL under NOT and drop those rows from `!(...)`.
 func nullSafe(field Field, predicate string) string {
+	return nullSafeDefault(field, predicate, "FALSE")
+}
+
+// nullSafeDefault wraps predicate in COALESCE(..., fallback) for Nullable fields.
+// CEL evaluates `null != x` to true and `null == x` / `null in [...]` to false.
+func nullSafeDefault(field Field, predicate, fallback string) string {
 	if !field.Nullable {
 		return predicate
 	}
-	return fmt.Sprintf("COALESCE(%s, FALSE)", predicate)
+	return fmt.Sprintf("COALESCE(%s, %s)", predicate, fallback)
 }
 
 func (r *renderer) renderBoolColumnComparison(field Field, op ComparisonOperator, right ValueExpr) (renderResult, error) {
@@ -570,8 +582,45 @@ func (r *renderer) renderTextMatch(cond *TextMatchCondition) (renderResult, erro
 		return renderResult{}, errors.Errorf("unknown field %q", cond.Field)
 	}
 	column := field.columnExpr(r.dialect)
-	pattern := likePattern(cond.Mode, cond.Value)
+	value := cond.Value
+	if cond.Mode == TextMatchSuffix {
+		// The editor saves content with a trailing newline, so a suffix match
+		// ignores trailing newlines on both sides.
+		column = r.trimTrailingNewlines(column)
+		value = strings.TrimRight(value, "\n")
+	}
+	pattern := likePattern(cond.Mode, value)
+	// Memo content is stored as the editor's serialized Markdown, which
+	// backslash-escapes literal punctuation ("[x]" is stored "\[x\]"), so a
+	// contains term read off the rendered text can be broken up by those
+	// backslashes in the column. A term that can be affected (any ASCII
+	// punctuation) is matched with the backslashes removed from both the
+	// content and the term. Whatever matches the raw content also matches
+	// this way, so the comparison only adds matches. A term that strips to
+	// empty (only backslashes) would match everything and keeps the raw
+	// comparison. Only contains widens: prefix/suffix keep raw-content
+	// semantics.
+	if cond.Mode == TextMatchContains && field.MatchesMarkdownEscapedText && hasASCIIPunctuation(cond.Value) {
+		if stripped := strings.ReplaceAll(cond.Value, `\`, ``); stripped != "" {
+			column = stripBackslashesExpr(r.dialect, column)
+			pattern = likePattern(cond.Mode, stripped)
+		}
+	}
 	return renderResult{sql: r.foldedLike(column, pattern)}, nil
+}
+
+// trimTrailingNewlines renders colExpr with its trailing newline characters removed.
+func (r *renderer) trimTrailingNewlines(colExpr string) string {
+	switch r.dialect {
+	case DialectSQLite:
+		return fmt.Sprintf("RTRIM(%s, char(10))", colExpr)
+	case DialectPostgres:
+		return fmt.Sprintf("RTRIM(%s, chr(10))", colExpr)
+	default: // MySQL: TRIM removes repeated occurrences of the newline string.
+		// CHAR(10) does not depend on NO_BACKSLASH_ESCAPES, and TRIM keeps the
+		// column's character set and collation, so LIKE still folds case.
+		return fmt.Sprintf("TRIM(TRAILING CHAR(10) FROM %s)", colExpr)
+	}
 }
 
 func (r *renderer) renderRegex(cond *RegexCondition) (renderResult, error) {
@@ -625,6 +674,41 @@ func likePattern(mode TextMatchMode, value string) string {
 // is matched literally. Backslash is the escape character on all three dialects.
 func escapeLikeLiteral(s string) string {
 	return strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(s)
+}
+
+// stripBackslashesExpr removes backslashes from a text column expression so a
+// contains term also matches Markdown-escaped content (stored "\[x\]" for the
+// rendered "[x]"). A code-point function produces the backslash literal on all
+// three dialects — Postgres calls it CHR, SQLite and MySQL call it CHAR —
+// avoiding quoted-literal escapes like '\\' whose meaning varies by dialect.
+func stripBackslashesExpr(d DialectName, colExpr string) string {
+	if d == DialectPostgres {
+		return fmt.Sprintf("REPLACE(%s, CHR(92), '')", colExpr)
+	}
+	return fmt.Sprintf("REPLACE(%s, CHAR(92), '')", colExpr)
+}
+
+// hasASCIIPunctuation reports whether s contains a character the Markdown
+// serializer may backslash-escape, i.e. whether the escaped and unescaped
+// stored spellings of the term can differ.
+func hasASCIIPunctuation(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if isASCIIPunctuation(s[i]) {
+			return true
+		}
+	}
+	return false
+}
+
+func isASCIIPunctuation(c byte) bool {
+	switch {
+	case c >= '!' && c <= '/',
+		c >= ':' && c <= '@',
+		c >= '[' && c <= '`',
+		c >= '{' && c <= '~':
+		return true
+	}
+	return false
 }
 
 func (r *renderer) renderListComprehension(cond *ListComprehensionCondition) (renderResult, error) {
