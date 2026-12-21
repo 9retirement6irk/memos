@@ -3,6 +3,7 @@ import { act, render, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import PdfMarkup from "@/components/MemoMetadata/Attachment/PdfMarkup";
 import { AttachmentSchema } from "@/types/proto/api/attachment_service_pb";
+import { State } from "@/types/proto/api/common_pb";
 import { MemoSchema } from "@/types/proto/api/memo_service_pb";
 
 const mocks = vi.hoisted(() => ({
@@ -98,6 +99,17 @@ describe("writing on a PDF in the drawing sheet", () => {
       "attachments/new-drawing-3.canvas.png",
     ]);
     await waitFor(() => expect(onClose).toHaveBeenCalled());
+  });
+
+  it("refuses to save once the server says the memo is archived", async () => {
+    mocks.getMemo.mockResolvedValue(create(MemoSchema, { ...memo, state: State.ARCHIVED }));
+    render(<PdfMarkup pdf={fakePdf} attachment={pdf} memo={memo} initialPage={1} onClose={vi.fn()} />);
+    const written = { key: "pdf-page:1", file: new File(["1"], "drawing-1.canvas.png", { type: "image/png" }) };
+    await expect(sheet().onDone({ order: ["pdf-page:1", "pdf-page:2", "pdf-page:3"], files: [written] })).rejects.toThrow(
+      "editor.drawing.unavailable",
+    );
+    expect(mocks.upload).not.toHaveBeenCalled();
+    expect(mocks.updateMemo).not.toHaveBeenCalled();
   });
 
   it("refuses to save when the PDF has left the memo", async () => {

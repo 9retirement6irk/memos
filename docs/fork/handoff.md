@@ -19,6 +19,14 @@ Don't reopen these without being asked.
 
 ## Known open problems
 
+- **Upstream's drawing engine update is held back until GZreader can read its drawings.** Upstream commit `e37423ccd` (21 December 2026) moves `@usememos/canvas` from 26.11.3 to 26.12.3 and adds the Highlighter and Note tools to the drawing sheet. The fork has not taken it: the sync of 21 December merged upstream up to the commit before it.
+  - **Why:** from 26.12.2 the engine saves every drawing in scene format version 3, and its README says to update every place that opens drawings first. GZreader reads version 1 only (`SCENE_VERSION` in its `gzreader_drawing.lua`, checked at GZreader 2026.12.16). It opens a newer drawing as a blank page, and writing on that page and tapping Done replaces the drawing in the memo.
+  - **Before taking it:** GZreader has to read versions 2 and 3 and keep what it doesn't draw. Ask the owner; don't take the engine on the strength of this note.
+  - **Taking it also needs:**
+    - the GZreader stroke hook re-fitted: `hookCanvasSource` (`DrawingSheet/gzreader/canvasHook.ts`) no longer finds its place in the 26.12.3 build, which now handles highlighter strokes there, so `pnpm build` stops;
+    - the drawing sheet's conflicts settled: upstream's sheet keeps the note's colour in a state named `paper`, the name the fork uses for the notebook paper;
+    - a line in the PR for themes: the sheet gains the `lucide-highlighter`, `lucide-sticky-note` and `lucide-shapes` icons.
+  - **Until then,** a merge of `upstream/main` brings that commit along. Keep the fork's side of everything it touches (the `@usememos/canvas` pin and its lock entry, `DrawingSheet/`, `useDrawing.ts`, the drawing tests, the design note), leave out the six `editor.drawing.*` strings it adds to every locale (the locale test fails on a string nothing uses), and say in the PR that it is still held back. Later upstream commits that build on the new sheet have to wait with it.
 - **A typed reply under a drawing can be cut off in the PNG.** GZreader writes an AI reply as a text box at the bottom of the page; when it runs past the edge, the saved PNG holds only part of it, though the embedded scene holds it all. Text reading then misses the rest. The fix belongs in GZreader (keep the reply inside the page). A Memos-side alternative, reading typed text boxes from the scene, was considered and not built. (December 2026)
 - **The earlier commits still hold the Aero and Kid Pix files.** They were removed from `main` in December 2026, not from the history. Only the owner can decide to rewrite it.
 - **A theme's stylesheet arrives after the page.** On a first visit, or after an upload, the page shows the default look for a moment before the theme's stylesheet loads; after that the browser and the service worker keep it. (December 2026)

@@ -106,8 +106,11 @@ When the Upstream Sync workflow fails, or hasn't run:
 4. **Names upstream removes** may still be used by fork-only files that didn't conflict. Run `pnpm lint` (it type-checks) to find them.
 5. **When upstream fixes something the fork had already fixed,** prefer upstream's fix and drop the fork's, keeping only what upstream's doesn't cover. That shrinks the next conflict.
 6. Keep the fork's own files and sections: the "This Fork" section of `AGENTS.md`, the root `README.md`, `docs/fork/` and `.github/workflows/fork-image.yml`.
-7. Run lint, the build and the whole web suite; update the tests the merge broke.
-8. In the PR, list what upstream changed for a reader who doesn't follow upstream, how each conflict was settled, any migration, and what wasn't verified. Upstream's new screens are not checked against installed themes in a sync; say so.
+7. **A new drawing engine** (`@usememos/canvas` in `web/package.json`) is not an ordinary dependency bump:
+   - It can raise the scene format version that drawings are saved in, and GZreader has its own reader, which opens a version it doesn't know as a blank page. Read the engine's README for the version it saves and what older readers do with it. Take the bump only once GZreader reads that version; otherwise merge upstream up to the commit before it, or keep the fork's side of what it touches, and record it in the handoff.
+   - The build reaches into the engine's built file to draw GZreader's strokes (`DrawingSheet/gzreader/canvasHook.ts`) and stops when the place is gone. Re-fit the hook, and look at a GZreader drawing in the sheet and the viewer.
+8. Run lint, the build and the whole web suite; update the tests the merge broke.
+9. In the PR, list what upstream changed for a reader who doesn't follow upstream, how each conflict was settled, any migration, and what wasn't verified. Upstream's new screens are not checked against installed themes in a sync; say so.
 
 ## What the fork adds to stock Memos
 
