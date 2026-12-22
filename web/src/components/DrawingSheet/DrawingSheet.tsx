@@ -1,3 +1,4 @@
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { type CanvasError, type CanvasHandle, drawingFileName, type ToolName } from "@usememos/canvas";
 import { Canvas } from "@usememos/canvas/react";
 import { AlertDialog, Button, Dialog, Menu, Popover, Spinner, Toggle, ToggleGroup, Tooltip } from "@usememos/ui";
@@ -5,6 +6,7 @@ import {
   CircleIcon,
   EraserIcon,
   FilePlusIcon,
+  HighlighterIcon,
   ImageIcon,
   ImagePlusIcon,
   ImagesIcon,
@@ -14,14 +16,26 @@ import {
   PaintbrushIcon,
   PencilIcon,
   Redo2Icon,
+  ShapesIcon,
   SquareIcon,
+  StickyNoteIcon,
   TypeIcon,
   Undo2Icon,
   Volume2Icon,
   VolumeXIcon,
   XIcon,
 } from "lucide-react";
-import { type ClipboardEvent, type ComponentProps, type ReactElement, Suspense, useEffect, useEffectEvent, useRef, useState } from "react";
+import {
+  type ClipboardEvent,
+  type ComponentProps,
+  type MouseEvent,
+  type ReactElement,
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import ImmichPickerDialog from "@/components/ImmichPicker/ImmichPickerDialog";
@@ -40,22 +54,42 @@ import { type DrawingPage, type DrawingPagesResult, newPageKey } from "./pages";
 import { type PaintModeHandle, type PaintModeView, paintModes } from "./paintMode";
 import { findPaperElement, loadPaper, PAPERS, type PaperId } from "./paper/papers";
 import { uniqueDrawingFilename } from "./sound";
-import { DRAWING_HUES, DRAWING_PAPER, useCanvasTheme } from "./useCanvasTheme";
+import { DRAWING_HIGHLIGHTS, DRAWING_HUES, DRAWING_NOTE_PAPERS, DRAWING_PAPER, useCanvasTheme } from "./useCanvasTheme";
 import { useCanvasZoom, ZoomMenu } from "./ZoomMenu";
 // GZreader's pencil, fountain pen, marker, highlighter and shader draw as on the Kindle, in the sheet and the viewer.
 import "./gzreader";
 
-const TOOLS: { name: ToolName; label: Translations; shortcut: string; icon: ReactElement }[] = [
+interface Tool {
+  name: ToolName;
+  label: Translations;
+  shortcut: string;
+  icon: ReactElement;
+}
+
+const TOOLS: Tool[] = [
   { name: "select", label: "editor.drawing.tool-select", shortcut: "V", icon: <MousePointer2Icon /> },
   { name: "pen", label: "editor.drawing.tool-pen", shortcut: "P", icon: <PencilIcon /> },
+  { name: "highlighter", label: "editor.drawing.tool-highlighter", shortcut: "M", icon: <HighlighterIcon /> },
   { name: "eraser", label: "editor.drawing.tool-eraser", shortcut: "E", icon: <EraserIcon /> },
   { name: "rectangle", label: "editor.drawing.tool-rectangle", shortcut: "R", icon: <SquareIcon /> },
   { name: "ellipse", label: "editor.drawing.tool-ellipse", shortcut: "O", icon: <CircleIcon /> },
   { name: "arrow", label: "editor.drawing.tool-arrow", shortcut: "A", icon: <MoveUpRightIcon /> },
   { name: "text", label: "editor.drawing.tool-text", shortcut: "T", icon: <TypeIcon /> },
+  { name: "note", label: "editor.drawing.tool-note", shortcut: "N", icon: <StickyNoteIcon /> },
 ];
 // One stable list, so the canvas does not reset its tools on every render.
 const TOOL_NAMES = TOOLS.map((tool) => tool.name);
+/**
+ * On a phone these share one control, which opens them in a bar above it. Nine controls 44px
+ * apart do not fit a 360px screen; with the shapes together the bar holds seven.
+ */
+const SHAPE_TOOLS: readonly ToolName[] = ["rectangle", "ellipse", "arrow", "note"];
+
+/** A color choice; the key names it in `editor.drawing.color-<key>`. */
+interface Swatch {
+  key: "ink" | (typeof DRAWING_HUES)[number]["key"] | (typeof DRAWING_HIGHLIGHTS)[number]["key"];
+  value: string;
+}
 
 /** The canvas shrinks any picture over 1440 px a side, and one over 80% of the view. */
 const PAINT_TILE_LIMIT = 1440;
@@ -105,22 +139,48 @@ export interface DrawingSheetProps {
   pageLinks?: (key: string) => Promise<readonly SheetLink[]>;
 }
 
-/** A page's content: not read yet, being read, failed to read, or ready (blank when `content` is absent). */
-type PageState = { status: "loading" } | { status: "failed" } | { status: "ready"; content?: DrawingContent };
+/**
+ * A page's content: not read yet, being read, failed to read, ready (blank when `content` is absent), or
+ * `newer`: a drawing saved in a later scene format than this build reads. That one is shown as the picture
+ * it is and gets no canvas, so nothing can be drawn on it and Done never writes a file for it.
+ */
+type PageState =
+  | { status: "loading" }
+  | { status: "failed" }
+  | { status: "newer"; picture: Blob }
+  | { status: "ready"; content?: DrawingContent };
 
-const initialPageState = (page: DrawingPage): PageState | undefined =>
-  page.content || !page.load ? { status: "ready", content: page.content } : undefined;
+const pageStateOf = (content?: DrawingContent): PageState =>
+  content?.newerFormat ? { status: "newer", picture: content.background } : { status: "ready", content };
+
+const initialPageState = (page: DrawingPage): PageState | undefined => (page.content || !page.load ? pageStateOf(page.content) : undefined);
 
 /**
  * The drawing sheet: the paper fills the drawing dialog, with the controls floating on it.
  * `@usememos/canvas` draws and edits the scene; everything around it (the controls, strings,
  * theme, discard prompt) is memos'. On a phone the tools float at the bottom, in thumb
- * reach, with each control 44 px apart.
+ * reach, with each control 44 px apart and the shapes behind one control.
  *
  * Pages: the memo's drawings, one canvas each, switched by the page tabs. A page's content is
  * read when it is first shown, and its canvas stays mounted (hidden) after that, so its undo
  * history survives a switch. Done exports only the pages that changed.
  */
+/** A page saved in a later scene format than this build reads: its picture, and why it can't be drawn on here. */
+const NewerFormatPage = ({ picture, message }: { picture: Blob; message: string }) => {
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    const next = URL.createObjectURL(picture);
+    setUrl(next);
+    return () => URL.revokeObjectURL(next);
+  }, [picture]);
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6">
+      {url && <img src={url} alt="" className="min-h-0 max-w-full shrink object-contain" />}
+      <span className="mu-body max-w-prose text-center text-mu-text-secondary">{message}</span>
+    </div>
+  );
+};
+
 /** Shown in place of a paint mode whose plugin could not be loaded: says so once and leaves the mode. */
 const PaintModeFailed = ({ onFail }: { onFail: () => void }) => {
   const fail = useEffectEvent(onFail);
@@ -152,7 +212,11 @@ const DrawingSheet = ({
   const [color, setColor] = useState<string | null>(() =>
     initialPages.find((page) => page.key === initialPage)?.content?.background ? MARKUP_RED : null,
   );
+  // The highlighter and the sticky note keep colors of their own, apart from the pen's.
+  const [highlight, setHighlight] = useState<string>(DRAWING_HIGHLIGHTS[0].value);
+  const [noteColor, setNoteColor] = useState<string>(DRAWING_NOTE_PAPERS[0].value);
   const [width, setWidth] = useState(2);
+  const [shapesOpen, setShapesOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const [pages, setPages] = useState(initialPages);
@@ -218,7 +282,7 @@ const DrawingSheet = ({
   /** The tool and style chosen on another page carry over. The canvas has no selection here, so nothing is restyled. */
   const applyControls = (canvas: CanvasHandle) => {
     canvas.setTool(tool);
-    canvas.setStyle(color ? { strokeColor: color, strokeWidth: width } : { strokeWidth: width });
+    canvas.setStyle({ ...(color ? { strokeColor: color } : {}), strokeWidth: width, highlightColor: highlight, noteColor });
   };
 
   // Runs once a page's canvas has mounted (see CanvasMounted): the tools are ready, and a
@@ -258,7 +322,7 @@ const DrawingSheet = ({
     page
       .load(controller.signal)
       .then((content) => {
-        if (!controller.signal.aborted) setPageStates((current) => ({ ...current, [page.key]: { status: "ready", content } }));
+        if (!controller.signal.aborted) setPageStates((current) => ({ ...current, [page.key]: pageStateOf(content) }));
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
@@ -425,7 +489,9 @@ const DrawingSheet = ({
       setPaperOf((current) => ({ ...current, [key]: paper }));
       setPageStates((current) => ({ ...current, [key]: { status: "loading" } }));
       loadPaper(paper)
-        .then((background) => setPageStates((current) => ({ ...current, [key]: { status: "ready", content: { background } } })))
+        .then((background) =>
+          setPageStates((current) => ({ ...current, [key]: { status: "ready", content: { background, newerFormat: false } } })),
+        )
         .catch(() => {
           showErrorToast(t("editor.drawing.image-failed"));
           setPageStates((current) => ({ ...current, [key]: { status: "ready" } }));
@@ -693,28 +759,96 @@ const DrawingSheet = ({
     }
   };
 
+  const toolToggle = (item: Tool, onChosen?: () => void) => (
+    <Tooltip.Root key={item.name}>
+      <Tooltip.Trigger
+        render={
+          <Toggle
+            size={size}
+            aria-label={t(item.label)}
+            icon={item.icon}
+            pressed={tool === item.name}
+            onPressedChange={() => {
+              chooseTool(item.name);
+              onChosen?.();
+            }}
+          />
+        }
+      />
+      <Tooltip.Popup shortcut={item.shortcut}>{t(item.label)}</Tooltip.Popup>
+    </Tooltip.Root>
+  );
+  const shapeTools = TOOLS.filter((item) => SHAPE_TOOLS.includes(item.name));
+  const activeShape = shapeTools.find((item) => item.name === tool);
+  // The phone's one control for the shapes: it wears the shape in use, and opens the choice in
+  // a bar of the same kind as the one it sits in.
+  const shapesControl = (
+    <PopoverPrimitive.Root key="shapes" open={shapesOpen} onOpenChange={setShapesOpen}>
+      <Tooltip.Root>
+        <Tooltip.Trigger
+          render={
+            <PopoverPrimitive.Trigger
+              render={
+                <Toggle
+                  size={size}
+                  aria-label={t("editor.drawing.tool-shapes")}
+                  icon={activeShape?.icon ?? <ShapesIcon />}
+                  pressed={Boolean(activeShape)}
+                />
+              }
+            />
+          }
+        />
+        <Tooltip.Popup>{t("editor.drawing.tool-shapes")}</Tooltip.Popup>
+      </Tooltip.Root>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Positioner className="mu-positioner" side="top" sideOffset={10}>
+          <PopoverPrimitive.Popup
+            data-theme="light"
+            aria-label={t("editor.drawing.tool-shapes")}
+            className="mu-popup-motion flex items-center gap-3 rounded-mu-lg border border-mu-edge bg-mu-surface p-1"
+          >
+            {shapeTools.map((item) => toolToggle(item, () => setShapesOpen(false)))}
+          </PopoverPrimitive.Popup>
+        </PopoverPrimitive.Positioner>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  );
   const toolRow = (
     <div role="group" aria-label={t("editor.drawing.tools")} className={cn("flex items-center", isWide ? "gap-0.5" : "gap-3")}>
-      {TOOLS.map((item) => (
-        <Tooltip.Root key={item.name}>
-          <Tooltip.Trigger
-            render={
-              <Toggle
-                size={size}
-                aria-label={t(item.label)}
-                icon={item.icon}
-                pressed={tool === item.name}
-                onPressedChange={() => chooseTool(item.name)}
-              />
-            }
-          />
-          <Tooltip.Popup shortcut={item.shortcut}>{t(item.label)}</Tooltip.Popup>
-        </Tooltip.Root>
-      ))}
+      {isWide
+        ? TOOLS.map((item) => toolToggle(item))
+        : TOOLS.map((item) => (SHAPE_TOOLS.includes(item.name) ? (item.name === SHAPE_TOOLS[0] ? shapesControl : null) : toolToggle(item)))}
     </div>
   );
 
-  const swatches = [{ key: "ink", value: ink }, ...DRAWING_HUES.map((hue) => ({ key: hue.key, value: hue.value }))] as const;
+  // The color control follows the tool: ink for drawing, and the highlighter's and the note's own colors.
+  const palette = tool === "highlighter" ? "highlight" : tool === "note" ? "note" : "ink";
+  const swatches: readonly Swatch[] =
+    palette === "highlight" ? DRAWING_HIGHLIGHTS : palette === "note" ? DRAWING_NOTE_PAPERS : [{ key: "ink", value: ink }, ...DRAWING_HUES];
+  const activeColor = palette === "highlight" ? highlight : palette === "note" ? noteColor : currentColor;
+  // A pale paper would vanish on the white bar, so its swatch gets a darker edge of the same hue.
+  const swatchStyle = (value: string) => ({
+    color: palette === "note" ? `color-mix(in oklch, ${value} 78%, black)` : value,
+    fill: value,
+  });
+  // A press on a color control, Undo or Redo must not take the keyboard focus from text that is being typed:
+  // an open note would close before its paper is set, and Undo would remove it instead of taking back typing.
+  // The keyboard still reaches the controls.
+  const keepTextOpen = (event: MouseEvent) => event.preventDefault();
+  const focusForKeyboardOnly = (type: string) => type === "keyboard";
+  const chooseColor = (swatch: Swatch) => {
+    if (palette === "highlight") {
+      activeCanvas()?.setStyle({ highlightColor: swatch.value });
+      setHighlight(swatch.value);
+    } else if (palette === "note") {
+      activeCanvas()?.setStyle({ noteColor: swatch.value });
+      setNoteColor(swatch.value);
+    } else {
+      activeCanvas()?.setStyle({ strokeColor: swatch.value });
+      setColor(swatch.key === "ink" ? null : swatch.value);
+    }
+  };
   const styleControl = (
     <Popover.Root>
       <Tooltip.Root>
@@ -726,7 +860,8 @@ const DrawingSheet = ({
                   variant="ghost"
                   size={size}
                   aria-label={t("editor.drawing.style")}
-                  icon={<CircleIcon style={{ color: currentColor, fill: currentColor }} />}
+                  icon={<CircleIcon style={swatchStyle(activeColor)} />}
+                  onMouseDown={keepTextOpen}
                 />
               }
             />
@@ -734,7 +869,12 @@ const DrawingSheet = ({
         />
         <Tooltip.Popup>{t("editor.drawing.style")}</Tooltip.Popup>
       </Tooltip.Root>
-      <Popover.Popup side={isWide ? "bottom" : "top"} aria-label={t("editor.drawing.style")}>
+      <Popover.Popup
+        side={isWide ? "bottom" : "top"}
+        aria-label={t("editor.drawing.style")}
+        initialFocus={focusForKeyboardOnly}
+        finalFocus={focusForKeyboardOnly}
+      >
         <div className="flex flex-col gap-2">
           <span className="mu-label-sm text-mu-text-secondary">{t("editor.drawing.color")}</span>
           <div
@@ -748,12 +888,10 @@ const DrawingSheet = ({
                   render={
                     <Toggle
                       aria-label={t(`editor.drawing.color-${swatch.key}`)}
-                      pressed={currentColor.toLowerCase() === swatch.value.toLowerCase()}
-                      onPressedChange={() => {
-                        activeCanvas()?.setStyle({ strokeColor: swatch.value });
-                        setColor(swatch.key === "ink" ? null : swatch.value);
-                      }}
-                      icon={<CircleIcon style={{ color: swatch.value, fill: swatch.value }} />}
+                      pressed={activeColor.toLowerCase() === swatch.value.toLowerCase()}
+                      onPressedChange={() => chooseColor(swatch)}
+                      onMouseDown={keepTextOpen}
+                      icon={<CircleIcon style={swatchStyle(swatch.value)} />}
                     />
                   }
                 />
@@ -762,21 +900,24 @@ const DrawingSheet = ({
             ))}
           </div>
         </div>
-        <div className="flex flex-col gap-2">
-          <span className="mu-label-sm text-mu-text-secondary">{t("editor.drawing.width")}</span>
-          <ToggleGroup
-            fullWidth
-            aria-label={t("editor.drawing.width")}
-            value={[String(width)]}
-            onValueChange={([next]) => next && applyWidth(Number(next))}
-          >
-            {WIDTHS.map((option) => (
-              <Toggle key={option.value} value={String(option.value)}>
-                {t(option.label)}
-              </Toggle>
-            ))}
-          </ToggleGroup>
-        </div>
+        {/* A sticky note has no outline, so it has no width to choose. */}
+        {palette !== "note" && (
+          <div className="flex flex-col gap-2">
+            <span className="mu-label-sm text-mu-text-secondary">{t("editor.drawing.width")}</span>
+            <ToggleGroup
+              fullWidth
+              aria-label={t("editor.drawing.width")}
+              value={[String(width)]}
+              onValueChange={([next]) => next && applyWidth(Number(next))}
+            >
+              {WIDTHS.map((option) => (
+                <Toggle key={option.value} value={String(option.value)}>
+                  {t(option.label)}
+                </Toggle>
+              ))}
+            </ToggleGroup>
+          </div>
+        )}
       </Popover.Popup>
     </Popover.Root>
   );
@@ -825,6 +966,7 @@ const DrawingSheet = ({
         shortcut={`${modifier} Z`}
         icon={<Undo2Icon />}
         disabled={!history.undo}
+        onMouseDown={keepTextOpen}
         onClick={() => {
           activeCanvas()?.undo();
           syncHistory();
@@ -836,6 +978,7 @@ const DrawingSheet = ({
         shortcut={`⇧ ${modifier} Z`}
         icon={<Redo2Icon />}
         disabled={!history.redo}
+        onMouseDown={keepTextOpen}
         onClick={() => {
           activeCanvas()?.redo();
           syncHistory();
@@ -1051,6 +1194,9 @@ const DrawingSheet = ({
               <div className="absolute inset-0 flex items-center justify-center">
                 <Spinner label={t("editor.blocks.loading")} />
               </div>
+            )}
+            {activeState?.status === "newer" && (
+              <NewerFormatPage picture={activeState.picture} message={t("editor.drawing.newer-version")} />
             )}
             {activeState?.status === "failed" && activePage && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
@@ -1273,6 +1419,7 @@ const IconAction = ({
   size,
   shortcut,
   disabled,
+  onMouseDown,
   onClick,
 }: {
   label: string;
@@ -1280,10 +1427,23 @@ const IconAction = ({
   size?: "sm";
   shortcut?: string;
   disabled?: boolean;
+  onMouseDown?: (event: MouseEvent) => void;
   onClick: () => void;
 }) => (
   <Tooltip.Root>
-    <Tooltip.Trigger render={<Button variant="ghost" size={size} aria-label={label} icon={icon} disabled={disabled} onClick={onClick} />} />
+    <Tooltip.Trigger
+      render={
+        <Button
+          variant="ghost"
+          size={size}
+          aria-label={label}
+          icon={icon}
+          disabled={disabled}
+          onMouseDown={onMouseDown}
+          onClick={onClick}
+        />
+      }
+    />
     <Tooltip.Popup shortcut={shortcut}>{label}</Tooltip.Popup>
   </Tooltip.Root>
 );

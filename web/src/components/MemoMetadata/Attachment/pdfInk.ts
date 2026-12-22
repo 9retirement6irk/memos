@@ -11,8 +11,9 @@ import { inkSvg, pageElement, type SceneBox } from "@/lib/pdfMarkup";
  * gzreader), and everything else from the SVG, in the drawing's order.
  *
  * - `ink`: the writing, see-through where nothing is written.
- * - `wash`: the highlighter's and shader's strokes, to be multiplied over the page and the ink,
- *   so what is under them stays as dark as it was, as on the sheet. Null when there are none.
+ * - `wash`: the highlighters' and the shader's strokes (GZreader's, and the drawing sheet's own
+ *   highlighter), to be multiplied over the page and the ink, so what is under them stays as dark
+ *   as it was, as on the sheet. Null when there are none.
  */
 export interface InkPicture {
   width: number;
@@ -22,6 +23,9 @@ export interface InkPicture {
 }
 
 type Element = Scene["elements"][number];
+
+/** A stroke of the sheet's own highlighter: the engine multiplies it over what is under it. */
+const isHighlight = (element: Element): boolean => element.type === "freedraw" && (element as { highlight?: unknown }).highlight === true;
 
 const toPng = (canvas: HTMLCanvasElement): Promise<Blob> =>
   new Promise((resolve, reject) => canvas.toBlob((made) => (made ? resolve(made) : reject(new Error("no image"))), "image/png"));
@@ -87,7 +91,13 @@ export const inkPicture = async (scene: Scene, maxSide: number): Promise<InkPict
     ink.used = true;
   };
 
+  // The sheet's own highlights, kept out of the ink: an SVG drawn onto the ink has nothing under it to multiply.
+  const highlights = new Set<Element>();
   for (const element of elements) {
+    if (isHighlight(element)) {
+      highlights.add(element);
+      continue;
+    }
     const tool = gzToolOf(element);
     if (!tool) {
       run.add(element);
@@ -110,6 +120,19 @@ export const inkPicture = async (scene: Scene, maxSide: number): Promise<InkPict
     context.restore();
   }
   await flush();
+  if (highlights.size > 0) {
+    // As the engine draws them, in their colour at half strength; multiplied over the page with the rest of the wash.
+    const svg = await inkSvg(scene, (element) => highlights.has(element));
+    if (svg) {
+      const image = await svgImage(svg);
+      wash ??= layer();
+      wash.context.save();
+      wash.context.setTransform(1, 0, 0, 1, 0, 0);
+      wash.context.drawImage(image, 0, 0, width, height);
+      wash.context.restore();
+      wash.used = true;
+    }
+  }
 
   if (!ink.used && !wash?.used) return null;
   return {

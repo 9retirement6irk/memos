@@ -61,7 +61,7 @@ describe("writing on a PDF in the drawing sheet", () => {
     expect(sheet().mode).toBe("edit");
     expect(sheet().pages.map((page) => page.key)).toEqual(["pdf-page:1", "pdf-page:2", "pdf-page:3"]);
     expect(sheet().initialPage).toBe("pdf-page:2");
-    expect(await sheet().pages[0].load(new AbortController().signal)).toEqual({ background: expect.any(Blob) });
+    expect(await sheet().pages[0].load(new AbortController().signal)).toEqual({ background: expect.any(Blob), newerFormat: false });
     expect(mocks.renderPage).toHaveBeenCalledWith(fakePdf, 1);
     expect(await sheet().pages[1].load(new AbortController().signal)).toEqual({ scene: { elements: [] } });
     expect(mocks.renderPage).toHaveBeenCalledTimes(1);

@@ -106,6 +106,12 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
   };
   // The pages report through the host's committed callbacks.
   const showNoScene = useEffectEvent(onNoScene);
+  // A drawing from a later scene format still shows as a picture; only someone who could edit it needs to hear why.
+  const showNewerFormat = useEffectEvent(() => {
+    if (canEdit) showErrorToast(t("editor.drawing.newer-version"));
+    if (annotate) onClose();
+    else onNoScene();
+  });
   const failToOpen = useEffectEvent(() => {
     showErrorToast(t("editor.drawing.open-failed"));
     onClose();
@@ -132,12 +138,16 @@ const DrawingViewer = ({ attachment: initialAttachment, memo, canEdit, annotate 
       .then(readDrawing)
       .then((content) => {
         if (controller.signal.aborted) return;
+        // The drawing opened from the memo in a later scene format is the plain image it is, and whoever could edit it hears why.
+        if (content.newerFormat && attachment.name === initialAttachment.name) showNewerFormat();
         // The drawing opened from the memo without a scene is the plain image it is.
-        if (!content.scene && attachment.name === initialAttachment.name && !annotate) showNoScene();
+        else if (!content.scene && attachment.name === initialAttachment.name && !annotate) showNoScene();
         else {
           // An image to mark up goes straight to the sheet, as a picture to draw on.
           if (!content.scene && annotate) setIsEditing(true);
           if (!content.scene) pictures.current.add(attachment.name);
+          // Another page saved in a later format stays a picture among the pages, and is never drawn on.
+          if (content.newerFormat && canEdit) showErrorToast(t("editor.drawing.newer-version"));
           remember(attachment.name, content);
           setViews((current) => ({ ...current, [attachment.name]: { status: "ready", content, version: 0 } }));
         }

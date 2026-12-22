@@ -148,6 +148,37 @@ describe("inkPicture", () => {
     expect(mocks.inkSvg).not.toHaveBeenCalled();
   });
 
+  it("puts the sheet's own highlights on the wash, from the engine's SVG of them alone", async () => {
+    const scene = createScene();
+    scene.elements.push(
+      { ...base, id: "page", type: "image", x: 0, y: 0, width: 100, height: 50, locked: true, fileId: "page", scale: [1, 1] },
+      stroke("pen", 10),
+      stroke("marked", 20, undefined, { highlight: true, strokeColor: "#ffd43b" }),
+      stroke("pen2", 30),
+      // Marked by both: the engine's mark decides.
+      stroke("both", 40, "highlighter", { highlight: true }),
+    ) as never;
+    const picture = await inkPicture(scene, 3000);
+    expect(picture?.ink).toBeInstanceOf(Blob);
+    expect(picture?.wash).toBeInstanceOf(Blob);
+
+    // The pen lines in one run, with no highlight among them; then the highlights by themselves.
+    const runs = mocks.inkSvg.mock.calls.map(([, keep]) =>
+      scene.elements.filter((element) => (keep as (element: unknown) => boolean)(element)).map((element) => element.id),
+    );
+    expect(runs).toEqual([
+      ["pen", "pen2"],
+      ["marked", "both"],
+    ]);
+    expect(mocks.drawGzStroke).not.toHaveBeenCalled();
+    const [ink, wash] = canvases;
+    expect(ink.context.calls.filter(([name]) => name === "drawImage")).toHaveLength(1);
+    // Laid on the wash pixel for pixel, whatever the layer's own scale.
+    const drawn = wash.context.calls.map(([name]) => name);
+    expect(drawn.filter((name) => name === "drawImage")).toHaveLength(1);
+    expect(wash.context.calls[drawn.indexOf("drawImage")].slice(2)).toEqual([0, 0, 200, 100]);
+  });
+
   it("is null for a drawing not written on a page, or with nothing on it", async () => {
     expect(await inkPicture(createScene(), 1000)).toBeNull();
     const blank = createScene();
