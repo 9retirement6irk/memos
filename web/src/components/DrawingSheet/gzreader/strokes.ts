@@ -46,10 +46,13 @@ export const TOOL_STYLES = {
 
 export type GzTool = keyof typeof TOOL_STYLES;
 
-/** The GZreader tool a stroke was drawn with, by the mark GZreader leaves (`customData.gzTool`). */
-export const gzToolOf = (element: { type: string; customData?: unknown }): GzTool | undefined => {
+/**
+ * The GZreader tool a stroke was drawn with, by the mark GZreader leaves (`customData.gzTool`).
+ * A stroke the engine marks as its own highlighter's (`highlight`) is the engine's to draw, whatever else it carries.
+ */
+export const gzToolOf = (element: { type: string; customData?: unknown; highlight?: unknown }): GzTool | undefined => {
   const data = element.customData;
-  if (element.type !== "freedraw" || typeof data !== "object" || data === null) return undefined;
+  if (element.type !== "freedraw" || element.highlight === true || typeof data !== "object" || data === null) return undefined;
   const tool = (data as { gzTool?: unknown }).gzTool;
   return typeof tool === "string" && Object.hasOwn(TOOL_STYLES, tool) ? (tool as GzTool) : undefined;
 };

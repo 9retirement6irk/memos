@@ -53,7 +53,7 @@ const PdfMarkup = ({ pdf, attachment, memo, initialPage, onClose }: Props) => {
     return {
       key: pageKey(page),
       load: async (signal) =>
-        saved ? readDrawing(await fetchDrawingFile(saved, { signal })) : { background: await renderPdfPage(pdf, page) },
+        saved ? readDrawing(await fetchDrawingFile(saved, { signal })) : { background: await renderPdfPage(pdf, page), newerFormat: false },
     };
   });
 

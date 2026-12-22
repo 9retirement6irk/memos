@@ -81,7 +81,7 @@ The draft's attachments take the saved memo's shape: images, videos and drawings
 
 The contract and acceptance cases are in
 [`docs/design/drawing-annotation-and-recovery.md`](../../../../docs/design/drawing-annotation-and-recovery.md).
-Canvas is pinned to `26.11.3`; its editable PNG remains an ordinary image outside the drawing UI.
+Canvas is pinned to `26.12.3`; its editable PNG remains an ordinary image outside the drawing UI.
 
 The insert menu starts a drawing. Ordinary local and instance-hosted images offer **Markup**; editable PNGs offer
 **Edit markup**. Annotation loads the original bytes, opens a locked background with a clean undo baseline, and starts with red
@@ -122,6 +122,8 @@ Pages: the sheet shows every drawing in the memo as a page, numbered in the memo
 
 Paper: the sheet's "Paper" menu puts a notebook paper under the page on show (college, wide and Gregg ruled, graph, dot grid; `DrawingSheet/paper`), or takes it away. A paper goes in exactly as a picture a drawing is started over: a locked image at the bottom of the scene, inserted with `insertImage(…, { background: true })`, so it is saved in the drawing's own PNG and scene and stock Memos needs nothing new. Each paper is 1113 × 1440 px, the largest size the canvas keeps unscaled, tinted to `DRAWING_PAPER`; that size is how `findPaperElement` tells a paper from a picture, which a new paper never replaces. An added page starts on the paper of the page before it, as its starting picture, so a page left blank is still dropped.
 
+Tools and format: the tools are upstream's, the Highlighter and the Note included, on every page's canvas; the highlighter's and the note's colours belong to the sheet like the pen's and reach a page with the other controls (`applyControls`). Drawings are saved in scene format version 3. A drawing in a later format than this build reads is never drawn on: `openExisting` says so and opens nothing, the viewer shows it as the picture it is, and as one of the sheet's pages it has no canvas (`PageState` `newer`), only its picture and the reason, so Done writes no file for it.
+
 ### Suggestions
 
 Hosts of a new top-level memo pass `useMemoSuggestions()` into `suggestions`; edits and comments show none. `EditorSuggestions` hides until the draft has text, drops suggestions already satisfied or accepted, and shows at most three. Acceptance history lives in the store so Undo does not immediately resuggest, and clears with the draft.
@@ -134,7 +136,7 @@ When text generation is configured, the `#` picker in new and existing top-level
 - **Inline** (Home, panels): the session brings its own frame. Choosing **Focus mode** from the `+` menu opens a modal in place. The editor stays mounted through expansion and collapse so selection, undo and attachments survive. Escape, the backdrop and the minimize button return to the inline editor.
 - **Hosted** (`onFocusModeExit`): the global composer opens directly in a dialog (`contexts/GlobalMemoEditorContext.tsx`). Closing it keeps the independent global draft and returns focus to its trigger.
 
-**Preferences → This device → Edit in focus mode** controls how an existing top-level memo opens for editing. It defaults to inline editing. Entering or leaving focus mode during an edit updates the same browser preference. Saving, cancelling, composing a new memo and editing comments leave it unchanged.
+**Preferences → This device → Edit in focus mode** controls how an existing top-level memo opens for editing. It defaults to inline editing. Choosing **Focus mode** or clicking the minimize button during an edit updates the same browser preference. Escape and backdrop clicks return to inline editing for this session only. Saving, cancelling, composing a new memo and editing comments leave the preference unchanged.
 
 Escape dismisses the innermost editor popup first. Leaving focus mode in a calendar or map panel keeps the panel open. The inline toolbar and attachment previews sit outside the closed focus dialog so their own dialogs can show a backdrop.
 

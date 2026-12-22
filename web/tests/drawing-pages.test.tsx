@@ -303,6 +303,45 @@ describe("DrawingSheet with pages", () => {
     expect(await screen.findByText("editor.drawing.discard-edit-title")).toBeInTheDocument();
   });
 
+  it("shows a page saved in a later format as its picture: no canvas to draw on, and no file at Done", async () => {
+    URL.createObjectURL = vi.fn(() => "blob:newer");
+    URL.revokeObjectURL = vi.fn();
+    const newer = { background: new Blob(["png"], { type: "image/png" }), newerFormat: true };
+    const onDone = vi.fn();
+    render(
+      <DrawingSheet
+        mode="edit"
+        pages={[
+          { key: "a", content: { scene } },
+          { key: "b", load: async () => newer },
+          { key: "c", content: newer },
+        ]}
+        initialPage="a"
+        onDone={onDone}
+        onClose={vi.fn()}
+      />,
+    );
+    act(() => {
+      handleFor(pageLabel(1)).dirty = true;
+    });
+
+    for (const page of [2, 3]) {
+      fireEvent.click(screen.getByRole("button", { name: `editor.drawing.page ${page}` }));
+      expect(await screen.findByText("editor.drawing.newer-version")).toBeInTheDocument();
+      expect(screen.queryByRole("img", { name: pageLabel(page) })).not.toBeInTheDocument();
+    }
+    // Only the first page has a canvas: the picture is never laid on one to be drawn over.
+    expect(handles).toHaveLength(1);
+    expect(handles[0].insertImage).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: /^common\.(add|save)$/ }));
+
+    await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
+    const { order, files } = onDone.mock.calls[0][0] as { order: string[]; files: { key: string }[] };
+    expect(order).toEqual(["a", "b", "c"]);
+    expect(files.map((item) => item.key)).toEqual(["a"]);
+  });
+
   it("offers to read a page again when it could not be read", async () => {
     const load = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce({ scene });
     render(

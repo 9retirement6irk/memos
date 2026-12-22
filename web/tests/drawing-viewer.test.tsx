@@ -22,6 +22,17 @@ const mocks = vi.hoisted(() => ({
   toast: vi.fn(),
 }));
 
+const canvas = vi.hoisted(() => ({ newerFormat: false }));
+// The real package, except that a test can make a file read as one from a later scene format.
+vi.mock("@usememos/canvas", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@usememos/canvas")>();
+  return {
+    ...actual,
+    readScenePng: async (file: Blob) =>
+      canvas.newerFormat ? { scene: null, reason: "version-too-high" as const } : actual.readScenePng(file),
+  };
+});
+
 const handle = {
   setTool: vi.fn(),
   setStyle: vi.fn(),
@@ -60,6 +71,7 @@ vi.mock("@/utils/i18n", async (importOriginal) => ({
 }));
 
 const fixturePng = new Uint8Array(readFileSync(resolve(__dirname, "fixtures/canvas/v1.canvas.png")));
+// Stored as scene format version 1; the reader hands back the current format (normalizeScene).
 const scene = {
   type: "memos-canvas",
   version: 1,
@@ -129,6 +141,8 @@ beforeEach(async () => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  canvas.newerFormat = false;
+  mocks.toast.mockClear();
 });
 
 describe("DrawingViewer", () => {
@@ -147,6 +161,34 @@ describe("DrawingViewer", () => {
 
     await waitFor(() => expect(mocks.canvasProps.at(-1)?.readOnly).toBe(true));
     expect(screen.queryByRole("button", { name: "common.edit" })).not.toBeInTheDocument();
+  });
+
+  it("shows a drawing from a later scene format as a picture and tells an editor to update", async () => {
+    canvas.newerFormat = true;
+    const onNoScene = vi.fn();
+    render(<DrawingViewer attachment={drawing} memo={memo} canEdit onClose={vi.fn()} onNoScene={onNoScene} />);
+
+    await waitFor(() => expect(onNoScene).toHaveBeenCalled());
+    expect(mocks.toast).toHaveBeenCalledWith("editor.drawing.newer-version");
+  });
+
+  it("shows a drawing from a later scene format as a picture, without a message, to someone who can only view", async () => {
+    canvas.newerFormat = true;
+    const onNoScene = vi.fn();
+    render(<DrawingViewer attachment={drawing} memo={memo} canEdit={false} onClose={vi.fn()} onNoScene={onNoScene} />);
+
+    await waitFor(() => expect(onNoScene).toHaveBeenCalled());
+    expect(mocks.toast).not.toHaveBeenCalled();
+  });
+
+  it("does not offer a later-format drawing as a picture to draw on", async () => {
+    canvas.newerFormat = true;
+    const onClose = vi.fn();
+    render(<DrawingViewer attachment={drawing} memo={memo} canEdit annotate onClose={onClose} onNoScene={vi.fn()} />);
+
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+    expect(mocks.toast).toHaveBeenCalledWith("editor.drawing.newer-version");
+    expect(handle.insertImage).not.toHaveBeenCalled();
   });
 
   it("hands a file without a scene back to the image viewer", async () => {
@@ -277,6 +319,23 @@ describe("DrawingViewer pages", () => {
     await waitFor(() => expect(tabs[0]).toHaveAttribute("aria-pressed", "true"));
     // The tab turns pressed before the new page's canvas has rendered, so wait for the canvas too.
     await waitFor(() => expect(mocks.canvasProps.at(-1)?.readOnly).toBe(true));
+  });
+
+  it("keeps another page saved in a later format as a picture: said to an editor, and Edit stays off on it", async () => {
+    mocks.getMemo.mockResolvedValue(twoPages);
+    const onNoScene = vi.fn();
+    render(<DrawingViewer attachment={second} memo={twoPages} canEdit onClose={vi.fn()} onNoScene={onNoScene} />);
+    await waitFor(() => expect(mocks.canvasProps.at(-1)?.initialScene?.elements).toHaveLength(1));
+
+    // The first page, read once the second is on screen, comes from a later Memos.
+    canvas.newerFormat = true;
+    fireEvent.click(screen.getAllByRole("button", { name: "editor.drawing.page" })[0]);
+
+    await waitFor(() => expect(mocks.toast).toHaveBeenCalledWith("editor.drawing.newer-version"));
+    // Still the pages' viewer, on the picture the file is; nothing to edit on this page.
+    expect(onNoScene).not.toHaveBeenCalled();
+    expect(await screen.findByRole("img", { name: drawing.filename })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "common.edit" })).toBeDisabled();
   });
 
   it("downloads the page on screen as the PNG it is saved as, for anyone who can see it", async () => {

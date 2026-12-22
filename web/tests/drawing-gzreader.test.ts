@@ -87,6 +87,12 @@ describe("a GZreader pencil stroke", () => {
     expect(isPencilStroke({ type: "rectangle", customData: { gzTool: "pencil" } })).toBe(false);
   });
 
+  it("is the engine's to draw once the engine marks it as its own highlighter's", () => {
+    expect(gzToolOf(stroke([[0, 0, 0.5]], { highlight: true }))).toBeUndefined();
+    expect(gzToolOf(stroke([[0, 0, 0.5]], { highlight: true, customData: { gzTool: "highlighter" } }))).toBeUndefined();
+    expect(gzToolOf(stroke([[0, 0, 0.5]], { highlight: false }))).toBe("pencil");
+  });
+
   it("is wider and darker the harder the pen pressed", () => {
     const widest = (pressure: number) =>
       pencilBands(
@@ -209,9 +215,14 @@ describe("the drawing engine's hook", () => {
     expect(hookCanvasSource("export const nothing = 1;")).toBeNull();
   });
 
-  it("asks the hook first and falls back to the engine's own fill", () => {
-    const hooked = hookCanvasSource("f(e)?(t.fillStyle=e.strokeColor,t.fill(p(e))):g(e)");
-    expect(hooked).toBe(`f(e)?(t.fillStyle=e.strokeColor,globalThis[Symbol.for("${FREEDRAW_HOOK_KEY}")]?.(t,e)||t.fill(p(e))):g(e)`);
+  it("asks the hook first and falls back to the engine's own fill, after the engine has set up its highlighter", () => {
+    const highlighter = 'e.highlight&&(t.globalAlpha*=h,t.globalCompositeOperation=n.darkPaper?"screen":"multiply"),';
+    const hooked = hookCanvasSource(`f(e)?(${highlighter}t.fillStyle=e.strokeColor,t.fill(p(e))):g(e)`);
+    expect(hooked).toBe(
+      `f(e)?(${highlighter}t.fillStyle=e.strokeColor,globalThis[Symbol.for("${FREEDRAW_HOOK_KEY}")]?.(t,e)||t.fill(p(e))):g(e)`,
+    );
+    // The place as engines up to 26.11.3 had it, before the highlighter: not this engine's.
+    expect(hookCanvasSource("f(e)?(t.fillStyle=e.strokeColor,t.fill(p(e))):g(e)")).toBeNull();
   });
 });
 
@@ -298,6 +309,13 @@ describe("drawing a GZreader stroke", () => {
     expect(strokes).toHaveLength(1);
     expect(strokes[0]).toMatchObject({ lineWidth: 11.5, style: "#ffff73", mode: "multiply" });
     expect(strokes[0].alpha).toBeCloseTo(1);
+
+    // The sheet's own highlighter stroke stays the engine's, which has set its blending by now: nothing is touched.
+    strokes.length = 0;
+    const saves = ctx.save.mock.calls.length;
+    expect(drawPencilStroke(ctx as never, { ...highlight, highlight: true } as never)).toBe(false);
+    expect(strokes).toHaveLength(0);
+    expect(ctx.save).toHaveBeenCalledTimes(saves);
 
     // A fountain pen: the stroke's own colour, drawn over.
     strokes.length = 0;

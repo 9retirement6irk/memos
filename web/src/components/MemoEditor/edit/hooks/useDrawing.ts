@@ -181,6 +181,11 @@ export const useDrawing = (toLocalFile: (file: File) => LocalFile) => {
           source.kind === "local" ? source.localFile.file : await fetchDrawingFile(source.attachment, { signal: controller.signal });
         const content = await readDrawing(file);
         if (controller.signal.aborted) return;
+        // A drawing saved in a later format than this build reads is not handed over as a flat copy to draw on.
+        if (content.newerFormat) {
+          showErrorToast(t("editor.drawing.newer-version"));
+          return;
+        }
         const drawings = draftDrawings(getState(), currentUser);
         // A drawing the draft no longer lists (removed while it downloaded) still opens, as a page of its own.
         const opened: DraftDrawing = drawings.find((drawing) => drawing.key === sourceId) ?? {

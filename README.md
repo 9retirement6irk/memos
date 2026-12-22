@@ -139,6 +139,9 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
   in a saved memo's image preview draws over it in red; the original stays and the markup is added
   right after it.
 - **Notebook paper:** draw on college-ruled, wide-ruled, Gregg-ruled, graph or dot-grid paper.
+- **Highlighter and sticky notes:** upstream's two newer tools, on this sheet and on every page. The
+  highlighter has four colours of its own and leaves the writing under it dark; a sticky note
+  comes in four colours. On a phone the shapes and the note share one button.
 - **Paint modes:** a plugin can add its own set of paint tools to the sheet (see
   [Themes and plugins from zip files](#themes-and-plugins-from-zip-files)). What you paint is
   added to the drawing when you leave the mode.
@@ -156,6 +159,10 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
   - the highlighter and the shader as an even wash that leaves the writing under it dark
 
   The lines still move, resize and erase like any other stroke.
+
+  Drawings are saved in the drawing engine's newer format (scene format version 3), which
+  GZreader reads from its pull request #828 on. Update GZreader before this Memos: an older
+  GZreader opens such a drawing as a blank page, and tapping Done there replaces the drawing.
 
 Each page is still an ordinary `.canvas.png` attachment, and its sound an ordinary audio file, so
 stock Memos shows every drawing and plays every sound.
@@ -183,7 +190,8 @@ writing over the page rather than as a separate image. Opening it again loads th
 when you ask for it (its text, links and pages kept as they were). **Download** asks which you
 want: **With your writing**, that copy, or **Original**, the PDF as uploaded. The writing looks as
 it does on the sheet, in the memo, the viewer and the PDF alike: GZreader's pencil as graphite,
-its fountain pen and marker as drawn, and a highlight as a wash the text shows through. Text
+its fountain pen and marker as drawn, and a highlight (GZreader's or the sheet's own) as a wash
+the text shows through. Text
 written as a link on a page (a memo's address on your instance, or a web address) can be tapped
 there. The PDF itself isn't changed; stock Memos shows the written pages as images.
 
