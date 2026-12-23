@@ -137,6 +137,7 @@ Know these before changing nearby code. The README's "What this fork adds" descr
 - **Reading text from files** (`server/textextraction`): an AI provider reads images, drawings and scanned PDFs.
   - On request from a file's menu, or, when an admin turns it on, by itself: a background job reads each new or changed drawing a few minutes after it was last saved and puts the text in the memo as that drawing's `<details>` block, replacing the older one. It works for a drawing saved by anything, GZreader included.
   - The store tells the job which attachments changed (`store/attachment_watch.go`); replacing a memo's attachment does not change its timestamps.
+  - The editor renames a drawing on every save. The drawing record keeps the last filename by attachment UID so the job can find the old section. The job updates that name only after a successful read, even after several saves or retries.
   - The AI is told to answer with a marker for a page it can't read, which the server drops, so an explanation never lands in a memo.
 - **Transcribing a recording later** (`MemoView/hooks/useMemoTranscription.ts`): a button in a recording's player adds the transcript to the memo, before a journal entry's tag line.
 - **AI search** (`core/memoembedding`): a result must stand out from the rest (`standout.go`), and query-instruction prefixes are sent to the embedding models that want one.

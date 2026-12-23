@@ -10,9 +10,10 @@ import "strings"
 // memoBlock.ts), so each finds and replaces the other's.
 
 const (
-	blockOpen  = "<details>\n<summary>"
-	blockTitle = "</summary>\n\n"
-	blockClose = "\n\n</details>"
+	blockOpen          = "<details>\n<summary>"
+	blockTitle         = "</summary>\n\n"
+	blockClose         = "\n\n</details>"
+	drawingTitlePrefix = "Text from "
 )
 
 // escapeSummary escapes what the browser's block escapes: &, < and >.
@@ -67,7 +68,10 @@ func findBlock(content, filename string) (start, end int, found bool) {
 			continue
 		}
 		end = body + fence + len("text") + closeAt + len(closing)
-		if strings.Contains(title, name) {
+		// Match the server's full filename so "page.canvas.png" can't
+		// replace "other-page.canvas.png". Browser titles can be localized.
+		file, automatic := strings.CutPrefix(title, drawingTitlePrefix)
+		if (automatic && file == name) || (!automatic && strings.Contains(title, name)) {
 			return start, end, true
 		}
 		from = end
