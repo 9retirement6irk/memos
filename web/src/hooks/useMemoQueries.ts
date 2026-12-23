@@ -19,6 +19,7 @@ import { memoShareKeys } from "@/hooks/useMemoShareQueries";
 import { userKeys } from "@/hooks/useUserQueries";
 import { buildMemoCommentsFilter, buildMemoNamesFilter } from "@/lib/cel-filter";
 import { DEFAULT_LIST_MEMOS_PAGE_SIZE } from "@/lib/constants";
+import { ERROR_REASON_MEMO_SHARE_CONFLICT, hasErrorReason } from "@/lib/error";
 import { extractMemoTags } from "@/lib/memo-ast";
 import { isMemo, mapMemoCollection, memosInQueryData } from "@/lib/memo-collection";
 import { canQueueMemo, enqueueMemo, getOutboxUser, getPendingMemo, type QueuedFile, subscribeOutbox } from "@/lib/offline/outbox";
@@ -455,9 +456,9 @@ function refreshMemoStatsAndAttachments(client: QueryClient) {
   void client.invalidateQueries({ queryKey: attachmentKeys.lists() });
 }
 
-function refreshMemoLists(client: QueryClient) {
+function refreshMemoLists(client: QueryClient, includeRelated = false) {
   refreshMemoStatsAndAttachments(client);
-  return client.invalidateQueries({ queryKey: memoKeys.lists() });
+  return client.invalidateQueries({ queryKey: includeRelated ? memoKeys.all : memoKeys.lists() });
 }
 
 /**
@@ -531,6 +532,16 @@ function memoUpdateTurn(queryClient: QueryClient, mutationKey: MutationKey, vari
   });
 }
 
+// A refetch can overwrite a newer optimistic patch. Defer it without holding up the mutation queue.
+function refreshAfterMemoUpdates(client: QueryClient, mutationKey: MutationKey, refresh: () => Promise<void> | undefined) {
+  if (!client.isMutating({ mutationKey })) return refresh();
+  const unsubscribe = client.getMutationCache().subscribe(() => {
+    if (client.isMutating({ mutationKey })) return;
+    unsubscribe();
+    void refresh();
+  });
+}
+
 /** What a memo update keeps while it is pending: the memo to roll back to, and its optimistic patch. */
 type MemoUpdateContext = { previousMemo?: Memo; memoPatch?: MemoPatch };
 
@@ -598,7 +609,7 @@ function updateMemoOptions(queryClient: QueryClient, name: string | undefined, b
 
       return { previousMemo, memoPatch };
     },
-    onError: (_err, _variables, context) => {
+    onError: (_err, { updateMask }, context) => {
       const queued = queuedUpdates();
       const previousMemo = context?.previousMemo;
       // Roll back to the memo before this update, with the patches of the updates queued behind it kept on top
@@ -610,6 +621,7 @@ function updateMemoOptions(queryClient: QueryClient, name: string | undefined, b
       // A newer update queued behind this one refetches instead: a refetch sent now could answer after its reply.
       if (queued.length > 0) return;
       if (!previousMemo) {
+        if (batch && updateMask.includes("space")) return;
         queryClient.invalidateQueries({ queryKey: memoKeys.all });
         return;
       }
@@ -631,18 +643,10 @@ function updateMemoOptions(queryClient: QueryClient, name: string | undefined, b
         queryClient.setQueryData(memoKeys.detail(updatedMemo.name), null);
         return forgetUnavailableMemo(queryClient, updatedMemo.name);
       }
-      if (updateMask.includes("space")) {
-        if (queued.length === 0) {
-          queryClient.invalidateQueries({ queryKey: memoKeys.all });
-        } else {
-          // Awaiting the queue here would keep this mutation pending and prevent the next update from starting.
-          const cache = queryClient.getMutationCache();
-          const unsubscribe = cache.subscribe(() => {
-            if (cache.findAll({ mutationKey, exact: true, status: "pending" }).length > 0) return;
-            unsubscribe();
-            queryClient.invalidateQueries({ queryKey: memoKeys.all });
-          });
-        }
+      if (!batch && updateMask.includes("space")) {
+        const refresh = () => queryClient.invalidateQueries({ queryKey: memoKeys.all });
+        if (queued.length) refreshAfterMemoUpdates(queryClient, mutationKey, refresh);
+        else void refresh();
       }
       // Update cache with server response, under the patches of the updates queued behind this one
       const memo = rebaseQueued(updatedMemo, queued);
@@ -677,32 +681,46 @@ function deleteMemoOptions(queryClient: QueryClient, batch = false) {
   });
 }
 
-export type MemoBatchAction = "archive" | "restore" | "delete";
+export type MemoAudienceUpdate = Pick<Memo, "name"> & Partial<Pick<Memo, "space" | "visibility">>;
+export type MemoBatchAction =
+  | { type: "archive" | "restore" | "delete"; names: string[] }
+  | { type: "update"; updates: MemoAudienceUpdate[] };
 
 /** Keep each memo's update queue and deletion cleanup, but refresh the feed only once. */
-export async function applyMemoBatch(client: QueryClient, owner: string, names: string[], action: MemoBatchAction) {
+export async function applyMemoBatch(client: QueryClient, owner: string, action: MemoBatchAction) {
+  const names = action.type === "update" ? action.updates.map(({ name }) => name) : action.names;
   const cache = client.getMutationCache();
   const succeeded: string[] = [];
   const failed: string[] = [];
+  let shareConflict = false;
   for (const [index, name] of names.entries()) {
     if (getOutboxUser() !== owner || getReachability() === "unreachable") {
       failed.push(...names.slice(index));
       break;
     }
     try {
-      if (action === "delete") {
+      if (action.type === "delete") {
         await cache.build(client, deleteMemoOptions(client, true)).execute(name);
       } else {
-        const state = action === "archive" ? State.ARCHIVED : State.NORMAL;
-        await cache.build(client, updateMemoOptions(client, name, true)).execute({ update: { name, state }, updateMask: ["state"] });
+        const update =
+          action.type === "update" ? action.updates[index] : { name, state: action.type === "archive" ? State.ARCHIVED : State.NORMAL };
+        const updateMask = Object.keys(update).filter((path) => path !== "name");
+        await cache.build(client, updateMemoOptions(client, name, true)).execute({ update, updateMask });
       }
       succeeded.push(name);
-    } catch {
+    } catch (error) {
+      shareConflict ||= hasErrorReason(error, ERROR_REASON_MEMO_SHARE_CONFLICT);
       failed.push(name);
     }
   }
-  if (succeeded.length && getOutboxUser() === owner) await refreshMemoLists(client);
-  return { succeeded, failed };
+  // Space writes defer even their error refresh. Recheck references and lookups once for the whole batch.
+  const touchesSpace = action.type === "update" && action.updates.some((update) => update.space !== undefined);
+  if (succeeded.length || touchesSpace) {
+    await refreshAfterMemoUpdates(client, ["memo-update"], () => {
+      if (getOutboxUser() === owner) return refreshMemoLists(client, touchesSpace);
+    });
+  }
+  return { succeeded, failed, shareConflict };
 }
 
 /** The comments directly on memo `name`, newest first: the memos whose parent it is. */

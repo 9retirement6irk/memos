@@ -51,7 +51,7 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
     standalone,
   } = props;
   const cardRef = useRef<HTMLElement>(null);
-  const [editorOpen, setEditorOpen] = useState(false);
+  const [editorState, setEditorState] = useState<"reading" | "opening" | "editing">("reading");
   const [initialEditHeight, setInitialEditHeight] = useState<number>();
   const [cardWidth, setCardWidth] = useState(0);
 
@@ -62,15 +62,16 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
   const pending = usePendingMemo(memoData.name);
   const readonly = !useCanManageMemo(pending ? undefined : memoData, currentUser);
   const canOpenEditor = !isArchived && (!readonly || Boolean(pending));
-  const isEditing = editorOpen && canOpenEditor;
+  const editorOpen = editorState !== "reading" && canOpenEditor;
+  const isEditing = editorOpen && editorState === "editing";
   const selection = useMemoSelection();
   const selecting = selection?.selecting;
   const setEditing = selection?.setEditing;
   useLayoutEffect(() => {
-    if (!isEditing || !setEditing) return;
+    if (!editorOpen || !setEditing) return;
     setEditing(memoData.name, true);
     return () => setEditing(memoData.name, false);
-  }, [isEditing, memoData.name, setEditing]);
+  }, [editorOpen, memoData.name, setEditing]);
   const location = useLocation();
   const parentPage = resolveMemoParentPage({
     explicitParentPage: parentPageProp,
@@ -89,25 +90,26 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
     (editorRoot ?? fallbackInput)?.focus();
   }, []);
 
-  // The body edits in place: the card, its header and its frame stay, and the memo's
-  // own editing session takes the body's place until it saves or cancels.
+  // Keep the original card mounted while the session loads and restores its draft.
   const openEditor = useCallback(() => {
     if (!canOpenEditor || selecting) return;
-    if (isEditing) {
-      focusMountedEditor();
+    if (editorOpen) {
+      if (isEditing) focusMountedEditor();
       return;
     }
     // A session that starts in focus mode has no inline editor height for its placeholder yet.
     setInitialEditHeight(cardRef.current?.getBoundingClientRect().height);
-    setEditorOpen(true);
-  }, [canOpenEditor, focusMountedEditor, isEditing, selecting]);
-  const closeEditor = useCallback(() => setEditorOpen(false), []);
+    setEditorState("opening");
+  }, [canOpenEditor, editorOpen, focusMountedEditor, isEditing, selecting]);
+  const closeEditor = useCallback(() => setEditorState("reading"), []);
 
   // The grid keys tiles by memo name (see getMemoKey), so the focused editor
   // identifies its own tile by name and untraps it for the duration.
   const { setUntrappedKey, clearUntrappedKey } = useColumnGridUntrapped();
   const handleFocusModeChange = useCallback(
     (isFocusMode: boolean) => {
+      // The session reports its initial mode in a layout effect, before its first paint.
+      setEditorState("editing");
       if (isFocusMode) {
         setUntrappedKey(memoData.name);
       } else {
@@ -204,8 +206,10 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
 
   const article = (
     <article
+      data-slot="memo-card"
       className={cn(
         MEMO_CARD_BASE_CLASSES,
+        "pt-2",
         (hasStrip || selection) && "mb-0",
         showParentStrip && "rounded-t-none",
         showCommentPreview && "rounded-b-none",
@@ -232,7 +236,7 @@ const MemoView = forwardRef<MemoViewHandle, MemoViewProps>((props, ref) => {
 
       {pending && !isEditing && <SyncFailureNotice item={pending} />}
 
-      <MemoBody compact={compact} showCreator={showCreator} />
+      <MemoBody compact={compact} showCreator={showCreator} editorOpen={editorOpen} />
 
       {previewState.items.length > 0 && (
         <Suspense fallback={null}>
@@ -324,7 +328,7 @@ function SelectionButton({
     >
       <span
         className={cn(
-          "absolute end-[19px] top-[15px] flex size-[18px] items-center justify-center rounded-full border",
+          "absolute end-[19px] top-[11px] flex size-[18px] items-center justify-center rounded-full border",
           selected ? "border-mu-primary bg-mu-primary text-mu-on-primary" : "border-mu-control-edge bg-mu-surface",
         )}
       >

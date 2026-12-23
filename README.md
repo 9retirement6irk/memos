@@ -203,6 +203,9 @@ highlights, or none. They're saved in the memo as `<span data-color="red">…</s
 shades of the same colours. While editing, coloured words show in their colour and the tags stay
 hidden; source mode shows the tags. Stock Memos keeps the spans and shows the words without colour.
 
+You can also type `==important words==` for a yellow highlight in Markdown. The memo title
+shows the words without the equals signs.
+
 ### HEIC photos
 
 Photos from an iPhone or Mac are often HEIC, which only Safari can show. The editor converts
@@ -360,7 +363,7 @@ docker run -d \
   ghcr.io/9retirement6irk/memos:main
 ```
 
-Open http://localhost:5230 and create the first account. Everything Memos keeps is in `~/.memos`,
+Open <http://localhost:5230> and create the first account. Everything Memos keeps is in `~/.memos`,
 so back up that one folder.
 
 **Updates:** every change to `main` publishes a new `ghcr.io/9retirement6irk/memos:main` image

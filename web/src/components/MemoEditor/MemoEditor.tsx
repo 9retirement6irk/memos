@@ -184,8 +184,8 @@ const MemoEditorView = ({
 
 const MemoEditorEdit = ({ name, ...editing }: MemoEditorEditProps) => {
   const { data: memo } = useMemoByName(name);
-  // The memo stays readable while the session's code loads, and until the memo itself has.
-  const fallback = <MemoEditorView name={name} className={editing.className} />;
+  // A card keeps its own reading surface until the session mounts.
+  const fallback = editing.frameless ? null : <MemoEditorView name={name} className={editing.className} />;
   if (!memo) return fallback;
   const identity: MemoEditIdentity = { kind: "edit", name };
   return (

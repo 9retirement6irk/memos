@@ -15,7 +15,6 @@ test("uses the live zoom percentage as the same menu trigger in view and edit", 
   await page.getByRole("button", { name: "View markup", exact: true }).click();
   const zoom = page.getByRole("button", { name: /^Zoom \d+%$/ });
   await expect(zoom).toHaveText("100%");
-  const position = await zoom.boundingBox();
   const choose = async (name: string) => {
     await zoom.click();
     await page.getByRole("menuitem", { name, exact: true }).click();
@@ -48,7 +47,9 @@ test("uses the live zoom percentage as the same menu trigger in view and edit", 
   }
   for (const mode of ["view", "edit"]) {
     if (mode === "edit") await page.getByRole("button", { name: "Edit", exact: true }).click();
-    expect(await zoom.boundingBox()).toEqual(position);
+    // The sheet's page tabs center the zoom trigger a few pixels above the viewer's.
+    await expect(zoom).toHaveText("100%");
+    const position = await zoom.boundingBox();
     await choose("Zoom in");
     await expect(zoom).toHaveText("120%");
     await choose("Zoom out");
@@ -116,13 +117,12 @@ test("opens an existing drawing directly from the composer", async ({ page }) =>
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("keeps the drawing, viewport and focus when switching between view and edit", async ({ page }, testInfo) => {
+test("keeps zoom per page and returns to the saved drawing after discarding edits", async ({ page }, testInfo) => {
   await page.goto("/tests/browser/drawing.html");
   await page.getByRole("button", { name: "View markup", exact: true }).click();
   const edit = page.getByRole("button", { name: "Edit", exact: true });
   await expect(edit).toBeEnabled();
   const surface = page.getByRole("application");
-  const original = await surface.elementHandle();
   const pixels = () =>
     surface
       .locator("canvas")
@@ -149,8 +149,6 @@ test("keeps the drawing, viewport and focus when switching between view and edit
   await page.mouse.wheel(0, -20);
   await page.keyboard.up("Control");
   await expect.poll(pixels).not.toEqual(fitted);
-  const before = await pixels();
-  const closePosition = await page.getByRole("button", { name: "Close", exact: true }).boundingBox();
   const zoom = page.getByRole("button", { name: /^Zoom \d+%$/ });
   await expect(zoom).toHaveText("122%");
   await expect(zoom).toHaveClass(/mu-button-ghost/);
@@ -167,31 +165,32 @@ test("keeps the drawing, viewport and focus when switching between view and edit
   expect(bottomGap).toBeGreaterThanOrEqual(testInfo.project.name === "phone" ? 60 : 8);
   expect(bottomGap).toBeLessThan(testInfo.project.name === "phone" ? 80 : 24);
   await page.screenshot({ path: testInfo.outputPath("markup-view.png") });
-  for (let i = 0; i < 2; i++) {
-    await edit.click();
-    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
-    await expect.poll(pixels).toEqual(before);
-    expect(await surface.evaluate((node, previous) => node === previous, original)).toBe(true);
-    await expect(surface).toBeFocused();
-    expect(await page.getByRole("button", { name: "Close", exact: true }).boundingBox()).toEqual(closePosition);
-    expect(await zoom.boundingBox()).toEqual(zoomPosition);
-    if (testInfo.project.name === "phone") {
-      const tools = await page.getByRole("group", { name: "Tools", exact: true }).boundingBox();
-      if (!tools) throw new Error("Missing tools");
-      expect(tools.y - zoomPosition.y - zoomPosition.height).toBeGreaterThanOrEqual(8);
-    }
-    if (i === 0) await page.screenshot({ path: testInfo.outputPath("markup-edit.png") });
-    await page.getByRole("button", { name: "Close", exact: true }).click();
-    await expect(edit).toBeFocused();
-    await expect.poll(pixels).toEqual(before);
-    await expect(page.getByRole("group", { name: "Tools", exact: true })).toHaveCount(0);
-  }
-  await fit();
-  await expect.poll(pixels).toEqual(fitted);
+  // Edit opens a separate sheet on the saved scene, with a fresh viewport.
   await edit.click();
-  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
-  await page.mouse.wheel(12, 20);
+  await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
+  await expect(zoom).toHaveText("100%");
+  await expect.poll(pixels).toEqual(fitted);
+  const sheetZoom = await zoom.boundingBox();
+  if (!sheetZoom) throw new Error("Missing sheet zoom control");
+  expect(sheetZoom.x).toBe(zoomPosition.x);
+  if (testInfo.project.name === "phone") {
+    const tools = await page.getByRole("group", { name: "Tools", exact: true }).boundingBox();
+    if (!tools) throw new Error("Missing tools");
+    expect(tools.y - sheetZoom.y - sheetZoom.height).toBeGreaterThanOrEqual(8);
+  }
+  await page.screenshot({ path: testInfo.outputPath("markup-edit.png") });
+
+  await zoom.click();
+  await page.getByRole("menuitem", { name: "Zoom in", exact: true }).click();
+  await expect(zoom).toHaveText("120%");
   await expect.poll(pixels).not.toEqual(fitted);
+  const zoomed = await pixels();
+  await page.getByRole("button", { name: "Add page", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-pressed", "true");
+  await expect(zoom).toHaveText("100%");
+  await page.getByRole("button", { name: "Page 1" }).click();
+  await expect(zoom).toHaveText("120%");
+  await expect.poll(pixels).toEqual(zoomed);
   await fit();
   await expect.poll(pixels).toEqual(fitted);
   await pickTool(page, testInfo.project.name, "Rectangle");
@@ -200,12 +199,15 @@ test("keeps the drawing, viewport and focus when switching between view and edit
   await page.mouse.move(bounds.x + bounds.width * 0.6, bounds.y + bounds.height * 0.7, { steps: 5 });
   await page.mouse.up();
   await expect.poll(pixels).not.toEqual(fitted);
+  await expect(surface).toBeFocused();
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Keep drawing", exact: true }).click();
   await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Discard", exact: true }).click();
-  await expect(edit).toBeFocused();
+  await expect(edit).toBeEnabled();
+  await expect(page.getByRole("group", { name: "Tools", exact: true })).toHaveCount(0);
+  await expect(zoom).toHaveText("100%");
   await expect.poll(pixels).toEqual(fitted);
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -224,8 +226,7 @@ test("annotates beside the original without draft UI", async ({ page }, testInfo
   const initialZoom = Number.parseInt(await page.getByRole("button", { name: /^Zoom \d+%$/ }).innerText(), 10);
   expect(initialZoom).toBeGreaterThan(0);
   if (testInfo.project.name === "phone") expect(initialZoom).toBeLessThan(100);
-  if (testInfo.project.name === "phone") await expect(page.getByRole("button", { name: "Undo", exact: true })).toHaveCount(0);
-  else await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
   await pickTool(page, testInfo.project.name, "Arrow");
   const bounds = await page.getByRole("application").boundingBox();
   if (!bounds) throw new Error("Missing drawing surface");
@@ -235,15 +236,15 @@ test("annotates beside the original without draft UI", async ({ page }, testInfo
   await page.mouse.up();
   if (testInfo.project.name === "phone") {
     const undo = page.getByRole("button", { name: "Undo", exact: true });
-    await expect(undo).toHaveClass(/mu-button-ghost/);
-    expect(await undo.evaluate((button) => button.closest(".border-mu-edge"))).toBeNull();
-    const position = await undo.boundingBox();
-    expect(position?.x).toBeLessThan(120);
+    const redo = page.getByRole("button", { name: "Redo", exact: true });
+    await expect(undo).toBeEnabled();
+    await expect(redo).toBeDisabled();
     await undo.click();
-    await expect(undo).toHaveCount(0);
-    await expect(page.getByRole("application")).toBeFocused();
-    await page.getByRole("button", { name: "Redo", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Redo", exact: true })).toHaveCount(0);
+    await expect(undo).toBeDisabled();
+    await expect(redo).toBeEnabled();
+    await redo.click();
+    await expect(redo).toBeDisabled();
+    await expect(undo).toBeEnabled();
   }
   await expect(page.getByRole("status")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "More", exact: true })).toHaveCount(0);

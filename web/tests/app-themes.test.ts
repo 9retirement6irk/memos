@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { themeTokens } from "@usememos/ui";
 import { describe, expect, it } from "vitest";
+import { highlightLoadedCode, loadHighlighter } from "@/lib/code-highlight";
 
 // memos' app themes: each is one rule in its own file that must set every theme token.
 const THEMES = ["paper"];
@@ -66,6 +67,24 @@ describe.each(THEMES)("%s theme", (theme) => {
 
   it("sets every theme token", () => {
     expect([...declarations.keys()].sort()).toEqual([...themeTokens].sort());
+  });
+
+  it("keeps syntax highlighting readable on the code well", async () => {
+    const background = luminance(token("well"));
+    for (const [language, sample] of [
+      ["ts", "// note\nconst limit = 20;"],
+      ["html", "<article>Note</article>"],
+      ["diff", "+ added"],
+    ]) {
+      await loadHighlighter(language);
+      const tokens = highlightLoadedCode(sample, language) ?? [];
+      expect(tokens.length).toBeGreaterThan(0);
+      for (const { attributes } of tokens) {
+        const color = attributes?.style.match(/light-dark\((#[0-9a-f]{6}),/i)?.[1];
+        expect(color).toBeDefined();
+        expect((background + 0.05) / (luminance(color!) + 0.05), color).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 
   it("keeps saved selection distinct from hover and well", () => {

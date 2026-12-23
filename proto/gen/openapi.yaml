@@ -158,7 +158,8 @@ paths:
                      `creator` is the linked memo's creator, or the uploader for an unlinked attachment. It supports equality with a
                      User resource name.
                      `space` is the linked memo's Space resource name, or null when the attachment is unlinked or its memo has no
-                     space. It supports only a non-negated `==` comparison with a Space resource name or null.
+                     space. It supports `==`, `!=`, and `in`. `space != "spaces/team"` keeps attachments that have no space, and each
+                     Space named must be one the caller is a member of.
                   schema:
                     type: string
                 - name: orderBy
@@ -820,7 +821,8 @@ paths:
                        created_ts / updated_ts (timestamp), pinned (bool),
                        visibility (string: PRIVATE | PROTECTED | PUBLIC | SPACE),
                        space (string resource name, or null when the memo has no space;
-                         supports == and comparisons against null, e.g. space != null),
+                         supports ==, !=, and in; space != "spaces/team" keeps memos that have
+                         no space, and each space named must be one the caller is a member of),
                        parent (string resource name of the memo this one comments on, or null
                          for a top-level memo; supports == and comparisons against null),
                        tags (list<string>; match with `"work" in tags`, not `tag == "work"`),
@@ -834,6 +836,8 @@ paths:
                      Examples:
                        pinned == true && visibility == "PUBLIC"
                        space == "spaces/team" or space == null
+                       space != "spaces/team" (memos outside spaces/team)
+                       space in ["spaces/team", "spaces/family"]
                        parent == null (top-level memos only)
                        parent == "memos/abc" (the comments on one memo)
                        tags.exists(t, t == "urgent")
@@ -1048,7 +1052,9 @@ paths:
                   description: |-
                     Required. The fields to update. Supported paths: content, visibility,
                      space, pinned, state, create_time, update_time, location, attachments,
-                     relations.
+                     relations. The paths location.placeholder, location.latitude, and
+                     location.longitude update one field of the location; a memo without a
+                     location needs both coordinates.
                   schema:
                     type: string
                     format: field-mask
@@ -1641,7 +1647,9 @@ paths:
                     type: string
                 - name: updateMask
                   in: query
-                  description: 'Required. The fields to update. Supported paths: title, description, icon.'
+                  description: |-
+                    Required. The fields to update. Supported paths: title, description, icon.
+                     The paths icon.emoji and icon.lucide also set the icon, but cannot clear it.
                   schema:
                     type: string
                     format: field-mask
@@ -3017,6 +3025,7 @@ paths:
                   in: query
                   description: |-
                     Optional. The fields to update. Supported paths: title, filter, icon. The
+                     paths icon.emoji and icon.lucide also set the icon, but cannot clear it. The
                      service rejects an empty mask.
                   schema:
                     type: string

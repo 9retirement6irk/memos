@@ -320,3 +320,13 @@ ones. Internal lookups keep their original order so a personal preference cannot
 When editing another author's memo, the private option reads **Only the author**. If a Space admin loses
 access after saving, the detail page returns to the originating view or Home for a direct visit. Opening
 an inaccessible memo by URL still leads to the not-found page.
+
+### 2026-12-22 (Unreleased) — `space` filters like any other field
+
+`space` now accepts `==`, `!=`, and `in`, each of which can be negated, wherever memo and attachment filters are, saved views included.
+Before, the API accepted only a plain `==`. That rejected even `space != null`, which the body describes, so a view saved with it could
+not load. `space != "spaces/{space}"` keeps Unassigned memos. It had been rejected because SQL would have dropped them, but the filter
+engine now treats a memo without a Space as different from every Space.
+
+The caller must be a member of every Space a filter names, including one it excludes. A comparison with `null` names none. The read policy
+still decides what is returned.
