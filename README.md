@@ -251,8 +251,8 @@ search both find it, and you can correct a misread word like any other text.
   just those, once a minute; while nothing is saved and nothing waits, it does nothing. It goes
   through all drawings only when it starts, when this is turned on, and when someone asks for
   their older drawings.
-- **Editing a drawing replaces its section** with what the new page says; there is never a
-  second copy. A drawing that no longer holds any text loses its section.
+- **Editing a drawing updates its section in place**, even when the editor gives the file a
+  new name. Each page keeps its own section. Erasing all the writing removes that page's section.
 - **It waits about three minutes** after a drawing was last saved, so a page you are still
   working on is read once, when you're done.
 - **Read my older drawings,** in Settings → Preferences, has the server read your drawings from

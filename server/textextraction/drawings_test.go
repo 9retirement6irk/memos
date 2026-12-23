@@ -85,10 +85,10 @@ func (e *drawingEnv) newDrawing(ctx context.Context, t *testing.T, creatorID int
 
 // replace gives the drawing a new file, as editing it does: the attachment and
 // its times stay.
-func (e *drawingEnv) replace(ctx context.Context, t *testing.T, drawing *store.Attachment, reference string) {
+func (e *drawingEnv) replace(ctx context.Context, t *testing.T, drawing *store.Attachment, filename, reference string) {
 	t.Helper()
 	require.NoError(t, e.store.UpdateAttachment(ctx, &store.UpdateAttachment{
-		ID:      drawing.ID,
+		ID: drawing.ID, Filename: &filename,
 		Content: &store.AttachmentContent{Type: "image/png", Size: 100, StorageType: storepb.AttachmentStorageType_LOCAL, Reference: reference},
 	}))
 }
@@ -167,11 +167,11 @@ func TestChangedDrawingHasItsTextReplaced(t *testing.T) {
 
 	// Edited on another device: the same attachment, a new file.
 	env.fake.reads("Second reading")
-	env.replace(ctx, t, drawing, "assets/d1-2.png")
+	env.replace(ctx, t, drawing, drawing.Filename, "assets/d1-2.png")
 	require.Equal(t, 1, env.scan(ctx, t))
 	// Edited again before it settled: the wait starts over.
 	env.later(2 * time.Minute)
-	env.replace(ctx, t, drawing, "assets/d1-3.png")
+	env.replace(ctx, t, drawing, drawing.Filename, "assets/d1-3.png")
 	require.Equal(t, 1, env.scan(ctx, t))
 	env.later(2 * time.Minute)
 	require.Equal(t, 1, env.scan(ctx, t))
@@ -179,6 +179,65 @@ func TestChangedDrawingHasItsTextReplaced(t *testing.T) {
 	require.Equal(t, 2, env.scan(ctx, t))
 
 	require.Equal(t, "Typed\n\n"+textBlock("Text from page.canvas.png", "Second reading")+"\n", env.content(ctx, t, memo))
+}
+
+func TestRenamedDrawingReplacesItsSectionAfterRetry(t *testing.T) {
+	ctx := context.Background()
+	env := newDrawingEnv(ctx, t)
+	env.turnOn(ctx, t)
+	memo, drawing := env.newDrawing(ctx, t, env.userID, "d1", "drawing-20260101-120000.canvas.png", "Typed")
+	env.scan(ctx, t)
+	env.later(drawingQuiet)
+	require.Equal(t, 1, env.scan(ctx, t))
+
+	// Another page and typed notes follow the first page's text.
+	tail := "\n\n" + textBlock("Text aus other.canvas.png", "Another page") + "\n\nMore notes\n"
+	content := "Typed\n\n" + textBlock("Text from "+drawing.Filename, "Text from Claude") + tail
+	require.NoError(t, env.store.UpdateMemo(ctx, &store.UpdateMemo{ID: memo.ID, Content: &content}))
+
+	// The editor gives the same attachment a new filename on every save.
+	edit := func(filename string) {
+		t.Helper()
+		env.replace(ctx, t, drawing, filename, "assets/"+filename)
+		env.scan(ctx, t)
+		env.later(drawingQuiet)
+	}
+	edit("drawing-20260101-121000.canvas.png")
+	edit("drawing-20260101-121100.canvas.png")
+	env.fake.failNext(http.StatusInternalServerError)
+	require.Equal(t, 2, env.scan(ctx, t))
+	require.Equal(t, content, env.content(ctx, t, memo))
+
+	env.later(drawingRetryAfter)
+	env.fake.reads("Revised")
+	require.Equal(t, 3, env.scan(ctx, t))
+	require.Equal(t, "Typed\n\n"+textBlock("Text from drawing-20260101-121100.canvas.png", "Revised")+tail, env.content(ctx, t, memo))
+
+	// Erasing the writing removes just that page's section, under its last name.
+	edit("drawing-20260101-123000.canvas.png")
+	env.fake.reads(NoText)
+	require.Equal(t, 4, env.scan(ctx, t))
+	require.Equal(t, "Typed"+tail, env.content(ctx, t, memo))
+}
+
+func TestExistingDrawingRecordLearnsFilenameWithoutRereading(t *testing.T) {
+	ctx := context.Background()
+	env := newDrawingEnv(ctx, t)
+	env.turnOn(ctx, t)
+	other := textBlock("Text from other-first.canvas.png", "Other page") + "\n\n"
+	original := other + textBlock("Text aus first.canvas.png", "Original") + "\n"
+	memo, drawing := env.newDrawing(ctx, t, env.userID, "d1", "first.canvas.png", original)
+	// A record written before the server tracked filenames.
+	record := &drawingRecord{Drawings: map[string]*drawingEntry{drawing.UID: {Version: drawingVersion(drawing)}}}
+	require.NoError(t, env.store.UpsertUserRecord(ctx, store.UserRecordDrawingText, env.userID, record))
+	require.Equal(t, 0, env.scan(ctx, t))
+	require.Equal(t, original, env.content(ctx, t, memo))
+
+	env.replace(ctx, t, drawing, "second.canvas.png", "assets/second.png")
+	env.scan(ctx, t)
+	env.later(drawingQuiet)
+	require.Equal(t, 1, env.scan(ctx, t))
+	require.Equal(t, other+textBlock("Text from second.canvas.png", "Text from Claude")+"\n", env.content(ctx, t, memo))
 }
 
 func TestOlderDrawingsAreReadWhenTheirOwnerAsks(t *testing.T) {
@@ -208,7 +267,7 @@ func TestOlderDrawingsAreReadWhenTheirOwnerAsks(t *testing.T) {
 	require.Equal(t, DrawingsResponse{Older: true}, env.drawings(t, env.user))
 
 	// An older drawing that is edited later is read like any other.
-	env.replace(ctx, t, drawing, "assets/d1-2.png")
+	env.replace(ctx, t, drawing, drawing.Filename, "assets/d1-2.png")
 	env.scan(ctx, t)
 	env.later(4 * time.Minute)
 	require.Equal(t, 2, env.scan(ctx, t))
@@ -222,7 +281,7 @@ func TestOlderDrawingThatIsEditedIsReadWithoutAsking(t *testing.T) {
 	env.turnOn(ctx, t)
 	require.Equal(t, 0, env.scan(ctx, t))
 
-	env.replace(ctx, t, drawing, "assets/d1-2.png")
+	env.replace(ctx, t, drawing, drawing.Filename, "assets/d1-2.png")
 	require.Equal(t, 0, env.scan(ctx, t))
 	env.later(4 * time.Minute)
 	require.Equal(t, 1, env.scan(ctx, t))

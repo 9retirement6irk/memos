@@ -63,6 +63,10 @@ var pdfMarkup = regexp.MustCompile(`(?i)\.pdf\.p[1-9][0-9]{0,4}\.canvas\.png$`)
 
 // drawingEntry is what is known of one drawing.
 type drawingEntry struct {
+	// Filename is the name to look for in the memo. The editor gives the
+	// same attachment a new name on each save, so keep this one until the
+	// new reading has replaced the old section.
+	Filename string `json:"f,omitempty"`
 	// Version is the file that was read, or, with Unread, the file the
 	// drawing had when it was first seen.
 	Version string `json:"v,omitempty"`
@@ -149,6 +153,10 @@ func (r *drawingRecord) note(drawings []*store.Attachment, since, now int64, com
 		case entry.Waiting != version:
 			entry.Waiting, entry.Since, entry.Tries = version, now, 0
 		default:
+		}
+		// Seed new drawings and records saved before we kept filenames.
+		if entry.Filename == "" {
+			entry.Filename = drawing.Filename
 		}
 		seen[drawing.UID] = entry
 	}
@@ -347,12 +355,13 @@ func (s *Service) readUserDrawings(ctx context.Context, userID int32, drawings [
 		}
 		switch outcome {
 		case drawingDone:
-			*entry = drawingEntry{Version: drawingVersion(drawing)}
+			*entry = drawingEntry{Filename: drawing.Filename, Version: drawingVersion(drawing)}
 		case drawingGaveUp:
-			*entry = drawingEntry{Waiting: drawingVersion(drawing), Since: now, Tries: maxDrawingTries}
+			*entry = drawingEntry{Filename: entry.Filename, Waiting: drawingVersion(drawing), Since: now, Tries: maxDrawingTries}
 		default:
 			// An older drawing now waits like a changed one, to be tried again.
-			*entry = drawingEntry{Version: entry.Version, Waiting: drawingVersion(drawing), Since: now, Tries: entry.Tries + 1}
+			entry.Unread = false
+			entry.Waiting, entry.Since, entry.Tries = drawingVersion(drawing), now, entry.Tries+1
 			if entry.Version == entry.Waiting {
 				entry.Version = ""
 			}
@@ -452,9 +461,17 @@ func (s *Service) readDrawing(ctx context.Context, userID int32, drawing *store.
 	if memo == nil || memo.CreatorID != userID {
 		return drawingDone, nil
 	}
-	content := removeBlock(memo.Content, drawing.Filename)
-	if text != "" {
-		content = upsertBlock(memo.Content, drawing.Filename, textBlock("Text from "+drawing.Filename, text))
+	// Look for the previous section first. If it's gone, a section added
+	// by hand while the drawing waited may already use the new filename.
+	name := drawing.Filename
+	if entry.Filename != "" && entry.Filename != name && hasBlock(memo.Content, entry.Filename) {
+		name = entry.Filename
+	}
+	var content string
+	if text == "" {
+		content = removeBlock(memo.Content, name)
+	} else {
+		content = upsertBlock(memo.Content, name, textBlock(drawingTitlePrefix+drawing.Filename, text))
 	}
 	if content == memo.Content {
 		return drawingDone, nil
