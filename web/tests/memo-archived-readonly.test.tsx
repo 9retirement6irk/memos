@@ -1,9 +1,13 @@
 import { create } from "@bufbuild/protobuf";
-import { act, render, screen } from "@testing-library/react";
-import { createRef } from "react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { createRef, useLayoutEffect } from "react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
-import { MemoEditor } from "@/components/MemoEditor/MemoEditor";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { cacheService } from "@/components/MemoEditor/edit/services/cacheService";
+import { transcriptionService } from "@/components/MemoEditor/edit/services/transcriptionService";
+import type { EditSessionProps } from "@/components/MemoEditor/edit/types";
+import { MemoEditor, preloadMemoEditing } from "@/components/MemoEditor/MemoEditor";
+import type { AudioTranscription } from "@/components/MemoMetadata/Attachment/AttachmentListView";
 import MemoView from "@/components/MemoView";
 import MemoBody from "@/components/MemoView/components/MemoBody";
 import { MemoViewContext, useMemoViewContext } from "@/components/MemoView/MemoViewContext";
@@ -19,7 +23,7 @@ const state = vi.hoisted(() => ({
   drawingCanEdit: undefined as boolean | undefined,
   // The fork's own edits from a memo's body: writing on a PDF's pages, and transcribing a recording.
   pdfCanEdit: undefined as boolean | undefined,
-  transcription: undefined as unknown,
+  transcription: undefined as AudioTranscription | undefined,
 }));
 
 function currentMemo(state: State.ARCHIVED | State.NORMAL = State.NORMAL) {
@@ -67,7 +71,7 @@ vi.mock("@/components/MemoMetadata", () => ({
     state.drawingCanEdit = drawings?.canEdit;
     return null;
   },
-  MemoMetadataRows: ({ transcription }: { transcription?: unknown }) => {
+  MemoMetadataRows: ({ transcription }: { transcription?: AudioTranscription }) => {
     state.transcription = transcription;
     return null;
   },
@@ -88,25 +92,32 @@ vi.mock("@/contexts/InstanceContext", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/contexts/InstanceContext")>()),
   useInstance: () => ({ profile: { aiFeatures: { transcription: true } } }),
 }));
-vi.mock("@/components/MemoView/hooks/useMemoTranscription", () => ({
-  useMemoTranscription: () => ({ transcribe: vi.fn(), transcribing: undefined }),
-}));
 vi.mock("@/components/MemoEditor/view/MemoContentView", () => ({
   MemoContentView: ({ onTaskToggle }: { onTaskToggle?: (content: string) => void }) => {
     state.onTaskToggle = onTaskToggle;
     return <div data-testid="memo-content" />;
   },
 }));
-vi.mock("@/components/MemoView/components", () => ({
-  MemoHeader: () => null,
-  MemoBody: () => {
-    const { isEditing } = useMemoViewContext();
-    return <div data-testid="memo-body">{isEditing ? "editing" : "body"}</div>;
+vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({}) }));
+vi.mock("@/components/MemoEditor/edit/EditSession", () => ({
+  EditSession: ({ onFocusModeChange, onCancel }: EditSessionProps) => {
+    useLayoutEffect(() => onFocusModeChange?.(false), [onFocusModeChange]);
+    return (
+      <button type="button" onClick={onCancel}>
+        Cancel edit
+      </button>
+    );
   },
+}));
+vi.mock("@/components/MemoView/components", async () => ({
+  MemoHeader: () => (useMemoViewContext().isEditing ? null : <div data-testid="memo-header" />),
+  MemoBody: (await import("@/components/MemoView/components/MemoBody")).default,
   MemoCommentListView: () => null,
   MemoParentStripView: () => null,
   SyncFailureNotice: () => null,
 }));
+
+beforeAll(() => preloadMemoEditing());
 
 describe("archived memos are read-only in the card body", () => {
   it("does not offer task toggles for an archived memo", () => {
@@ -200,7 +211,8 @@ describe("archived memos are read-only in the card body", () => {
       </MemoryRouter>,
     );
     act(() => ref.current?.openEditor());
-    expect(screen.getByTestId("memo-body")).toHaveTextContent("body");
+    expect(screen.queryByRole("button", { name: "Cancel edit" })).toBeNull();
+    expect(screen.getByTestId("memo-content")).toBeInTheDocument();
 
     state.pending = { name: "memos/new" };
     state.memo = currentMemo(State.NORMAL);
@@ -210,7 +222,7 @@ describe("archived memos are read-only in the card body", () => {
       </MemoryRouter>,
     );
     act(() => ref.current?.openEditor());
-    expect(screen.getAllByTestId("memo-body").at(-1)).toHaveTextContent("editing");
+    expect(screen.getByRole("button", { name: "Cancel edit" })).toBeInTheDocument();
     state.pending = undefined;
   });
 
@@ -223,9 +235,10 @@ describe("archived memos are read-only in the card body", () => {
         <MemoView ref={ref} memo={archived} />
       </MemoryRouter>,
     );
-    expect(screen.getByTestId("memo-body")).toHaveTextContent("body");
+    expect(screen.getByTestId("memo-content")).toBeInTheDocument();
     act(() => ref.current?.openEditor());
-    expect(screen.getByTestId("memo-body")).toHaveTextContent("body");
+    expect(screen.queryByRole("button", { name: "Cancel edit" })).toBeNull();
+    expect(screen.getByTestId("memo-content")).toBeInTheDocument();
 
     rerender(
       <MemoryRouter>
@@ -233,6 +246,69 @@ describe("archived memos are read-only in the card body", () => {
       </MemoryRouter>,
     );
     act(() => ref.current?.openEditor());
-    expect(screen.getByTestId("memo-body")).toHaveTextContent("editing");
+    expect(screen.getByRole("button", { name: "Cancel edit" })).toBeInTheDocument();
   });
+});
+
+it("keeps the original card until its editor has restored the draft", async () => {
+  const draft = Promise.withResolvers<undefined>();
+  vi.stubGlobal("indexedDB", {});
+  const restore = vi.spyOn(cacheService, "restore").mockReturnValue(draft.promise);
+  try {
+    const ref = createRef<{ openEditor: () => void }>();
+    state.memo = currentMemo();
+    render(
+      <MemoryRouter>
+        <MemoView ref={ref} memo={state.memo} />
+      </MemoryRouter>,
+    );
+    const header = screen.getByTestId("memo-header");
+    const content = screen.getByTestId("memo-content");
+    act(() => ref.current?.openEditor());
+    act(() => ref.current?.openEditor());
+    expect(restore).toHaveBeenCalledOnce();
+    expect(screen.getByTestId("memo-header")).toBe(header);
+    expect(screen.getByTestId("memo-content")).toBe(content);
+
+    await act(async () => draft.resolve(undefined));
+    const cancel = await screen.findByRole("button", { name: "Cancel edit" });
+    expect(header).not.toBeInTheDocument();
+    expect(content).not.toBeInTheDocument();
+    fireEvent.click(cancel);
+    expect(screen.getByTestId("memo-header")).toBeInTheDocument();
+    expect(screen.getByTestId("memo-content")).toBeInTheDocument();
+  } finally {
+    restore.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});
+
+it("keeps a recording's transcription running when the card switches to editing", async () => {
+  const request = Promise.withResolvers<string>();
+  const read = vi.spyOn(transcriptionService, "transcribeAttachment").mockReturnValue(request.promise);
+  try {
+    const ref = createRef<{ openEditor: () => void }>();
+    const audio = create(AttachmentSchema, { name: "attachments/voice", filename: "voice.webm", type: "audio/webm" });
+    state.memo = create(MemoSchema, { ...currentMemo(), attachments: [audio] });
+    const { unmount } = render(
+      <MemoryRouter>
+        <MemoView ref={ref} memo={state.memo} />
+      </MemoryRouter>,
+    );
+    act(() => {
+      state.transcription?.transcribe(audio);
+    });
+    expect(read).toHaveBeenCalledOnce();
+    const signal = read.mock.calls[0][1];
+    act(() => ref.current?.openEditor());
+    const cancel = await screen.findByRole("button", { name: "Cancel edit" });
+    expect(signal?.aborted).toBe(false);
+    fireEvent.click(cancel);
+    expect(state.transcription?.transcribing).toBe(audio.name);
+    unmount();
+    expect(signal?.aborted).toBe(true);
+  } finally {
+    request.resolve("");
+    read.mockRestore();
+  }
 });

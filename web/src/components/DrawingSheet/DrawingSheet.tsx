@@ -1,7 +1,7 @@
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { type CanvasError, type CanvasHandle, drawingFileName, type ToolName } from "@usememos/canvas";
+import { type CanvasError, type CanvasHandle, drawingFileName, type ToolName, type ToolOptions } from "@usememos/canvas";
 import { Canvas } from "@usememos/canvas/react";
-import { AlertDialog, Button, Dialog, Menu, Popover, Spinner, Toggle, ToggleGroup, Tooltip } from "@usememos/ui";
+import { AlertDialog, Button, Dialog, Field, Menu, Popover, Spinner, Switch, Toggle, ToggleGroup, Tooltip } from "@usememos/ui";
 import {
   CircleIcon,
   EraserIcon,
@@ -206,6 +206,13 @@ const DrawingSheet = ({
   const surfaceRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [tool, setTool] = useState<ToolName>("pen");
+  // Canvas notices a pen on hover as well as contact. Remember it for the whole
+  // sheet, including canvases that mount later (see gzreader/canvasHook.ts).
+  const [penSeen, setPenSeen] = useState(false);
+  const noticePen = (event: React.PointerEvent) => {
+    if (!penSeen && event.pointerType === "pen") setPenSeen(true);
+  };
+  const [toolOptions, setToolOptions] = useState<Pick<ToolOptions, "finger">>({ finger: "auto" });
   const [history, setHistory] = useState({ undo: false, redo: false });
   // Null follows the theme's ink, so a drawing started in one theme keeps reading in the other.
   // A sheet opened to mark up a picture starts in red, which shows on a photo.
@@ -918,6 +925,17 @@ const DrawingSheet = ({
             </ToggleGroup>
           </div>
         )}
+        {penSeen && (
+          <Field.Root>
+            <Field.Label className="min-h-11 items-center">
+              <Switch
+                checked={toolOptions.finger === "draw"}
+                onCheckedChange={(checked) => setToolOptions({ finger: checked ? "draw" : "auto" })}
+              />
+              {t("editor.drawing.draw-with-finger")}
+            </Field.Label>
+          </Field.Root>
+        )}
       </Popover.Popup>
     </Popover.Root>
   );
@@ -1156,6 +1174,9 @@ const DrawingSheet = ({
             // While the zoom menu is open the paper holds still, so a click on it closes the menu without drawing.
             inert={zoomMenuOpen}
             aria-busy={isPreparing || activeState?.status === "loading" || undefined}
+            data-drawing-pen-seen={penSeen ? "" : undefined}
+            onPointerDownCapture={noticePen}
+            onPointerMoveCapture={noticePen}
             onPointerUp={syncHistory}
             onPointerCancel={syncHistory}
             onPointerMove={scheduleZoom}
@@ -1181,6 +1202,7 @@ const DrawingSheet = ({
                     initialScene={state.content?.scene}
                     theme={theme}
                     tools={TOOL_NAMES}
+                    toolOptions={toolOptions}
                     fontFamily={fontFamily}
                     onChange={syncHistory}
                     onToolChange={setTool}

@@ -197,6 +197,7 @@
       "tool-highlighter": "蛍光ペン",
       "tool-note": "付箋",
       "tool-shapes": "図形",
+      "draw-with-finger": "指で描く",
       "style": "色と太さ",
       "color": "色",
       "width": "太さ",
@@ -441,6 +442,14 @@
   },
   "memo": {
     "batch": {
+      "move": "スペースに移動",
+      "move-confirm": "移動",
+      "choose-space": "スペースを選択",
+      "remove": "スペースから外す",
+      "visibility": "公開範囲を変更",
+      "keep": "現在の公開範囲を維持",
+      "links": "既存の共有リンクは引き続き有効です。",
+      "revoke": "スペースのメンバーと共有する前に、有効な共有リンクを無効にしてください。",
       "select": "選択",
       "selected": "{{count}}件選択中",
       "select-loaded": "読み込み済みの項目をすべて選択",

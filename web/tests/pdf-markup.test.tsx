@@ -4,10 +4,10 @@ import { describe, expect, it } from "vitest";
 import {
   inkLinks,
   inkLinkTarget,
-  inkSvg,
   isPdfMarkup,
   markupFilename,
   markupPage,
+  pageElement,
   pdfMarkups,
   placeMarkups,
   writtenPdfFilename,
@@ -113,27 +113,13 @@ describe("writing on a PDF", () => {
     expect(placeMarkups(["a"], "pdf", markups)).toEqual(["a", "p2", "p5"]);
   });
 
-  it("draws the writing alone, framed to the page, to lay over it", async () => {
-    const svg = await inkSvg(writtenPage());
-    expect(svg).toMatch(/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 1400 1867" preserveAspectRatio="none">/);
-    // Neither the page nor the paper under it: the PDF shows through.
-    expect(svg).not.toContain("<image");
-    expect(svg).not.toMatch(/^<svg[^>]*><rect/);
-    expect(svg).toContain("<path");
-    // A drawing not written on a page draws nothing.
-    const plain = createScene();
-    plain.elements.push({
-      ...base,
-      id: "s",
-      type: "freedraw",
-      x: 0,
-      y: 0,
-      width: 10,
-      height: 10,
-      points: [[0, 0, 0.5]],
-      simulatePressure: false,
-    });
-    expect(await inkSvg(plain)).toBeNull();
+  it("uses only a locked, upright image beneath the writing as the page", () => {
+    const scene = writtenPage();
+    const page = scene.elements[0];
+    expect(pageElement(scene)).toBe(page);
+    expect(pageElement({ ...scene, elements: [{ ...page, locked: false }] })).toBeNull();
+    expect(pageElement({ ...scene, elements: [{ ...page, angle: 1 }] })).toBeNull();
+    expect(pageElement({ ...scene, elements: scene.elements.slice(1) })).toBeNull();
   });
 
   it("makes text that is only a link tappable, where it was written", () => {

@@ -142,6 +142,10 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
 - **Highlighter and sticky notes:** upstream's two newer tools, on this sheet and on every page. The
   highlighter has four colours of its own and leaves the writing under it dark; a sticky note
   comes in four colours. On a phone the shapes and the note share one button.
+- **Pen and touch** work together. Once a stylus touches or hovers over the sheet,
+  you can rest your hand on any page and still use two fingers to pan and zoom.
+  Turn on **Draw with finger** under **Color and width** to draw by touch again.
+  The setting applies to every page until you close the sheet.
 - **Paint modes:** a plugin can add its own set of paint tools to the sheet (see
   [Themes and plugins from zip files](#themes-and-plugins-from-zip-files)). What you paint is
   added to the drawing when you leave the mode.
@@ -202,6 +206,9 @@ highlights, or none. They're saved in the memo as `<span data-color="red">…</s
 `<span data-highlight="yellow">…</span>`, the same as GZreader writes. Dark themes show lighter
 shades of the same colours. While editing, coloured words show in their colour and the tags stay
 hidden; source mode shows the tags. Stock Memos keeps the spans and shows the words without colour.
+
+You can also type `==important words==` for a yellow highlight in Markdown. The memo title
+shows the words without the equals signs.
 
 ### HEIC photos
 
@@ -360,7 +367,7 @@ docker run -d \
   ghcr.io/9retirement6irk/memos:main
 ```
 
-Open http://localhost:5230 and create the first account. Everything Memos keeps is in `~/.memos`,
+Open <http://localhost:5230> and create the first account. Everything Memos keeps is in `~/.memos`,
 so back up that one folder.
 
 **Updates:** every change to `main` publishes a new `ghcr.io/9retirement6irk/memos:main` image

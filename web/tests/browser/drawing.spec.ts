@@ -10,45 +10,122 @@ const pickTool = async (page: Page, project: string, name: string) => {
   await page.getByRole("button", { name, exact: true }).click();
 };
 
+const pinchToDoubleZoom = async (page: Page) => {
+  const surface = await page.getByRole("application").boundingBox();
+  if (!surface) throw new Error("Missing drawing surface");
+  const cdp = await page.context().newCDPSession(page);
+  const x = surface.x + surface.width / 2;
+  const y = surface.y + surface.height / 2;
+  const fingers = (distance: number) => [
+    { x: x - distance, y, id: 1 },
+    { x: x + distance, y, id: 2 },
+  ];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(20) });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(40) });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+};
+
+test.describe("pen and touch", () => {
+  test.use({ hasTouch: true });
+
+  test("offers finger drawing as soon as a pen hovers", async ({ page }) => {
+    await page.goto("/tests/browser/drawing.html");
+    await page.getByRole("button", { name: "Edit saved markup" }).click();
+    const surface = page.getByRole("application");
+    const undo = page.getByRole("button", { name: "Undo", exact: true });
+    await surface.tap();
+    await expect(undo).toBeEnabled();
+    await undo.click();
+    await expect(undo).toBeDisabled();
+
+    const box = await surface.boundingBox();
+    if (!box) throw new Error("Missing drawing surface");
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", pointerType: "pen", x: box.x + 100, y: box.y + 100 });
+    await surface.tap();
+    await expect(undo).toBeDisabled();
+    await page.getByRole("button", { name: "Color and width" }).click();
+    const toggle = page.getByRole("switch", { name: "Draw with finger" });
+    await expect(toggle).toBeVisible();
+    await expect(toggle).not.toBeChecked();
+  });
+
+  test("keeps palm rejection across pages and when finger drawing is turned back off", async ({ page }) => {
+    await page.goto("/tests/browser/drawing.html");
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    await button("Annotate source").click();
+    await expect(button("Add")).toBeEnabled();
+    const surface = page.getByRole("application");
+    const box = await surface.boundingBox();
+    if (!box) throw new Error("Missing drawing surface");
+    const cdp = await page.context().newCDPSession(page);
+    const pen = { pointerType: "pen", x: box.x + 100, y: box.y + 150, button: "left", clickCount: 1 } as const;
+    await cdp.send("Input.dispatchMouseEvent", { ...pen, type: "mousePressed", buttons: 1 });
+    await cdp.send("Input.dispatchMouseEvent", { ...pen, type: "mouseReleased", buttons: 0 });
+    await expect(button("Undo")).toBeEnabled();
+    await button("Add page").click();
+    await expect(button("Page 2")).toHaveAttribute("aria-pressed", "true");
+    await button("Pen").click();
+    await surface.tap();
+    await expect(button("Undo")).toBeDisabled();
+    await pinchToDoubleZoom(page);
+    await expect(button("Zoom 200%")).toBeVisible();
+
+    const toggleFinger = async () => {
+      await button("Color and width").click();
+      await page.getByRole("switch", { name: "Draw with finger" }).click();
+      await button("Color and width").click();
+      await expect(page.getByRole("switch", { name: "Draw with finger" })).toBeHidden();
+      await expect(button("Pen")).toHaveAttribute("aria-pressed", "true");
+    };
+    await toggleFinger();
+    await surface.tap({ position: { x: 90, y: 180 } });
+    await expect(button("Undo")).toBeEnabled();
+    await toggleFinger();
+    await surface.tap({ position: { x: 180, y: 240 } });
+    await button("Page 1").click();
+    await surface.tap();
+    await button("Add").click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    // The only marks saved are the pen on page one and the permitted tap on page two.
+    const marks = await page.evaluate(async () => {
+      const { store, readScenePng } = window.drawingTest;
+      const drawings = store.getState().localFiles.filter(({ file }) => file.name.endsWith(".canvas.png"));
+      return Promise.all(
+        drawings.map(async ({ file }) => (await readScenePng(file)).scene?.elements.filter((e) => e.type === "freedraw").length),
+      );
+    });
+    expect(marks).toEqual([1, 1]);
+
+    // A new session starts with touch enabled again.
+    await button("Annotate source").click();
+    await expect(button("Add")).toBeEnabled();
+    await surface.tap();
+    await expect(button("Undo")).toBeEnabled();
+  });
+});
+
 test("uses the live zoom percentage as the same menu trigger in view and edit", async ({ page }, testInfo) => {
   await page.goto("/tests/browser/drawing.html");
   await page.getByRole("button", { name: "View markup", exact: true }).click();
   const zoom = page.getByRole("button", { name: /^Zoom \d+%$/ });
   await expect(zoom).toHaveText("100%");
-  const position = await zoom.boundingBox();
   const choose = async (name: string) => {
     await zoom.click();
     await page.getByRole("menuitem", { name, exact: true }).click();
     await expect(page.getByRole("menu")).toHaveCount(0);
   };
   if (testInfo.project.name === "phone") {
-    const surface = await page.getByRole("application").boundingBox();
-    if (!surface) throw new Error("Missing drawing surface");
-    const cdp = await page.context().newCDPSession(page);
-    const x = surface.x + surface.width / 2;
-    const y = surface.y + surface.height / 2;
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [
-        { x: x - 20, y, id: 1 },
-        { x: x + 20, y, id: 2 },
-      ],
-    });
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchMove",
-      touchPoints: [
-        { x: x - 40, y, id: 1 },
-        { x: x + 40, y, id: 2 },
-      ],
-    });
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await pinchToDoubleZoom(page);
     await expect(zoom).toHaveText("200%");
     await choose("Reset zoom");
     await expect(zoom).toHaveText("100%");
   }
   for (const mode of ["view", "edit"]) {
     if (mode === "edit") await page.getByRole("button", { name: "Edit", exact: true }).click();
-    expect(await zoom.boundingBox()).toEqual(position);
+    // The sheet's page tabs center the zoom trigger a few pixels above the viewer's.
+    await expect(zoom).toHaveText("100%");
+    const position = await zoom.boundingBox();
     await choose("Zoom in");
     await expect(zoom).toHaveText("120%");
     await choose("Zoom out");
@@ -116,13 +193,60 @@ test("opens an existing drawing directly from the composer", async ({ page }) =>
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("keeps the drawing, viewport and focus when switching between view and edit", async ({ page }, testInfo) => {
+test("opens a 26.12.3 bound arrow and saves its label as independent text", async ({ page }) => {
+  await page.goto("/tests/browser/drawing.html");
+  await page.getByRole("button", { name: "Annotate source" }).waitFor();
+  await page.evaluate(async () => {
+    // Exported by 26.12.3 with an arrow attached to two rectangles. Only its label is red.
+    const source = await fetch("/tests/fixtures/canvas/arrow-26.12.3.canvas.png");
+    const file = new File([await source.blob()], "arrow.canvas.png", { type: "image/png" });
+    const { store } = window.drawingTest;
+    store.dispatch(store.actions.setLocalFiles([{ file, previewUrl: URL.createObjectURL(file) }]));
+  });
+  await page.getByRole("button", { name: "Annotate source" }).click();
+  await expect
+    .poll(() =>
+      page
+        .getByRole("application")
+        .locator("canvas")
+        .first()
+        .evaluate((canvas: HTMLCanvasElement) => {
+          const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] > 180 && data[i + 1] < 100 && data[i + 2] < 100) return true;
+          }
+          return false;
+        }),
+    )
+    .toBe(true);
+  // The multi-page sheet only writes changed pages. Add a pen mark to force a real export.
+  const surface = page.getByRole("application");
+  await surface.click({ position: { x: 100, y: 150 } });
+  await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const saved = await page.evaluate(async () => {
+    const { store, readScenePng } = window.drawingTest;
+    const [{ file }] = store.getState().localFiles;
+    return { name: file.name, scene: (await readScenePng(file)).scene };
+  });
+  expect(saved.name).toMatch(/^drawing-.*\.canvas\.png$/);
+  expect(saved.scene?.version).toBe(3);
+  expect(saved.scene?.elements).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ type: "arrow", id: "arrow" }),
+      expect.objectContaining({ type: "text", text: "Next", strokeColor: "#e03131" }),
+      expect.objectContaining({ type: "freedraw" }),
+    ]),
+  );
+});
+
+test("keeps zoom per page and returns to the saved drawing after discarding edits", async ({ page }, testInfo) => {
   await page.goto("/tests/browser/drawing.html");
   await page.getByRole("button", { name: "View markup", exact: true }).click();
   const edit = page.getByRole("button", { name: "Edit", exact: true });
   await expect(edit).toBeEnabled();
   const surface = page.getByRole("application");
-  const original = await surface.elementHandle();
   const pixels = () =>
     surface
       .locator("canvas")
@@ -149,8 +273,6 @@ test("keeps the drawing, viewport and focus when switching between view and edit
   await page.mouse.wheel(0, -20);
   await page.keyboard.up("Control");
   await expect.poll(pixels).not.toEqual(fitted);
-  const before = await pixels();
-  const closePosition = await page.getByRole("button", { name: "Close", exact: true }).boundingBox();
   const zoom = page.getByRole("button", { name: /^Zoom \d+%$/ });
   await expect(zoom).toHaveText("122%");
   await expect(zoom).toHaveClass(/mu-button-ghost/);
@@ -167,31 +289,32 @@ test("keeps the drawing, viewport and focus when switching between view and edit
   expect(bottomGap).toBeGreaterThanOrEqual(testInfo.project.name === "phone" ? 60 : 8);
   expect(bottomGap).toBeLessThan(testInfo.project.name === "phone" ? 80 : 24);
   await page.screenshot({ path: testInfo.outputPath("markup-view.png") });
-  for (let i = 0; i < 2; i++) {
-    await edit.click();
-    await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
-    await expect.poll(pixels).toEqual(before);
-    expect(await surface.evaluate((node, previous) => node === previous, original)).toBe(true);
-    await expect(surface).toBeFocused();
-    expect(await page.getByRole("button", { name: "Close", exact: true }).boundingBox()).toEqual(closePosition);
-    expect(await zoom.boundingBox()).toEqual(zoomPosition);
-    if (testInfo.project.name === "phone") {
-      const tools = await page.getByRole("group", { name: "Tools", exact: true }).boundingBox();
-      if (!tools) throw new Error("Missing tools");
-      expect(tools.y - zoomPosition.y - zoomPosition.height).toBeGreaterThanOrEqual(8);
-    }
-    if (i === 0) await page.screenshot({ path: testInfo.outputPath("markup-edit.png") });
-    await page.getByRole("button", { name: "Close", exact: true }).click();
-    await expect(edit).toBeFocused();
-    await expect.poll(pixels).toEqual(before);
-    await expect(page.getByRole("group", { name: "Tools", exact: true })).toHaveCount(0);
-  }
-  await fit();
-  await expect.poll(pixels).toEqual(fitted);
+  // Edit opens a separate sheet on the saved scene, with a fresh viewport.
   await edit.click();
-  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
-  await page.mouse.wheel(12, 20);
+  await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
+  await expect(zoom).toHaveText("100%");
+  await expect.poll(pixels).toEqual(fitted);
+  const sheetZoom = await zoom.boundingBox();
+  if (!sheetZoom) throw new Error("Missing sheet zoom control");
+  expect(sheetZoom.x).toBe(zoomPosition.x);
+  if (testInfo.project.name === "phone") {
+    const tools = await page.getByRole("group", { name: "Tools", exact: true }).boundingBox();
+    if (!tools) throw new Error("Missing tools");
+    expect(tools.y - sheetZoom.y - sheetZoom.height).toBeGreaterThanOrEqual(8);
+  }
+  await page.screenshot({ path: testInfo.outputPath("markup-edit.png") });
+
+  await zoom.click();
+  await page.getByRole("menuitem", { name: "Zoom in", exact: true }).click();
+  await expect(zoom).toHaveText("120%");
   await expect.poll(pixels).not.toEqual(fitted);
+  const zoomed = await pixels();
+  await page.getByRole("button", { name: "Add page", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-pressed", "true");
+  await expect(zoom).toHaveText("100%");
+  await page.getByRole("button", { name: "Page 1" }).click();
+  await expect(zoom).toHaveText("120%");
+  await expect.poll(pixels).toEqual(zoomed);
   await fit();
   await expect.poll(pixels).toEqual(fitted);
   await pickTool(page, testInfo.project.name, "Rectangle");
@@ -199,13 +322,19 @@ test("keeps the drawing, viewport and focus when switching between view and edit
   await page.mouse.down();
   await page.mouse.move(bounds.x + bounds.width * 0.6, bounds.y + bounds.height * 0.7, { steps: 5 });
   await page.mouse.up();
+  await expect(page.getByRole("button", { name: "Select", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const shape = testInfo.project.name === "phone" ? "Shapes" : "Rectangle";
+  await expect(page.getByRole("button", { name: shape, exact: true })).toHaveAttribute("aria-pressed", "false");
   await expect.poll(pixels).not.toEqual(fitted);
+  await expect(surface).toBeFocused();
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Keep drawing", exact: true }).click();
   await expect(page.getByRole("button", { name: "Save", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Discard", exact: true }).click();
-  await expect(edit).toBeFocused();
+  await expect(edit).toBeEnabled();
+  await expect(page.getByRole("group", { name: "Tools", exact: true })).toHaveCount(0);
+  await expect(zoom).toHaveText("100%");
   await expect.poll(pixels).toEqual(fitted);
   await page.getByRole("button", { name: "Close", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -224,8 +353,7 @@ test("annotates beside the original without draft UI", async ({ page }, testInfo
   const initialZoom = Number.parseInt(await page.getByRole("button", { name: /^Zoom \d+%$/ }).innerText(), 10);
   expect(initialZoom).toBeGreaterThan(0);
   if (testInfo.project.name === "phone") expect(initialZoom).toBeLessThan(100);
-  if (testInfo.project.name === "phone") await expect(page.getByRole("button", { name: "Undo", exact: true })).toHaveCount(0);
-  else await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeDisabled();
   await pickTool(page, testInfo.project.name, "Arrow");
   const bounds = await page.getByRole("application").boundingBox();
   if (!bounds) throw new Error("Missing drawing surface");
@@ -235,15 +363,15 @@ test("annotates beside the original without draft UI", async ({ page }, testInfo
   await page.mouse.up();
   if (testInfo.project.name === "phone") {
     const undo = page.getByRole("button", { name: "Undo", exact: true });
-    await expect(undo).toHaveClass(/mu-button-ghost/);
-    expect(await undo.evaluate((button) => button.closest(".border-mu-edge"))).toBeNull();
-    const position = await undo.boundingBox();
-    expect(position?.x).toBeLessThan(120);
+    const redo = page.getByRole("button", { name: "Redo", exact: true });
+    await expect(undo).toBeEnabled();
+    await expect(redo).toBeDisabled();
     await undo.click();
-    await expect(undo).toHaveCount(0);
-    await expect(page.getByRole("application")).toBeFocused();
-    await page.getByRole("button", { name: "Redo", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Redo", exact: true })).toHaveCount(0);
+    await expect(undo).toBeDisabled();
+    await expect(redo).toBeEnabled();
+    await redo.click();
+    await expect(redo).toBeDisabled();
+    await expect(undo).toBeEnabled();
   }
   await expect(page.getByRole("status")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "More", exact: true })).toHaveCount(0);
@@ -383,4 +511,41 @@ test("marks up a picture with the highlighter and a sticky note", async ({ page 
       };
     }),
   ).toEqual({ version: 3, highlights: ["#ffd43b"], notes: [["Check!", "#b2f2bb", true]] });
+});
+
+test("keeps ink aligned and highlights transparent on a cropped, rotated PDF in the memo and the exported file", async ({ page }) => {
+  await page.goto("/tests/browser/pdf-ink.html");
+  await expect(page.locator("output")).toHaveText("Original text");
+  await expect(page.locator("[data-pdf-ink]")).toBeVisible();
+  await expect(page.locator("[data-pdf-wash]")).toBeVisible();
+  for (const label of ["Inline", "Exported"]) {
+    const canvas = page.getByRole("img", { name: label, exact: true });
+    await expect(canvas).toBeVisible();
+    const frame = page.locator("[data-pdf-page]").filter({ has: canvas });
+    const png = await frame.screenshot();
+    const pixels = await page.evaluate(
+      async (data) => {
+        const image = new Image();
+        image.src = data;
+        await image.decode();
+        const sample = document.createElement("canvas");
+        sample.width = 200;
+        sample.height = 120;
+        const ctx = sample.getContext("2d")!;
+        ctx.drawImage(image, 0, 0, 200, 120);
+        const rgb = (x: number, y: number) => [...ctx.getImageData(x, y, 1, 1).data].slice(0, 3);
+        return { paper: rgb(50, 100), pen: rgb(50, 20), wash: rgb(50, 50), black: rgb(90, 50), marker: rgb(50, 80), stamp: rgb(160, 80) };
+      },
+      `data:image/png;base64,${png.toString("base64")}`,
+    );
+    expect(pixels, label).toMatchObject({
+      paper: [255, 255, 255],
+      pen: [255, 0, 0],
+      black: [0, 0, 0],
+      marker: [0, 0, 255],
+      stamp: [0, 255, 0],
+    });
+    expect(pixels.wash.slice(0, 2)).toEqual([255, 255]);
+    expect(pixels.wash[2]).toBeCloseTo(128, -1);
+  }
 });

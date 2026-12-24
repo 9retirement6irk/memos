@@ -264,7 +264,8 @@ export type ListMemosRequest = Message<"memos.api.ListMemosRequest"> & {
    *   created_ts / updated_ts (timestamp), pinned (bool),
    *   visibility (string: PRIVATE | PROTECTED | PUBLIC | SPACE),
    *   space (string resource name, or null when the memo has no space;
-   *     supports == and comparisons against null, e.g. space != null),
+   *     supports ==, !=, and in; space != "spaces/team" keeps memos that have
+   *     no space, and each space named must be one the caller is a member of),
    *   parent (string resource name of the memo this one comments on, or null
    *     for a top-level memo; supports == and comparisons against null),
    *   tags (list<string>; match with `"work" in tags`, not `tag == "work"`),
@@ -278,6 +279,8 @@ export type ListMemosRequest = Message<"memos.api.ListMemosRequest"> & {
    * Examples:
    *   pinned == true && visibility == "PUBLIC"
    *   space == "spaces/team" or space == null
+   *   space != "spaces/team" (memos outside spaces/team)
+   *   space in ["spaces/team", "spaces/family"]
    *   parent == null (top-level memos only)
    *   parent == "memos/abc" (the comments on one memo)
    *   tags.exists(t, t == "urgent")
@@ -419,7 +422,9 @@ export type UpdateMemoRequest = Message<"memos.api.UpdateMemoRequest"> & {
   /**
    * Required. The fields to update. Supported paths: content, visibility,
    * space, pinned, state, create_time, update_time, location, attachments,
-   * relations.
+   * relations. The paths location.placeholder, location.latitude, and
+   * location.longitude update one field of the location; a memo without a
+   * location needs both coordinates.
    *
    * @generated from field: google.protobuf.FieldMask update_mask = 2;
    */

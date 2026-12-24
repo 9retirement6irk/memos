@@ -192,6 +192,7 @@
       "tool-highlighter": "Evidenziatore",
       "tool-note": "Nota adesiva",
       "tool-shapes": "Forme",
+      "draw-with-finger": "Disegna con il dito",
       "style": "Colore e spessore",
       "color": "Colore",
       "width": "Spessore",
@@ -441,6 +442,14 @@
   },
   "memo": {
     "batch": {
+      "move": "Sposta in uno spazio",
+      "move-confirm": "Sposta",
+      "choose-space": "Scegli uno spazio",
+      "remove": "Rimuovi dallo spazio",
+      "visibility": "Cambia visibilità",
+      "keep": "Mantieni la visibilità attuale",
+      "links": "I link di condivisione esistenti continueranno a funzionare.",
+      "revoke": "Revoca i link di condivisione attivi prima di condividere con i membri dello spazio.",
       "select": "Seleziona",
       "selected": "Selezione: {{count}}",
       "select-loaded": "Seleziona tutti quelli caricati",

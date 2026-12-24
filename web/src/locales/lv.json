@@ -230,6 +230,7 @@
       "tool-highlighter": "Marķieris",
       "tool-note": "Līmlapiņa",
       "tool-shapes": "Figūras",
+      "draw-with-finger": "Zīmēt ar pirkstu",
       "style": "Krāsa un biezums",
       "color": "Krāsa",
       "width": "Biezums",
@@ -479,6 +480,14 @@
   },
   "memo": {
     "batch": {
+      "move": "Pārvietot uz telpu",
+      "move-confirm": "Pārvietot",
+      "choose-space": "Izvēlieties telpu",
+      "remove": "Izņemt no telpas",
+      "visibility": "Mainīt redzamību",
+      "keep": "Saglabāt pašreizējo redzamību",
+      "links": "Esošās kopīgošanas saites turpinās darboties.",
+      "revoke": "Pirms kopīgošanas ar telpas dalībniekiem atsauciet aktīvās kopīgošanas saites.",
       "select": "Atlasīt",
       "selected": "Atlasīts: {{count}}",
       "select-loaded": "Atlasīt visus ielādētos",

@@ -230,6 +230,7 @@
       "tool-highlighter": "Žymeklis",
       "tool-note": "Lipnus lapelis",
       "tool-shapes": "Figūros",
+      "draw-with-finger": "Piešti pirštu",
       "style": "Spalva ir storis",
       "color": "Spalva",
       "width": "Storis",
@@ -479,6 +480,14 @@
   },
   "memo": {
     "batch": {
+      "move": "Perkelti į erdvę",
+      "move-confirm": "Perkelti",
+      "choose-space": "Pasirinkite erdvę",
+      "remove": "Pašalinti iš erdvės",
+      "visibility": "Keisti matomumą",
+      "keep": "Palikti dabartinį matomumą",
+      "links": "Esamos bendrinimo nuorodos ir toliau veiks.",
+      "revoke": "Prieš bendrindami su erdvės nariais, atšaukite aktyvias bendrinimo nuorodas.",
       "select": "Žymėti",
       "selected": "Pasirinkta: {{count}}",
       "select-loaded": "Pasirinkti visus įkeltus",

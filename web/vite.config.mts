@@ -14,9 +14,8 @@ if (process.env.DEV_PROXY_SERVER && process.env.DEV_PROXY_SERVER.length > 0) {
 }
 
 /**
- * Lets the drawing engine's pen strokes be drawn by the fork (GZreader's writing tools, see
- * `src/components/DrawingSheet/gzreader`). The build stops if the engine no longer has the
- * place this reaches, so an engine update can't quietly lose them.
+ * Share pen detection across pages, draw GZreader strokes and expose the renderer
+ * for transparent PDF overlays. Fail the build if the pinned engine changes.
  */
 const canvasFreedrawHook = (): Plugin => ({
   name: "memos-canvas-freedraw-hook",
@@ -24,7 +23,7 @@ const canvasFreedrawHook = (): Plugin => ({
   transform(code, id) {
     if (!/[\\/]@usememos[\\/]canvas[\\/]dist[\\/]index\.js(\?|$)/.test(id)) return null;
     const hooked = hookCanvasSource(code);
-    if (hooked === null) this.error("@usememos/canvas no longer fills pen strokes where the GZreader hook expects (gzreader/canvasHook.ts)");
+    if (hooked === null) this.error("Cannot locate the Canvas renderer or finger input check (gzreader/canvasHook.ts)");
     return { code: hooked, map: null };
   },
 });

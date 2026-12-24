@@ -230,6 +230,7 @@
       "tool-highlighter": "Korostuskynä",
       "tool-note": "Muistilappu",
       "tool-shapes": "Muodot",
+      "draw-with-finger": "Piirrä sormella",
       "style": "Väri ja paksuus",
       "color": "Väri",
       "width": "Paksuus",
@@ -479,6 +480,14 @@
   },
   "memo": {
     "batch": {
+      "move": "Siirrä tilaan",
+      "move-confirm": "Siirrä",
+      "choose-space": "Valitse tila",
+      "remove": "Poista tilasta",
+      "visibility": "Muuta näkyvyyttä",
+      "keep": "Säilytä nykyinen näkyvyys",
+      "links": "Nykyiset jakolinkit toimivat edelleen.",
+      "revoke": "Peru aktiiviset jakolinkit ennen jakamista tilan jäsenille.",
       "select": "Valitse",
       "selected": "Valittu: {{count}}",
       "select-loaded": "Valitse kaikki ladatut",

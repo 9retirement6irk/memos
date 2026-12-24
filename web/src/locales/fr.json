@@ -192,6 +192,7 @@
       "tool-highlighter": "Surligneur",
       "tool-note": "Pense-bête",
       "tool-shapes": "Formes",
+      "draw-with-finger": "Dessiner avec le doigt",
       "style": "Couleur et épaisseur",
       "color": "Couleur",
       "width": "Épaisseur",
@@ -441,6 +442,14 @@
   },
   "memo": {
     "batch": {
+      "move": "Déplacer vers un espace",
+      "move-confirm": "Déplacer",
+      "choose-space": "Choisir un espace",
+      "remove": "Retirer de l'espace",
+      "visibility": "Modifier la visibilité",
+      "keep": "Conserver la visibilité actuelle",
+      "links": "Les liens de partage existants resteront valides.",
+      "revoke": "Révoquez les liens de partage actifs avant de partager avec les membres de l'espace.",
       "select": "Sélectionner",
       "selected": "Sélection : {{count}}",
       "select-loaded": "Sélectionner tous les Memos chargés",

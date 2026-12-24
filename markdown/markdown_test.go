@@ -459,6 +459,60 @@ func TestGenerateSnippetSeparatesBlockMath(t *testing.T) {
 	}
 }
 
+func TestGenerateSnippetSeparatesAtBRTags(t *testing.T) {
+	svc := NewService()
+	tests := []struct {
+		name     string
+		content  string
+		expected string
+	}{
+		{name: "br", content: "one<br>two", expected: "one two"},
+		{name: "self-closing br", content: "one<BR />two", expected: "one two"},
+		{name: "br before a space", content: "one<br> two", expected: "one two"},
+		{name: "br after a space", content: "one <br>two", expected: "one two"},
+		{name: "br before a tab", content: "one<br>\ttwo", expected: "one\ttwo"},
+		{name: "br after a tab", content: "one\t<br>two", expected: "one\ttwo"},
+		{name: "spaced code span after a block", content: "Before\n\n`  a  ` end", expected: "Before  a  end"},
+		{name: "br in a table cell", content: "| a |\n| --- |\n| one<br/>two |", expected: "a one two"},
+		{name: "other inline tag", content: "H<sub>2</sub>O", expected: "H2O"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			snippet, err := svc.GenerateSnippet([]byte(tt.content), 100)
+			require.NoError(t, err)
+			assert.Equal(t, tt.expected, snippet)
+		})
+	}
+}
+
+func TestExtractTitleSeparatesAtBRTags(t *testing.T) {
+	svc := NewService()
+	tests := []struct {
+		name    string
+		content string
+		title   string
+	}{
+		{name: "br", content: "# one<br>two", title: "one two"},
+		{name: "self-closing br", content: "# one<BR />two", title: "one two"},
+		{name: "br before a space", content: "# one<br> two", title: "one two"},
+		{name: "br after a space", content: "# one <br>two", title: "one two"},
+		{name: "consecutive brs", content: "# one<br><br>two", title: "one two"},
+		{name: "br before other nodes", content: "# one<br>**two**<br>`three`", title: "one two three"},
+		{name: "br after a tab", content: "# one\t<br>two", title: "one two"},
+		{name: "br before nested text with a space", content: "# one<br><b> two</b>", title: "one two"},
+		{name: "leading and trailing br", content: "# <br>one<br>", title: "one"},
+		{name: "consecutive trailing brs", content: "# one<br><br>", title: "one"},
+		{name: "other inline tag", content: "# H<sub>2</sub>O", title: "H2O"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			data, err := svc.ExtractAll([]byte(tt.content))
+			require.NoError(t, err)
+			assert.Equal(t, tt.title, data.Property.Title)
+		})
+	}
+}
+
 func TestExtractProperties(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -638,6 +692,11 @@ func TestExtractAllTitle(t *testing.T) {
 			name:    "h1 not first",
 			content: "Intro\n\n# Late Heading",
 			title:   "",
+		},
+		{
+			name:    "h1 with highlighted text",
+			content: "# 这是==「**重点**」==的示例",
+			title:   "这是「重点」的示例",
 		},
 		{
 			name:    "h1 with mention",
@@ -1237,6 +1296,37 @@ func TestEscapedGFMEmailPreservesSource(t *testing.T) {
 	assert.True(t, data.Property.HasLink)
 }
 
+func TestHighlightInMemos(t *testing.T) {
+	svc := NewService(WithTagExtension(), WithMentionExtension())
+	content := "==**重点** #work @alice== and ==https://example.com/#hidden=="
+	data, err := svc.ExtractAll([]byte(content))
+	require.NoError(t, err)
+	assert.Equal(t, []string{"work"}, data.Tags)
+	assert.Equal(t, []string{"alice"}, data.Mentions)
+	assert.True(t, data.Property.HasLink)
+
+	renamed, err := svc.RenameTag([]byte(content), "work", "done")
+	require.NoError(t, err)
+	assert.Equal(t, "==**重点** #done @alice== and ==https://example.com/#hidden==", renamed)
+
+	for _, tt := range []struct{ input, snippet string }{
+		{content, "重点 #work @alice and https://example.com/#hidden"},
+		{"==first== and ==second==", "first and second"},
+		{"==one\ntwo==", "one two"},
+		{"`==code==` and $==math==$", "==code== and $==math==$"},
+		{`\==literal==`, "==literal=="},
+		{"==unclosed", "==unclosed"},
+		{"==see https://example.com/?k=v==.", "see https://example.com/?k=v."},
+	} {
+		rendered, err := svc.RenderMarkdown([]byte(tt.input))
+		require.NoError(t, err)
+		assert.Equal(t, tt.input, rendered)
+		snippet, err := svc.GenerateSnippet([]byte(rendered), 100)
+		require.NoError(t, err)
+		assert.Equal(t, tt.snippet, snippet, tt.input)
+	}
+}
+
 func TestMathRenderingPreservesLiteralSource(t *testing.T) {
 	svc := NewService(WithTagExtension())
 	for _, content := range []string{
@@ -1375,6 +1465,18 @@ func TestTruncateAtWord(t *testing.T) {
 			input:     "这是中文mixed with English文字",
 			maxLength: 10,
 			expected:  "这是中文mixed…",
+		},
+		{
+			name:      "CJK text after an early space",
+			input:     "#日记 这是一个很长的中文句子没有空格的情况下也要正确处理",
+			maxLength: 15,
+			expected:  "#日记 这是一个很长的中文句子…",
+		},
+		{
+			name:      "long URL after an early space",
+			input:     "See https://example.com/a/very/long/path",
+			maxLength: 20,
+			expected:  "See https://example.…",
 		},
 	}
 

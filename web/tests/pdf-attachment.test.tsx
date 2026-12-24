@@ -270,7 +270,7 @@ describe("PdfAttachment", () => {
     mocks.open.mockReturnValue({ document: Promise.reject(new Error("encrypted")), close: vi.fn() });
     const { container } = render(<PdfAttachment attachment={pdfAttachment()} />);
     await waitFor(() => expect(container.querySelector("[data-pdf-attachment]")).toBeNull());
-    expect(screen.getByText("quote.pdf")).toBeInTheDocument();
+    expect(screen.getByTitle(/common\.open-name/)).toHaveTextContent("quote.pdf");
   });
 
   it("closes the PDF when the memo goes away", async () => {

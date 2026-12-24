@@ -218,6 +218,34 @@ func TestWriteMemoExport(t *testing.T) {
 	require.Equal(t, []string{"work"}, byUID["referenced1"].Tags)
 }
 
+func TestWriteMemoExportSkipsEmptyStoredReaction(t *testing.T) {
+	ts := NewTestService(t)
+	defer ts.Cleanup()
+	ctx := context.Background()
+	author, err := ts.CreateRegularUser(ctx, "memo-author")
+	require.NoError(t, err)
+	peer, err := ts.CreateRegularUser(ctx, "reactor")
+	require.NoError(t, err)
+	memo, err := ts.Store.CreateMemo(ctx, &store.Memo{
+		UID: "legacy-reactions", CreatorID: author.ID, Content: "public memo", Visibility: store.Public,
+	})
+	require.NoError(t, err)
+
+	// Earlier versions accepted an empty reaction type through the API.
+	for _, reactionType := range []string{"", "👍"} {
+		_, err := ts.Store.UpsertReaction(ctx, &store.Reaction{
+			MemoID: memo.ID, CreatorID: peer.ID, ReactionType: reactionType,
+		})
+		require.NoError(t, err)
+	}
+
+	archive := exportArchive(t, ts, author)
+	require.Len(t, archive.Memos, 1)
+	require.Len(t, archive.Memos[0].Reactions, 1)
+	require.Equal(t, "👍", archive.Memos[0].Reactions[0].ReactionType)
+	require.Equal(t, peer.Username, archive.Memos[0].Reactions[0].Creator)
+}
+
 func TestWriteMemoExportWithWildcardAttachmentType(t *testing.T) {
 	ts := NewTestService(t)
 	defer ts.Cleanup()
@@ -259,10 +287,10 @@ func TestWriteMemoExportCrossChunkRelations(t *testing.T) {
 	require.NoError(t, err)
 
 	const totalMemos = 501
-	baseTime := mustTime(t, "2026-03-01T00:00:00Z").Unix()
+	baseTimeSec := mustTime(t, "2026-03-01T00:00:00Z").Unix()
 	memos := make([]*store.Memo, 0, totalMemos)
 	for i := range totalMemos {
-		tsSec := baseTime + int64(i)
+		tsSec := baseTimeSec + int64(i)
 		memo, err := ts.Store.CreateMemo(ctx, &store.Memo{
 			UID:        "chunk-memo-" + strconv.Itoa(i),
 			CreatorID:  user.ID,
@@ -278,8 +306,8 @@ func TestWriteMemoExportCrossChunkRelations(t *testing.T) {
 	otherMemo, err := ts.Store.CreateMemo(ctx, &store.Memo{
 		UID:        "other-user-memo",
 		CreatorID:  other.ID,
-		CreatedTs:  baseTime,
-		UpdatedTs:  baseTime,
+		CreatedTs:  baseTimeSec,
+		UpdatedTs:  baseTimeSec,
 		RowStatus:  store.Normal,
 		Content:    "other memo",
 		Visibility: store.Public,
@@ -767,6 +795,40 @@ func TestImportMemoExportConflictPolicies(t *testing.T) {
 		require.NoError(t, err)
 		require.Len(t, attachments, 1, "the bound attachment is kept, not duplicated")
 		require.Equal(t, "photo0001", attachments[0].UID)
+	})
+
+	t.Run("replace restores references", func(t *testing.T) {
+		references := func(name string) []string {
+			memo, err := ts.Service.GetMemo(fixture.userCtx, &apipb.GetMemoRequest{Name: name})
+			require.NoError(t, err)
+			var related []string
+			for _, relation := range memo.Relations {
+				if relation.Memo.Name == name {
+					related = append(related, relation.RelatedMemo.Name)
+				}
+			}
+			return related
+		}
+		// Neither reference is in the archive: it has none for the first memo
+		// and another one for the second.
+		for _, name := range []string{fixture.archived.Name, fixture.parent.Name} {
+			_, err := ts.Service.SetMemoRelations(fixture.userCtx, &apipb.SetMemoRelationsRequest{
+				Name: name,
+				Relations: []*apipb.MemoRelation{{
+					Type:        apipb.MemoRelation_REFERENCE,
+					RelatedMemo: &apipb.MemoRelation_MemoRef{Name: "memos/spacememo01"},
+				}},
+			})
+			require.NoError(t, err)
+			require.Equal(t, []string{"memos/spacememo01"}, references(name))
+		}
+
+		report, err := ts.Service.ImportMemoExport(fixture.userCtx, fixture.user, openArchive(), apipb.ImportMemosRequest_REPLACE)
+		require.NoError(t, err)
+		require.Equal(t, int32(5), report.Updated, "%v", report.Failures)
+		require.Empty(t, report.Warnings)
+		require.Equal(t, []string{"memos/referenced1"}, references(fixture.parent.Name))
+		require.Empty(t, references(fixture.archived.Name))
 	})
 
 	t.Run("duplicate creates copies", func(t *testing.T) {

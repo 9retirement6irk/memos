@@ -48,48 +48,10 @@ export const placeMarkups = (names: readonly string[], pdfName: string, markups:
   return [...rest.slice(0, at + 1), ...ordered, ...rest.slice(at + 1)];
 };
 
-export interface SceneBox {
-  type: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  locked: boolean;
-  isDeleted?: boolean;
-  angle?: number;
-}
-
-/** The PDF page a drawing was written on: the locked picture at the bottom of its scene. */
-export const pageElement = (scene: Scene): SceneBox | null => {
-  const bottom = (scene.elements as unknown as SceneBox[]).find((element) => !element.isDeleted);
+/** The PDF page is the first live element, a locked, unrotated picture. */
+export const pageElement = (scene: Scene): Scene["elements"][number] | null => {
+  const bottom = scene.elements.find((element) => !element.isDeleted);
   return bottom && bottom.type === "image" && bottom.locked && !bottom.angle && bottom.width > 0 && bottom.height > 0 ? bottom : null;
-};
-
-/**
- * The writing on a PDF page, as an SVG to lay over the page: the drawing without its page and
- * its paper, framed to the page, so it lines up at any size. Writing past the page's edges is
- * cut off. With `keep`, only the elements it keeps. Null for a drawing that isn't written on a
- * page, or with nothing on it.
- */
-export const inkSvg = async (scene: Scene, keep?: (element: Scene["elements"][number]) => boolean): Promise<string | null> => {
-  const page = pageElement(scene);
-  if (!page) return null;
-  const { sceneToSvg } = await import("@usememos/canvas");
-  const ink: Scene = {
-    ...scene,
-    elements: scene.elements.filter((element) => element !== (page as unknown) && (!keep || keep(element))),
-  };
-  if (!ink.elements.some((element) => !(element as SceneBox).isDeleted)) return null;
-  const svg = sceneToSvg(ink, { padding: 0 });
-  return (
-    svg
-      // The paper the export lays under the drawing.
-      .replace(/^(<svg[^>]*>)<rect [^>]*\/>/, "$1")
-      .replace(
-        /^<svg[^>]*>/,
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${page.x} ${page.y} ${page.width} ${page.height}" preserveAspectRatio="none">`,
-      )
-  );
 };
 
 /**
@@ -111,7 +73,7 @@ export const inkLinks = (scene: Scene, origin: string): PdfLink[] => {
   const page = pageElement(scene);
   if (!page) return [];
   const links: PdfLink[] = [];
-  for (const element of scene.elements as unknown as (SceneBox & { text?: string })[]) {
+  for (const element of scene.elements) {
     if (element.isDeleted || element.type !== "text" || typeof element.text !== "string" || element.angle) continue;
     const target = inkLinkTarget(element.text, origin);
     if (!target) continue;

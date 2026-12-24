@@ -209,18 +209,30 @@ describe("the drawing engine's hook", () => {
     const hooked = hookCanvasSource(source);
     expect(hooked).not.toBeNull();
     expect(hooked).toContain(`globalThis[Symbol.for("${FREEDRAW_HOOK_KEY}")]?.(`);
-    expect(hooked?.length).toBeGreaterThan(source.length);
+    expect(hooked).toMatch(/export \{ \w+ as drawCanvasElement \};/);
     // Once: a file already hooked, or one without the place, is refused.
     expect(hookCanvasSource(hooked ?? "")).toBeNull();
     expect(hookCanvasSource("export const nothing = 1;")).toBeNull();
   });
 
+  const finger = 'this.target.setPointerCapture(id);let held=type==="touch"&&this.penSeen&&this.cb.holdsFinger()';
+  const shared =
+    'this.target.setPointerCapture(id);let held=type==="touch"&&(this.penSeen||this.target.closest("[data-drawing-pen-seen]"))&&this.cb.holdsFinger()';
+  it("extends only the engine's single-finger check and refuses a missing or ambiguous match", () => {
+    expect(hookCanvasSource(source)).toContain('(this.penSeen||this.target.closest("[data-drawing-pen-seen]"))&&this.cb.holdsFinger()');
+    expect(hookCanvasSource(source.replace("this.penSeen&&", "this.otherFlag&&"))).toBeNull();
+    expect(hookCanvasSource(source + finger)).toBeNull();
+  });
+
   it("asks the hook first and falls back to the engine's own fill, after the engine has set up its highlighter", () => {
     const highlighter = 'e.highlight&&(t.globalAlpha*=h,t.globalCompositeOperation=n.darkPaper?"screen":"multiply"),';
-    const hooked = hookCanvasSource(`f(e)?(${highlighter}t.fillStyle=e.strokeColor,t.fill(p(e))):g(e)`);
-    expect(hooked).toBe(
-      `f(e)?(${highlighter}t.fillStyle=e.strokeColor,globalThis[Symbol.for("${FREEDRAW_HOOK_KEY}")]?.(t,e)||t.fill(p(e))):g(e)`,
+    const start = "function paint(t,e,n){t.save(),t.translate(e.x,e.y),";
+    const fill = `f(e)?(${highlighter}t.fillStyle=e.strokeColor,t.fill(p(e))):g(e)`;
+    expect(hookCanvasSource(`${start}${fill}}${finger}`)).toBe(
+      `${start}f(e)?(${highlighter}t.fillStyle=e.strokeColor,globalThis[Symbol.for("${FREEDRAW_HOOK_KEY}")]?.(t,e)||t.fill(p(e))):g(e)}${shared}\nexport { paint as drawCanvasElement };\n`,
     );
+    expect(hookCanvasSource(fill + finger)).toBeNull();
+    expect(hookCanvasSource(start.replace("t,e,n", "e,t,n") + fill + finger)).toBeNull();
     // The place as engines up to 26.11.3 had it, before the highlighter: not this engine's.
     expect(hookCanvasSource("f(e)?(t.fillStyle=e.strokeColor,t.fill(p(e))):g(e)")).toBeNull();
   });
