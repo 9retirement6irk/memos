@@ -32,7 +32,9 @@
     "setup-title": "Iestatiet savu instanci",
     "signin-unavailable-description": "Paroles pierakstīšanās ir izslēgta, un nav konfigurēti identitātes nodrošinātāji. Lūdziet administratoram iespējot pierakstīšanās metodi.",
     "signin-unavailable-title": "Pierakstīšanās nav pieejama",
-    "signups-closed-description": "Šajā instancē ir atspējoti jauni konti. Ja nepieciešama piekļuve, sazinieties ar administratoru."
+    "signups-closed-description": "Šajā instancē ir atspējoti jauni konti. Ja nepieciešama piekļuve, sazinieties ar administratoru.",
+    "username-invalid": "Izmantojiet tikai burtus (A–Z), ciparus (0–9) un defises, ne vairāk kā {{max}} rakstzīmes. Vārdam jāsākas un jābeidzas ar burtu vai ciparu.",
+    "username-taken": "Šis lietotājvārds jau ir aizņemts."
   },
   "demo": {
     "banner-description": "Izmaiņas ir īslaicīgas un var tikt atiestatītas.",
@@ -75,6 +77,7 @@
   "common": {
     "about": "Par",
     "add": "Pievienot",
+    "add-name": "Pievienot {{name}}",
     "admin": "Administrators",
     "all": "Visi",
     "archive": "Arhīvs",
@@ -87,6 +90,7 @@
     "clear": "Skaidrs",
     "close": "Aizvērt",
     "collapse": "Sakļaut",
+    "collapse-name": "Sakļaut {{name}}",
     "confirm": "Apstiprināt",
     "copy": "Kopēt",
     "create": "Izveidot",
@@ -103,9 +107,11 @@
     "delete": "Dzēst",
     "description": "Apraksts",
     "edit": "Rediģēt",
+    "edit-name": "Rediģēt {{name}}",
     "empty-placeholder": "Tukšs",
     "email": "E-pasts",
     "expand": "Izvērst",
+    "expand-name": "Izvērst {{name}}",
     "explore": "Izpētīt",
     "filter": "Filtrs",
     "home": "Sākums",
@@ -1316,6 +1322,7 @@
     "spaces": {
       "general": "Ģenerālis",
       "accept": "Pieņemt",
+      "accept-invitation": "Pieņemt {{name}} ({{id}})",
       "accept-success": "Ielūgums pieņemts. {{space}} tagad ir jūsu telpās.",
       "active-user": "Aktīvs lietotājs Memos",
       "admin-role-description": "Var rediģēt šo telpu, uzaicināt lietotājus un pārvaldīt dalībniekus un šeit kopīgotos Memo.",
@@ -1329,6 +1336,7 @@
       "create-scope-note": "Jūs kļūsiet par pirmo administratoru. Izveidojot to šeit, jūsu pašreizējais pārlūkošanas tvērums netiks mainīts.",
       "create-space": "Izveidot telpu.",
       "decline": "Noraidīt.",
+      "decline-invitation": "Noraidīt {{name}} ({{id}})",
       "decline-success": "Uzaicinājums noraidīts",
       "delete-confirm-description": "Ar šo tiek neatgriezeniski dzēsta telpa un tajā ievietotās Memo. Šo darbību nevar atsaukt.",
       "delete-confirm-title": "Dzēst {{space}}?",
@@ -1658,6 +1666,7 @@
     "description-update": "Radās neparedzēta kļūda. To var būt izraisījusi tīkla problēma vai lietotnes atjauninājums. Parasti palīdz lapas atkārtota ielāde.",
     "details": "Kļūdas informācija",
     "reload": "Pārlādēt lietotni",
+    "share-link-unavailable": "Šī saite nav derīga vai vairs nav aktīva.",
     "not-found": "Meklētā lapa netika atrasta.",
     "permission-denied": "Piekļuve liegta",
     "too-many-requests": "Pārāk daudz pieprasījumu. Mēģiniet vēlreiz pēc {{wait}}.",

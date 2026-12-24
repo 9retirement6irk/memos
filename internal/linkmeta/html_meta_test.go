@@ -103,6 +103,47 @@ func TestExtractDocumentMetadataPrecedenceAndFallbacks(t *testing.T) {
 				Image:       "https://example.com/posts/semantic.png",
 			},
 		},
+		{
+			name: "semantic image after icons and tracking pixels",
+			markup: `<html><body><main>
+				<h1>Article</h1>
+				<img src="/pixel.gif" width="1" height="1">
+				<img src="/notice.png" width="50" height="39">
+				<img src="/badge.png" height="20px">
+				<img src="/photo.png" width="80" height="49">
+			</main></body></html>`,
+			expected: HTMLMeta{
+				Title: "Article",
+				Image: "https://example.com/photo.png",
+			},
+		},
+		{
+			name: "semantic image with a relative width",
+			markup: `<html><body><main>
+				<h1>Article</h1>
+				<img src="/photo.png" width="40%" height="auto">
+			</main></body></html>`,
+			expected: HTMLMeta{
+				Title: "Article",
+				Image: "https://example.com/photo.png",
+			},
+		},
+		{
+			name:     "semantic content with only icons",
+			markup:   `<html><body><main><h1>Article</h1><img src="/icon.svg" width="18" height="18"></main></body></html>`,
+			expected: HTMLMeta{Title: "Article"},
+		},
+		{
+			name: "line breaks in semantic content",
+			markup: `<html><body>
+				<h1>Opening<br>hours</h1>
+				<p>The museum opens at nine every morning<br/>and closes at five.</p>
+			</body></html>`,
+			expected: HTMLMeta{
+				Title:       "Opening hours",
+				Description: "The museum opens at nine every morning and closes at five.",
+			},
+		},
 	}
 
 	for _, test := range tests {
@@ -186,6 +227,19 @@ func TestHTMLMetaFetcherOEmbed(t *testing.T) {
 		Image:       "http://93.184.216.34/oembed.png",
 	}, meta)
 	require.EqualValues(t, 2, requests.Load())
+}
+
+func TestHTMLMetaFetcherDecodesOEmbedTitle(t *testing.T) {
+	fetcher := newTestFetcher(roundTripFunc(func(req *http.Request) (*http.Response, error) {
+		if req.URL.Path == "/oembed" {
+			return response(req, http.StatusOK, "application/json", `{"type":"rich","title":"Q&#038;A: what&#8217;s new &amp; next, AT&T, art &copywriting &copywriting;"}`), nil
+		}
+		return htmlResponse(req, `<html><head><link rel="alternate" type="application/json+oembed" href="/oembed"></head></html>`), nil
+	}))
+
+	meta, err := fetcher.Get(context.Background(), "http://93.184.216.34/post")
+	require.NoError(t, err)
+	require.Equal(t, "Q&A: what’s new & next, AT&T, art &copywriting &copywriting;", meta.Title)
 }
 
 func TestHTMLMetaFetcherIgnoresInvalidOEmbed(t *testing.T) {

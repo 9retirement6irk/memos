@@ -32,7 +32,9 @@
     "setup-title": "Konfigurer din instans",
     "signin-unavailable-description": "Adgangskodelogin er deaktiveret, og der er ingen konfigurerede identitetsudbydere. Bed din administrator om at aktivere en loginmetode.",
     "signin-unavailable-title": "Login er ikke tilgængelig",
-    "signups-closed-description": "Nye konti er deaktiveret på denne instans. Kontakt din administrator, hvis du har brug for adgang."
+    "signups-closed-description": "Nye konti er deaktiveret på denne instans. Kontakt din administrator, hvis du har brug for adgang.",
+    "username-invalid": "Brug kun bogstaver (A–Z), tal (0–9) og bindestreger, højst {{max}} tegn. Start og slut med et bogstav eller et tal.",
+    "username-taken": "Dette brugernavn er allerede taget."
   },
   "demo": {
     "banner-description": "Ændringer er midlertidige og kan blive nulstillet.",
@@ -75,6 +77,7 @@
   "common": {
     "about": "Om",
     "add": "Tilføje",
+    "add-name": "Tilføj {{name}}",
     "admin": "Admin",
     "all": "Alle",
     "archive": "Arkiv",
@@ -87,6 +90,7 @@
     "clear": "Klar",
     "close": "Tæt",
     "collapse": "Bryde sammen",
+    "collapse-name": "Fold {{name}} sammen",
     "confirm": "Bekræfte",
     "copy": "Kopi",
     "create": "Skabe",
@@ -103,9 +107,11 @@
     "delete": "Slet",
     "description": "Beskrivelse",
     "edit": "Redigere",
+    "edit-name": "Rediger {{name}}",
     "empty-placeholder": "Tom",
     "email": "E-mail",
     "expand": "Udvide",
+    "expand-name": "Udvid {{name}}",
     "explore": "Udforske",
     "filter": "Filter",
     "home": "Hjem",
@@ -1313,6 +1319,7 @@
     "spaces": {
       "general": "Generel",
       "accept": "Accepter",
+      "accept-invitation": "Accepter {{name}} ({{id}})",
       "accept-success": "Invitation accepteret. {{space}} er nu i dine områder.",
       "active-user": "Aktiv Memos-bruger",
       "admin-role-description": "Kan redigere dette område, invitere brugere og administrere medlemmer og delte Memos.",
@@ -1326,6 +1333,7 @@
       "create-scope-note": "Du bliver den første administrator. Hvis du opretter den her, ændres ikke dit nuværende browserområde.",
       "create-space": "Opret område.",
       "decline": "Afvis.",
+      "decline-invitation": "Afvis {{name}} ({{id}})",
       "decline-success": "Invitationen afvist",
       "delete-confirm-description": "Dette sletter permanent rummet og de Memos, der er placeret i det. Denne handling kan ikke fortrydes.",
       "delete-confirm-title": "Slet {{space}}?",
@@ -1654,6 +1662,7 @@
     "description-update": "Der opstod en uventet fejl. Det kan skyldes et netværksproblem eller en opdatering af programmet. Det hjælper som regel at genindlæse.",
     "details": "Fejldetaljer",
     "reload": "Genindlæs programmet",
+    "share-link-unavailable": "Dette link er ugyldigt eller ikke længere aktivt.",
     "not-found": "Siden, du leder efter, kunne ikke findes.",
     "permission-denied": "Adgang nægtet",
     "too-many-requests": "For mange forespørgsler. Prøv igen om {{wait}}.",

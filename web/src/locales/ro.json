@@ -32,7 +32,9 @@
     "setup-title": "Configurați instanța",
     "signin-unavailable-description": "Conectarea prin parolă este dezactivată și nu sunt configurați furnizori de identitate. Solicitați administratorului să activeze o metodă de conectare.",
     "signin-unavailable-title": "Conectarea nu este disponibilă",
-    "signups-closed-description": "Conturile noi sunt dezactivate pe această instanță. Contactați administratorul dacă aveți nevoie de acces."
+    "signups-closed-description": "Conturile noi sunt dezactivate pe această instanță. Contactați administratorul dacă aveți nevoie de acces.",
+    "username-invalid": "Folosiți doar litere (A–Z), cifre (0–9) și cratime, cel mult {{max}} de caractere. Numele trebuie să înceapă și să se termine cu o literă sau o cifră.",
+    "username-taken": "Acest nume de utilizator este deja folosit."
   },
   "demo": {
     "banner-description": "Modificările sunt temporare și pot fi resetate.",
@@ -75,6 +77,7 @@
   "common": {
     "about": "Despre",
     "add": "Adăuga",
+    "add-name": "Adaugă {{name}}",
     "admin": "Admin",
     "all": "Toate",
     "archive": "Arhivă",
@@ -87,6 +90,7 @@
     "clear": "Clar",
     "close": "Aproape",
     "collapse": "Colaps",
+    "collapse-name": "Restrânge {{name}}",
     "confirm": "Confirma",
     "copy": "Copie",
     "create": "Crea",
@@ -103,9 +107,11 @@
     "delete": "Şterge",
     "description": "Descriere",
     "edit": "Edita",
+    "edit-name": "Editează {{name}}",
     "empty-placeholder": "Gol",
     "email": "E-mail",
     "expand": "Extinde",
+    "expand-name": "Extinde {{name}}",
     "explore": "Explora",
     "filter": "Filtra",
     "home": "Acasă",
@@ -1316,6 +1322,7 @@
     "spaces": {
       "general": "General",
       "accept": "Acceptat",
+      "accept-invitation": "Acceptă {{name}} ({{id}})",
       "accept-success": "Invitația acceptată. {{space}} este acum în Spațiile dvs.",
       "active-user": "Utilizator Memos activ",
       "admin-role-description": "Poate edita acest spațiu, invita utilizatori și gestiona membrii și Memos partajate aici.",
@@ -1329,6 +1336,7 @@
       "create-scope-note": "Vei deveni primul administrator. Crearea acesteia aici nu va modifica domeniul tău de navigare actual.",
       "create-space": "Creează spațiu",
       "decline": "Refuzează",
+      "decline-invitation": "Refuză {{name}} ({{id}})",
       "decline-success": "Invitația este refuzată",
       "delete-confirm-description": "Această acțiune șterge definitiv spațiul și Memo-uri plasate în acesta. Această acțiune nu poate fi anulată.",
       "delete-confirm-title": "Ștergeți {{space}}?",
@@ -1658,6 +1666,7 @@
     "description-update": "A apărut o eroare neașteptată. Cauza poate fi o problemă de rețea sau o actualizare a aplicației. De obicei, reîncărcarea rezolvă problema.",
     "details": "Detaliile erorii",
     "reload": "Reîncărcați aplicația",
+    "share-link-unavailable": "Acest link nu este valid sau nu mai este activ.",
     "not-found": "Pagina pe care o căutați nu a fost găsită.",
     "permission-denied": "Permisiune refuzată",
     "too-many-requests": "Prea multe solicitări. Încercați din nou peste {{wait}}.",

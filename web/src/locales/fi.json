@@ -32,7 +32,9 @@
     "setup-title": "Määritä instanssisi",
     "signin-unavailable-description": "Salasanakirjautuminen on poistettu käytöstä eikä identiteetintarjoajia ole määritetty. Pyydä järjestelmänvalvojaasi ottamaan sisäänkirjautumismenetelmä käyttöön.",
     "signin-unavailable-title": "Kirjautuminen ei ole käytettävissä",
-    "signups-closed-description": "Uudet tilit on poistettu käytöstä tässä instanssissa. Ota yhteyttä järjestelmänvalvojaasi, jos tarvitset käyttöoikeutta."
+    "signups-closed-description": "Uudet tilit on poistettu käytöstä tässä instanssissa. Ota yhteyttä järjestelmänvalvojaasi, jos tarvitset käyttöoikeutta.",
+    "username-invalid": "Käytä vain kirjaimia (A–Z), numeroita (0–9) ja yhdysmerkkejä, enintään {{max}} merkkiä. Aloita ja lopeta kirjaimella tai numerolla.",
+    "username-taken": "Tämä käyttäjätunnus on jo varattu."
   },
   "demo": {
     "banner-description": "Muutokset ovat väliaikaisia ​​ja ne voidaan nollata.",
@@ -75,6 +77,7 @@
   "common": {
     "about": "Noin",
     "add": "Lisätä",
+    "add-name": "Lisää {{name}}",
     "admin": "Admin",
     "all": "Kaikki",
     "archive": "Arkisto",
@@ -87,6 +90,7 @@
     "clear": "Selkeä",
     "close": "Lähellä",
     "collapse": "Romahdus",
+    "collapse-name": "Tiivistä {{name}}",
     "confirm": "Vahvistaa",
     "copy": "Kopioida",
     "create": "Luoda",
@@ -103,9 +107,11 @@
     "delete": "Poistaa",
     "description": "Kuvaus",
     "edit": "Muokata",
+    "edit-name": "Muokkaa {{name}}",
     "empty-placeholder": "Tyhjä",
     "email": "Sähköposti",
     "expand": "Laajentaa",
+    "expand-name": "Laajenna {{name}}",
     "explore": "Tutkia",
     "filter": "Suodattaa",
     "home": "Kotiin",
@@ -1313,6 +1319,7 @@
     "spaces": {
       "general": "Kenraali",
       "accept": "Hyväksy.",
+      "accept-invitation": "Hyväksy {{name}} ({{id}})",
       "accept-success": "Kutsu hyväksytty. {{space}} on nyt tiloissasi.",
       "active-user": "Aktiivinen käyttäjä Memos",
       "admin-role-description": "Voi muokata tätä tilaa, kutsua käyttäjiä sekä hallita jäseniä ja täällä jaettuja Memo-kohteita.",
@@ -1326,6 +1333,7 @@
       "create-scope-note": "Sinusta tulee ensimmäinen ylläpitäjä. Sen luominen täällä ei muuta nykyistä selausaluettasi.",
       "create-space": "Luo tila",
       "decline": "Hylkää",
+      "decline-invitation": "Hylkää {{name}} ({{id}})",
       "decline-success": "Kutsu hylätty",
       "delete-description": "Poista tämä tila ja siihen sijoitetut Memot pysyvästi.",
       "delete-space": "Poista tila",
@@ -1654,6 +1662,7 @@
     "description-update": "Tapahtui odottamaton virhe. Syynä voi olla verkko-ongelma tai sovelluksen päivitys. Uudelleenlataus yleensä korjaa tilanteen.",
     "details": "Virheen tiedot",
     "reload": "Lataa sovellus uudelleen",
+    "share-link-unavailable": "Tämä linkki on virheellinen tai ei ole enää käytössä.",
     "not-found": "Etsimääsi sivua ei löydy.",
     "permission-denied": "Käyttöoikeus evätty",
     "too-many-requests": "Liian monta pyyntöä. Yritä uudelleen {{wait}} kuluttua.",
