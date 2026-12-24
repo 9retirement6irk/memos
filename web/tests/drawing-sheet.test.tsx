@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { CanvasProps } from "@usememos/canvas/react";
 import { forwardRef, useImperativeHandle, useLayoutEffect } from "react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import DrawingSheet from "@/components/DrawingSheet/DrawingSheet";
@@ -31,9 +32,9 @@ const handle = {
 // Like the real component, the handle is attached before the engine exists and throws
 // until the component's own layout effect has created it.
 let mounted = false;
-let canvasProps: { initialScene?: unknown; theme?: { paper?: string; text?: string } } = {};
+let canvasProps: CanvasProps = {};
 vi.mock("@usememos/canvas/react", () => ({
-  Canvas: forwardRef((props: { ariaLabel?: string; initialScene?: unknown; theme?: { paper?: string; text?: string } }, ref) => {
+  Canvas: forwardRef((props: CanvasProps, ref) => {
     canvasProps = props;
     useImperativeHandle(
       ref,
@@ -123,6 +124,36 @@ describe("DrawingSheet", () => {
     for (const name of ["common.close", "common.add", "editor.drawing.zoom 100%"]) {
       expect(screen.getByRole("button", { name }).closest(".border-mu-edge")).toBeNull();
     }
+  });
+
+  it("offers finger drawing only after pen contact and applies it to new pages", async () => {
+    const props = { onDone: vi.fn(), onClose: vi.fn() };
+    render(<DrawingSheet mode="edit" pages={blank} initialPage="p1" {...props} />);
+    const surface = screen.getByRole("img");
+    const style = screen.getByRole("button", { name: "editor.drawing.style" });
+    const name = "editor.drawing.draw-with-finger";
+    const initial = canvasProps.toolOptions;
+    expect(initial?.finger).toBe("auto");
+
+    fireEvent.pointerDown(surface, { pointerType: "touch" });
+    fireEvent.click(style);
+    await screen.findByRole("group", { name: "editor.drawing.color" });
+    expect(screen.queryByRole("switch", { name })).not.toBeInTheDocument();
+    fireEvent.click(style);
+    fireEvent.pointerDown(surface, { pointerType: "pen" });
+    fireEvent.click(style);
+    const toggle = await screen.findByRole("switch", { name });
+    expect(toggle).not.toBeChecked();
+    expect(canvasProps.toolOptions).toBe(initial);
+    fireEvent.click(toggle);
+    expect(canvasProps.toolOptions?.finger).toBe("draw");
+    fireEvent.click(style);
+    fireEvent.click(screen.getByRole("button", { name: "editor.drawing.add-page" }));
+    await waitFor(() => expect(screen.getAllByRole("img", { hidden: true })).toHaveLength(2));
+    expect(canvasProps.toolOptions?.finger).toBe("draw");
+    fireEvent.click(style);
+    fireEvent.click(await screen.findByRole("switch", { name }));
+    expect(canvasProps.toolOptions?.finger).toBe("auto");
   });
 
   it("keeps typed text, exports and hands back a named PNG on Done", async () => {

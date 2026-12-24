@@ -142,6 +142,9 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
 - **Highlighter and sticky notes:** upstream's two newer tools, on this sheet and on every page. The
   highlighter has four colours of its own and leaves the writing under it dark; a sticky note
   comes in four colours. On a phone the shapes and the note share one button.
+- **Pen and touch** work together. After using a stylus on a page, you can rest your hand
+  on it and still use two fingers to pan and zoom. Turn on **Draw with finger** under
+  **Color and width** to draw by touch across the sheet until you close it.
 - **Paint modes:** a plugin can add its own set of paint tools to the sheet (see
   [Themes and plugins from zip files](#themes-and-plugins-from-zip-files)). What you paint is
   added to the drawing when you leave the mode.

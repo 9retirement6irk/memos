@@ -1,3 +1,15 @@
+import type { CanvasElement } from "@usememos/canvas";
+
+// Added by the same transform as the pen hook. Both PDF overlays and the drawing sheet
+// need the engine's element renderer, with the same handling of GZreader strokes.
+declare module "@usememos/canvas" {
+  function drawCanvasElement(
+    ctx: CanvasRenderingContext2D,
+    element: CanvasElement,
+    env: { images: ReadonlyMap<string, HTMLImageElement> },
+  ): void;
+}
+
 /**
  * `@usememos/canvas` fills every pen stroke as a smooth outline and has no way to draw one
  * differently, so the build adds one (see `canvasFreedrawHook` in `vite.config.mts`): where the
@@ -13,7 +25,7 @@ export type FreedrawHook = (ctx: CanvasRenderingContext2D | OffscreenCanvasRende
 /**
  * The engine's built file, with the place it fills a pen stroke asking the hook first.
  * The file is minified, so the place is found by its shape, whatever its names are in this
- * version (26.12.3):
+ * version (26.12.5):
  * `isFreedraw(el) ? (el.highlight && (ctx.globalAlpha *= half, ctx.globalCompositeOperation = …), ctx.fillStyle = el.strokeColor, ctx.fill(path(el)))`.
  * The engine's own highlighter is set up first and stays the engine's: the hook leaves a stroke
  * marked `highlight` alone (`gzToolOf`).
@@ -24,6 +36,13 @@ export const hookCanvasSource = (code: string): string | null => {
     /(\w+)\((\w+)\)\?\((\2\.highlight&&\((\w+)\.globalAlpha\*=\w+,\4\.globalCompositeOperation=[^()]*\),)\4\.fillStyle=\2\.strokeColor,\4\.fill\((\w+)\(\2\)\)\)/g;
   const found = [...code.matchAll(fill)];
   if (found.length !== 1) return null;
+  // The enclosing drawElement(ctx, element, env) paints one element without paper or a
+  // viewport. Only expose it if the signature and placement still match the pen hook.
+  const renderer = /function (\w+)\((\w+),(\w+),(\w+)\)\{\2\.save\(\),\2\.translate\(\3\.x,\3\.y\),[^{}]*$/.exec(
+    code.slice(0, found[0].index),
+  );
+  if (!renderer || renderer[2] !== found[0][4] || renderer[3] !== found[0][2]) return null;
   const hook = `globalThis[Symbol.for(${JSON.stringify(FREEDRAW_HOOK_KEY)})]`;
-  return code.replace(fill, `$1($2)?($3$4.fillStyle=$2.strokeColor,${hook}?.($4,$2)||$4.fill($5($2)))`);
+  const hooked = code.replace(fill, `$1($2)?($3$4.fillStyle=$2.strokeColor,${hook}?.($4,$2)||$4.fill($5($2)))`);
+  return `${hooked}\nexport { ${renderer[1]} as drawCanvasElement };\n`;
 };

@@ -117,6 +117,54 @@ test("opens an existing drawing directly from the composer", async ({ page }) =>
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("opens a 26.12.3 bound arrow and saves its label as independent text", async ({ page }) => {
+  await page.goto("/tests/browser/drawing.html");
+  await page.getByRole("button", { name: "Annotate source" }).waitFor();
+  await page.evaluate(async () => {
+    // Exported by 26.12.3 with an arrow attached to two rectangles. Only its label is red.
+    const source = await fetch("/tests/fixtures/canvas/arrow-26.12.3.canvas.png");
+    const file = new File([await source.blob()], "arrow.canvas.png", { type: "image/png" });
+    const { store } = window.drawingTest;
+    store.dispatch(store.actions.setLocalFiles([{ file, previewUrl: URL.createObjectURL(file) }]));
+  });
+  await page.getByRole("button", { name: "Annotate source" }).click();
+  await expect
+    .poll(() =>
+      page
+        .getByRole("application")
+        .locator("canvas")
+        .first()
+        .evaluate((canvas: HTMLCanvasElement) => {
+          const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] > 180 && data[i + 1] < 100 && data[i + 2] < 100) return true;
+          }
+          return false;
+        }),
+    )
+    .toBe(true);
+  // The multi-page sheet only writes changed pages. Add a pen mark to force a real export.
+  const surface = page.getByRole("application");
+  await surface.click({ position: { x: 100, y: 150 } });
+  await expect(page.getByRole("button", { name: "Undo", exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const saved = await page.evaluate(async () => {
+    const { store, readScenePng } = window.drawingTest;
+    const [{ file }] = store.getState().localFiles;
+    return { name: file.name, scene: (await readScenePng(file)).scene };
+  });
+  expect(saved.name).toMatch(/^drawing-.*\.canvas\.png$/);
+  expect(saved.scene?.version).toBe(3);
+  expect(saved.scene?.elements).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ type: "arrow", id: "arrow" }),
+      expect.objectContaining({ type: "text", text: "Next", strokeColor: "#e03131" }),
+      expect.objectContaining({ type: "freedraw" }),
+    ]),
+  );
+});
+
 test("keeps zoom per page and returns to the saved drawing after discarding edits", async ({ page }, testInfo) => {
   await page.goto("/tests/browser/drawing.html");
   await page.getByRole("button", { name: "View markup", exact: true }).click();
@@ -198,6 +246,9 @@ test("keeps zoom per page and returns to the saved drawing after discarding edit
   await page.mouse.down();
   await page.mouse.move(bounds.x + bounds.width * 0.6, bounds.y + bounds.height * 0.7, { steps: 5 });
   await page.mouse.up();
+  await expect(page.getByRole("button", { name: "Select", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const shape = testInfo.project.name === "phone" ? "Shapes" : "Rectangle";
+  await expect(page.getByRole("button", { name: shape, exact: true })).toHaveAttribute("aria-pressed", "false");
   await expect.poll(pixels).not.toEqual(fitted);
   await expect(surface).toBeFocused();
   await page.getByRole("button", { name: "Close", exact: true }).click();
@@ -384,4 +435,41 @@ test("marks up a picture with the highlighter and a sticky note", async ({ page 
       };
     }),
   ).toEqual({ version: 3, highlights: ["#ffd43b"], notes: [["Check!", "#b2f2bb", true]] });
+});
+
+test("keeps ink aligned and highlights transparent on a cropped, rotated PDF in the memo and the exported file", async ({ page }) => {
+  await page.goto("/tests/browser/pdf-ink.html");
+  await expect(page.locator("output")).toHaveText("Original text");
+  await expect(page.locator("[data-pdf-ink]")).toBeVisible();
+  await expect(page.locator("[data-pdf-wash]")).toBeVisible();
+  for (const label of ["Inline", "Exported"]) {
+    const canvas = page.getByRole("img", { name: label, exact: true });
+    await expect(canvas).toBeVisible();
+    const frame = page.locator("[data-pdf-page]").filter({ has: canvas });
+    const png = await frame.screenshot();
+    const pixels = await page.evaluate(
+      async (data) => {
+        const image = new Image();
+        image.src = data;
+        await image.decode();
+        const sample = document.createElement("canvas");
+        sample.width = 200;
+        sample.height = 120;
+        const ctx = sample.getContext("2d")!;
+        ctx.drawImage(image, 0, 0, 200, 120);
+        const rgb = (x: number, y: number) => [...ctx.getImageData(x, y, 1, 1).data].slice(0, 3);
+        return { paper: rgb(50, 100), pen: rgb(50, 20), wash: rgb(50, 50), black: rgb(90, 50), marker: rgb(50, 80), stamp: rgb(160, 80) };
+      },
+      `data:image/png;base64,${png.toString("base64")}`,
+    );
+    expect(pixels, label).toMatchObject({
+      paper: [255, 255, 255],
+      pen: [255, 0, 0],
+      black: [0, 0, 0],
+      marker: [0, 0, 255],
+      stamp: [0, 255, 0],
+    });
+    expect(pixels.wash.slice(0, 2)).toEqual([255, 255]);
+    expect(pixels.wash[2]).toBeCloseTo(128, -1);
+  }
 });

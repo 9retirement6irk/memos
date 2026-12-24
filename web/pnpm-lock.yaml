@@ -36,8 +36,8 @@ importers:
         specifier: ^5.108.4
         version: 5.108.4(@tanstack/react-query@5.108.4(@types/react@19.3.2)(react@19.3.1))(@types/react@19.3.2)(react@19.3.1)
       '@usememos/canvas':
-        specifier: 26.12.3
-        version: 26.12.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 26.12.5
+        version: 26.12.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@usememos/editor':
         specifier: 26.12.3
         version: 26.12.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1130,8 +1130,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@usememos/canvas@26.12.3':
-    resolution: {integrity: sha512-wq8vugN2fdUAjdG5/IgOLiOMTQbEvk3uIqrkyrucL90ABmpOHKFIf+EbJn11HTmYvlT7dGsIJhG5OH0gE29M2w==}
+  '@usememos/canvas@26.12.5':
+    resolution: {integrity: sha512-8e31+SXt0szGGKbLurEzRMq3juafEDN+9a/6dxFbiBOezrZrk5ctfUIYgf8D5FS4V+4/KGs0Pxjmyj1yxug4SA==}
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'
@@ -2794,7 +2794,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@usememos/canvas@26.12.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@usememos/canvas@26.12.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
