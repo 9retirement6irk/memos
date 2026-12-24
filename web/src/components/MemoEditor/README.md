@@ -82,8 +82,9 @@ The draft's attachments take the saved memo's shape: images, videos and drawings
 The contract and acceptance cases are in
 [`docs/design/drawing-annotation-and-recovery.md`](../../../../docs/design/drawing-annotation-and-recovery.md).
 Canvas is pinned to `26.12.5`. Its editable PNG remains an ordinary image outside the drawing UI.
-After pen contact, **Color and width** offers **Draw with finger** for the rest of the sheet session while editing.
-The same tool options apply to every mounted page and each new one.
+After pen hover or contact, **Color and width** offers **Draw with finger** until the sheet closes.
+The sheet shares pen detection across all pages. Turning the switch off restores palm rejection immediately,
+even on pages the pen hasn't touched yet.
 
 The insert menu starts a drawing. Ordinary local and instance-hosted images offer **Markup**; editable PNGs offer
 **Edit markup**. Annotation loads the original bytes, opens a locked background with a clean undo baseline, and starts with red

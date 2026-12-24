@@ -10,6 +10,101 @@ const pickTool = async (page: Page, project: string, name: string) => {
   await page.getByRole("button", { name, exact: true }).click();
 };
 
+const pinchToDoubleZoom = async (page: Page) => {
+  const surface = await page.getByRole("application").boundingBox();
+  if (!surface) throw new Error("Missing drawing surface");
+  const cdp = await page.context().newCDPSession(page);
+  const x = surface.x + surface.width / 2;
+  const y = surface.y + surface.height / 2;
+  const fingers = (distance: number) => [
+    { x: x - distance, y, id: 1 },
+    { x: x + distance, y, id: 2 },
+  ];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(20) });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(40) });
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+};
+
+test.describe("pen and touch", () => {
+  test.use({ hasTouch: true });
+
+  test("offers finger drawing as soon as a pen hovers", async ({ page }) => {
+    await page.goto("/tests/browser/drawing.html");
+    await page.getByRole("button", { name: "Edit saved markup" }).click();
+    const surface = page.getByRole("application");
+    const undo = page.getByRole("button", { name: "Undo", exact: true });
+    await surface.tap();
+    await expect(undo).toBeEnabled();
+    await undo.click();
+    await expect(undo).toBeDisabled();
+
+    const box = await surface.boundingBox();
+    if (!box) throw new Error("Missing drawing surface");
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", pointerType: "pen", x: box.x + 100, y: box.y + 100 });
+    await surface.tap();
+    await expect(undo).toBeDisabled();
+    await page.getByRole("button", { name: "Color and width" }).click();
+    const toggle = page.getByRole("switch", { name: "Draw with finger" });
+    await expect(toggle).toBeVisible();
+    await expect(toggle).not.toBeChecked();
+  });
+
+  test("keeps palm rejection across pages and when finger drawing is turned back off", async ({ page }) => {
+    await page.goto("/tests/browser/drawing.html");
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    await button("Annotate source").click();
+    await expect(button("Add")).toBeEnabled();
+    const surface = page.getByRole("application");
+    const box = await surface.boundingBox();
+    if (!box) throw new Error("Missing drawing surface");
+    const cdp = await page.context().newCDPSession(page);
+    const pen = { pointerType: "pen", x: box.x + 100, y: box.y + 150, button: "left", clickCount: 1 } as const;
+    await cdp.send("Input.dispatchMouseEvent", { ...pen, type: "mousePressed", buttons: 1 });
+    await cdp.send("Input.dispatchMouseEvent", { ...pen, type: "mouseReleased", buttons: 0 });
+    await expect(button("Undo")).toBeEnabled();
+    await button("Add page").click();
+    await expect(button("Page 2")).toHaveAttribute("aria-pressed", "true");
+    await button("Pen").click();
+    await surface.tap();
+    await expect(button("Undo")).toBeDisabled();
+    await pinchToDoubleZoom(page);
+    await expect(button("Zoom 200%")).toBeVisible();
+
+    const toggleFinger = async () => {
+      await button("Color and width").click();
+      await page.getByRole("switch", { name: "Draw with finger" }).click();
+      await button("Color and width").click();
+      await expect(page.getByRole("switch", { name: "Draw with finger" })).toBeHidden();
+      await expect(button("Pen")).toHaveAttribute("aria-pressed", "true");
+    };
+    await toggleFinger();
+    await surface.tap({ position: { x: 90, y: 180 } });
+    await expect(button("Undo")).toBeEnabled();
+    await toggleFinger();
+    await surface.tap({ position: { x: 180, y: 240 } });
+    await button("Page 1").click();
+    await surface.tap();
+    await button("Add").click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    // The only marks saved are the pen on page one and the permitted tap on page two.
+    const marks = await page.evaluate(async () => {
+      const { store, readScenePng } = window.drawingTest;
+      const drawings = store.getState().localFiles.filter(({ file }) => file.name.endsWith(".canvas.png"));
+      return Promise.all(
+        drawings.map(async ({ file }) => (await readScenePng(file)).scene?.elements.filter((e) => e.type === "freedraw").length),
+      );
+    });
+    expect(marks).toEqual([1, 1]);
+
+    // A new session starts with touch enabled again.
+    await button("Annotate source").click();
+    await expect(button("Add")).toBeEnabled();
+    await surface.tap();
+    await expect(button("Undo")).toBeEnabled();
+  });
+});
+
 test("uses the live zoom percentage as the same menu trigger in view and edit", async ({ page }, testInfo) => {
   await page.goto("/tests/browser/drawing.html");
   await page.getByRole("button", { name: "View markup", exact: true }).click();
@@ -21,26 +116,7 @@ test("uses the live zoom percentage as the same menu trigger in view and edit", 
     await expect(page.getByRole("menu")).toHaveCount(0);
   };
   if (testInfo.project.name === "phone") {
-    const surface = await page.getByRole("application").boundingBox();
-    if (!surface) throw new Error("Missing drawing surface");
-    const cdp = await page.context().newCDPSession(page);
-    const x = surface.x + surface.width / 2;
-    const y = surface.y + surface.height / 2;
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [
-        { x: x - 20, y, id: 1 },
-        { x: x + 20, y, id: 2 },
-      ],
-    });
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchMove",
-      touchPoints: [
-        { x: x - 40, y, id: 1 },
-        { x: x + 40, y, id: 2 },
-      ],
-    });
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await pinchToDoubleZoom(page);
     await expect(zoom).toHaveText("200%");
     await choose("Reset zoom");
     await expect(zoom).toHaveText("100%");

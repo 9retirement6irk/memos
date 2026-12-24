@@ -108,7 +108,7 @@ When the Upstream Sync workflow fails, or hasn't run:
 6. Keep the fork's own files and sections: the "This Fork" section of `AGENTS.md`, the root `README.md`, `docs/fork/` and `.github/workflows/fork-image.yml`.
 7. **A new drawing engine** (`@usememos/canvas` in `web/package.json`) is not an ordinary dependency bump:
    - It can raise the scene format version that drawings are saved in, and GZreader has its own reader (`MAX_VERSION` in its `gzreader_drawing.lua`: versions 1 to 3 since its pull request #828). That reader shows a later version as a picture that can't be written on; a GZreader from before that pull request opens it as a blank page, and Done there replaces the drawing. Read the engine's README for the version it saves and what older readers do with it. Take the bump only once GZreader reads that version, and check it with drawings made by the new engine (GZreader's `tools/gzreader/tests/memos_engine.py` opens what GZreader writes in the real engines). Otherwise merge upstream up to the commit before it, or keep the fork's side of what it touches, and record it in the handoff.
-   - The build reaches into the engine's built file to draw GZreader's strokes (`DrawingSheet/gzreader/canvasHook.ts`) and stops when the place is gone. The same hook exposes Canvas’s element renderer for PDF annotations. Check both when upgrading. Look at a GZreader drawing in the sheet and viewer, then run `pnpm test:drawings` to verify the inline and exported PDF.
+   - The build hooks into the engine to draw GZreader's strokes, expose the element renderer for PDF annotations and share pen detection across pages (`DrawingSheet/gzreader/canvasHook.ts`). It stops if any hook no longer matches. Look at a GZreader drawing in the sheet and viewer, then run `pnpm test:drawings` to verify touch input and the inline and exported PDF.
    - Upstream's sheet has one canvas and no pages. What it adds to its sheet has to be fitted to this one: a style goes through `applyControls`, so it reaches every page's canvas, and a name it picks may be taken here (`paper` is the notebook paper).
 8. Run lint, the build and the whole web suite; update the tests the merge broke.
 9. In the PR, list what upstream changed for a reader who doesn't follow upstream, how each conflict was settled, any migration, and what wasn't verified. Upstream's new screens are not checked against installed themes in a sync; say so.
@@ -124,6 +124,7 @@ Know these before changing nearby code. The README's "What this fork adds" descr
   - The app works with no extension installed. Test new hooks both ways.
 - **Drawings:**
   - A memo's drawings are pages, with tabs in the sheet and the viewer (`DrawingSheet/pages.ts`).
+  - Canvas 26.12.5 remembers pen use per canvas and forgets it when the finger option changes. The sheet sets `data-drawing-pen-seen` on pen contact or hover. The engine checks that ancestor as well as its own flag so palm rejection works on every page, even after switching finger drawing off.
   - Notebook papers are inserted as a locked background image (`DrawingSheet/paper/`).
   - Immich photos can be inserted.
   - The viewer redraws a drawing from the scene embedded in its PNG. Anything that reads the PNG's pixels (text reading, stock Memos, other apps) sees only what was rasterised, which can differ.

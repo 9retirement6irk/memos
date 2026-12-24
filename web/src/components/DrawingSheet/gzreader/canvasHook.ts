@@ -44,5 +44,12 @@ export const hookCanvasSource = (code: string): string | null => {
   if (!renderer || renderer[2] !== found[0][4] || renderer[3] !== found[0][2]) return null;
   const hook = `globalThis[Symbol.for(${JSON.stringify(FREEDRAW_HOOK_KEY)})]`;
   const hooked = code.replace(fill, `$1($2)?($3$4.fillStyle=$2.strokeColor,${hook}?.($4,$2)||$4.fill($5($2)))`);
-  return `${hooked}\nexport { ${renderer[1]} as drawCanvasElement };\n`;
+
+  // Canvas remembers pen use per page and forgets it when the finger option changes.
+  // Also consult the sheet so the engine still handles pinch, pan and text editing.
+  const finger = '"touch"&&this.penSeen&&this.cb.holdsFinger()';
+  if (code.split(finger).length !== 2 || !code.includes("this.target.setPointerCapture(")) return null;
+  const penSeen = '(this.penSeen||this.target.closest("[data-drawing-pen-seen]"))';
+  const shared = hooked.replace(finger, finger.replace("this.penSeen", penSeen));
+  return `${shared}\nexport { ${renderer[1]} as drawCanvasElement };\n`;
 };

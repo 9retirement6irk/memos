@@ -206,7 +206,12 @@ const DrawingSheet = ({
   const surfaceRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [tool, setTool] = useState<ToolName>("pen");
-  const [penUsed, setPenUsed] = useState(false);
+  // Canvas notices a pen on hover as well as contact. Remember it for the whole
+  // sheet, including canvases that mount later (see gzreader/canvasHook.ts).
+  const [penSeen, setPenSeen] = useState(false);
+  const noticePen = (event: React.PointerEvent) => {
+    if (!penSeen && event.pointerType === "pen") setPenSeen(true);
+  };
   const [toolOptions, setToolOptions] = useState<Pick<ToolOptions, "finger">>({ finger: "auto" });
   const [history, setHistory] = useState({ undo: false, redo: false });
   // Null follows the theme's ink, so a drawing started in one theme keeps reading in the other.
@@ -920,7 +925,7 @@ const DrawingSheet = ({
             </ToggleGroup>
           </div>
         )}
-        {penUsed && (
+        {penSeen && (
           <Field.Root>
             <Field.Label className="min-h-11 items-center">
               <Switch
@@ -1169,9 +1174,9 @@ const DrawingSheet = ({
             // While the zoom menu is open the paper holds still, so a click on it closes the menu without drawing.
             inert={zoomMenuOpen}
             aria-busy={isPreparing || activeState?.status === "loading" || undefined}
-            onPointerDownCapture={(event) => {
-              if (event.pointerType === "pen") setPenUsed(true);
-            }}
+            data-drawing-pen-seen={penSeen ? "" : undefined}
+            onPointerDownCapture={noticePen}
+            onPointerMoveCapture={noticePen}
             onPointerUp={syncHistory}
             onPointerCancel={syncHistory}
             onPointerMove={scheduleZoom}

@@ -126,7 +126,7 @@ describe("DrawingSheet", () => {
     }
   });
 
-  it("offers finger drawing only after pen contact and applies it to new pages", async () => {
+  it.each(["pointerDown", "pointerMove"] as const)("remembers the first pen %s across pages and switch changes", async (event) => {
     const props = { onDone: vi.fn(), onClose: vi.fn() };
     render(<DrawingSheet mode="edit" pages={blank} initialPage="p1" {...props} />);
     const surface = screen.getByRole("img");
@@ -136,11 +136,12 @@ describe("DrawingSheet", () => {
     expect(initial?.finger).toBe("auto");
 
     fireEvent.pointerDown(surface, { pointerType: "touch" });
+    fireEvent.pointerMove(surface, { pointerType: "mouse" });
     fireEvent.click(style);
     await screen.findByRole("group", { name: "editor.drawing.color" });
     expect(screen.queryByRole("switch", { name })).not.toBeInTheDocument();
     fireEvent.click(style);
-    fireEvent.pointerDown(surface, { pointerType: "pen" });
+    fireEvent[event](surface, { pointerType: "pen" });
     fireEvent.click(style);
     const toggle = await screen.findByRole("switch", { name });
     expect(toggle).not.toBeChecked();
@@ -154,6 +155,9 @@ describe("DrawingSheet", () => {
     fireEvent.click(style);
     fireEvent.click(await screen.findByRole("switch", { name }));
     expect(canvasProps.toolOptions?.finger).toBe("auto");
+    for (const page of screen.getAllByRole("img", { hidden: true })) {
+      expect(page.closest("[data-drawing-pen-seen]")).not.toBeNull();
+    }
   });
 
   it("keeps typed text, exports and hands back a named PNG on Done", async () => {

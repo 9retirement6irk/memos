@@ -186,6 +186,6 @@ start a text, then drag either side of the text to set its wrapping width.
 Canvas keeps a picture at its original resolution up to 6,220,800 pixels and 4096 pixels per side. Larger pictures
 are scaled to fit those limits. The picture takes up the same space on the paper, with more detail when zoomed in.
 
-After a pen touches or hovers over the canvas, one finger stops drawing. Two fingers still pan and zoom. Once the
-pen touches the surface, **Color and width** offers **Draw with finger** while editing. The choice lasts until the
-sheet closes.
+When a pen touches or hovers over any page, one finger stops drawing across the sheet and **Color and width**
+offers **Draw with finger**. Turning it off restores palm rejection immediately on every page, including newly
+opened PDF pages. Two fingers still pan and zoom. Closing the sheet resets pen detection and the switch.
