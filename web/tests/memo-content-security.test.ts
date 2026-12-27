@@ -50,6 +50,8 @@ describe("raw HTML sanitization", () => {
     for (const style of [
       "background: url(https://evil.example/t.png)",
       "background-color: var(--mu-surface)",
+      "background-color: constructor",
+      "background: __proto__",
       "background-color: expression(alert(1))",
       "background: #fff url(https://evil.example/t.png)",
       "background-color: #fff !important",

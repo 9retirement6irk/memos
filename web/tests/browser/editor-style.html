@@ -24,18 +24,25 @@
         <div id="editing" class="memo-editor-root"></div>
       </article>
     </main>
+    <div id="tiles" class="memo-content-root"></div>
     <script type="module">
       import { Editor } from "@usememos/editor";
       import "@usememos/editor/style.css";
       import "/src/index.css";
       import "/src/components/MemoEditor/MemoMarkdown.css";
       import "/src/components/MemoView/components/MemoBody.css";
-      import { MEMO_EDITOR_THEME, memoExtensions, memoTagOptions } from "/src/lib/memo-markdown.ts";
+      import { MEMO_EDITOR_THEME, memoExtensions, memoSanitizeHtml, memoTagOptions } from "/src/lib/memo-markdown.ts";
 
+      const tiles = [
+        '<div style="background: white"><span data-color="blue">White tile</span>' +
+          '<div style="background: black"><span data-color="blue">Black tile</span></div></div>',
+        '<div style="padding: 4px"><span data-color="blue">No background</span></div>',
+      ].join("\n\n");
       const example = "## Notes\n\n#work and `code`\n\nSteps\n\n9. Review\n10. Save\n\nDone.\n\n<details>\n<summary>More</summary>\n\nHidden\n\n</details>\n\nAfter";
       for (const [id, mode, content] of [
         ["reading", "rich", example],
         ["editing", "rich", example],
+        ["tiles", "rich", tiles],
         ["empty-source", "source", ""],
         ["filled-source", "source", "# A thought\n\nSome **Markdown**."],
         ["rich-code", "rich", "```text\nA code block\n```"],
@@ -43,7 +50,8 @@
         new Editor({
           element: document.getElementById(id),
           mode,
-          editable: id !== "reading",
+          editable: id !== "reading" && id !== "tiles",
+          sanitizeHtml: memoSanitizeHtml,
           extensions: memoExtensions({ tags: memoTagOptions(() => undefined) }),
           content,
           placeholder: "Any thoughts...",

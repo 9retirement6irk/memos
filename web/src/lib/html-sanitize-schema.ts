@@ -252,8 +252,7 @@ const hslToRgb = (hue: number, saturation: number, lightness: number): [number, 
 const parseTileColor = (value: string): TileColor | null => {
   const color = value.trim().toLowerCase();
   if (color === "transparent") return [0, 0, 0, 0];
-  const named = TILE_COLOR_NAMES[color];
-  if (named) return [...named, 1];
+  if (Object.hasOwn(TILE_COLOR_NAMES, color)) return [...TILE_COLOR_NAMES[color], 1];
   const hex = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.exec(color)?.[1];
   if (hex) {
     const digits = hex.length <= 4 ? [...hex].map((digit) => digit + digit) : (hex.match(/../g) ?? []);

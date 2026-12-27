@@ -33,6 +33,8 @@ Code blocks use lazy-loaded `@pierre/highlights` tokens as editor decorations, w
 
 When sanitization would discard content such as a script or an untrusted iframe, `sanitizeMemoHtml` returns `null`. The editor shows the original HTML block as text. For inline HTML it shows the original tags and still renders Markdown between them. Ordinary wrappers such as `<picture>` go through DOMPurify so allowed children such as `<img>` can render.
 
+For an opaque HTML tile, `sanitizeMemoHtml` sets `data-theme` from the background colour. In `text-colours.css`, each `span[data-color]` inherits its palette from the nearest tile or the page. A transparent tile keeps its parent's palette. The saved colour names stay compatible with GZreader.
+
 ## Data
 
 - **Reads are by name.** `useMemoByName` (`hooks/useMemoQueries.ts`) returns the freshest copy of the memo any query holds (a list, a comment page, the calendar month, a detail, a shared memo) and fetches the detail only when nothing holds it. A card in a list therefore costs no request beyond the list's, follows the list's refetches, and never refetches on its own.

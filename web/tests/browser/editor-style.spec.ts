@@ -27,6 +27,22 @@ for (const theme of ["light", "dark", "paper"]) {
   });
 }
 
+test("coloured words follow the nearest opaque tile or the page theme", async ({ page }) => {
+  await page.goto("/tests/browser/editor-style.html");
+  const tiles = page.locator("#tiles");
+  const lightBlue = "rgb(116, 192, 252)";
+  const darkBlue = "rgb(25, 113, 194)";
+  for (const theme of ["light", "dark", "extension"]) {
+    await page.evaluate((theme) => {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.toggleAttribute("data-theme-dark", theme === "extension");
+    }, theme);
+    await expect(tiles.getByText("White tile", { exact: true })).toHaveCSS("color", darkBlue);
+    await expect(tiles.getByText("Black tile", { exact: true })).toHaveCSS("color", lightBlue);
+    await expect(tiles.getByText("No background", { exact: true })).toHaveCSS("color", theme === "light" ? darkBlue : lightBlue);
+  }
+});
+
 test("rich memo text stays aligned when editing", async ({ page }) => {
   await page.goto("/tests/browser/editor-style.html");
   await expect(page.locator("#editing h2")).toBeVisible();

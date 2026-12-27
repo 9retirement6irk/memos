@@ -142,7 +142,8 @@ Know these before changing nearby code. The README's "What this fork adds" descr
   - The AI is told to answer with a marker for a page it can't read, which the server drops, so an explanation never lands in a memo.
 - **Transcribing a recording later** (`MemoView/hooks/useMemoTranscription.ts`): a button in a recording's player adds the transcript to the memo, before a journal entry's tag line.
 - **AI search** (`core/memoembedding`): a result must stand out from the rest (`standout.go`), and query-instruction prefixes are sent to the embedding models that want one.
-- **Flashcards, share-link list, text colours, HEIC conversion, hidden sidebar Spaces:** see the README and each package's own README.
+- **Text colours:** opaque HTML tiles set their own `data-theme`. Keep the palette in `web/src/text-colours.css` local to the nearest theme so a dark page can contain a white tile. Check both with `cd web && pnpm exec playwright test --config tests/browser/editor-style.config.ts`.
+- **Flashcards, share-link list, HEIC conversion, hidden sidebar Spaces:** see the README and each package's own README.
 
 ## Before you finish
 
