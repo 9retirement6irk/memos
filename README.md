@@ -210,6 +210,11 @@ hidden; source mode shows the tags. Stock Memos keeps the spans and shows the wo
 You can also type `==important words==` for a yellow highlight in Markdown. The memo title
 shows the words without the equals signs.
 
+To give text or a picture its own background, wrap it in an HTML `div` in source mode.
+For example, `<div style="background: white; padding: 8px; border-radius: 4px">Notes</div>`
+keeps a white background in dark mode. Coloured words inside an opaque tile follow the
+tile's light or dark background. Transparent tiles keep the surrounding colours.
+
 ### HEIC photos
 
 Photos from an iPhone or Mac are often HEIC, which only Safari can show. The editor converts

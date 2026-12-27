@@ -105,6 +105,10 @@ instead, and update `core/configuration/testdata/compat/` in the same change. Af
 - `UserService.CreatePersonalAccessToken` returns `INVALID_ARGUMENT` for a negative `expires_in_days`, which created a
   token that never expires before, and for a value that puts the expiry after the year 9999, which returned `INTERNAL`
   before.
+- `AttachmentService.UpdateAttachment` returns `INVALID_ARGUMENT` when `update_mask` has a path other than `filename`.
+  Other paths were ignored before.
+- `UserService.UpdateUserSetting` returns `INVALID_ARGUMENT` for the `GENERAL` setting when `update_mask` has a path
+  other than `locale`, `memo_visibility`, `theme` or `save_media_metadata`. Other paths were ignored before.
 
 ## 26.10.0
 

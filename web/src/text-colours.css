@@ -7,60 +7,59 @@
  * Colours: gray, red, orange, yellow, green, aqua, blue, purple, pink; highlights: yellow,
  * green, blue, pink, orange. Dark themes take lighter shades of the same hues.
  */
-span[data-color="gray"] {
-  color: #868e96;
+
+/* Inherit the palette from the nearest opaque HTML tile, or from the page outside one. */
+:root,
+[data-theme="light"] {
+  --memo-ink-gray: #868e96;
+  --memo-ink-red: #e03131;
+  --memo-ink-orange: #f08c00;
+  --memo-ink-yellow: #e0b400;
+  --memo-ink-green: #2f9e44;
+  --memo-ink-aqua: #0c8599;
+  --memo-ink-blue: #1971c2;
+  --memo-ink-purple: #7048e8;
+  --memo-ink-pink: #d6336c;
 }
-span[data-color="red"] {
-  color: #e03131;
-}
-span[data-color="orange"] {
-  color: #f08c00;
-}
-span[data-color="yellow"] {
-  color: #e0b400;
-}
-span[data-color="green"] {
-  color: #2f9e44;
-}
-span[data-color="aqua"] {
-  color: #0c8599;
-}
-span[data-color="blue"] {
-  color: #1971c2;
-}
-span[data-color="purple"] {
-  color: #7048e8;
-}
-span[data-color="pink"] {
-  color: #d6336c;
+[data-theme="dark"],
+[data-theme-dark] {
+  --memo-ink-gray: #adb5bd;
+  --memo-ink-red: #ff8787;
+  --memo-ink-orange: #ffa94d;
+  --memo-ink-yellow: #ffd43b;
+  --memo-ink-green: #69db7c;
+  --memo-ink-aqua: #3bc9db;
+  --memo-ink-blue: #74c0fc;
+  --memo-ink-purple: #b197fc;
+  --memo-ink-pink: #f783ac;
 }
 
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="gray"] {
-  color: #adb5bd;
+span[data-color="gray"] {
+  color: var(--memo-ink-gray);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="red"] {
-  color: #ff8787;
+span[data-color="red"] {
+  color: var(--memo-ink-red);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="orange"] {
-  color: #ffa94d;
+span[data-color="orange"] {
+  color: var(--memo-ink-orange);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="yellow"] {
-  color: #ffd43b;
+span[data-color="yellow"] {
+  color: var(--memo-ink-yellow);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="green"] {
-  color: #69db7c;
+span[data-color="green"] {
+  color: var(--memo-ink-green);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="aqua"] {
-  color: #3bc9db;
+span[data-color="aqua"] {
+  color: var(--memo-ink-aqua);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="blue"] {
-  color: #74c0fc;
+span[data-color="blue"] {
+  color: var(--memo-ink-blue);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="purple"] {
-  color: #b197fc;
+span[data-color="purple"] {
+  color: var(--memo-ink-purple);
 }
-:where([data-theme="dark"], [data-theme-dark]) span[data-color="pink"] {
-  color: #f783ac;
+span[data-color="pink"] {
+  color: var(--memo-ink-pink);
 }
 
 span[data-highlight] {
