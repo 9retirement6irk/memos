@@ -50,7 +50,7 @@ const AudioProgressBar = ({ filename, currentTime, duration, onSeek }: AudioProg
         value={Math.min(currentTime, duration || 0)}
         onChange={(e) => onSeek(Number(e.target.value))}
         aria-label={t("audio-player.seek", { name: filename })}
-        className="relative z-10 h-4 w-full cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-default
+        className="relative z-10 h-4 w-full cursor-pointer appearance-none rounded-full border border-transparent bg-transparent mu-focus focus-visible:border-mu-focus disabled:cursor-default
           [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full
           [&::-webkit-slider-runnable-track]:bg-transparent
           [&::-webkit-slider-thumb]:mt-[-4px] [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none
@@ -104,13 +104,15 @@ const AudioAttachmentItem = ({
   const fileTypeLabel = getFileTypeLabel(mimeType);
   const fileSizeLabel = size ? formatFileSize(size) : undefined;
   const PlaybackIcon = isPlaying ? PauseIcon : PlayIcon;
-  const playbackLabel = isPlaying ? `Pause ${filename}` : `Play ${filename}`;
+  const playbackLabel = t(isPlaying ? "audio-player.pause" : "audio-player.play", { name: filename });
 
   useEffect(() => {
     if (!audioRef.current) {
       return;
     }
 
+    // The first play binds the source, which resets the element to its default rate.
+    audioRef.current.defaultPlaybackRate = playbackRate;
     audioRef.current.playbackRate = playbackRate;
   }, [playbackRate]);
 
@@ -158,13 +160,7 @@ const AudioAttachmentItem = ({
   return (
     <>
       <div className={METADATA_ROW_BOX_CLASSES}>
-        <button
-          type="button"
-          className={METADATA_ROW_SLOT_BUTTON_CLASSES}
-          onClick={togglePlayback}
-          aria-pressed={isPlaying}
-          aria-label={playbackLabel}
-        >
+        <button type="button" className={METADATA_ROW_SLOT_BUTTON_CLASSES} onClick={togglePlayback} aria-label={playbackLabel}>
           <PlaybackIcon className={METADATA_ROW_ICON_CLASSES} />
         </button>
         {/* The name opens the player; an open glyph takes the detail rail's place once the row is engaged. */}
