@@ -144,6 +144,10 @@ type memoImporter struct {
 	policy  apipb.ImportMemosRequest_ConflictPolicy
 	report  *apipb.ImportMemosReport
 
+	// Only an archive with a shortfall can have deliberately omitted files.
+	archivedAttachments map[string]bool
+	missingAttachments  int
+
 	storageSetting *storepb.InstanceStorageSetting
 	// existing holds the instance memos whose UIDs the archive uses, keyed by
 	// UID, loaded once before any write.
@@ -189,6 +193,15 @@ func (s *APIService) ImportMemoExport(ctx context.Context, user *store.User, arc
 		existing:       existing,
 		resolved:       make(map[string]*store.Memo, len(archive.Memos)),
 		spaces:         make(map[string]*int32),
+	}
+	if archive.MissingAttachments > 0 {
+		importer.missingAttachments = archive.MissingAttachments
+		importer.archivedAttachments = make(map[string]bool)
+		for _, record := range archive.Memos {
+			for _, attachment := range record.Attachments {
+				importer.archivedAttachments[attachment.UID] = true
+			}
+		}
 	}
 	// A replaced memo can keep its update time, so the indexer is told which
 	// memos were written rather than left to find them, also when the import
@@ -240,6 +253,7 @@ func (i *memoImporter) importMemo(record *memoexport.Memo) error {
 		return err
 	}
 	targetUID, existing := importTarget(i.existing, i.user.ID, record.UID)
+	var current []*store.Attachment
 	if existing != nil {
 		switch i.policy {
 		case apipb.ImportMemosRequest_SKIP:
@@ -247,11 +261,71 @@ func (i *memoImporter) importMemo(record *memoexport.Memo) error {
 			i.report.Skipped++
 			return nil
 		case apipb.ImportMemosRequest_REPLACE:
-			return i.replaceMemo(record, existing, content)
+			current, err = i.service.Store.ListAttachments(i.ctx, &store.FindAttachment{MemoID: &existing.ID})
+			if err != nil {
+				return errors.Wrap(err, "failed to list attachments")
+			}
+		default:
+			targetUID = shortuuid.New()
+			existing = nil
 		}
-		targetUID = shortuuid.New()
 	}
-	return i.createMemo(record, targetUID, content)
+	missing, err := i.escapeMissingImages(content, current)
+	if err != nil {
+		return err
+	}
+	if existing != nil {
+		err = i.replaceMemo(record, existing, content, current)
+	} else {
+		err = i.createMemo(record, targetUID, content)
+	}
+	if err != nil {
+		return err
+	}
+	i.missingAttachments -= len(missing)
+	for _, uid := range missing {
+		i.warn(record.UID, fmt.Sprintf("image attachment %s is missing from the export. Its reference was restored as text.", uid))
+	}
+	return nil
+}
+
+// escapeMissingImages edits only this import's copy of the Markdown. An image
+// listed anywhere in the archive must still pass normal binding checks, even
+// when its UID collided or the attachment belongs to another memo.
+func (i *memoImporter) escapeMissingImages(content []byte, current []*store.Attachment) ([]string, error) {
+	if i.missingAttachments == 0 || !bytes.Contains(content, []byte("![")) {
+		return nil, nil
+	}
+	images, err := i.service.managedImages(content)
+	if err != nil {
+		return nil, err
+	}
+	bound := make(map[string]bool, len(current))
+	for _, attachment := range current {
+		bound[attachment.UID] = true
+	}
+	var missing []string
+	seen := make(map[string]bool)
+	for _, image := range images {
+		uid := image.ManagedUID
+		if i.archivedAttachments[uid] || bound[uid] {
+			continue
+		}
+		if !seen[uid] {
+			if len(missing) == i.missingAttachments {
+				return nil, errors.New("more unbound images than missing attachments in the export")
+			}
+			seen[uid] = true
+			missing = append(missing, uid)
+		}
+		// Replace ![ with \[ so the label and destination remain readable.
+		// The parser gives us the actual image, never an example inside code.
+		if image.Offset < 0 || image.Offset >= len(content) || !bytes.HasPrefix(content[image.Offset:], []byte("![")) {
+			return nil, errors.Errorf("could not locate missing image %s in the Markdown source", uid)
+		}
+		content[image.Offset] = '\\'
+	}
+	return missing, nil
 }
 
 func (i *memoImporter) createMemo(record *memoexport.Memo, targetUID string, content []byte) error {
@@ -290,7 +364,7 @@ func (i *memoImporter) createMemo(record *memoexport.Memo, targetUID string, con
 	return nil
 }
 
-func (i *memoImporter) replaceMemo(record *memoexport.Memo, existing *store.Memo, content []byte) error {
+func (i *memoImporter) replaceMemo(record *memoexport.Memo, existing *store.Memo, content []byte, current []*store.Attachment) error {
 	next, err := i.buildMemo(record, existing.UID, content)
 	if err != nil {
 		return err
@@ -314,10 +388,6 @@ func (i *memoImporter) replaceMemo(record *memoexport.Memo, existing *store.Memo
 		UpdatedTs:  &next.UpdatedTs,
 		ClearSpace: next.SpaceID == nil,
 		SpaceID:    next.SpaceID,
-	}
-	current, err := i.service.Store.ListAttachments(i.ctx, &store.FindAttachment{MemoID: &existing.ID})
-	if err != nil {
-		return errors.Wrap(err, "failed to list attachments")
 	}
 	names := make([]*apipb.Attachment, 0, len(current)+len(record.Attachments))
 	for _, attachment := range current {

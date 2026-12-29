@@ -79,6 +79,46 @@ func TestBackfillRebuildsOncePerVersion(t *testing.T) {
 	require.True(t, got.Payload.GetProperty().GetHasInlineImage())
 }
 
+func TestBackfillUpdatesVersion4TaskAndLinkProperties(t *testing.T) {
+	ctx := context.Background()
+	st := teststore.NewTestingStore(ctx, t)
+	user, err := st.CreateUser(ctx, &store.User{Username: "markdown-backfill", Role: store.RoleUser, PasswordHash: "hash"})
+	require.NoError(t, err)
+	basic, err := st.GetInstanceBasicSetting(ctx)
+	require.NoError(t, err)
+	previous := proto.CloneOf(basic)
+	previous.PayloadVersion = 4
+	_, err = st.UpsertInstanceSetting(ctx, &storepb.InstanceSetting{
+		Key:   storepb.InstanceSettingKey_BASIC,
+		Value: &storepb.InstanceSetting_BasicSetting{BasicSetting: previous},
+	})
+	require.NoError(t, err)
+
+	// Version 4 counted the link label as a checkbox and missed the URL after punctuation.
+	link, err := st.CreateMemo(ctx, &store.Memo{
+		UID: "link-label", CreatorID: user.ID, Visibility: store.Private,
+		Content: "- [x](https://example.com)",
+		Payload: &storepb.MemoPayload{Property: &storepb.MemoPayload_Property{HasTaskList: true, HasLink: true}},
+	})
+	require.NoError(t, err)
+	url, err := st.CreateMemo(ctx, &store.Memo{
+		UID: "adjacent-url", CreatorID: user.ID, Visibility: store.Private,
+		Content: "See:https://example.com/#fragment",
+		Payload: &storepb.MemoPayload{Property: &storepb.MemoPayload_Property{}},
+	})
+	require.NoError(t, err)
+
+	require.NoError(t, memopayload.NewRunner(st, newMarkdownService()).Backfill(ctx))
+	got, err := st.GetMemo(ctx, &store.FindMemo{ID: &link.ID})
+	require.NoError(t, err)
+	require.False(t, got.Payload.GetProperty().GetHasTaskList())
+	require.True(t, got.Payload.GetProperty().GetHasLink())
+	got, err = st.GetMemo(ctx, &store.FindMemo{ID: &url.ID})
+	require.NoError(t, err)
+	require.True(t, got.Payload.GetProperty().GetHasLink())
+	require.Empty(t, got.Payload.GetTags())
+}
+
 func TestBackfillStopsOnCancel(t *testing.T) {
 	ctx := context.Background()
 	st := teststore.NewTestingStore(ctx, t)

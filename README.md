@@ -360,6 +360,14 @@ To go back, point a stock Memos image at the same data folder. Use a version at 
 the fork's last upstream sync. You keep every memo, entry, mood tag, drawing and photo. Only the
 fork's extra features and settings go away.
 
+### Restoring a backup with missing images
+
+If a file is already missing from storage, the export still saves the memo's original Markdown.
+Check the warning in the import preview for a count mismatch. When restoring a memo with a
+missing inline image, this fork keeps the text and available files, shows the missing image
+reference as text and reports its attachment ID. Replacing an existing memo keeps any matching
+image already attached to it. The backup cannot recover the missing file itself.
+
 ## Install
 
 With Docker installed, run:

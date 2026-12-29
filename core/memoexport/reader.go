@@ -42,6 +42,9 @@ type File struct {
 	Memos    []*Memo
 	// Warnings lists every soft deviation the reader corrected.
 	Warnings []Warning
+	// MissingAttachments is the shortfall against the manifest, or zero if
+	// the writer did not supply counts. The format does not name omitted files.
+	MissingAttachments int
 
 	entries map[string]*zip.File
 }
@@ -158,6 +161,7 @@ func (a *File) readManifest() (*Manifest, error) {
 
 func (a *File) readMemos() error {
 	records := make(map[string]*Memo)
+	attachmentEntries := 0
 	contents := make(map[string]struct{})
 	names := slices.Sorted(maps.Keys(a.entries))
 	for _, name := range names {
@@ -194,9 +198,13 @@ func (a *File) readMemos() error {
 			return errors.Errorf("memo %s: content entry %q is missing", memo.UID, memo.ContentPath)
 		}
 		for _, attachment := range memo.Attachments {
-			if _, ok := a.entries[attachment.Path]; attachment.Path != "" && !ok {
+			if attachment.Path == "" {
+				continue
+			}
+			if _, ok := a.entries[attachment.Path]; !ok {
 				return errors.Errorf("memo %s: attachment entry %q is missing", memo.UID, attachment.Path)
 			}
+			attachmentEntries++
 		}
 		records[memo.UID] = memo
 	}
@@ -207,6 +215,11 @@ func (a *File) readMemos() error {
 	}
 	if a.Manifest.Counts != nil && a.Manifest.Counts.Memos != len(records) {
 		a.Warnings = append(a.Warnings, Warning{Message: fmt.Sprintf("manifest counts %d memos but the archive holds %d", a.Manifest.Counts.Memos, len(records))})
+	}
+	// A writer leaves out an attachment whose content it could no longer read, after it has counted it.
+	if a.Manifest.Counts != nil && a.Manifest.Counts.Attachments != attachmentEntries {
+		a.MissingAttachments = max(0, a.Manifest.Counts.Attachments-attachmentEntries)
+		a.Warnings = append(a.Warnings, Warning{Message: fmt.Sprintf("manifest counts %d attachments but the archive holds %d", a.Manifest.Counts.Attachments, attachmentEntries)})
 	}
 	a.Memos = orderMemos(records)
 	return nil

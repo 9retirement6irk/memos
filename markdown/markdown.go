@@ -31,11 +31,18 @@ type ManagedAttachmentReference struct {
 	UID string
 }
 
+// ImageReference identifies one Markdown image, including repeated and reference-style images.
+type ImageReference struct {
+	Destination string
+	Offset      int    // Byte offset of the opening '!' in the source.
+	ManagedUID  string // Empty for URLs the Markdown parser cannot identify as local.
+}
+
 // ExtractedData contains all metadata extracted from markdown in a single pass.
 type ExtractedData struct {
 	Tags                               []string
 	Mentions                           []string
-	ImageDestinations                  []string
+	Images                             []ImageReference
 	ManagedAttachmentReferences        []ManagedAttachmentReference
 	InvalidManagedAttachmentReferences []string
 	Property                           *storepb.MemoPayload_Property
@@ -104,7 +111,7 @@ func NewService(opts ...Option) Service {
 		extension.Table,
 		extension.Strikethrough,
 		extensions.HighlightExtension,
-		extension.TaskList,
+		extensions.TaskListExtension,
 		extensions.NewGFMLinkify(),
 	}
 
@@ -573,7 +580,6 @@ func (s *service) ExtractAll(content []byte) (*ExtractedData, error) {
 	data := &ExtractedData{
 		Tags:                        []string{},
 		Mentions:                    []string{},
-		ImageDestinations:           []string{},
 		ManagedAttachmentReferences: []ManagedAttachmentReference{},
 		Property:                    &storepb.MemoPayload_Property{},
 	}
@@ -593,8 +599,8 @@ func (s *service) ExtractAll(content []byte) (*ExtractedData, error) {
 		}
 		if imageNode, ok := n.(*gast.Image); ok {
 			destination := string(imageNode.Destination)
-			data.ImageDestinations = append(data.ImageDestinations, destination)
 			uid, managed, valid := ParseManagedAttachmentImageURL(destination)
+			data.Images = append(data.Images, ImageReference{Destination: destination, Offset: imageNode.Pos(), ManagedUID: uid})
 			if managed && !valid {
 				data.InvalidManagedAttachmentReferences = append(data.InvalidManagedAttachmentReferences, string(imageNode.Destination))
 			} else if managed {
@@ -768,7 +774,7 @@ func uniquePreserveCase(strs []string) []string {
 	return result
 }
 
-// truncateAtWord truncates a string at the last word boundary before maxLength and marks the cut
+// truncateAtWord cuts at the last word boundary at or before maxLength and marks the cut
 // with an ellipsis. A boundary in the first half of the limit is ignored, because text without
 // spaces, such as Chinese or a long URL, would lose nearly everything after it. maxLength is treated
 // as a rune (character) count to properly handle UTF-8 multi-byte characters; the ellipsis is not
@@ -782,7 +788,7 @@ func truncateAtWord(s string, maxLength int) string {
 
 	// Find last space to avoid cutting in the middle of a word
 	cut := maxLength
-	for i := maxLength - 1; i > 0 && i*2 >= maxLength; i-- {
+	for i := maxLength; i > 0 && i*2 >= maxLength; i-- {
 		if strings.ContainsRune(" \t\n\r", runes[i]) {
 			cut = i
 			break

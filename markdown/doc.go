@@ -2,6 +2,8 @@
 // in markdown/ast, the memos-specific syntax in markdown/extensions and
 // markdown/parser (tags, mentions, math, GFM extras), rendering, and the
 // derived memo payload (tags, properties, snippet).
+// Image references retain their source offsets so callers can distinguish
+// Markdown images from identical examples in code.
 //
 // Layering: markdown may import proto/gen and internal. It must not import
 // store, core, or server.

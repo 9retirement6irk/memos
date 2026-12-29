@@ -385,14 +385,31 @@ func (s *APIService) resolveMemoAttachmentReferences(content string, attachments
 }
 
 func (s *APIService) extractManagedAttachmentReferences(content string) ([]markdown.ManagedAttachmentReference, error) {
-	data, err := s.MarkdownService.ExtractAll([]byte(content))
+	images, err := s.managedImages([]byte(content))
+	if err != nil {
+		return nil, err
+	}
+	seen := make(map[string]struct{}, len(images))
+	references := make([]markdown.ManagedAttachmentReference, 0, len(images))
+	for _, image := range images {
+		if _, ok := seen[image.ManagedUID]; ok {
+			continue
+		}
+		seen[image.ManagedUID] = struct{}{}
+		references = append(references, markdown.ManagedAttachmentReference{UID: image.ManagedUID})
+	}
+	return references, nil
+}
+
+// managedImages keeps every occurrence so an import can recover repeated references.
+func (s *APIService) managedImages(content []byte) ([]markdown.ImageReference, error) {
+	data, err := s.MarkdownService.ExtractAll(content)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid markdown content: %v", err)
 	}
 	if len(data.InvalidManagedAttachmentReferences) > 0 {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid managed attachment image URL: %s", data.InvalidManagedAttachmentReferences[0])
 	}
-	references := slices.Clone(data.ManagedAttachmentReferences)
 	instanceURLString := ""
 	if s.Profile != nil {
 		instanceURLString = strings.TrimSpace(s.Profile.InstanceURL)
@@ -404,7 +421,11 @@ func (s *APIService) extractManagedAttachmentReferences(content string) ([]markd
 			return nil, status.Errorf(codes.Internal, "invalid configured instance URL")
 		}
 	}
-	for _, destination := range data.ImageDestinations {
+	for index, image := range data.Images {
+		if image.ManagedUID != "" {
+			continue
+		}
+		destination := image.Destination
 		parsed, err := url.Parse(destination)
 		if err != nil || (!parsed.IsAbs() && parsed.Host == "") || !strings.HasPrefix(parsed.Path, "/file/attachments/") {
 			continue
@@ -432,19 +453,11 @@ func (s *APIService) extractManagedAttachmentReferences(content string) ([]markd
 		if !managed || !valid {
 			return nil, status.Errorf(codes.InvalidArgument, "invalid managed attachment image URL: %s", destination)
 		}
-		references = append(references, markdown.ManagedAttachmentReference{UID: uid})
+		data.Images[index].ManagedUID = uid
 	}
-
-	seenReferences := make(map[string]struct{}, len(references))
-	uniqueReferences := make([]markdown.ManagedAttachmentReference, 0, len(references))
-	for _, reference := range references {
-		if _, ok := seenReferences[reference.UID]; ok {
-			continue
-		}
-		seenReferences[reference.UID] = struct{}{}
-		uniqueReferences = append(uniqueReferences, reference)
-	}
-	return uniqueReferences, nil
+	return slices.DeleteFunc(data.Images, func(image markdown.ImageReference) bool {
+		return image.ManagedUID == ""
+	}), nil
 }
 
 func sameURLAuthority(candidate, instance *url.URL) bool {
