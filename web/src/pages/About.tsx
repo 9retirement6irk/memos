@@ -26,9 +26,10 @@ const Version = ({ version, commit }: { version: string; commit: string }) => {
   );
   // A development build links to its commit only when we have a real SHA.
   if (!tag && !/^[0-9a-f]{7,40}$/i.test(commit)) return label;
+  const repository = tag && /-\d+$/.test(tag) ? "https://github.com/9retirement6irk/memos" : MEMOS_GITHUB_URL;
   const path = tag ? `releases/tag/${tag}` : `commit/${commit}`;
   return (
-    <Link href={`${MEMOS_GITHUB_URL}/${path}`} external muted rel="noreferrer" className="inline-flex min-h-11 min-w-0 items-center gap-1">
+    <Link href={`${repository}/${path}`} external muted rel="noreferrer" className="inline-flex min-h-11 min-w-0 items-center gap-1">
       {label}
     </Link>
   );

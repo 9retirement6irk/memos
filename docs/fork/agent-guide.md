@@ -10,8 +10,8 @@ This guide and the notes beside it are how agents keep each other in sync. See "
 - **Public:** everything pushed is public, history included. Check for secrets and personal details before pushing (see "Secrets and personal details").
 - **Upstream:** `usememos/memos`. Every day at 07:17 UTC the Upstream Sync workflow merges new upstream commits into `sync/upstream` and opens or updates a PR to `main`. When the merge conflicts, the workflow fails and the merge is done by hand: see "Merging upstream by hand".
 - **Image:** every push to `main` builds `ghcr.io/9retirement6irk/memos:main`, plus a short-SHA tag, with `.github/workflows/fork-image.yml`. The owner pulls `:main` and restarts the container.
-  - That workflow lives in its own file so upstream syncs never conflict with it.
-- **Release tags:** never push tags. A `YY.MM.N` tag starts upstream's Release workflow.
+- **Fork releases:** `.github/workflows/fork-image.yml` picks the newest published upstream calendar release reachable from the build, including release candidates. It appends a revision starting at `-1` for each upstream tag, embeds it in the server and creates a matching GitHub release after the image push. Candidate builds are prereleases. Rerunning the same commit reuses its version. Check both the image and the release when a merge finishes.
+  - Never push tags or create releases by hand. The workflow uses GitHub's built-in token so its tags do not trigger the stock Release workflow. Keep stock tag parsing separate in `scripts/release_version.sh`.
 - **README:** the root `README.md` describes the fork's features for visitors. When a PR adds or changes a user-facing feature, update its section there in the same PR.
 - **No third-party assets:** this repository holds only the fork's own files and upstream's. Pictures, fonts, sounds or code that belong to someone else do not go in it, whatever they are for. They go in an extension zip (see "Extensions" below), which lives outside the repository. Ask the owner before adding a file that someone else holds rights in.
 - **Companion app:** [GZreader](https://github.com/9retirement6irk/GZreader), an e-reader app, reads and writes this server through its API: memos, drawings (it replaces a drawing's attachment in place) and journal entries. Keep the API and the stored formats it relies on working; say so in the PR when a change could affect it.
@@ -64,7 +64,7 @@ The owner must be able to point stock Memos (`usememos/memos`) at the database a
 
 The workflows are Backend Tests (Build, Static Checks, and Tests for internal, other, server and store), Frontend Tests (Lint, Build, and Offline, a Playwright suite), Proto Linter and Upgrade Smoke.
 
-- **Always fails, and that's expected:** "Fresh install and upgrade through the release image". The fork has no release tags. Ignore it. Every other check must pass before a merge.
+- **Always fails, and that's expected:** "Fresh install and upgrade through the release image". This check needs a previous stock stable tag. Numbered fork releases do not qualify. Ignore it. Every other check must pass before a merge.
 - **Build Canary Image** is upstream's Docker Hub workflow and is turned off here; don't edit it.
 - **Only PRs into `main` run checks.** A PR stacked on another branch gets none until it's retargeted to `main`. Run the checks locally for it.
 - **A PR that touches only the web runs fewer checks** (three). Don't wait for the Go jobs on it.

@@ -14,9 +14,9 @@ var Version string
 // Commit is injected by CI or read from build metadata, falling back to unknown.
 var Commit = "unknown"
 
-// buildVersion matches release tags YY.MM.N[-rc.K] and development builds
-// YY.MM.D-dev.<sha7>; scripts/release_version.sh accepts the same release tags.
-var buildVersion = regexp.MustCompile(`^[1-9][0-9]\.(0[1-9]|1[0-2])\.(0|[1-9][0-9]*)(-rc\.[1-9][0-9]*|-dev\.[0-9a-f]{7})?$`)
+// A fork revision may follow a stable release or a release candidate.
+// Development builds keep their separate YY.MM.D-dev.<sha7> format.
+var buildVersion = regexp.MustCompile(`^[1-9][0-9]\.(0[1-9]|1[0-2])\.(0|[1-9][0-9]*)((-rc\.[1-9][0-9]*)?(-[1-9][0-9]*)?|-dev\.[0-9a-f]{7})$`)
 
 func init() {
 	if info, ok := debug.ReadBuildInfo(); ok {
@@ -55,7 +55,7 @@ func Validate() error {
 		return errors.New("missing build version: use go run -buildvcs=true ./cmd/memos or inject internal/version.Version with -ldflags")
 	}
 	if !buildVersion.MatchString(Version) {
-		return errors.Errorf("invalid build version %q: expected YY.MM.N[-rc.K] or YY.MM.D-dev.<sha7>", Version)
+		return errors.Errorf("invalid build version %q: expected YY.MM.N[-rc.K][-revision] or YY.MM.D-dev.<sha7>", Version)
 	}
 	return nil
 }

@@ -387,6 +387,12 @@ so back up that one folder.
 (also tagged with its short commit). Pull it and restart the container to update. Upstream
 changes arrive through a daily pull request and reach the image once it's merged.
 
+To pin a build, choose a [fork release](https://github.com/9retirement6irk/memos/releases)
+and replace `:main` with its tag, for example `:26.12.0-rc.2-1`. The name starts with the
+newest published upstream release included in the build. The final number counts fork updates,
+so the next build on that candidate is `26.12.0-rc.2-2`. Candidate builds are marked as
+prereleases. A new upstream version starts again at `-1`, for example `26.12.0-1`.
+
 Memos' own [deployment guide](https://usememos.com/docs/deploy) covers Docker Compose and reverse
 proxies. Use this image in place of `neosmemo/memos`.
 

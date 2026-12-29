@@ -19,6 +19,13 @@ describe("release version links", () => {
     "26.09.01",
     "26.09.0-rc.0",
     "26.09.0-dev.abc1234",
+    "26.12.0-0",
+    "26.12.0-01",
+    "26.12.0-rc.2-0",
+    "26.12.0-rc.2-01",
+    "26.12.0-1-2",
+    "26.12.0-dev.abc1234-1",
+    "0.31.0-1",
     "26.09.0extra",
     "0.31.0oops",
   ])("does not link non-release %s", (version) => expect(getReleaseTag(version)).toBeUndefined());
