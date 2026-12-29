@@ -8,7 +8,7 @@ This guide and the notes beside it are how agents keep each other in sync. See "
 
 - **Fork:** `9retirement6irk/memos` (public). Branch `main` is what the owner runs.
 - **Public:** everything pushed is public, history included. Check for secrets and personal details before pushing (see "Secrets and personal details").
-- **Upstream:** `usememos/memos`. Every day at 07:17 UTC the Upstream Sync workflow merges new upstream commits into `sync/upstream` and opens or updates a PR to `main`. When the merge conflicts, the workflow fails and the merge is done by hand: see "Merging upstream by hand".
+- **Upstream:** Every day at 07:17 UTC the Upstream Sync workflow merges `usememos/memos` into `sync/upstream`, resolves independent translation edits and opens a draft PR to `main` or updates the existing PR. `GH_REPO` points the CLI at the fork. GitHub Actions needs permission to create PRs. Unresolved conflicts stop the push. See "Merging upstream by hand".
 - **Image:** every push to `main` builds `ghcr.io/9retirement6irk/memos:main`, plus a short-SHA tag, with `.github/workflows/fork-image.yml`. The owner pulls `:main` and restarts the container.
   - That workflow lives in its own file so upstream syncs never conflict with it.
 - **Release tags:** never push tags. A `YY.MM.N` tag starts upstream's Release workflow.
@@ -101,7 +101,7 @@ Every key in `web/src/locales/en.json` has to be in every locale file in `web/sr
 When the Upstream Sync workflow fails, or hasn't run:
 
 1. `git fetch upstream main`, branch `sync/upstream-<date>` from a fresh `main`, and `git merge --no-ff upstream/main`.
-2. **Locale files** conflict wholesale when both sides touched them. Don't settle them by hand: merge each file key by key from the merge base, the fork and upstream. Keep the fork's keys, take upstream's additions, changes and removals, and stop on any key both sides changed.
+2. **Locale files** can conflict when both sides touched different keys. Run `git show HEAD:.github/scripts/merge_locales.py | python3 -I -` from the repository root during the merge. It stages clean three-way merges by key, including additions and removals. Check `git status` and review any keys changed differently on both sides.
 3. **Code conflicts:** check them out with `--conflict=diff3` to see the base. Keep both sides' intent. When upstream moves or rewrites a component the fork extends (the editor has been the usual place), move the fork's additions into the new structure and keep the fork's styling hooks, such as `data-memo-editor`, which theme zips style.
 4. **Names upstream removes** may still be used by fork-only files that didn't conflict. Run `pnpm lint` (it type-checks) to find them.
 5. **When upstream fixes something the fork had already fixed,** prefer upstream's fix and drop the fork's, keeping only what upstream's doesn't cover. That shrinks the next conflict.
