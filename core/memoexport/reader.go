@@ -42,6 +42,9 @@ type File struct {
 	Memos    []*Memo
 	// Warnings lists every soft deviation the reader corrected.
 	Warnings []Warning
+	// MissingAttachments is the shortfall against the manifest, or zero if
+	// the writer did not supply counts. The format does not name omitted files.
+	MissingAttachments int
 
 	entries map[string]*zip.File
 }
@@ -215,6 +218,7 @@ func (a *File) readMemos() error {
 	}
 	// A writer leaves out an attachment whose content it could no longer read, after it has counted it.
 	if a.Manifest.Counts != nil && a.Manifest.Counts.Attachments != attachmentEntries {
+		a.MissingAttachments = max(0, a.Manifest.Counts.Attachments-attachmentEntries)
 		a.Warnings = append(a.Warnings, Warning{Message: fmt.Sprintf("manifest counts %d attachments but the archive holds %d", a.Manifest.Counts.Attachments, attachmentEntries)})
 	}
 	a.Memos = orderMemos(records)

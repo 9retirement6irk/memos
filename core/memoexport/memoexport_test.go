@@ -215,6 +215,27 @@ func TestGoldenArchives(t *testing.T) {
 	}
 }
 
+func TestReaderCountsOnlyMissingAttachmentFiles(t *testing.T) {
+	// The fixture includes one stored file and one external link.
+	for _, tc := range []struct {
+		name    string
+		counts  *Counts
+		missing int
+	}{
+		{"no manifest counts", nil, 0},
+		{"undercount", &Counts{Memos: 3}, 0},
+		{"complete", &Counts{Memos: 3, Attachments: 1}, 0},
+		{"two missing", &Counts{Memos: 3, Attachments: 3}, 2},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fixture := newGoldenFixture()
+			fixture.manifest.Counts = tc.counts
+			archive := readArchive(t, writeFixture(t, fixture))
+			require.Equal(t, tc.missing, archive.MissingAttachments)
+		})
+	}
+}
+
 func TestReaderAppliesFallbacksAndIgnoresUnknowns(t *testing.T) {
 	fixture := newGoldenFixture()
 	memo := fixture.memos[0]

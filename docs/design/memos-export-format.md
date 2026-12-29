@@ -394,3 +394,16 @@ that may be temporary is different: leaving a file out for it would drop content
 
 The person who downloads the archive is not told about the gap at download time. It is visible in the server log and
 when the archive is read.
+
+### 2026-12-29 (Unreleased) — Restoring inline images when an export is incomplete
+
+The ZIP still holds the exact Markdown. When the manifest counts more attachment files than the records contain,
+the importer can recover a memo that would otherwise fail because an inline image was omitted. It changes the
+opening `![` to `\[` in the restored copy for each occurrence of that image and reports the memo and attachment
+UIDs in a warning. This preserves the label and destination without requiring a file that the archive cannot supply.
+Tags and properties are computed from the restored text.
+
+The format records the number of omissions without identifying the files. Recovery therefore applies only to valid
+managed images whose UID is absent from the entire archive and from the memo being replaced. Each distinct missing
+image uses one omission from the count. A complete archive, a UID collision, an invalid URL or an attachment that
+fails its digest check still follows the usual validation rules.

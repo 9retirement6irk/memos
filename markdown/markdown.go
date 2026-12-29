@@ -31,11 +31,18 @@ type ManagedAttachmentReference struct {
 	UID string
 }
 
+// ImageReference identifies one Markdown image, including repeated and reference-style images.
+type ImageReference struct {
+	Destination string
+	Offset      int    // Byte offset of the opening '!' in the source.
+	ManagedUID  string // Empty for URLs the Markdown parser cannot identify as local.
+}
+
 // ExtractedData contains all metadata extracted from markdown in a single pass.
 type ExtractedData struct {
 	Tags                               []string
 	Mentions                           []string
-	ImageDestinations                  []string
+	Images                             []ImageReference
 	ManagedAttachmentReferences        []ManagedAttachmentReference
 	InvalidManagedAttachmentReferences []string
 	Property                           *storepb.MemoPayload_Property
@@ -573,7 +580,6 @@ func (s *service) ExtractAll(content []byte) (*ExtractedData, error) {
 	data := &ExtractedData{
 		Tags:                        []string{},
 		Mentions:                    []string{},
-		ImageDestinations:           []string{},
 		ManagedAttachmentReferences: []ManagedAttachmentReference{},
 		Property:                    &storepb.MemoPayload_Property{},
 	}
@@ -593,8 +599,8 @@ func (s *service) ExtractAll(content []byte) (*ExtractedData, error) {
 		}
 		if imageNode, ok := n.(*gast.Image); ok {
 			destination := string(imageNode.Destination)
-			data.ImageDestinations = append(data.ImageDestinations, destination)
 			uid, managed, valid := ParseManagedAttachmentImageURL(destination)
+			data.Images = append(data.Images, ImageReference{Destination: destination, Offset: imageNode.Pos(), ManagedUID: uid})
 			if managed && !valid {
 				data.InvalidManagedAttachmentReferences = append(data.InvalidManagedAttachmentReferences, string(imageNode.Destination))
 			} else if managed {

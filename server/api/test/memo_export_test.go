@@ -354,6 +354,117 @@ func TestWriteMemoExportLeavesOutMissingAttachmentContent(t *testing.T) {
 	})
 }
 
+func TestImportMemoExportWithMissingInlineImage(t *testing.T) {
+	ctx := context.Background()
+	source := NewTestService(t)
+	defer source.Cleanup()
+	source.Profile.InstanceURL = "https://example.com"
+	owner, err := source.CreateRegularUser(ctx, "image-owner")
+	require.NoError(t, err)
+	ownerCtx := source.CreateUserContext(ctx, owner.ID)
+	images := []*apipb.Attachment{}
+	for _, uid := range []string{"lostimage001", "keptimage001"} {
+		image, err := source.Service.CreateAttachment(ownerCtx, &apipb.CreateAttachmentRequest{
+			AttachmentId: uid,
+			Attachment:   &apipb.Attachment{Filename: uid + ".png", Type: "image/png", Content: []byte{0x89, 0x50, 0x4E, 0x47, 13, 10, 26, 10}},
+		})
+		require.NoError(t, err)
+		images = append(images, &apipb.Attachment{Name: image.Name})
+	}
+	const before = "Photo 📷 ![before](/file/attachments/lostimage001)\n"
+	const again = "![again](https://example.com/file/attachments/lostimage001/file.png)\n"
+	const rest = "Keep ![after](/file/attachments/keptimage001) and #notes\n" +
+		"`![example](/file/attachments/lostimage001)`"
+	memoUID := "photo-memo"
+	_, err = source.Service.CreateMemo(ownerCtx, &apipb.CreateMemoRequest{
+		MemoId: memoUID,
+		Memo:   &apipb.Memo{Content: before + again + rest, Attachments: images},
+	})
+	require.NoError(t, err)
+	complete := exportArchive(t, source, owner)
+	lost, err := source.Store.GetAttachment(ctx, &store.FindAttachment{UID: new("lostimage001")})
+	require.NoError(t, err)
+	require.NotNil(t, lost)
+	require.NoError(t, os.Remove(filepath.Join(source.Profile.Data, filepath.FromSlash(lost.Reference))))
+	partial := exportArchive(t, source, owner)
+	content, err := partial.Content(partial.Memos[0])
+	require.NoError(t, err)
+	require.Equal(t, before+again+rest, string(content))
+
+	for _, tc := range []struct {
+		name    string
+		replace bool
+	}{
+		{name: "fresh restore"},
+		{name: "replace with image already bound", replace: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			target := NewTestService(t)
+			defer target.Cleanup()
+			target.Profile.InstanceURL = source.Profile.InstanceURL
+			user, err := target.CreateRegularUser(ctx, "image-reader")
+			require.NoError(t, err)
+			userCtx := target.CreateUserContext(ctx, user.ID)
+			if tc.replace {
+				report, err := target.Service.ImportMemoExport(userCtx, user, complete, apipb.ImportMemosRequest_SKIP)
+				require.NoError(t, err)
+				require.Equal(t, int32(1), report.Created, "%v", report.Failures)
+			}
+			report, err := target.Service.ImportMemoExport(userCtx, user, partial, apipb.ImportMemosRequest_REPLACE)
+			require.NoError(t, err)
+			require.Zero(t, report.Failed, "%v", report.Failures)
+			memo, err := target.Store.GetMemo(ctx, &store.FindMemo{UID: &memoUID})
+			require.NoError(t, err)
+			require.NotNil(t, memo)
+			attachments, err := target.Store.ListAttachments(ctx, &store.FindAttachment{MemoID: &memo.ID})
+			require.NoError(t, err)
+			if tc.replace {
+				require.Equal(t, int32(1), report.Updated)
+				require.Equal(t, before+again+rest, memo.Content)
+				require.Len(t, attachments, 2)
+				return
+			}
+			require.Equal(t, int32(1), report.Created)
+			require.Len(t, report.Warnings, 2)
+			require.Equal(t, memoUID, report.Warnings[1].MemoUid)
+			require.Contains(t, report.Warnings[1].Message, "lostimage001")
+			require.Equal(t, "Photo 📷 \\[before](/file/attachments/lostimage001)\n"+
+				"\\[again](https://example.com/file/attachments/lostimage001/file.png)\n"+rest, memo.Content)
+			require.Equal(t, []string{"notes"}, memo.Payload.GetTags())
+			require.Len(t, attachments, 1)
+			require.Equal(t, "keptimage001", attachments[0].UID)
+		})
+	}
+}
+
+func TestMissingInlineImageRecoveryRequiresMatchingShortfall(t *testing.T) {
+	ts := NewTestService(t)
+	defer ts.Cleanup()
+	ctx := context.Background()
+	user, err := ts.CreateRegularUser(ctx, "recover-images")
+	require.NoError(t, err)
+	userCtx := ts.CreateUserContext(ctx, user.ID)
+	for _, tc := range []struct {
+		name      string
+		content   string
+		shortfall int
+	}{
+		{"no missing files", "![absent](/file/attachments/absent001)", 0},
+		{"too many missing images", "![](/file/attachments/absent001) ![](/file/attachments/absent002)", 1},
+		{"invalid image URL", "![](/file/attachments/absent001?thumbnail=true)", 1},
+		{"raw HTML", `<img src="/file/attachments/absent001">`, 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			archive := readArchive(t, buildSingleMemoImportArchive(t, user.Username, "invalidmemo01", tc.content, nil))
+			archive.MissingAttachments = tc.shortfall
+			report, err := ts.Service.ImportMemoExport(userCtx, user, archive, apipb.ImportMemosRequest_SKIP)
+			require.NoError(t, err)
+			require.Equal(t, int32(1), report.Failed)
+			require.Zero(t, report.Created)
+		})
+	}
+}
+
 func TestWriteMemoExportCrossChunkRelations(t *testing.T) {
 	ts := NewTestService(t)
 	defer ts.Cleanup()
