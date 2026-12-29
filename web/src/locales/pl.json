@@ -266,7 +266,8 @@
       "changed-save-copy": "Oryginał się zmienił. Zapisz kopię.",
       "bind-failed": "Rysunek przesłany. Spróbuj ponownie dodać go do Memo.",
       "paint-mode-failed": "Nie udało się wczytać trybu malowania.",
-      "paint-mode-sounds": "Dźwięki"
+      "paint-mode-sounds": "Dźwięki",
+      "delete-selection": "Usuń zaznaczenie"
     },
     "no-changes-detected": "Brak wykrytych zmian",
     "save": "Zapisz",

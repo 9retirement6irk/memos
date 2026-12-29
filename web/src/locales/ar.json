@@ -256,7 +256,8 @@
       "changed-save-copy": "تغيّر الأصل. احفظ نسخة.",
       "bind-failed": "تم تحميل الرسم. حاول إضافته إلى Memo مرة أخرى.",
       "paint-mode-failed": "تعذّر تحميل وضع التلوين.",
-      "paint-mode-sounds": "الأصوات"
+      "paint-mode-sounds": "الأصوات",
+      "delete-selection": "حذف التحديد"
     },
     "audio-recorder": {
       "attachment-label": "تسجيل صوتي",

@@ -256,7 +256,8 @@
       "changed-save-copy": "Gambar asli berubah. Simpan salinan.",
       "bind-failed": "Gambar diunggah. Coba tambahkan ke Memo lagi.",
       "paint-mode-failed": "Mode cat tidak dapat dimuat.",
-      "paint-mode-sounds": "Suara"
+      "paint-mode-sounds": "Suara",
+      "delete-selection": "Hapus pilihan"
     },
     "audio-recorder": {
       "attachment-label": "Rekaman audio",

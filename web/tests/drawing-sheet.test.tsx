@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { CanvasProps } from "@usememos/canvas/react";
 import { forwardRef, useImperativeHandle, useLayoutEffect } from "react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
@@ -20,6 +20,7 @@ const handle = {
   insertImage: vi.fn(async (_blob: Blob, _opts?: unknown) => "image1"),
   getViewport: vi.fn(() => ({ zoom: 1, scrollX: 0, scrollY: 0 })),
   setSelection: vi.fn(),
+  deleteSelection: vi.fn(),
   markSaved: vi.fn(),
   isDirty: vi.fn(() => false),
   commitText: vi.fn(() => calls.push("commitText")),
@@ -100,6 +101,7 @@ beforeEach(() => {
   immich.connection = undefined;
   handle.insertImage.mockClear();
   handle.setSelection.mockClear();
+  handle.deleteSelection.mockClear();
   handle.isDirty.mockReturnValue(false);
   handle.canUndo.mockReturnValue(false);
   handle.canRedo.mockReturnValue(false);
@@ -158,6 +160,38 @@ describe("DrawingSheet", () => {
     for (const page of screen.getAllByRole("img", { hidden: true })) {
       expect(page.closest("[data-drawing-pen-seen]")).not.toBeNull();
     }
+  });
+
+  it("deletes only the active page's selection and ignores a hidden page's events", async () => {
+    render(<DrawingSheet mode="new" pages={blank} initialPage="p1" onDone={vi.fn()} onClose={vi.fn()} />);
+    const remove = screen.getByRole("button", { name: "editor.drawing.delete-selection" });
+    expect(remove).toBeDisabled();
+    const firstPage = canvasProps;
+    act(() => firstPage.onSelectionChange?.(["picture"]));
+    expect(remove).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "editor.drawing.add-page" }));
+    await waitFor(() => expect(screen.getAllByRole("img", { hidden: true })).toHaveLength(2));
+    expect(remove).toBeDisabled();
+    act(() => firstPage.onSelectionChange?.(["picture"]));
+    expect(remove).toBeDisabled();
+    act(() => canvasProps.onSelectionChange?.(["note"]));
+    fireEvent.click(remove);
+    expect(handle.deleteSelection).toHaveBeenCalledOnce();
+    act(() => canvasProps.onSelectionChange?.([]));
+    expect(remove).toBeDisabled();
+  });
+
+  it("holds Delete back while the drawing is being saved", async () => {
+    const saving = Promise.withResolvers<void>();
+    render(<DrawingSheet mode="edit" pages={blank} initialPage="p1" onDone={() => saving.promise} onClose={vi.fn()} />);
+    act(() => canvasProps.onSelectionChange?.(["picture"]));
+    fireEvent.click(screen.getByRole("button", { name: "common.save" }));
+    const remove = screen.getByRole("button", { name: "editor.drawing.delete-selection" });
+    expect(remove).toBeDisabled();
+    fireEvent.click(remove);
+    expect(handle.deleteSelection).not.toHaveBeenCalled();
+    saving.resolve();
+    await waitFor(() => expect(remove).toBeEnabled());
   });
 
   it("keeps typed text, exports and hands back a named PNG on Done", async () => {

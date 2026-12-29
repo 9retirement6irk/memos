@@ -337,7 +337,8 @@
       "changed-save-copy": "המקור השתנה. שמרו עותק.",
       "bind-failed": "הציור הועלה. נסה להוסיף אותו שוב ל-Memo.",
       "paint-mode-failed": "לא ניתן היה לטעון את מצב הצביעה.",
-      "paint-mode-sounds": "צלילים"
+      "paint-mode-sounds": "צלילים",
+      "delete-selection": "מחק את הבחירה"
     },
     "no-changes-detected": "לא זוהו שינויים",
     "save": "שמור",

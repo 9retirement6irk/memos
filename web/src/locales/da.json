@@ -289,7 +289,8 @@
       "changed-save-copy": "Originalen er ændret. Gem en kopi.",
       "bind-failed": "Tegning uploadet. Prøv at tilføje det til Memo igen.",
       "paint-mode-failed": "Maletilstanden kunne ikke indlæses.",
-      "paint-mode-sounds": "Lyde"
+      "paint-mode-sounds": "Lyde",
+      "delete-selection": "Slet det valgte"
     },
     "no-changes-detected": "Ingen ændringer registreret",
     "save": "Spare",

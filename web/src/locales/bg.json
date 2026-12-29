@@ -289,7 +289,8 @@
       "changed-save-copy": "Оригиналът е променен. Запазете копие.",
       "bind-failed": "Чертежът е качен. Опитайте да го добавите към Memo отново.",
       "paint-mode-failed": "Режимът за рисуване не можа да се зареди.",
-      "paint-mode-sounds": "Звуци"
+      "paint-mode-sounds": "Звуци",
+      "delete-selection": "Изтриване на избраното"
     },
     "no-changes-detected": "Не са открити промени",
     "save": "Запазване",

@@ -25,7 +25,7 @@ export type FreedrawHook = (ctx: CanvasRenderingContext2D | OffscreenCanvasRende
 /**
  * The engine's built file, with the place it fills a pen stroke asking the hook first.
  * The file is minified, so the place is found by its shape, whatever its names are in this
- * version (26.12.5):
+ * version (26.12.8):
  * `isFreedraw(el) ? (el.highlight && (ctx.globalAlpha *= half, ctx.globalCompositeOperation = …), ctx.fillStyle = el.strokeColor, ctx.fill(path(el)))`.
  * The engine's own highlighter is set up first and stays the engine's: the hook leaves a stroke
  * marked `highlight` alone (`gzToolOf`).

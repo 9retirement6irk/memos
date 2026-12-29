@@ -372,7 +372,8 @@
       "changed-save-copy": "The original changed. Save a copy to keep your drawing.",
       "bind-failed": "Drawing uploaded. Try adding it to the memo again.",
       "paint-mode-failed": "The paint mode could not be loaded.",
-      "paint-mode-sounds": "Sounds"
+      "paint-mode-sounds": "Sounds",
+      "delete-selection": "Delete selection"
     },
     "new-memo": "New memo",
     "no-changes-detected": "No changes detected",

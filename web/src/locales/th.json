@@ -256,7 +256,8 @@
       "changed-save-copy": "ต้นฉบับเปลี่ยนไปแล้ว โปรดบันทึกสำเนา",
       "bind-failed": "อัปโหลดภาพวาดแล้ว ลองเพิ่มลงใน Memo อีกครั้ง",
       "paint-mode-failed": "โหลดโหมดระบายสีไม่ได้",
-      "paint-mode-sounds": "เสียง"
+      "paint-mode-sounds": "เสียง",
+      "delete-selection": "ลบสิ่งที่เลือก"
     },
     "audio-recorder": {
       "attachment-label": "การบันทึกเสียง",

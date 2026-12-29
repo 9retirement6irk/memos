@@ -251,7 +251,8 @@
       "changed-save-copy": "Het origineel is gewijzigd. Sla een kopie op.",
       "bind-failed": "Tekening geüpload. Probeer het opnieuw toe te voegen aan de Memo.",
       "paint-mode-failed": "De verfmodus kon niet worden geladen.",
-      "paint-mode-sounds": "Geluiden"
+      "paint-mode-sounds": "Geluiden",
+      "delete-selection": "Selectie verwijderen"
     },
     "no-changes-detected": "Geen wijzigingen gedetecteerd",
     "save": "Opslaan",

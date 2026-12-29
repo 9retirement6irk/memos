@@ -256,7 +256,8 @@
       "changed-save-copy": "मूळ बदलले आहे. एक प्रत जतन करा.",
       "bind-failed": "रेखाचित्र अपलोड केले. ते पुन्हा Memo मध्ये जोडण्याचा प्रयत्न करा।",
       "paint-mode-failed": "पेंट मोड लोड करता आला नाही.",
-      "paint-mode-sounds": "आवाज"
+      "paint-mode-sounds": "आवाज",
+      "delete-selection": "निवडलेले हटवा"
     },
     "audio-recorder": {
       "attachment-label": "ऑडिओ रेकॉर्डिंग",
