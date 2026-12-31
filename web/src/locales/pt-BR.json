@@ -256,7 +256,8 @@
       "changed-save-copy": "O original mudou. Salve uma cópia.",
       "bind-failed": "Desenho carregado. Tente adicioná-lo ao Memo novamente.",
       "paint-mode-failed": "Não foi possível carregar o modo de pintura.",
-      "paint-mode-sounds": "Sons"
+      "paint-mode-sounds": "Sons",
+      "delete-selection": "Excluir seleção"
     },
     "audio-recorder": {
       "attachment-label": "Gravação de áudio",

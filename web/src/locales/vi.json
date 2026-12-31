@@ -256,7 +256,8 @@
       "changed-save-copy": "Bản gốc đã thay đổi. Hãy lưu bản sao.",
       "bind-failed": "Bản vẽ đã được tải lên. Hãy thử thêm nó vào Memo một lần nữa.",
       "paint-mode-failed": "Không tải được chế độ tô màu.",
-      "paint-mode-sounds": "Âm thanh"
+      "paint-mode-sounds": "Âm thanh",
+      "delete-selection": "Xóa vùng chọn"
     },
     "audio-recorder": {
       "attachment-label": "Ghi âm",

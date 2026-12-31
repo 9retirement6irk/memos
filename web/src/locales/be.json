@@ -372,7 +372,8 @@
       "changed-save-copy": "Арыгінал змяніўся. Захавайце копію, каб не страціць свой малюнак.",
       "bind-failed": "Малюнак запампаваны. Паспрабуйце зноў дадаць яго да Memo.",
       "paint-mode-failed": "Не ўдалося загрузіць рэжым малявання фарбамі.",
-      "paint-mode-sounds": "Гукі"
+      "paint-mode-sounds": "Гукі",
+      "delete-selection": "Выдаліць вылучанае"
     },
     "new-memo": "Новы Memo",
     "no-changes-detected": "Змяненняў не выяўлена",

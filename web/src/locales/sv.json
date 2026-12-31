@@ -251,7 +251,8 @@
       "changed-save-copy": "Originalet har ändrats. Spara en kopia.",
       "bind-failed": "Ritningen har laddats upp. Försök att lägga till den i Memo igen.",
       "paint-mode-failed": "Målarläget kunde inte läsas in.",
-      "paint-mode-sounds": "Ljud"
+      "paint-mode-sounds": "Ljud",
+      "delete-selection": "Radera markering"
     },
     "no-changes-detected": "Inga ändringar upptäckta",
     "save": "Spara",

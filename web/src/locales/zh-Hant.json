@@ -345,7 +345,8 @@
       "changed-save-copy": "原圖已變更。請儲存副本以保留繪圖。",
       "bind-failed": "繪圖已上傳，請再試一次，將它加入 Memo。",
       "paint-mode-failed": "無法載入繪畫模式。",
-      "paint-mode-sounds": "音效"
+      "paint-mode-sounds": "音效",
+      "delete-selection": "刪除所選項目"
     },
     "new-memo": "新增 Memo",
     "no-changes-detected": "未發現變更",
