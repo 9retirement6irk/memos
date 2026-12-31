@@ -63,6 +63,15 @@ describe("<About>", () => {
     expect(screen.queryByRole("link", { name: "MIT" })).not.toBeInTheDocument();
   });
 
+  it.each(["26.12.0-rc.2-1", "26.12.0-10"])("links numbered build %s to the fork release", (version) => {
+    mockInstance.profile.version = version;
+    renderAbout();
+    expect(screen.getByText(version).closest("a")).toHaveAttribute(
+      "href",
+      `https://github.com/9retirement6irk/memos/releases/tag/${version}`,
+    );
+  });
+
   it("links a development version to its commit instead of repeating it", () => {
     mockInstance.profile.version = "26.10.18-dev.0123456";
 

@@ -47,6 +47,7 @@ func TestValidate(t *testing.T) {
 	t.Cleanup(func() { Version = original })
 	for _, value := range []string{
 		"26.09.0", "26.09.1", "26.09.10", "27.01.0", "26.10.0-rc.1", "26.10.2-rc.3", "26.10.1-dev.abc1234", "26.10.31-dev.abc1234",
+		"26.12.0-rc.2-1", "26.12.0-rc.2-2", "26.12.0-1", "26.12.0-10",
 	} {
 		Version = value
 		require.NoError(t, Validate(), value)
@@ -54,6 +55,7 @@ func TestValidate(t *testing.T) {
 	for _, value := range []string{
 		"dev", "manual-abc123", "v26.09.0", "0.31.0", "26.09", "26.9.0", "26.00.0", "26.13.0", "26.09.01", "26.09-rc.1",
 		"26.09.0-rc.0", "26.09.1-dev", "26.09.1-dev.abc", "26.09.1-dev.ABC1234", "26.09.01-dev.abc1234", "26.09.1-dirty",
+		"26.12.0-0", "26.12.0-01", "26.12.0-rc.2-0", "26.12.0-rc.2-01", "26.12.0-1-2", "26.12.0-dev.abc1234-1",
 	} {
 		Version = value
 		require.ErrorContains(t, Validate(), "invalid build version", value)
