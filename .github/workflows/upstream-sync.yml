@@ -5,20 +5,37 @@
 name: Upstream Sync
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/scripts/*merge_locales.py"
+      - ".github/workflows/upstream-sync.yml"
   schedule:
     - cron: "17 7 * * *"
   workflow_dispatch:
 
 concurrency:
-  group: upstream-sync
+  group: upstream-sync-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s .github/scripts -p test_merge_locales.py
+
   sync:
+    if: github.event_name != 'pull_request'
+    needs: test
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -28,6 +45,7 @@ jobs:
 
       - name: Merge upstream main
         id: merge
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,9 +59,17 @@ jobs:
           fi
           git switch -C sync/upstream
           if ! git merge --no-edit upstream/main; then
-            git merge --abort
-            echo "::error::Upstream changes conflict with main. Merge upstream/main by hand."
-            exit 1
+            git rev-parse --verify --quiet MERGE_HEAD
+            test -n "$(git ls-files -u)"
+            # Run the fork's trusted helper, even if upstream changed this path.
+            git show HEAD:.github/scripts/merge_locales.py | python3 -I -
+            if [ -n "$(git ls-files -u)" ]; then
+              git diff --name-only --diff-filter=U
+              git merge --abort
+              echo "::error::Unresolved upstream conflicts. Merge upstream/main by hand."
+              exit 1
+            fi
+            git commit --no-edit
           fi
           git push --force origin sync/upstream
 
@@ -51,6 +77,7 @@ jobs:
         if: steps.merge.outputs.behind != '0'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           BEHIND: ${{ steps.merge.outputs.behind }}
         run: |
           title="Sync with upstream memos ($BEHIND new commits)"
@@ -59,5 +86,5 @@ jobs:
           if [ -n "$number" ]; then
             gh pr edit "$number" --title "$title" --body "$body"
           else
-            gh pr create --head sync/upstream --base main --title "$title" --body "$body"
+            gh pr create --draft --head sync/upstream --base main --title "$title" --body "$body"
           fi
