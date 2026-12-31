@@ -8,7 +8,7 @@ This guide and the notes beside it are how agents keep each other in sync. See "
 
 - **Fork:** `9retirement6irk/memos` (public). Branch `main` is what the owner runs.
 - **Public:** everything pushed is public, history included. Check for secrets and personal details before pushing (see "Secrets and personal details").
-- **Upstream:** `usememos/memos`. Every day at 07:17 UTC the Upstream Sync workflow merges new upstream commits into `sync/upstream` and opens or updates a PR to `main`. When the merge conflicts, the workflow fails and the merge is done by hand: see "Merging upstream by hand".
+- **Upstream:** Every day at 07:17 UTC the Upstream Sync workflow merges `usememos/memos` into `sync/upstream`, resolves independent translation edits and opens a draft PR to `main` or updates the existing PR. `GH_REPO` points the CLI at the fork. GitHub Actions needs permission to create PRs. Unresolved conflicts stop the push. See "Merging upstream by hand".
 - **Image:** every push to `main` builds `ghcr.io/9retirement6irk/memos:main`, plus a short-SHA tag, with `.github/workflows/fork-image.yml`. The owner pulls `:main` and restarts the container.
 - **Fork releases:** `.github/workflows/fork-image.yml` picks the newest published upstream calendar release reachable from the build, including release candidates. It appends a revision starting at `-1` for each upstream tag, embeds it in the server and creates a matching GitHub release after the image push. Candidate builds are prereleases. Rerunning the same commit reuses its version. Check both the image and the release when a merge finishes.
   - Never push tags or create releases by hand. The workflow uses GitHub's built-in token so its tags do not trigger the stock Release workflow. Keep stock tag parsing separate in `scripts/release_version.sh`.
@@ -101,7 +101,7 @@ Every key in `web/src/locales/en.json` has to be in every locale file in `web/sr
 When the Upstream Sync workflow fails, or hasn't run:
 
 1. `git fetch upstream main`, branch `sync/upstream-<date>` from a fresh `main`, and `git merge --no-ff upstream/main`.
-2. **Locale files** conflict wholesale when both sides touched them. Don't settle them by hand: merge each file key by key from the merge base, the fork and upstream. Keep the fork's keys, take upstream's additions, changes and removals, and stop on any key both sides changed.
+2. **Locale files** can conflict when both sides touched different keys. Run `git show HEAD:.github/scripts/merge_locales.py | python3 -I -` from the repository root during the merge. It stages clean three-way merges by key, including additions and removals. Check `git status` and review any keys changed differently on both sides.
 3. **Code conflicts:** check them out with `--conflict=diff3` to see the base. Keep both sides' intent. When upstream moves or rewrites a component the fork extends (the editor has been the usual place), move the fork's additions into the new structure and keep the fork's styling hooks, such as `data-memo-editor`, which theme zips style.
 4. **Names upstream removes** may still be used by fork-only files that didn't conflict. Run `pnpm lint` (it type-checks) to find them.
 5. **When upstream fixes something the fork had already fixed,** prefer upstream's fix and drop the fork's, keeping only what upstream's doesn't cover. That shrinks the next conflict.
@@ -124,11 +124,11 @@ Know these before changing nearby code. The README's "What this fork adds" descr
   - The app works with no extension installed. Test new hooks both ways.
 - **Drawings:**
   - A memo's drawings are pages, with tabs in the sheet and the viewer (`DrawingSheet/pages.ts`).
-  - Canvas 26.12.5 remembers pen use per canvas and forgets it when the finger option changes. The sheet sets `data-drawing-pen-seen` on pen contact or hover. The engine checks that ancestor as well as its own flag so palm rejection works on every page, even after switching finger drawing off.
+  - Canvas 26.12.8 remembers pen use per canvas and forgets it when the finger option changes. The sheet sets `data-drawing-pen-seen` on pen contact or hover. The engine checks that ancestor as well as its own flag so palm rejection works on every page, even after switching finger drawing off.
   - Notebook papers are inserted as a locked background image (`DrawingSheet/paper/`).
   - Immich photos can be inserted.
   - The viewer redraws a drawing from the scene embedded in its PNG. Anything that reads the PNG's pixels (text reading, stock Memos, other apps) sees only what was rasterised, which can differ.
-  - **Scene format:** drawings are saved in the engine's scene format version 3 (`@usememos/canvas` 26.12.5). Versions 1 and 2 still open and are saved as version 3. GZreader reads all three from its pull request #828 on, keeps what it doesn't draw and writes a drawing back in the version it read.
+  - **Scene format:** drawings are saved in the engine's scene format version 3 (`@usememos/canvas` 26.12.8). Versions 1 and 2 still open and are saved as version 3. GZreader reads all three from its pull request #828 on, keeps what it doesn't draw and writes a drawing back in the version it read.
   - **A drawing in a later format than this build reads** is never drawn on (`newerFormat` in `DrawingSheet/drawing.ts`): the editor and the viewer say so and show it as a picture, and as a page inside the sheet it gets no canvas (`PageState` `newer` in `DrawingSheet.tsx`), so Done never writes a file for it.
   - **GZreader's writing tools** (`DrawingSheet/gzreader/`) are drawn by a hook the build puts into the engine's built file (`canvasHook.ts`, `canvasFreedrawHook` in `vite.config.mts`). A stroke the engine marks as its own highlighter's (`highlight`) stays the engine's (`gzToolOf`).
   - **Paint modes:** `DrawingSheet/paintMode.ts` is the slot a plugin fills with its own paint tools. The sheet owns entering and leaving, Cancel, Done and the sound switch; the plugin owns the layer.

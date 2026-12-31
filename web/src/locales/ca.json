@@ -251,7 +251,8 @@
       "changed-save-copy": "L’original ha canviat. Desa una còpia.",
       "bind-failed": "S'ha penjat el dibuix. Proveu d'afegir-lo al Memo de nou.",
       "paint-mode-failed": "No s'ha pogut carregar el mode de pintura.",
-      "paint-mode-sounds": "Sons"
+      "paint-mode-sounds": "Sons",
+      "delete-selection": "Esborra la selecció"
     },
     "no-changes-detected": "No s'han detectat canvis",
     "save": "Guarda",

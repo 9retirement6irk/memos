@@ -289,7 +289,8 @@
       "changed-save-copy": "Originalas pasikeitė. Išsaugokite kopiją.",
       "bind-failed": "Brėžinys įkeltas. Pabandykite dar kartą pridėti jį prie Memo.",
       "paint-mode-failed": "Nepavyko įkelti tapymo režimo.",
-      "paint-mode-sounds": "Garsai"
+      "paint-mode-sounds": "Garsai",
+      "delete-selection": "Ištrinti pažymėtą"
     },
     "no-changes-detected": "Pakeitimų neaptikta",
     "save": "Išsaugoti",

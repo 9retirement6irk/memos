@@ -359,7 +359,8 @@
       "changed-save-copy": "Originalen er endra. Lagre ein kopi.",
       "bind-failed": "Teikninga er lasta opp. Prøv å leggje henne til i Memo-et på nytt.",
       "paint-mode-failed": "Målemodusen kunne ikkje lastast inn.",
-      "paint-mode-sounds": "Lydar"
+      "paint-mode-sounds": "Lydar",
+      "delete-selection": "Slett det valde"
     },
     "new-memo": "Nytt Memo",
     "no-changes-detected": "Ingen endringar funne",

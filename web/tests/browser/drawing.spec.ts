@@ -549,3 +549,27 @@ test("keeps ink aligned and highlights transparent on a cropped, rotated PDF in 
     expect(pixels.wash[2]).toBeCloseTo(128, -1);
   }
 });
+
+test("deletes a selected shape and makes it possible to undo on desktop and phone", async ({ page }, testInfo) => {
+  await page.goto("/tests/browser/drawing.html");
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await button("Annotate source").click();
+  await expect(button("Add")).toBeEnabled();
+  const surface = page.getByRole("application");
+  const box = await surface.boundingBox();
+  if (!box) throw new Error("missing application");
+  await pickTool(page, testInfo.project.name, "Rectangle");
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.4);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.6, { steps: 8 });
+  await page.mouse.up();
+  const del = button("Delete selection");
+  await expect(del).toBeEnabled();
+  await expect(button("Add")).toBeInViewport({ ratio: 1 });
+  await del.click();
+  if (testInfo.project.name === "phone") await expect(del).toHaveCount(0);
+  else await expect(del).toBeDisabled();
+  await expect(button("Undo")).toBeEnabled();
+  await button("Undo").click();
+  await expect(button("Redo")).toBeEnabled();
+});

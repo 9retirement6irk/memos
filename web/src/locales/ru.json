@@ -251,7 +251,8 @@
       "changed-save-copy": "Оригинал изменился. Сохраните копию.",
       "bind-failed": "Рисунок загружен. Попробуйте добавить его в Memo еще раз.",
       "paint-mode-failed": "Не удалось загрузить режим рисования.",
-      "paint-mode-sounds": "Звуки"
+      "paint-mode-sounds": "Звуки",
+      "delete-selection": "Удалить выделенное"
     },
     "no-changes-detected": "Изменений не обнаружено",
     "save": "Сохранить",

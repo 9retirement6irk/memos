@@ -251,7 +251,8 @@
       "changed-save-copy": "Az eredeti megváltozott. Mentsen másolatot.",
       "bind-failed": "A rajz feltöltve. Próbálja újra hozzáadni a Memo-hez.",
       "paint-mode-failed": "A festő módot nem sikerült betölteni.",
-      "paint-mode-sounds": "Hangok"
+      "paint-mode-sounds": "Hangok",
+      "delete-selection": "Kijelölés törlése"
     },
     "no-changes-detected": "Nincs változás",
     "save": "Mentés",

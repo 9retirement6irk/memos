@@ -372,7 +372,8 @@
       "changed-save-copy": "Orijinal dəyişib. Surətini saxlayın.",
       "bind-failed": "Rəsm yükləndi. Onu yenidən Memo-ə əlavə etməyə cəhd edin.",
       "paint-mode-failed": "Boyama rejimi yüklənə bilmədi.",
-      "paint-mode-sounds": "Səslər"
+      "paint-mode-sounds": "Səslər",
+      "delete-selection": "Seçimi sil"
     },
     "new-memo": "Yeni Memo",
     "no-changes-detected": "Dəyişiklik aşkarlanmadı",

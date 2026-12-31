@@ -251,7 +251,8 @@
       "changed-save-copy": "L’originale è cambiato. Salva una copia.",
       "bind-failed": "Disegno caricato. Prova ad aggiungerlo di nuovo al Memo.",
       "paint-mode-failed": "Impossibile caricare la modalità pittura.",
-      "paint-mode-sounds": "Suoni"
+      "paint-mode-sounds": "Suoni",
+      "delete-selection": "Elimina selezione"
     },
     "no-changes-detected": "Nessuna modifica rilevata",
     "save": "Salva",

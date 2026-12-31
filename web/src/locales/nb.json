@@ -251,7 +251,8 @@
       "changed-save-copy": "Originalen er endret. Lagre en kopi.",
       "bind-failed": "Tegning lastet opp. Prøv å legge den til Memo igjen.",
       "paint-mode-failed": "Malemodusen kunne ikke lastes inn.",
-      "paint-mode-sounds": "Lyder"
+      "paint-mode-sounds": "Lyder",
+      "delete-selection": "Slett det valgte"
     },
     "no-changes-detected": "Ingen endringer oppdaget",
     "save": "Lagre",

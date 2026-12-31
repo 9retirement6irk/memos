@@ -251,7 +251,8 @@
       "changed-save-copy": "Das Original wurde geändert. Eine Kopie speichern.",
       "bind-failed": "Zeichnung hochgeladen. Versuchen Sie erneut, sie dem Memo hinzuzufügen.",
       "paint-mode-failed": "Der Malmodus konnte nicht geladen werden.",
-      "paint-mode-sounds": "Töne"
+      "paint-mode-sounds": "Töne",
+      "delete-selection": "Auswahl löschen"
     },
     "no-changes-detected": "Keine Änderungen erkannt",
     "save": "Speichern",

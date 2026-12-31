@@ -289,7 +289,8 @@
       "changed-save-copy": "Originál sa zmenil. Uložte kópiu.",
       "bind-failed": "Nákres bol odovzdaný. Skúste to znova pridať do Memo.",
       "paint-mode-failed": "Režim maľovania sa nepodarilo načítať.",
-      "paint-mode-sounds": "Zvuky"
+      "paint-mode-sounds": "Zvuky",
+      "delete-selection": "Odstrániť výber"
     },
     "no-changes-detected": "Nezistili sa žiadne zmeny",
     "save": "Uložiť",

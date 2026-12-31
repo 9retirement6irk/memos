@@ -289,7 +289,8 @@
       "changed-save-copy": "Оригинал је промењен. Сачувајте копију.",
       "bind-failed": "Цртеж је постављен. Покушајте поново да га додате у Memo.",
       "paint-mode-failed": "Режим сликања није могао да се учита.",
-      "paint-mode-sounds": "Звукови"
+      "paint-mode-sounds": "Звукови",
+      "delete-selection": "Избриши избор"
     },
     "no-changes-detected": "Нису откривене промене",
     "save": "Сачувај",

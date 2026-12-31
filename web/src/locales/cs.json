@@ -251,7 +251,8 @@
       "changed-save-copy": "Originál se změnil. Uložte kopii.",
       "bind-failed": "Nákres nahrán. Zkuste jej přidat do Memo znovu.",
       "paint-mode-failed": "Režim malování se nepodařilo načíst.",
-      "paint-mode-sounds": "Zvuky"
+      "paint-mode-sounds": "Zvuky",
+      "delete-selection": "Smazat výběr"
     },
     "no-changes-detected": "Nebyly zjištěny žádné změny",
     "save": "Uložit",

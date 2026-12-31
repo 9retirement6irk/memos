@@ -251,7 +251,8 @@
       "changed-save-copy": "Izvornik je promijenjen. Spremite kopiju.",
       "bind-failed": "Crtež je učitan. Pokušajte ga ponovno dodati u Memo.",
       "paint-mode-failed": "Način slikanja nije se mogao učitati.",
-      "paint-mode-sounds": "Zvukovi"
+      "paint-mode-sounds": "Zvukovi",
+      "delete-selection": "Obriši odabir"
     },
     "no-changes-detected": "Nema promjena",
     "save": "Sačuvaj",

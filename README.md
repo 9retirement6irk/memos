@@ -138,6 +138,9 @@ If your Home Assistant keeps track of the fragrance you're wearing or the scents
 - **Markup on images:** upstream's Markup, on this sheet. **Markup** on an image in the composer or
   in a saved memo's image preview draws over it in red; the original stays and the markup is added
   right after it.
+- The eraser leaves pictures in place while you erase ink. To remove an inserted picture,
+  select it and tap **Delete selection** in the top bar. The original photo or PDF background
+  stays locked. Undo restores a deleted selection.
 - **Notebook paper:** draw on college-ruled, wide-ruled, Gregg-ruled, graph or dot-grid paper.
 - **Highlighter and sticky notes:** upstream's two newer tools, on this sheet and on every page. The
   highlighter has four colours of its own and leaves the writing under it dark; a sticky note

@@ -289,7 +289,8 @@
       "changed-save-copy": "Algne fail on muutunud. Salvesta koopia.",
       "bind-failed": "Joonis on üles laaditud. Proovige see uuesti Memo-i lisada.",
       "paint-mode-failed": "Maalimisrežiimi ei õnnestunud laadida.",
-      "paint-mode-sounds": "Helid"
+      "paint-mode-sounds": "Helid",
+      "delete-selection": "Kustuta valik"
     },
     "no-changes-detected": "Muudatusi ei tuvastatud",
     "save": "Salvesta",
