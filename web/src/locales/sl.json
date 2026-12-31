@@ -251,7 +251,8 @@
       "changed-save-copy": "Izvirnik se je spremenil. Shranite kopijo.",
       "bind-failed": "Risba je naložena. Poskusite ga znova dodati v Memo.",
       "paint-mode-failed": "Načina slikanja ni bilo mogoče naložiti.",
-      "paint-mode-sounds": "Zvoki"
+      "paint-mode-sounds": "Zvoki",
+      "delete-selection": "Izbriši izbor"
     },
     "no-changes-detected": "Ni zaznanih sprememb",
     "save": "Shrani",

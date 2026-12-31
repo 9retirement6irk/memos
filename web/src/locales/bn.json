@@ -372,7 +372,8 @@
       "changed-save-copy": "মূল ফাইলটি বদলে গেছে। আপনার ড্রয়িং রাখতে একটি কপি সংরক্ষণ করুন।",
       "bind-failed": "অঙ্কন আপলোড করা হয়েছে। এটি আবার Memo এ যোগ করার চেষ্টা করুন।",
       "paint-mode-failed": "পেইন্ট মোড লোড করা যায়নি।",
-      "paint-mode-sounds": "শব্দ"
+      "paint-mode-sounds": "শব্দ",
+      "delete-selection": "নির্বাচিত অংশ মুছে ফেলুন"
     },
     "new-memo": "নতুন Memo",
     "no-changes-detected": "কোনো পরিবর্তন পাওয়া যায়নি",

@@ -289,7 +289,8 @@
       "changed-save-copy": "Oriģināls ir mainījies. Saglabājiet kopiju.",
       "bind-failed": "Zīmējums ir augšupielādēts. Mēģiniet to vēlreiz pievienot Memo.",
       "paint-mode-failed": "Gleznošanas režīmu neizdevās ielādēt.",
-      "paint-mode-sounds": "Skaņas"
+      "paint-mode-sounds": "Skaņas",
+      "delete-selection": "Dzēst atlasīto"
     },
     "no-changes-detected": "Izmaiņas nav konstatētas",
     "save": "Saglabāt",

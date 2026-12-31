@@ -251,7 +251,8 @@
       "changed-save-copy": "Оригінал змінився. Збережіть копію.",
       "bind-failed": "Малюнок завантажено. Спробуйте знову додати його до Memo.",
       "paint-mode-failed": "Не вдалося завантажити режим малювання.",
-      "paint-mode-sounds": "Звуки"
+      "paint-mode-sounds": "Звуки",
+      "delete-selection": "Видалити виділене"
     },
     "no-changes-detected": "Змін не виявлено",
     "save": "Зберегти",

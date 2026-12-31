@@ -256,7 +256,8 @@
       "changed-save-copy": "نسخه اصلی تغییر کرده است. یک نسخه ذخیره کنید.",
       "bind-failed": "طراحی آپلود شد. دوباره آن را به Memo اضافه کنید.",
       "paint-mode-failed": "حالت نقاشی بارگیری نشد.",
-      "paint-mode-sounds": "صداها"
+      "paint-mode-sounds": "صداها",
+      "delete-selection": "حذف انتخاب"
     },
     "audio-recorder": {
       "attachment-label": "ضبط صدا",

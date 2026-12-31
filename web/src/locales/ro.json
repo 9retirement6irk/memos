@@ -289,7 +289,8 @@
       "changed-save-copy": "Originalul s-a schimbat. Salvează o copie.",
       "bind-failed": "Desenul a fost încărcat. Încercați să îl adăugați din nou la Memo.",
       "paint-mode-failed": "Modul de pictură nu a putut fi încărcat.",
-      "paint-mode-sounds": "Sunete"
+      "paint-mode-sounds": "Sunete",
+      "delete-selection": "Șterge selecția"
     },
     "no-changes-detected": "Nu au fost detectate modificări",
     "save": "Salva",

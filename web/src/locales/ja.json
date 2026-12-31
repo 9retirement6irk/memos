@@ -256,7 +256,8 @@
       "changed-save-copy": "元の画像が変更されました。コピーを保存してください。",
       "bind-failed": "図をアップロードしました。もう一度Memoに追加してください。",
       "paint-mode-failed": "ペイントモードを読み込めませんでした。",
-      "paint-mode-sounds": "サウンド"
+      "paint-mode-sounds": "サウンド",
+      "delete-selection": "選択項目を削除"
     },
     "audio-recorder": {
       "attachment-label": "音声録音",

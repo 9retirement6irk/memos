@@ -251,7 +251,8 @@
       "changed-save-copy": "O orixinal cambiou. Garda unha copia.",
       "bind-failed": "Debuxo cargado. Tenta engadilo ao Memo de novo.",
       "paint-mode-failed": "Non se puido cargar o modo de pintura.",
-      "paint-mode-sounds": "Sons"
+      "paint-mode-sounds": "Sons",
+      "delete-selection": "Eliminar selección"
     },
     "no-changes-detected": "Non se detectaron cambios",
     "save": "Gardar",

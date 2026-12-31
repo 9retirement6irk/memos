@@ -320,7 +320,8 @@
       "changed-save-copy": "原图已更改。请保存副本以保留绘图。",
       "bind-failed": "绘图已上传。请重试将它添加到 Memo。",
       "paint-mode-failed": "无法加载绘画模式。",
-      "paint-mode-sounds": "声音"
+      "paint-mode-sounds": "声音",
+      "delete-selection": "删除所选内容"
     },
     "audio-recorder": {
       "attachment-label": "录音",

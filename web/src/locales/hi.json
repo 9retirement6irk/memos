@@ -256,7 +256,8 @@
       "changed-save-copy": "मूल बदल गया है। एक प्रति सहेजें।",
       "bind-failed": "ड्राइंग अपलोड की गई. इसे Memo में पुनः जोड़ने का प्रयास करें।",
       "paint-mode-failed": "पेंट मोड लोड नहीं हो सका।",
-      "paint-mode-sounds": "ध्वनियाँ"
+      "paint-mode-sounds": "ध्वनियाँ",
+      "delete-selection": "चयन हटाएँ"
     },
     "audio-recorder": {
       "attachment-label": "ऑडियो रिकॉर्डिंग",

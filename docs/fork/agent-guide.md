@@ -124,11 +124,11 @@ Know these before changing nearby code. The README's "What this fork adds" descr
   - The app works with no extension installed. Test new hooks both ways.
 - **Drawings:**
   - A memo's drawings are pages, with tabs in the sheet and the viewer (`DrawingSheet/pages.ts`).
-  - Canvas 26.12.5 remembers pen use per canvas and forgets it when the finger option changes. The sheet sets `data-drawing-pen-seen` on pen contact or hover. The engine checks that ancestor as well as its own flag so palm rejection works on every page, even after switching finger drawing off.
+  - Canvas 26.12.8 remembers pen use per canvas and forgets it when the finger option changes. The sheet sets `data-drawing-pen-seen` on pen contact or hover. The engine checks that ancestor as well as its own flag so palm rejection works on every page, even after switching finger drawing off.
   - Notebook papers are inserted as a locked background image (`DrawingSheet/paper/`).
   - Immich photos can be inserted.
   - The viewer redraws a drawing from the scene embedded in its PNG. Anything that reads the PNG's pixels (text reading, stock Memos, other apps) sees only what was rasterised, which can differ.
-  - **Scene format:** drawings are saved in the engine's scene format version 3 (`@usememos/canvas` 26.12.5). Versions 1 and 2 still open and are saved as version 3. GZreader reads all three from its pull request #828 on, keeps what it doesn't draw and writes a drawing back in the version it read.
+  - **Scene format:** drawings are saved in the engine's scene format version 3 (`@usememos/canvas` 26.12.8). Versions 1 and 2 still open and are saved as version 3. GZreader reads all three from its pull request #828 on, keeps what it doesn't draw and writes a drawing back in the version it read.
   - **A drawing in a later format than this build reads** is never drawn on (`newerFormat` in `DrawingSheet/drawing.ts`): the editor and the viewer say so and show it as a picture, and as a page inside the sheet it gets no canvas (`PageState` `newer` in `DrawingSheet.tsx`), so Done never writes a file for it.
   - **GZreader's writing tools** (`DrawingSheet/gzreader/`) are drawn by a hook the build puts into the engine's built file (`canvasHook.ts`, `canvasFreedrawHook` in `vite.config.mts`). A stroke the engine marks as its own highlighter's (`highlight`) stays the engine's (`gzToolOf`).
   - **Paint modes:** `DrawingSheet/paintMode.ts` is the slot a plugin fills with its own paint tools. The sheet owns entering and leaving, Cancel, Done and the sound switch; the plugin owns the layer.

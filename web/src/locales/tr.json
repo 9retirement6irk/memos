@@ -301,7 +301,8 @@
       "changed-save-copy": "Orijinal değişti. Bir kopya kaydedin.",
       "bind-failed": "Çizim yüklendi. Tekrar Memo'e eklemeyi deneyin.",
       "paint-mode-failed": "Boyama modu yüklenemedi.",
-      "paint-mode-sounds": "Sesler"
+      "paint-mode-sounds": "Sesler",
+      "delete-selection": "Seçimi sil"
     },
     "new-memo": "Yeni Memo",
     "no-changes-detected": "Herhangi bir değişiklik yok",

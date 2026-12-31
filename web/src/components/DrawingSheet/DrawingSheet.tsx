@@ -19,6 +19,7 @@ import {
   ShapesIcon,
   SquareIcon,
   StickyNoteIcon,
+  Trash2Icon,
   TypeIcon,
   Undo2Icon,
   Volume2Icon,
@@ -213,6 +214,7 @@ const DrawingSheet = ({
     if (!penSeen && event.pointerType === "pen") setPenSeen(true);
   };
   const [toolOptions, setToolOptions] = useState<Pick<ToolOptions, "finger">>({ finger: "auto" });
+  const [hasSelection, setHasSelection] = useState(false);
   const [history, setHistory] = useState({ undo: false, redo: false });
   // Null follows the theme's ink, so a drawing started in one theme keeps reading in the other.
   // A sheet opened to mark up a picture starts in red, which shows on a photo.
@@ -397,6 +399,7 @@ const DrawingSheet = ({
     const leaving = activeCanvas();
     leaving?.commitText();
     leaving?.setSelection([]);
+    setHasSelection(false);
     activeRef.current = key;
     setActiveKey(key);
     setVisited((current) => new Set(current).add(key));
@@ -1004,6 +1007,20 @@ const DrawingSheet = ({
       />
     </>
   );
+  const deleteControl = (isWide || hasSelection) && (
+    <IconAction
+      size={size}
+      label={t("editor.drawing.delete-selection")}
+      icon={<Trash2Icon />}
+      disabled={!hasSelection || isPreparing || isExporting || activeState?.status !== "ready"}
+      onMouseDown={keepTextOpen}
+      onClick={() => {
+        activeCanvas()?.deleteSelection();
+        syncHistory();
+        if (!isWide) activeCanvas()?.focus();
+      }}
+    />
+  );
   const imageControl = immichAvailable ? (
     // With Immich connected, the picture comes from this device or from there.
     <Menu.Root modal={false}>
@@ -1204,6 +1221,9 @@ const DrawingSheet = ({
                     tools={TOOL_NAMES}
                     toolOptions={toolOptions}
                     fontFamily={fontFamily}
+                    onSelectionChange={(ids) => {
+                      if (page.key === activeRef.current) setHasSelection(ids.length > 0);
+                    }}
                     onChange={syncHistory}
                     onToolChange={setTool}
                     onError={handleCanvasError}
@@ -1274,6 +1294,7 @@ const DrawingSheet = ({
                 {styleControl}
                 <Divider />
                 {historyControls}
+                {deleteControl}
                 <Divider />
                 {viewControls}
                 {paints.length > 0 && (
@@ -1300,6 +1321,7 @@ const DrawingSheet = ({
                 <FloatingAction>{cancelButton}</FloatingAction>
                 <FloatingBar className="gap-3">
                   {historyControls}
+                  {deleteControl}
                   {viewControls}
                 </FloatingBar>
                 <FloatingAction>{doneButton}</FloatingAction>

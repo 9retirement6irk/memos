@@ -251,7 +251,8 @@
       "changed-save-copy": "ორიგინალი შეიცვალა. შეინახეთ ასლი.",
       "bind-failed": "ნახატი აიტვირთა. სცადეთ ისევ Memo-ში დამატება.",
       "paint-mode-failed": "ხატვის რეჟიმი ვერ ჩაიტვირთა.",
-      "paint-mode-sounds": "ხმები"
+      "paint-mode-sounds": "ხმები",
+      "delete-selection": "მონიშნულის წაშლა"
     },
     "no-changes-detected": "ცვლილებები არ აღმოჩენილა",
     "save": "შენახვა",
