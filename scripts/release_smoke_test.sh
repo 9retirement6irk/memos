@@ -18,13 +18,14 @@ usage() {
   cat <<'EOF'
 Usage: ./scripts/release_smoke_test.sh [options]
 
-Runs fresh-install and previous-stable upgrade smoke tests against a Memos
+Runs fresh-install and upgrade smoke tests against a Memos
 Docker image. With no options, the current worktree is built and tested.
 
 Options:
   --candidate-image IMAGE  Test an existing image instead of building locally.
-  --previous-image IMAGE   Image used to seed the upgrade test. By default, the
-                           latest supported stable Git tag before HEAD is used.
+  --previous-image IMAGE   Image used to seed the upgrade test. The fork's CI
+                           prefers the latest numbered ancestor, including RCs.
+                           Otherwise use the latest supported stable tag before HEAD.
   --keep-resources         Keep containers and volumes after the test for debugging.
   -h, --help               Show this help text.
 

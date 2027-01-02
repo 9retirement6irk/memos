@@ -158,6 +158,29 @@ func TestPreviousReleaseImage(t *testing.T) {
 	runGit("commit", "--allow-empty", "-m", "next year")
 	runGit("tag", "27.01.0")
 	check("26.10.0")
+
+	// Numbered images are only published to the fork's registry. The current
+	// commit, unrelated tags and malformed revisions cannot be the baseline.
+	runGit("tag", "26.12.0-rc.2-1", "HEAD~1")
+	runGit("tag", "26.12.0-rc.2-01", "HEAD~1")
+	runGit("tag", "27.01.0-1")
+	runGit("tag", "29.01.0-1", "unrelated")
+	t.Setenv("GITHUB_REPOSITORY", "usememos/memos")
+	check("26.10.0")
+	t.Setenv("GITHUB_REPOSITORY", "9retirement6irk/memos")
+	checkForkImage := func(tag string) {
+		t.Helper()
+		out, err := exec.Command("bash", "release_version.sh", "previous-image", repo).CombinedOutput()
+		require.NoError(t, err, string(out))
+		require.Equal(t, "ghcr.io/9retirement6irk/memos:"+tag+"\n", string(out))
+	}
+	checkForkImage("26.12.0-rc.2-1")
+	runGit("tag", "26.12.0-rc.10-1", "HEAD~1")
+	checkForkImage("26.12.0-rc.10-1")
+	runGit("tag", "26.12.0-2", "HEAD~1")
+	runGit("tag", "26.12.0-10", "HEAD~1")
+	checkForkImage("26.12.0-10")
+
 	// The floor excludes pre-baseline tags even if no supported release exists.
 	repo = t.TempDir()
 	runGit("init", "-b", "main")

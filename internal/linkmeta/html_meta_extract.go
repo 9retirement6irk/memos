@@ -151,7 +151,7 @@ func extractOEmbedMetadata(data []byte, baseURL *url.URL) (metadataSource, error
 	}
 	return metadataSource{
 		// WordPress sends its rendered title, with entities such as "&#8217;".
-		title:       htmlEntityRegexp.ReplaceAllStringFunc(payload.Title, decodeHTMLEntity),
+		title:       decodeHTMLEntities(payload.Title),
 		description: payload.Description,
 		image:       image,
 	}, nil
@@ -170,8 +170,8 @@ func extractJSONLDMetadata(scripts []string) (page, other metadataSource) {
 		}
 		walkJSONLD(value, func(object map[string]any) {
 			candidate := metadataSource{
-				title:       firstJSONString(object["headline"], object["name"]),
-				description: firstJSONString(object["description"]),
+				title:       decodeHTMLEntities(firstJSONString(object["headline"], object["name"])),
+				description: decodeHTMLEntities(firstJSONString(object["description"])),
 				image:       jsonLDImage(object["image"]),
 			}
 			if candidate.image == "" {
@@ -321,7 +321,7 @@ func extractSemanticMetadata(document *html.Node) metadataSource {
 	}
 
 	var source metadataSource
-	walkNodes(root, func(node *html.Node) {
+	walkRenderedNodes(root, func(node *html.Node) {
 		if node.Type != html.ElementNode {
 			return
 		}
@@ -387,6 +387,25 @@ func walkNodes(node *html.Node, visit func(*html.Node)) {
 	}
 }
 
+// walkRenderedNodes visits root and its descendants, skipping the subtree of
+// any unrendered element below root.
+func walkRenderedNodes(root *html.Node, visit func(*html.Node)) {
+	if root == nil {
+		return
+	}
+	var walk func(*html.Node)
+	walk = func(node *html.Node) {
+		if node != root && isUnrenderedElement(node) {
+			return
+		}
+		visit(node)
+		for child := node.FirstChild; child != nil; child = child.NextSibling {
+			walk(child)
+		}
+	}
+	walk(root)
+}
+
 // firstElement prefers earlier names over document order: all matches for
 // names[0] outrank any match for names[1].
 func firstElement(node *html.Node, names ...string) *html.Node {
@@ -418,9 +437,9 @@ func firstAttribute(node *html.Node, names ...string) string {
 	return ""
 }
 
-// isUnrenderedElement reports whether an element's text is code or fallback
-// markup that a page does not show. Wikipedia, for example, puts style elements
-// inside its paragraphs.
+// isUnrenderedElement reports whether an element's text is code, fallback
+// markup or an SVG label that a page does not show. Wikipedia, for example, puts
+// style elements inside its paragraphs.
 func isUnrenderedElement(node *html.Node) bool {
 	if node == nil || node.Type != html.ElementNode {
 		return false
@@ -428,6 +447,8 @@ func isUnrenderedElement(node *html.Node) bool {
 	switch strings.ToLower(node.Data) {
 	case "style", "script", "noscript":
 		return true
+	case "title", "desc":
+		return node.Namespace == "svg"
 	default:
 		return false
 	}
@@ -437,11 +458,9 @@ func isUnrenderedElement(node *html.Node) bool {
 // skipped, but node itself may be one, such as a JSON-LD script.
 func rawNodeText(node *html.Node) string {
 	var builder strings.Builder
-	walkNodes(node, func(candidate *html.Node) {
+	walkRenderedNodes(node, func(candidate *html.Node) {
 		if candidate.Type == html.TextNode {
-			if candidate.Parent == node || !isUnrenderedElement(candidate.Parent) {
-				builder.WriteString(candidate.Data)
-			}
+			builder.WriteString(candidate.Data)
 		} else if candidate.Type == html.ElementNode && candidate.Data == "br" {
 			builder.WriteByte('\n')
 		}
@@ -522,6 +541,10 @@ func resolveDocumentBase(pageURL *url.URL, baseHref string) *url.URL {
 		return pageURL
 	}
 	return resolved
+}
+
+func decodeHTMLEntities(text string) string {
+	return htmlEntityRegexp.ReplaceAllStringFunc(text, decodeHTMLEntity)
 }
 
 // decodeHTMLEntity decodes a complete entity and returns any other text as it is.

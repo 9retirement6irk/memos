@@ -64,7 +64,7 @@ The owner must be able to point stock Memos (`usememos/memos`) at the database a
 
 The workflows are Backend Tests (Build, Static Checks, and Tests for internal, other, server and store), Frontend Tests (Lint, Build, and Offline, a Playwright suite), Proto Linter and Upgrade Smoke.
 
-- **Always fails, and that's expected:** "Fresh install and upgrade through the release image". This check needs a previous stock stable tag. Numbered fork releases do not qualify. Ignore it. Every other check must pass before a merge.
+- **Fresh install and upgrade through the release image** uses the newest numbered fork image in the commit's ancestry, including release candidates. With no numbered ancestor it falls back to the previous stock stable tag. To reproduce CI locally, fetch tags and run `GITHUB_REPOSITORY=9retirement6irk/memos ./scripts/release_smoke_test.sh`.
 - **Build Canary Image** is upstream's Docker Hub workflow and is turned off here; don't edit it.
 - **Only PRs into `main` run checks.** A PR stacked on another branch gets none until it's retargeted to `main`. Run the checks locally for it.
 - **A PR that touches only the web runs fewer checks** (three). Don't wait for the Go jobs on it.
@@ -154,7 +154,7 @@ Know these before changing nearby code. The README's "What this fork adds" descr
 - [ ] No secrets or personal details in code, logs, errors, tests, the PR or these notes.
 - [ ] Package `README.md` or `doc.go` updated if behaviour changed (see `AGENTS.md`). The root README updated for user-facing features.
 - [ ] This guide or `docs/fork/handoff.md` updated if you learned something the next agent needs.
-- [ ] CI green, except the release-image job.
+- [ ] CI green, including the release-image job.
 - [ ] Draft PR description says what changed, how it was tested and what wasn't verified. Wait for "merge".
 
 ## Keeping these notes current

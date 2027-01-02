@@ -62,6 +62,17 @@ previous_release_tag() {
 
 previous_release_image() {
   local tag
+  # The fork publishes numbered builds of both stable releases and candidates.
+  # Only consider ancestors, and sort the stable base after its candidates.
+  if [[ "${GITHUB_REPOSITORY:-}" == "9retirement6irk/memos" ]]; then
+    while IFS= read -r tag; do
+      if [[ "$tag" =~ -[1-9][0-9]*$ ]] && parse_release_tag "${tag%-*}"; then
+        printf 'ghcr.io/%s:%s\n' "$GITHUB_REPOSITORY" "$tag"
+        return
+      fi
+    done < <(git -C "$1" -c versionsort.suffix=-rc. tag --merged HEAD --no-contains HEAD --sort=-version:refname --list '[1-9][0-9].*-[0-9]*')
+  fi
+
   if ! tag="$(previous_release_tag "$1")"; then
     echo 'Pass --previous-image' >&2
     return 1

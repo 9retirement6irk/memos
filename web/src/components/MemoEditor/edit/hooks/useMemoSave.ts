@@ -27,6 +27,8 @@ interface UseMemoSaveOptions {
   baseMemo?: Memo;
   /** Hears the memo a retry diffs against when a save landed but the session stays open. */
   onBaseMemoChange?: (memo: Memo) => void;
+  /** The text in the editor now, a frame ahead of the store; none once the editor is gone. */
+  getMarkdown?: () => string | undefined;
   parentMemoName?: string;
   /** The parent's Space, where a comment shared with a Space is filed. */
   parentSpace?: string;
@@ -53,6 +55,7 @@ export function useMemoSave({
   memoName,
   baseMemo,
   onBaseMemoChange,
+  getMarkdown,
   parentMemoName,
   parentSpace,
   defaultSpace,
@@ -100,6 +103,7 @@ export function useMemoSave({
       }
     }
 
+    const markdown = getMarkdown?.();
     dispatch(actions.setLoading("saving", true));
 
     // Files that finished uploading, keyed by preview URL. If the save fails
@@ -174,15 +178,23 @@ export function useMemoSave({
         operations,
       );
 
+      // A moved memo may leave the feed it was edited in; say where it went.
+      if (result.moved) {
+        toast.add({ title: t("memo.moved"), type: "success" });
+      }
+
+      // Text typed while the save ran is not in the saved memo: the session stays open with it.
+      // The editor reports a change on the next frame, so its own text is compared too.
+      if (memoName && (getState().content !== state.content || (getMarkdown?.() ?? markdown) !== markdown)) {
+        if (result.base) onBaseMemoChange?.(result.base);
+        dispatch(actions.setDrawingSaveError(undefined));
+        return;
+      }
+
       if (!result.hasChanges) {
         showErrorToast(t("editor.no-changes-detected"));
         onCancel?.();
         return;
-      }
-
-      // A moved memo may leave the feed it was edited in; say where it went.
-      if (result.moved) {
-        toast.add({ title: t("memo.moved"), type: "success" });
       }
 
       dispatch(actions.reset());
@@ -252,6 +264,7 @@ export function useMemoSave({
     baseMemo,
     onBaseMemoChange,
     createMemo,
+    getMarkdown,
     defaultCreateTime,
     defaultSpace,
     defaultVisibility,
