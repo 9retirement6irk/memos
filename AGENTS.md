@@ -27,8 +27,7 @@ Always:
 - Never add pictures, fonts, sounds or code that someone else holds rights in. Themes and plugins that need such files
   are extension zips kept outside the repository (`docs/fork/extensions.md`).
 - Translate every new UI string into all locales.
-- The "Fresh install and upgrade through the release image" check always fails on this fork; ignore it. Every other check
-  must pass before a merge.
+- All checks must pass before a merge, including the upgrade from the previous numbered fork image.
 - Keep these notes current: update the guide or the handoff in the same PR as any change that makes them wrong, or that
   the next agent would need to know.
 
