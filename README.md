@@ -202,6 +202,12 @@ the text shows through. Text
 written as a link on a page (a memo's address on your instance, or a web address) can be tapped
 there. The PDF itself isn't changed; stock Memos shows the written pages as images.
 
+### Checking tasks across devices
+
+If another device rearranges a memo while you have it open, ticking a task updates the latest
+copy. When the same task appears under several headings, Memos uses the headings to find the
+right one. If it cannot tell which list you meant, it leaves the boxes alone.
+
 ### Text colours and highlights
 
 The formatting toolbar has a colour button (after the link button): nine text colours and five
