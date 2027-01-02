@@ -6,7 +6,7 @@ swapped.
 
 | Package | Backend |
 | --- | --- |
-| `ai/` | AI provider configuration, connection testing, tag suggestions and audio transcription; `ai/anthropic` (Claude) and `ai/geminivision` (Gemini) are the fork's clients for reading text out of images |
+| `ai/` | AI provider configuration, connection testing, tag suggestions, embeddings and transcription. OpenAI and Anthropic use HTTP directly. Gemini uses the Google GenAI SDK. The fork reads text from images through `ai/anthropic`, `ai/geminivision` and `ai/openaivision`. |
 | `idp/` | identity providers for SSO (OAuth2) |
 | `storage/` | attachment object storage (local disk, S3) |
 

@@ -146,10 +146,7 @@ export interface DrawingSheetProps {
  * it is and gets no canvas, so nothing can be drawn on it and Done never writes a file for it.
  */
 type PageState =
-  | { status: "loading" }
-  | { status: "failed" }
-  | { status: "newer"; picture: Blob }
-  | { status: "ready"; content?: DrawingContent };
+  { status: "loading" } | { status: "failed" } | { status: "newer"; picture: Blob } | { status: "ready"; content?: DrawingContent };
 
 const pageStateOf = (content?: DrawingContent): PageState =>
   content?.newerFormat ? { status: "newer", picture: content.background } : { status: "ready", content };
